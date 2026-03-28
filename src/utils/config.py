@@ -1,0 +1,198 @@
+"""
+Configuration management for HR Multi-Agent System.
+
+This module provides centralized configuration for the entire application.
+All settings are defined here and can be overridden via environment variables
+loaded from the .env file.
+
+Author: Hassam Kafeel
+Project: MS Data Science Thesis - Multi-Agent HR Recruitment System
+University: Bahria University
+"""
+
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+# This must be called before accessing any os.getenv()
+load_dotenv()
+
+
+class Config:
+    """
+    Centralized configuration class.
+
+    Design Principles:
+    - All paths are computed dynamically (portable across machines)
+    - Settings can be overridden via .env file
+    - Model is FIXED from .env (all agents use same model)
+    - Temperature and max_tokens are flexible (set per agent)
+
+    Usage:
+        from src.utils.config import Config
+
+        model = Config.OLLAMA_MODEL
+        log_path = Config.LOGS_DIR / "app.log"
+    """
+
+    # ========== PROJECT PATHS ==========
+    # Automatically determine project root directory
+    # Works regardless of where the project is located
+    BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+
+    # ========== MAIN DIRECTORIES ==========
+    SRC_DIR = BASE_DIR / "src"
+    DATA_DIR = BASE_DIR / "data"
+    LOGS_DIR = BASE_DIR / "logs"
+    SCRIPTS_DIR = BASE_DIR / "scripts"
+    TESTS_DIR = BASE_DIR / "tests"
+
+    # ========== SRC SUBDIRECTORIES ==========
+    AGENTS_DIR = SRC_DIR / "agents"
+    EXTRACTORS_DIR = SRC_DIR / "extractors"
+    LLM_DIR = SRC_DIR / "llm"
+    PROMPTS_DIR = SRC_DIR / "prompts"
+    SCHEMAS_DIR = SRC_DIR / "schemas"
+    UTILS_DIR = SRC_DIR / "utils"
+
+    # ========== LLM CONFIGURATION ==========
+    # Model is FIXED - all agents must use the same model for fair comparison
+    # To change model: Edit .env file, not code
+    OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3:8b")
+
+    # Ollama server URL (rarely changes)
+    OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+
+    # Note: Temperature and max_tokens are NOT in config
+    # Each agent sets these based on its specific needs
+    # Example:
+    #   - Weight assignment: temperature=0.0 (deterministic)
+    #   - Explanation: temperature=0.5 (creative)
+
+    # ========== LOGGING CONFIGURATION ==========
+    # File logging level: DEBUG (capture everything for analysis)
+    FILE_LOG_LEVEL = os.getenv("LOG_LEVEL", "DEBUG")
+
+    # Console logging level: INFO (clean output, no spam)
+    CONSOLE_LOG_LEVEL = os.getenv("CONSOLE_LOG_LEVEL", "INFO")
+
+    # Log file rotation settings
+    LOG_FILE_MAX_SIZE = 10 * 1024 * 1024  # 10 MB per file
+    LOG_BACKUP_COUNT = 5  # Keep 5 backup files (total ~50MB max)
+
+    # Individual log file paths
+    APP_LOG_FILE = LOGS_DIR / "app.log"
+    AGENTS_LOG_FILE = LOGS_DIR / "agents.log"
+    LLM_LOG_FILE = LOGS_DIR / "llm.log"
+    DATABASE_LOG_FILE = LOGS_DIR / "database.log"
+    ERRORS_LOG_FILE = LOGS_DIR / "errors.log"
+
+    # ========== APPLICATION METADATA ==========
+    PROJECT_NAME = "HR Multi-Agent Recruitment System"
+    VERSION = "0.1.0"
+    AUTHOR = "Hassam Kafeel"
+    UNIVERSITY = "Bahria University"
+
+    # ========== HELPER METHODS ==========
+    @classmethod
+    def ensure_directories(cls):
+        """
+        Create necessary directories if they don't exist.
+
+        This method is called automatically when config.py is imported.
+        Uses mkdir with parents=True and exist_ok=True to:
+        - Create parent directories if needed
+        - Not raise error if directory already exists
+
+        Safe to call multiple times.
+        """
+        directories_to_create = [
+            cls.DATA_DIR,
+            cls.LOGS_DIR,
+            cls.PROMPTS_DIR,
+        ]
+
+        for directory in directories_to_create:
+            directory.mkdir(parents=True, exist_ok=True)
+
+    @classmethod
+    def validate_ollama_connection(cls):
+        """
+        Check if Ollama server is reachable.
+
+        Returns:
+            bool: True if Ollama is accessible, False otherwise
+
+        Example:
+            if Config.validate_ollama_connection():
+                print("Ollama is ready!")
+            else:
+                print("Start Ollama: ollama serve")
+        """
+        try:
+            import requests
+            response = requests.get(
+                f"{cls.OLLAMA_BASE_URL}/api/version",
+                timeout=5
+            )
+            return response.status_code == 200
+        except Exception:
+            return False
+
+    @classmethod
+    def get_ollama_version(cls):
+        """
+        Get Ollama server version.
+
+        Returns:
+            str: Version string (e.g., "0.18.1") or "Unknown" if connection fails
+        """
+        try:
+            import requests
+            response = requests.get(
+                f"{cls.OLLAMA_BASE_URL}/api/version",
+                timeout=5
+            )
+            if response.status_code == 200:
+                return response.json().get('version', 'Unknown')
+        except Exception:
+            pass
+        return "Unknown"
+
+    @classmethod
+    def print_config(cls):
+        """
+        Print current configuration.
+
+        Useful for debugging and verifying settings.
+        """
+        print("=" * 70)
+        print(f"{cls.PROJECT_NAME}")
+        print(f"Version {cls.VERSION} | {cls.AUTHOR} | {cls.UNIVERSITY}")
+        print("=" * 70)
+        print(f"\n📁 Paths:")
+        print(f"   BASE_DIR: {cls.BASE_DIR}")
+        print(f"   LOGS_DIR: {cls.LOGS_DIR}")
+        print(f"   DATA_DIR: {cls.DATA_DIR}")
+        print(f"   PROMPTS_DIR: {cls.PROMPTS_DIR}")
+        print(f"\n🤖 LLM Settings:")
+        print(f"   Model: {cls.OLLAMA_MODEL}")
+        print(f"   Base URL: {cls.OLLAMA_BASE_URL}")
+        print(f"\n📝 Logging:")
+        print(f"   File level: {cls.FILE_LOG_LEVEL}")
+        print(f"   Console level: {cls.CONSOLE_LOG_LEVEL}")
+        print("=" * 70)
+
+
+# ========== AUTO-INITIALIZATION ==========
+# This runs automatically when config.py is imported
+# Ensures directories exist before any code tries to use them
+Config.ensure_directories()
+
+# ========== OPTIONAL: DEBUG MODE ==========
+# Uncomment to print config every time it's imported
+# Useful during initial development
+# if __name__ == "__main__":
+#     Config.print_config()

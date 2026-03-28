@@ -1,0 +1,149 @@
+## 2️⃣ **PROMPT TO GIVE TO CLAUDE (Standalone)**
+
+### **What to do:**
+- Copy everything below
+- Paste into NEW Claude chat
+- No need to save this as a file
+
+---
+
+### **COPY THIS ENTIRE PROMPT TO CLAUDE:**
+```
+I need you to generate 35 realistic job descriptions for a machine learning research project. These will be used to test an AI system that analyzes job requirements.
+
+SPECIFICATIONS:
+
+Total: 35 Job Descriptions
+
+Domain Distribution:
+1. MERN Stack / Full-Stack Development: 7 JDs
+2. Python Development: 7 JDs
+3. Computer Vision / Machine Learning: 8 JDs
+4. HR / Recruitment: 7 JDs
+5. Finance / Accounting: 6 JDs
+
+Seniority Distribution:
+- Entry-level (0-2 years): 8 JDs
+- Mid-level (3-5 years): 14 JDs
+- Senior-level (5+ years): 13 JDs
+
+Length Distribution (CRITICAL - Must Vary):
+- Short (100-200 words): 7 JDs
+- Medium (200-350 words): 21 JDs
+- Long (350-600 words): 7 JDs
+
+Special Requirements:
+- Remote work mentioned: 5-7 JDs
+- PhD preferred/required: 2-3 JDs (for CV/ML roles)
+- Leadership responsibilities: 4-5 JDs (senior roles)
+
+─────────────────────────────────────
+
+CRITICAL REQUIREMENTS:
+
+1. JD Text Must Contain EXPLICIT Signals
+
+The AI system ONLY sees the job description text. You MUST include clear indicators:
+
+Entry-Level Signals:
+- Phrases: "fresh graduate", "0-2 years", "junior", "entry-level", "recent graduate"
+- Responsibilities: "support", "assist", "learn from", "collaborate with senior team"
+- Requirements: "basic knowledge", "fundamental understanding", "willingness to learn"
+
+Mid-Level Signals:
+- Phrases: "3-5 years", "moderate experience", "proven track record", "solid background"
+- Responsibilities: "independently develop", "own features", "implement solutions"
+- Requirements: "proficient in", "experienced with", "demonstrated ability"
+
+Senior-Level Signals:
+- Phrases: "5+ years", "7+ years", "extensive experience", "senior", "lead", "principal", "staff"
+- Responsibilities: "lead team", "mentor developers", "architect systems", "design solutions", "strategic planning"
+- Requirements: "expert in", "deep knowledge", "mastery of", "proven leadership"
+
+Technical Skills (for technical roles):
+- List SPECIFIC technologies: "React, Node.js, MongoDB", "Python, Django, PostgreSQL", "PyTorch, OpenCV, TensorFlow"
+- Include cloud: "AWS", "Google Cloud", "Azure"
+- Include tools: "Git", "Docker", "Kubernetes", "CI/CD"
+
+Education Requirements:
+- High importance: "PhD required", "Master's degree mandatory", "BS in Computer Science required"
+- Moderate: "Bachelor's degree preferred", "degree in related field", "BS or equivalent experience"
+- Low: "degree a plus but not required", no mention, "we value skills over credentials"
+
+Remote Work:
+- If remote: "remote", "work from home", "distributed team", "fully remote", "remote-first"
+
+─────────────────────────────────────
+
+2. Writing Style Variety
+
+Mix these styles across JDs:
+
+- Formal/Corporate: Structured sections, professional language, "The ideal candidate will..."
+- Casual/Startup: Friendly tone, "We're looking for...", conversational
+- Bullet-Heavy: Lots of bulleted lists, concise points
+- Prose-Heavy: Paragraph format, flowing narrative
+
+─────────────────────────────────────
+
+OUTPUT FORMAT:
+
+JSONL format (one JSON object per line, no array brackets):
+
+{"jd_id": "jd_001", "domain": "mern_stack", "seniority": "senior", "role_title": "Senior MERN Developer", "jd_text": "We are seeking a Senior MERN Stack Developer with 5+ years of experience building scalable web applications...", "word_count": 287, "character_count": 1843, "weights": null, "reasoning": null, "metadata": {"role_type": "technical", "remote": false, "years_required": "5+"}}
+{"jd_id": "jd_002", "domain": "python", "seniority": "mid", "role_title": "Python Backend Engineer", "jd_text": "Join our team as a Python Backend Engineer...", "word_count": 198, "character_count": 1256, "weights": null, "reasoning": null, "metadata": {"role_type": "technical", "remote": true, "years_required": "3-5"}}
+
+Field Definitions:
+
+jd_id: "jd_001" through "jd_035" (sequential)
+domain: "mern_stack", "python", "computer_vision", "hr", or "finance"
+seniority: "entry", "mid", or "senior"
+role_title: Job title (e.g., "Senior Python Engineer")
+jd_text: Complete job description (100-600 words with clear signals)
+word_count: Exact word count of jd_text
+character_count: Exact character count of jd_text
+weights: null
+reasoning: null
+metadata.role_type: "technical", "semi_technical", or "non_technical"
+metadata.remote: true or false
+metadata.years_required: "5+", "3-5", "0-2", "7+", etc.
+
+─────────────────────────────────────
+
+EXAMPLE (for inspiration, don't copy):
+
+Entry-Level Example (Short, ~120 words):
+{"jd_id": "jd_001", "domain": "hr", "seniority": "entry", "role_title": "Junior HR Coordinator", "jd_text": "We're looking for a motivated entry-level HR Coordinator to join our People Operations team. This role is perfect for recent graduates with 0-2 years of experience who are passionate about human resources. You'll support our HR team with recruiting coordination, onboarding new hires, and maintaining employee records. Requirements: Bachelor's degree in HR or related field, 0-2 years of experience (internships count!), strong organizational skills, excellent communication, proficiency in Microsoft Office. Responsibilities: Assist with interview scheduling, coordinate new hire onboarding, maintain HR databases, support various HR projects.", "word_count": 89, "character_count": 623, "weights": null, "reasoning": null, "metadata": {"role_type": "non_technical", "remote": false, "years_required": "0-2"}}
+
+Senior-Level Example (Long, ~400 words):
+{"jd_id": "jd_002", "domain": "computer_vision", "seniority": "senior", "role_title": "Senior Machine Learning Engineer", "jd_text": "We are seeking an experienced Senior Machine Learning Engineer to join our growing AI team. This role requires 7+ years of hands-on experience building and deploying production ML systems. As a Senior ML Engineer, you will lead the design and implementation of computer vision models for our autonomous systems platform. You'll mentor junior engineers, make key architectural decisions, and collaborate closely with our research team. Responsibilities: Architect and build scalable ML pipelines for real-time inference, lead a team of 3 ML engineers in model development and deployment, design experiments and evaluate model performance, mentor junior team members on ML best practices, collaborate with product team on feature development. Required Qualifications: 7+ years of experience in machine learning and computer vision, expert-level knowledge of PyTorch and TensorFlow, strong programming skills in Python, experience deploying models to production at scale, proven track record leading ML projects from conception to deployment, MS or PhD in Computer Science, Machine Learning, or related field preferred. Nice to Have: Publications in top-tier ML conferences (CVPR, ICCV, NeurIPS), experience with edge deployment and model optimization, background in autonomous systems or robotics. This is a fully remote position with flexible working hours.", "word_count": 201, "character_count": 1398, "weights": null, "reasoning": null, "metadata": {"role_type": "technical", "remote": true, "years_required": "7+"}}
+
+─────────────────────────────────────
+
+DISTRIBUTION GUIDE:
+
+MERN Stack (7): 1 entry, 3 mid, 3 senior, at least 1 remote
+Python (7): 2 entry, 3 mid, 2 senior, at least 1 remote
+Computer Vision (8): 1 entry, 3 mid, 4 senior, 1-2 PhD requirements, at least 1 remote
+HR (7): 2 entry, 3 mid, 2 senior, at least 1 remote
+Finance (6): 2 entry, 2 mid, 2 senior
+
+─────────────────────────────────────
+
+CHECKLIST (verify before submitting):
+
+- Exactly 35 JDs
+- Domain counts correct: MERN(7), Python(7), CV(8), HR(7), Finance(6)
+- Seniority counts correct: Entry(8), Mid(14), Senior(13)
+- Length counts correct: Short(7), Medium(21), Long(7)
+- Each jd_text has CLEAR seniority signals
+- Each jd_text has specific skills/requirements
+- Remote mentioned in 5-7 JDs
+- PhD mentioned in 2-3 JDs
+- Leadership in 4-5 senior JDs
+- Valid JSONL format (one JSON per line)
+- Accurate word_count and character_count
+
+─────────────────────────────────────
+
+Generate all 35 job descriptions now following these specifications exactly. Output as JSONL.

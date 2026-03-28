@@ -1,0 +1,143 @@
+I have 15 job descriptions that need importance weights assigned to 5 resume sections.
+
+CRITICAL RULE: WEIGHTS MUST SUM TO EXACTLY 10.0
+
+WEIGHT ASSIGNMENT RUBRIC:
+
+Total weights must sum to exactly 10.0 points distributed across 5 sections:
+1. basic_info (0.5-1.0)
+2. skills (2.0-5.0)
+3. experience (2.0-5.0)
+4. education (0.5-2.0)
+5. self_evaluation (0.5-1.0)
+
+ALWAYS VERIFY: basic_info + skills + experience + education + self_evaluation = 10.0
+
+SENIORITY DETECTION RULES:
+
+Entry-level (0-2 years):
+- Lower experience weight (2.0-3.0)
+- Higher education weight (1.5-2.0)
+- Signals: "fresh graduate", "0-2 years", "junior", "entry-level"
+
+Mid-level (3-5 years):
+- Balanced weights
+- Experience: 3.0-4.0
+- Education: 1.0-1.5
+- Signals: "3-5 years", "moderate experience", "proven track record"
+
+Senior-level (5+ years):
+- Higher experience weight (4.0-5.0)
+- Lower education weight (0.5-1.0)
+- Signals: "5+ years", "7+ years", "senior", "lead", "architect"
+
+ROLE TYPE DETECTION:
+
+Technical roles (engineers, developers, data scientists):
+- High skills weight (4.0-5.0)
+- Look for: specific tech stack, programming languages, frameworks
+
+Semi-technical roles (analysts, QA, project managers):
+- Moderate skills weight (3.0-4.0)
+- Mix of technical and soft skills
+
+Non-technical roles (HR, finance, sales):
+- Lower skills weight (2.0-3.0)
+- Focus on soft skills, domain knowledge
+
+CORRECT EXAMPLES (ALL SUM TO 10.0):
+
+Example 1: Senior Python Engineer, 7+ years, technical
+{
+  "jd_id": "jd_001",
+  "weights": {
+    "basic_info": 0.5,
+    "skills": 4.0,
+    "experience": 4.5,
+    "education": 0.5,
+    "self_evaluation": 0.5
+  },
+  "reasoning": "Senior technical role (7+ years) → very high experience (4.5) and skills (4.0). Education less important for senior roles (0.5). Basic info and self-eval standard (0.5 each). Sum: 0.5+4.0+4.5+0.5+0.5 = 10.0"
+}
+
+Example 2: Junior HR Coordinator, 0-2 years, non-technical
+{
+  "jd_id": "jd_002",
+  "weights": {
+    "basic_info": 1.0,
+    "skills": 3.0,
+    "experience": 2.5,
+    "education": 2.0,
+    "self_evaluation": 1.5
+  },
+  "reasoning": "Entry-level non-technical role → lower experience (2.5) and moderate skills (3.0). Education important for entry (2.0). Contact info matters for coordination role (1.0). Self-eval higher for entry roles (1.5). Sum: 1.0+3.0+2.5+2.0+1.5 = 10.0"
+}
+
+Example 3: Mid-level Full-Stack Developer, 3-5 years, technical
+{
+  "jd_id": "jd_003",
+  "weights": {
+    "basic_info": 0.5,
+    "skills": 4.5,
+    "experience": 3.5,
+    "education": 1.0,
+    "self_evaluation": 0.5
+  },
+  "reasoning": "Mid-level technical role → high skills (4.5 for MERN stack), moderate experience (3.5 for 3-5 years). Education moderate importance (1.0). Basic and self-eval standard (0.5 each). Sum: 0.5+4.5+3.5+1.0+0.5 = 10.0"
+}
+
+Example 4: Senior Finance Manager, 6+ years, non-technical
+{
+  "jd_id": "jd_004",
+  "weights": {
+    "basic_info": 0.5,
+    "skills": 2.5,
+    "experience": 5.0,
+    "education": 1.5,
+    "self_evaluation": 0.5
+  },
+  "reasoning": "Senior non-technical role → very high experience (5.0), lower skills (2.5 as non-technical). Education moderately important (1.5 for finance). Sum: 0.5+2.5+5.0+1.5+0.5 = 10.0"
+}
+
+Example 5: Entry-level Computer Vision Engineer, 0-2 years, PhD required
+{
+  "jd_id": "jd_005",
+  "weights": {
+    "basic_info": 0.5,
+    "skills": 4.0,
+    "experience": 2.0,
+    "education": 2.5,
+    "self_evaluation": 1.0
+  },
+  "reasoning": "Entry-level technical role but PhD required → high education (2.5), lower experience (2.0), high skills (4.0 for CV/ML). Self-eval higher for research roles (1.0). Sum: 0.5+4.0+2.0+2.5+1.0 = 10.0"
+}
+
+TASK:
+
+I will provide you with 15 job descriptions in JSONL format. For each one:
+1. Analyze the JD text to detect seniority and role type
+2. Apply the rubric above
+3. Assign weights that sum to EXACTLY 10.0
+4. VERIFY the sum before outputting
+5. Provide brief reasoning including the sum verification
+
+OUTPUT FORMAT:
+
+For each JD I provide, return a complete JSON object with ALL fields including the original JD data plus your assigned weights.
+
+Return JSONL format (one JSON per line):
+
+{"jd_id":"jd_001","jd_text":"We are seeking a Senior Python Engineer with 7+ years...","domain":"python","seniority":"senior","role_title":"Senior Python Engineer","weights":{"basic_info":0.5,"skills":4.0,"experience":4.5,"education":0.5,"self_evaluation":0.5},"reasoning":"Senior technical role... Sum: 10.0","metadata":{"role_type":"technical","remote":false,"years_required":"7+"}}
+
+IMPORTANT: Include the complete jd_text field, all metadata fields, and your assigned weights + reasoning
+
+CRITICAL REQUIREMENTS:
+- Each line must be valid JSON
+- Weights MUST sum to exactly 10.0 (verify before outputting!)
+- All weights must be within their valid ranges
+- Use the rubric strictly
+- Provide clear reasoning for each
+- Include sum verification in reasoning
+
+VERIFICATION FORMULA (use this for each JD):
+basic_info + skills + experience + education + self_evaluation = 10.0

@@ -1,0 +1,126 @@
+2026-03-27 23:34:31 | DEBUG    | test_logger:143 | This is DEBUG - only in file
+2026-03-27 23:34:31 | INFO     | test_logger:144 | This is INFO - in file and console
+2026-03-27 23:34:31 | WARNING  | test_logger:145 | This is WARNING - in file and console
+2026-03-27 23:34:31 | ERROR    | test_logger:146 | This is ERROR - in file and console
+2026-03-27 23:47:46 | DEBUG    | test_config:263 | Test DEBUG message
+2026-03-27 23:47:46 | INFO     | test_config:264 | Test INFO message
+2026-03-27 23:47:46 | WARNING  | test_config:265 | Test WARNING message
+2026-03-27 23:49:34 | DEBUG    | test_config:263 | Test DEBUG message
+2026-03-27 23:49:34 | INFO     | test_config:264 | Test INFO message
+2026-03-27 23:49:34 | WARNING  | test_config:265 | Test WARNING message
+2026-03-28 23:35:56 | INFO     | __main__:40 | ======================================================================
+2026-03-28 23:35:56 | INFO     | __main__:41 | CREATING EMBEDDINGS
+2026-03-28 23:35:56 | INFO     | __main__:42 | ======================================================================
+2026-03-28 23:35:56 | INFO     | __main__:49 | Input file: data\ground_truth\weight_assignment\hassam_few_shot_scores.jsonl
+2026-03-28 23:35:56 | INFO     | __main__:50 | Collection: jd_weights_hassam_few_shots
+2026-03-28 23:35:56 | INFO     | __main__:53 | Loading scored JDs from: data\ground_truth\weight_assignment\hassam_few_shot_scores.jsonl
+2026-03-28 23:35:56 | DEBUG    | __main__:54 | Reading file: C:\my_thesis_project\data\ground_truth\weight_assignment\hassam_few_shot_scores.jsonl
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_001: Junior MERN Stack Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_002: MERN Stack Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_003: Mid-Level Full-Stack Engineer (MERN)
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_004: Full-Stack JavaScript Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_005: Senior MERN Stack Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_006: Senior Full-Stack Engineer (MERN)
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_007: Principal MERN Stack Engineer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_008: Junior Python Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_009: Entry-Level Python Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_010: Python Backend Engineer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_011: Mid-Level Python Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_012: Python Engineer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_013: Senior Python Engineer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_014: Staff Python Developer
+2026-03-28 23:35:56 | DEBUG    | __main__:64 | Loaded jd_015: Junior Computer Vision Engineer
+2026-03-28 23:35:56 | INFO     | __main__:69 | ✅ Loaded 15 scored JDs
+2026-03-28 23:35:56 | INFO     | __main__:75 | Initializing ChromaDB at: data\vector_db
+2026-03-28 23:35:56 | DEBUG    | __main__:76 | ChromaDB absolute path: C:\my_thesis_project\data\vector_db
+2026-03-28 23:35:57 | DEBUG    | __main__:86 | No existing collection 'jd_weights_hassam_few_shots' to delete
+2026-03-28 23:35:57 | INFO     | __main__:90 | Creating collection: jd_weights_hassam_few_shots
+2026-03-28 23:35:57 | DEBUG    | __main__:95 | Collection 'jd_weights_hassam_few_shots' created successfully
+2026-03-28 23:35:57 | INFO     | __main__:98 | Preparing 15 JDs for embedding...
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_001: Junior MERN Stack Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=2.5, edu=2.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_002: MERN Stack Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_003: Mid-Level Full-Stack Engineer (MERN)
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_004: Full-Stack JavaScript Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_005: Senior MERN Stack Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=4.5, edu=0.5
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_006: Senior Full-Stack Engineer (MERN)
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=4.5, edu=0.5
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_007: Principal MERN Stack Engineer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=4.5, edu=0.5
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_008: Junior Python Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=2.5, edu=2.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_009: Entry-Level Python Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=2.5, edu=2.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_010: Python Backend Engineer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_011: Mid-Level Python Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_012: Python Engineer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.5, exp=3.5, edu=1.0
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_013: Senior Python Engineer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=4.5, edu=0.5
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_014: Staff Python Developer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=4.5, edu=0.5
+2026-03-28 23:35:57 | DEBUG    | __main__:105 | Processing jd_015: Junior Computer Vision Engineer
+2026-03-28 23:35:57 | DEBUG    | __main__:136 |   Weights: skills=4.0, exp=2.5, edu=2.0
+2026-03-28 23:35:57 | INFO     | __main__:140 | Creating embeddings (this may take 10-30 seconds)...
+2026-03-28 23:35:57 | DEBUG    | __main__:141 | ChromaDB is converting JD texts to vector embeddings using sentence-transformers...
+2026-03-28 23:36:25 | INFO     | __main__:149 | ✅ Successfully created embeddings for 15 documents
+2026-03-28 23:36:25 | DEBUG    | __main__:150 | All 15 JDs embedded and stored in ChromaDB collection 'jd_weights_hassam_few_shots'
+2026-03-28 23:36:25 | INFO     | __main__:153 | Testing retrieval...
+2026-03-28 23:36:25 | DEBUG    | __main__:155 | Test query: 'Senior Python developer with 5 years experience'
+2026-03-28 23:36:26 | INFO     | __main__:162 | Query: 'Senior Python developer with 5 years experience'
+2026-03-28 23:36:26 | INFO     | __main__:163 | Retrieved 3 similar examples:
+2026-03-28 23:36:26 | INFO     | __main__:169 |   1. jd_008 - Junior Python Developer
+2026-03-28 23:36:26 | INFO     | __main__:170 |      Distance: 0.410 | Skills: 4.0 | Exp: 2.5
+2026-03-28 23:36:26 | DEBUG    | __main__:173 |   Full metadata for jd_008: {'weight_basic_info': 0.5, 'weight_education': 2.0, 'role_title': 'Junior Python Developer', 'jd_id': 'jd_008', 'weight_skills': 4.0, 'weight_experience': 2.5, 'years_required': '0-2', 'seniority': 'entry', 'reasoning': 'Entry technical role (0-2 years). Skills=4.0 (high for technical stack). Experience=2.5 (lower for entry). Education=2.0. Basic_info=0.5, self_eval=1.0. Sum: 0.5+4.0+2.5+2.0+1.0=10.0', 'weight_self_evaluation': 1.0, 'domain': 'python', 'remote': 'False', 'role_type': 'technical'}
+2026-03-28 23:36:26 | INFO     | __main__:169 |   2. jd_009 - Entry-Level Python Developer
+2026-03-28 23:36:26 | INFO     | __main__:170 |      Distance: 0.583 | Skills: 4.0 | Exp: 2.5
+2026-03-28 23:36:26 | DEBUG    | __main__:173 |   Full metadata for jd_009: {'role_title': 'Entry-Level Python Developer', 'role_type': 'technical', 'years_required': '0-2', 'remote': 'True', 'reasoning': 'Entry technical role (0-2 years). Skills=4.0 (high for technical stack). Experience=2.5 (lower for entry). Education=2.0. Basic_info=0.5, self_eval=1.0. Sum: 0.5+4.0+2.5+2.0+1.0=10.0', 'weight_basic_info': 0.5, 'domain': 'python', 'weight_education': 2.0, 'weight_experience': 2.5, 'jd_id': 'jd_009', 'seniority': 'entry', 'weight_skills': 4.0, 'weight_self_evaluation': 1.0}
+2026-03-28 23:36:26 | INFO     | __main__:169 |   3. jd_012 - Python Engineer
+2026-03-28 23:36:26 | INFO     | __main__:170 |      Distance: 0.611 | Skills: 4.5 | Exp: 3.5
+2026-03-28 23:36:26 | DEBUG    | __main__:173 |   Full metadata for jd_012: {'seniority': 'mid', 'domain': 'python', 'remote': 'False', 'weight_experience': 3.5, 'role_title': 'Python Engineer', 'weight_self_evaluation': 0.5, 'weight_basic_info': 0.5, 'weight_skills': 4.5, 'role_type': 'technical', 'reasoning': 'Mid technical role (3-5 years). Skills=4.5 (high for technical stack). Experience=3.5 (moderate for mid). Education=1.0. Basic_info=0.5, self_eval=0.5. Sum: 0.5+4.5+3.5+1.0+0.5=10.0', 'weight_education': 1.0, 'years_required': '3-5', 'jd_id': 'jd_012'}
+2026-03-28 23:36:26 | INFO     | __main__:175 | ======================================================================
+2026-03-28 23:36:26 | INFO     | __main__:176 | ✅ EMBEDDINGS CREATED SUCCESSFULLY!
+2026-03-28 23:36:26 | INFO     | __main__:177 | Collection: jd_weights_hassam_few_shots
+2026-03-28 23:36:26 | INFO     | __main__:178 | Documents: 15
+2026-03-28 23:36:26 | INFO     | __main__:179 | Location: data\vector_db
+2026-03-28 23:36:26 | INFO     | __main__:180 | Next step: Test embeddings with 'pytest tests/test_embeddings.py -v'
+2026-03-28 23:36:26 | INFO     | __main__:181 | ======================================================================
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:29 | Initializing ChromaDB client for tests...
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:36 | ChromaDB path: C:\my_thesis_project\data\vector_db
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:38 | ✅ ChromaDB client initialized
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:56 | Test: Checking if collection exists...
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:60 | Available collections: ['jd_weights_hassam_few_shots']
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:65 | ✅ Collection 'jd_weights_hassam_few_shots' exists
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:44 | Loading collection: jd_weights_hassam_few_shots
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:47 | ✅ Collection loaded successfully
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:48 | Collection metadata: {'description': 'Scored JD examples from hassam_few_shot_scores.jsonl'}
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:69 | Test: Checking document count...
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:71 | Document count: 15
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:74 | ✅ Correct document count: 15
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:105 | Test: Validating weight sums...
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_001: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_002: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_003: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_004: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_005: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_006: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_007: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_008: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_009: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_010: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_011: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_012: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_013: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_014: Sum = 10.0
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:118 | jd_015: Sum = 10.0
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:127 | ✅ All weights sum to 10.0
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:131 | Test: Checking retrieval functionality...
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:133 | Test query: 'Senior Python developer'
+2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:140 | Retrieved 3 results
+2026-03-28 23:36:43 | INFO     | tests.test_embeddings:145 | ✅ Retrieval works: 3 results returned
