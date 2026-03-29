@@ -1,0 +1,230 @@
+"""
+Intent Registry — single source of truth for the entire system.
+
+Every intent, its allowed roles, and its required/optional slots are
+defined here. Adding a new module = add intents here + add a node in
+main_graph.py. Nothing else changes.
+
+Author: Hassam Kafeel
+Thesis: Multi-Agent HR Recruitment System
+"""
+
+from __future__ import annotations
+from enum import Enum
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# INTENT ENUM
+# ══════════════════════════════════════════════════════════════════════════════
+
+class Intent(str, Enum):
+
+    # ── Leave Management (all roles) ──────────────────────────────────────────
+    LEAVE_SUBMIT          = "LEAVE_SUBMIT"           # submit a new leave request
+    LEAVE_VIEW_OWN        = "LEAVE_VIEW_OWN"         # see own leave history/status
+    LEAVE_VIEW_ALL        = "LEAVE_VIEW_ALL"         # HR/DBA: see all employee leaves
+    LEAVE_VIEW_EMPLOYEE   = "LEAVE_VIEW_EMPLOYEE"    # HR/DBA: specific employee history
+
+    # ── HR Recruitment Pipeline (HR only) ─────────────────────────────────────
+    HR_SCORE_WITH_JD      = "HR_SCORE_WITH_JD"       # score resumes against a JD
+    HR_SCORE_WITHOUT_JD   = "HR_SCORE_WITHOUT_JD"    # general resume quality check
+    HR_JD_WEIGHT_ASSIGN   = "HR_JD_WEIGHT_ASSIGN"    # assign importance weights to JD
+    HR_RANK_RESUMES       = "HR_RANK_RESUMES"        # rank already-scored resumes
+    HR_EXPLAIN_SCORE      = "HR_EXPLAIN_SCORE"       # explain why a candidate scored X
+    HR_BIAS_CHECK         = "HR_BIAS_CHECK"          # detect bias in scoring results
+
+    # ── Finance (Finance + DBA) ───────────────────────────────────────────────
+    FINANCE_REPORT        = "FINANCE_REPORT"         # generate financial report
+    FINANCE_QUERY         = "FINANCE_QUERY"          # query financial data / records
+    FINANCE_PAYROLL       = "FINANCE_PAYROLL"        # payroll-related operations
+
+    # ── Admin / DBA only ──────────────────────────────────────────────────────
+    ADMIN_ADD_USER        = "ADMIN_ADD_USER"         # register a new employee
+    ADMIN_VIEW_USERS      = "ADMIN_VIEW_USERS"       # list / search employees
+    ADMIN_MANAGE_USER     = "ADMIN_MANAGE_USER"      # deactivate / reactivate
+
+    # ── General (everyone) ────────────────────────────────────────────────────
+    GENERAL_QUERY         = "GENERAL_QUERY"          # greetings, help, freeform Q&A
+
+    # ── Fallback ──────────────────────────────────────────────────────────────
+    UNKNOWN               = "UNKNOWN"                # could not classify
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ROLE → ALLOWED INTENTS
+# ══════════════════════════════════════════════════════════════════════════════
+
+PERMISSIONS: dict[Intent, set[str]] = {
+    # Leave — everyone can submit and view their own
+    Intent.LEAVE_SUBMIT:        {"DBA", "HR", "Finance", "IT", "Other"},
+    Intent.LEAVE_VIEW_OWN:      {"DBA", "HR", "Finance", "IT", "Other"},
+    Intent.LEAVE_VIEW_ALL:      {"DBA", "HR"},
+    Intent.LEAVE_VIEW_EMPLOYEE: {"DBA", "HR"},
+
+    # HR pipeline — HR only
+    Intent.HR_SCORE_WITH_JD:    {"HR"},
+    Intent.HR_SCORE_WITHOUT_JD: {"HR"},
+    Intent.HR_JD_WEIGHT_ASSIGN: {"HR"},
+    Intent.HR_RANK_RESUMES:     {"HR"},
+    Intent.HR_EXPLAIN_SCORE:    {"HR"},
+    Intent.HR_BIAS_CHECK:       {"HR"},
+
+    # Finance — Finance role + DBA
+    Intent.FINANCE_REPORT:      {"Finance", "DBA"},
+    Intent.FINANCE_QUERY:       {"Finance", "DBA"},
+    Intent.FINANCE_PAYROLL:     {"Finance", "DBA"},
+
+    # Admin — DBA only
+    Intent.ADMIN_ADD_USER:      {"DBA"},
+    Intent.ADMIN_VIEW_USERS:    {"DBA"},
+    Intent.ADMIN_MANAGE_USER:   {"DBA"},
+
+    # General & unknown — everyone
+    Intent.GENERAL_QUERY:       {"DBA", "HR", "Finance", "IT", "Other"},
+    Intent.UNKNOWN:             {"DBA", "HR", "Finance", "IT", "Other"},
+}
+
+
+def is_allowed(intent: Intent | str, role: str) -> bool:
+    """Return True if `role` is permitted to execute `intent`."""
+    try:
+        key = Intent(intent) if isinstance(intent, str) else intent
+    except ValueError:
+        return False
+    return role in PERMISSIONS.get(key, set())
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SLOT SCHEMAS — required + optional inputs per intent
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Each entry: { "required": [...], "optional": [...] }
+# required  = must be filled before the agent executes
+# optional  = nice to have, agent uses defaults if absent
+
+SLOT_SCHEMAS: dict[Intent, dict] = {
+
+    # ── Leave ─────────────────────────────────────────────────────────────────
+    Intent.LEAVE_SUBMIT: {
+        "required": ["from_date", "to_date", "leave_type"],
+        "optional": ["reason"],
+    },
+    Intent.LEAVE_VIEW_OWN: {
+        "required": [],
+        "optional": ["status_filter"],   # e.g. "PENDING"
+    },
+    Intent.LEAVE_VIEW_ALL: {
+        "required": [],
+        "optional": ["status_filter", "department_filter"],
+    },
+    Intent.LEAVE_VIEW_EMPLOYEE: {
+        "required": ["employee_name_or_pin"],
+        "optional": ["status_filter"],
+    },
+
+    # ── HR Pipeline ───────────────────────────────────────────────────────────
+    Intent.HR_SCORE_WITH_JD: {
+        "required": ["jd_input_type", "resume_input_type"],
+        # jd_input_type  : "text" | "pdf_single" | "pdf_bulk"
+        # resume_input_type: "pdf_single" | "pdf_bulk"
+        "optional": ["jd_text", "jd_files", "resume_files"],
+    },
+    Intent.HR_SCORE_WITHOUT_JD: {
+        "required": ["resume_input_type"],
+        "optional": ["resume_files"],
+    },
+    Intent.HR_JD_WEIGHT_ASSIGN: {
+        "required": ["jd_input_type"],
+        "optional": ["jd_text", "jd_files"],
+    },
+    Intent.HR_RANK_RESUMES: {
+        "required": [],
+        "optional": ["session_id"],      # refers to a prior scoring session
+    },
+    Intent.HR_EXPLAIN_SCORE: {
+        "required": ["candidate_name_or_id"],
+        "optional": ["session_id"],
+    },
+    Intent.HR_BIAS_CHECK: {
+        "required": [],
+        "optional": ["session_id"],
+    },
+
+    # ── Finance ───────────────────────────────────────────────────────────────
+    Intent.FINANCE_REPORT: {
+        "required": ["report_type"],
+        "optional": ["period_from", "period_to"],
+    },
+    Intent.FINANCE_QUERY: {
+        "required": ["query_subject"],
+        "optional": [],
+    },
+    Intent.FINANCE_PAYROLL: {
+        "required": ["payroll_action"],   # "view" | "generate"
+        "optional": ["period"],
+    },
+
+    # ── Admin ─────────────────────────────────────────────────────────────────
+    Intent.ADMIN_ADD_USER: {
+        "required": [],
+        "optional": [],   # handled via UI form, not chat
+    },
+    Intent.ADMIN_VIEW_USERS: {
+        "required": [],
+        "optional": ["role_filter", "search_query"],
+    },
+    Intent.ADMIN_MANAGE_USER: {
+        "required": ["employee_name_or_pin", "action"],   # action: activate|deactivate
+        "optional": [],
+    },
+
+    # ── General / Unknown ─────────────────────────────────────────────────────
+    Intent.GENERAL_QUERY: {"required": [], "optional": []},
+    Intent.UNKNOWN:       {"required": [], "optional": []},
+}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FRIENDLY LABELS — for UI and messages
+# ══════════════════════════════════════════════════════════════════════════════
+
+INTENT_LABELS: dict[Intent, str] = {
+    Intent.LEAVE_SUBMIT:          "Submit Leave Request",
+    Intent.LEAVE_VIEW_OWN:        "View My Leaves",
+    Intent.LEAVE_VIEW_ALL:        "View All Leaves",
+    Intent.LEAVE_VIEW_EMPLOYEE:   "View Employee Leave History",
+    Intent.HR_SCORE_WITH_JD:      "Score Resumes Against JD",
+    Intent.HR_SCORE_WITHOUT_JD:   "General Resume Assessment",
+    Intent.HR_JD_WEIGHT_ASSIGN:   "Assign JD Section Weights",
+    Intent.HR_RANK_RESUMES:       "Rank Candidates",
+    Intent.HR_EXPLAIN_SCORE:      "Explain Candidate Score",
+    Intent.HR_BIAS_CHECK:         "Bias Detection Check",
+    Intent.FINANCE_REPORT:        "Generate Finance Report",
+    Intent.FINANCE_QUERY:         "Query Financial Data",
+    Intent.FINANCE_PAYROLL:       "Payroll Operations",
+    Intent.ADMIN_ADD_USER:        "Add New Employee",
+    Intent.ADMIN_VIEW_USERS:      "View Employees",
+    Intent.ADMIN_MANAGE_USER:     "Manage Employee Account",
+    Intent.GENERAL_QUERY:         "General Query",
+    Intent.UNKNOWN:               "Unknown Request",
+}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# MODULE GROUPS — for routing in main_graph.py
+# ══════════════════════════════════════════════════════════════════════════════
+
+MODULE_LEAVE    = {Intent.LEAVE_SUBMIT, Intent.LEAVE_VIEW_OWN,
+                   Intent.LEAVE_VIEW_ALL, Intent.LEAVE_VIEW_EMPLOYEE}
+
+MODULE_HR       = {Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD,
+                   Intent.HR_JD_WEIGHT_ASSIGN, Intent.HR_RANK_RESUMES,
+                   Intent.HR_EXPLAIN_SCORE, Intent.HR_BIAS_CHECK}
+
+MODULE_FINANCE  = {Intent.FINANCE_REPORT, Intent.FINANCE_QUERY,
+                   Intent.FINANCE_PAYROLL}
+
+MODULE_ADMIN    = {Intent.ADMIN_ADD_USER, Intent.ADMIN_VIEW_USERS,
+                   Intent.ADMIN_MANAGE_USER}
+
+MODULE_GENERAL  = {Intent.GENERAL_QUERY, Intent.UNKNOWN}

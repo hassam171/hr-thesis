@@ -153,12 +153,44 @@ rubric_guidelines: |
   - Total must always equal 10.0
   - Think of it as distributing 10 points based on what matters most
 
-# ========== COMPANY POLICY (FALLBACK) ==========
-default_policy: |
-  When no specific company hiring policy is provided, apply balanced judgment:
-  - Let the job description requirements guide weight distribution
-  - No inherent bias toward formal education or practical experience
-  - Consider the role's actual needs rather than general assumptions
+# ========== COMPANY POLICY ==========
+company_policy: |
+  BAHRIA UNIVERSITY AI CENTER — HIRING POLICY
+
+  Education Standards
+  Require degrees from HEC-recognized institutions or internationally accredited
+  equivalents. Do not advantage or penalize either automatically; evaluate the
+  awarding institution's standing only when direct evidence of quality difference
+  exists. For research-focused roles, prefer candidates holding or actively
+  pursuing a PhD.
+
+  Experience Standards
+  Weight industry experience and academic research experience equally when both
+  are relevant. Count research assistantships, supervised internships, and
+  graduate-level project work as legitimate professional experience. Do not
+  discount non-linear career paths where applied competency is demonstrable.
+
+  Skills Priorities
+  Technical roles: prioritize Python, relevant ML frameworks (PyTorch, TensorFlow),
+  and verifiable research output — publications, theses, or deployed systems.
+  Non-technical roles: prioritize domain knowledge, written and verbal communication,
+  and organizational competency over technical credentials.
+
+  Seniority Calibration
+  Entry-level: favor demonstrated potential, academic achievement, and learning
+  aptitude over years of experience. Senior and research-lead positions: require
+  a verifiable track record of independent contribution, project ownership, or
+  scholarly output.
+
+  Fairness Guidelines
+  Apply no preference or penalty based on gender, age, institutional prestige,
+  or geographic origin of degree. Evaluate all candidates against the same
+  role-specific criteria.
+
+  Role Fit Principle
+  Score every candidate relative to the specific role under review. A strong
+  non-technical candidate must not be penalized for lacking skills irrelevant
+  to their position. Always let the job description drive the evaluation.
 
 # ========== OUTPUT FORMAT ==========
 output_format: |

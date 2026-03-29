@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "timestamp": "20260330_000912",
+    "model": "llama3:8b",
+    "threshold": 1.0,
+    "test_set_size": 1,
+    "successful": 1,
+    "failed": 0,
+    "total_elapsed_s": 463.6
+  },
+  "metrics": {
+    "basic_info": {
+      "mae": 0.5,
+      "me": 0.5,
+      "pearson_r": NaN
+    },
+    "skills": {
+      "mae": 0.0,
+      "me": 0.0,
+      "pearson_r": NaN
+    },
+    "experience": {
+      "mae": 0.5,
+      "me": 0.5,
+      "pearson_r": NaN
+    },
+    "education": {
+      "mae": 0.0,
+      "me": 0.0,
+      "pearson_r": NaN
+    },
+    "self_evaluation": {
+      "mae": 1.0,
+      "me": -1.0,
+      "pearson_r": NaN
+    },
+    "overall": {
+      "mae": 0.4,
+      "me": 0.0,
+      "pearson_r": 0.9274
+    }
+  },
+  "run_log": [
+    {
+      "jd_id": "jd_003",
+      "role_title": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": 0.0,
+        "self_evaluation": -1.0
+      },
+      "few_shots_used": 3,
+      "few_shot_ids": [
+        "jd_002",
+        "jd_001",
+        "jd_005"
+      ],
+      "attempts": 1,
+      "latency_ms": 463625.0,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+2026-03-29 23:59:55 | DEBUG    | src.agents.weight_assign_agent:207 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-29 23:59:55 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-30 00:01:29 | DEBUG    | src.agents.weight_assign_agent:207 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-30 00:01:29 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-30 00:01:29 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:01:29 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-03-30 00:01:29 | DEBUG    | src.agents.weight_assign_agent:157 | Attempt 1/3
+2026-03-30 00:09:12 | INFO     | src.agents.weight_assign_agent:179 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=463625ms
+2026-03-30 00:15:17 | DEBUG    | src.agents.weight_assign_agent:207 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-30 00:15:17 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-30 00:15:17 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:15:17 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 0 (ids: [])
+2026-03-30 00:15:17 | DEBUG    | src.agents.weight_assign_agent:157 | Attempt 1/3
+2026-03-30 00:21:48 | WARNING  | src.agents.weight_assign_agent:194 | Attempt 1 failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.000. Current distribution: basic_inf
+2026-03-30 00:21:48 | DEBUG    | src.agents.weight_assign_agent:157 | Attempt 2/3
+2026-03-30 00:22:42 | WARNING  | src.agents.weight_assign_agent:194 | Attempt 2 failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-30 00:22:42 | DEBUG    | src.agents.weight_assign_agent:157 | Attempt 3/3
+2026-03-30 00:23:28 | WARNING  | src.agents.weight_assign_agent:194 | Attempt 3 failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-30 00:25:10 | DEBUG    | src.agents.weight_assign_agent:207 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-30 00:25:10 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-30 00:25:10 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:25:10 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 2 (ids: ['jd_011', 'jd_013'])
+2026-03-30 00:25:10 | DEBUG    | src.agents.weight_assign_agent:157 | Attempt 1/5
+2026-03-30 00:27:21 | INFO     | src.agents.weight_assign_agent:179 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=130688ms
+2026-03-30 00:36:06 | DEBUG    | src.agents.weight_assign_agent:225 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-30 00:36:06 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-30 00:36:06 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:36:07 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-03-30 00:36:07 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:43:10 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=424000ms
+2026-03-30 00:43:10 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:43:10 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-30 00:43:10 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:46:17 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=187218ms
+2026-03-30 00:46:17 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:46:18 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-30 00:46:18 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:49:06 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=168875ms
+2026-03-30 00:49:06 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:49:06 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_001', 'jd_002', 'jd_005'])
+2026-03-30 00:49:06 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:51:26 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=140297ms
+2026-03-30 00:51:26 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:51:27 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-30 00:51:27 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:54:09 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-30 00:54:09 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 00:55:26 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=3.2 exp=2.8 edu=1.5 latency=239250ms
+2026-03-30 00:55:26 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:55:26 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-30 00:55:26 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 00:58:02 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=156157ms
+2026-03-30 00:58:02 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 00:58:02 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-30 00:58:02 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:00:58 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=175734ms
+2026-03-30 01:00:58 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:00:58 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-30 01:00:58 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:03:27 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=149641ms
+2026-03-30 01:03:27 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:03:27 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-30 01:03:27 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:06:33 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=185281ms
+2026-03-30 01:06:33 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:06:33 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-30 01:06:33 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:08:54 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=141359ms
+2026-03-30 01:08:54 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:08:54 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-30 01:08:54 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:12:39 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-30 01:12:39 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 01:14:04 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=4.0 edu=1.0 latency=310063ms
+2026-03-30 01:14:04 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:14:05 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_017', 'jd_015', 'jd_021'])
+2026-03-30 01:14:05 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:18:04 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.000. Current distribution: basic_inf
+2026-03-30 01:18:04 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 01:19:47 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=3.0 exp=4.0 edu=1.5 latency=343500ms
+2026-03-30 01:19:47 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:19:48 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_021', 'jd_015', 'jd_017'])
+2026-03-30 01:19:48 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:24:03 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.500. Current distribution: basic_inf
+2026-03-30 01:24:03 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 01:25:29 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 2 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-30 01:25:29 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 3/5
+2026-03-30 01:26:35 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 3 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-30 01:26:35 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 4/5
+2026-03-30 01:27:53 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 4 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-30 01:27:53 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 5/5
+2026-03-30 01:28:11 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 5 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-30 01:28:11 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:28:11 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_028', 'jd_001'])
+2026-03-30 01:28:11 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:31:21 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.000. Current distribution: basic_info
+2026-03-30 01:31:21 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 01:32:48 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=3.0 edu=2.0 latency=277250ms
+2026-03-30 01:32:48 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:32:48 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_025', 'jd_028', 'jd_023'])
+2026-03-30 01:32:48 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:36:04 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=195547ms
+2026-03-30 01:36:04 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:36:04 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_025', 'jd_028'])
+2026-03-30 01:36:04 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:36:58 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 01:39:22 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 01:39:35 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.0 exp=4.0 edu=1.0 latency=211469ms
+2026-03-30 01:39:35 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:39:36 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_028', 'jd_025', 'jd_005'])
+2026-03-30 01:39:36 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:42:44 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-30 01:42:44 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 01:46:15 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 01:49:59 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 01:55:07 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=4.0 edu=1.0 latency=932063ms
+2026-03-30 01:55:07 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 01:55:08 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-30 01:55:08 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 01:58:31 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 02:02:20 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:02:40 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:06:11 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 8.500. Current distribution: basic_info
+2026-03-30 02:06:11 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-30 02:09:38 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 02:10:11 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 02:10:25 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-03-30 02:15:20 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:15:54 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:18:39 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:19:40 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=3.0 edu=2.0 latency=1473078ms
+2026-03-30 02:19:40 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 02:19:42 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-30 02:19:42 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 02:22:55 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:23:38 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 02:24:11 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=['to_date', 'leave_type'])
+2026-03-30 02:27:06 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:31:24 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.0 exp=4.0 edu=1.5 latency=703828ms
+2026-03-30 02:31:24 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-30 02:31:25 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-30 02:31:25 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-30 02:32:28 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 02:34:38 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])

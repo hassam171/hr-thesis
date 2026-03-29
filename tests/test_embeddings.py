@@ -40,16 +40,16 @@ class TestEmbeddings:
 
     @pytest.fixture(scope="class")
     def collection(self, chroma_client):
-        """Get the jd_weights_hassam_few_shots collection."""
-        logger.info("Loading collection: jd_weights_hassam_few_shots")
+        """Get the jd_few_shot_weights collection."""
+        logger.info("Loading collection: jd_few_shot_weights")
         try:
-            collection = chroma_client.get_collection("jd_weights_hassam_few_shots")
+            collection = chroma_client.get_collection("jd_few_shot_weights")
             logger.info("✅ Collection loaded successfully")
             logger.debug(f"Collection metadata: {collection.metadata}")
             return collection
         except Exception as e:
             logger.error(f"Collection not found: {e}")
-            pytest.skip("Collection 'jd_weights_hassam_few_shots' not found. Run create_embeddings.py first.")
+            pytest.skip("Collection 'jd_few_shot_weights' not found. Run create_embeddings.py first.")
 
     def test_collection_exists(self, chroma_client):
         """Test that collection was created."""
@@ -59,10 +59,10 @@ class TestEmbeddings:
 
         logger.debug(f"Available collections: {collection_names}")
 
-        assert "jd_weights_hassam_few_shots" in collection_names, \
-            "Collection 'jd_weights_hassam_few_shots' not found!"
+        assert "jd_few_shot_weights" in collection_names, \
+            "Collection 'jd_few_shot_weights' not found. Run create_embeddings.py first."
 
-        logger.info("✅ Collection 'jd_weights_hassam_few_shots' exists")
+        logger.info("✅ Collection 'jd_few_shot_weights' exists")
 
     def test_correct_number_of_documents(self, collection):
         """Test that 15 documents were added."""

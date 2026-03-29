@@ -1,0 +1,9 @@
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.18.13:8501
+
+2026-03-30 02:32:05 | INFO     | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 02:32:15 | INFO     | Login OK: Hassam Kafeel (DBA)
+2026-03-30 02:32:28 | INFO     | IntentAgent ready

@@ -50,12 +50,25 @@ class Config:
     TESTS_DIR = BASE_DIR / "tests"
 
     # ========== SRC SUBDIRECTORIES ==========
-    AGENTS_DIR = SRC_DIR / "agents"
-    EXTRACTORS_DIR = SRC_DIR / "extractors"
-    LLM_DIR = SRC_DIR / "llm"
-    PROMPTS_DIR = SRC_DIR / "prompts"
-    SCHEMAS_DIR = SRC_DIR / "schemas"
-    UTILS_DIR = SRC_DIR / "utils"
+    AGENTS_DIR      = SRC_DIR / "agents"
+    VECTOR_STORE_DIR = SRC_DIR / "vector_store"
+    LLM_DIR         = SRC_DIR / "llm"
+    PROMPTS_DIR     = SRC_DIR / "prompts"
+    SCHEMAS_DIR     = SRC_DIR / "schemas"
+    UTILS_DIR       = SRC_DIR / "utils"
+
+    # ========== DATA SUBDIRECTORIES ==========
+    VECTOR_DB_DIR         = DATA_DIR / "vector_db"
+    GROUND_TRUTH_DIR      = DATA_DIR / "ground_truth" / "weight_assignment"
+    UPLOADS_DIR           = DATA_DIR / "uploads"
+
+    # ========== EVALUATIONS ==========
+    EVALUATIONS_DIR            = BASE_DIR / "evaluations"
+    WEIGHT_EVAL_DIR            = EVALUATIONS_DIR / "weight_assignment"
+
+    # ========== VECTOR DB ==========
+    WEIGHT_COLLECTION_NAME = "jd_few_shot_weights"
+    RELEVANCE_THRESHOLD    = 1.1   # L2 distance — results above this are too dissimilar
 
     # ========== LLM CONFIGURATION ==========
     # Model is FIXED - all agents must use the same model for fair comparison

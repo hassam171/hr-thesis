@@ -124,3 +124,138 @@
 2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:133 | Test query: 'Senior Python developer'
 2026-03-28 23:36:43 | DEBUG    | tests.test_embeddings:140 | Retrieved 3 results
 2026-03-28 23:36:43 | INFO     | tests.test_embeddings:145 | ✅ Retrieval works: 3 results returned
+2026-03-29 19:19:50 | DEBUG    | test_config:263 | Test DEBUG message
+2026-03-29 19:19:50 | INFO     | test_config:264 | Test INFO message
+2026-03-29 19:19:50 | WARNING  | test_config:265 | Test WARNING message
+2026-03-29 19:19:50 | INFO     | tests.test_embeddings:29 | Initializing ChromaDB client for tests...
+2026-03-29 19:19:50 | DEBUG    | tests.test_embeddings:36 | ChromaDB path: C:\my_thesis_project\data\vector_db
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:38 | ✅ ChromaDB client initialized
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:56 | Test: Checking if collection exists...
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:60 | Available collections: ['jd_weights_hassam_few_shots']
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:65 | ✅ Collection 'jd_weights_hassam_few_shots' exists
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:44 | Loading collection: jd_weights_hassam_few_shots
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:47 | ✅ Collection loaded successfully
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:48 | Collection metadata: {'description': 'Scored JD examples from hassam_few_shot_scores.jsonl'}
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:69 | Test: Checking document count...
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:71 | Document count: 15
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:74 | ✅ Correct document count: 15
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:105 | Test: Validating weight sums...
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_001: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_002: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_003: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_004: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_005: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_006: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_007: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_008: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_009: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_010: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_011: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_012: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_013: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_014: Sum = 10.0
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:118 | jd_015: Sum = 10.0
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:127 | ✅ All weights sum to 10.0
+2026-03-29 19:19:52 | INFO     | tests.test_embeddings:131 | Test: Checking retrieval functionality...
+2026-03-29 19:19:52 | DEBUG    | tests.test_embeddings:133 | Test query: 'Senior Python developer'
+2026-03-29 19:19:53 | DEBUG    | tests.test_embeddings:140 | Retrieved 3 results
+2026-03-29 19:19:53 | INFO     | tests.test_embeddings:145 | ✅ Retrieval works: 3 results returned
+2026-03-29 23:34:24 | INFO     | __main__:64 | =================================================================
+2026-03-29 23:34:24 | INFO     | __main__:65 | CREATE EMBEDDINGS — jd_few_shot_weights
+2026-03-29 23:34:24 | INFO     | __main__:66 | =================================================================
+2026-03-29 23:34:24 | INFO     | __main__:69 | Loading: data\ground_truth\weight_assignment\few_shot_weights.jsonl
+2026-03-29 23:34:24 | INFO     | __main__:71 | Loaded 15 records
+2026-03-29 23:34:25 | INFO     | __main__:87 | Created collection: jd_few_shot_weights
+2026-03-29 23:34:25 | INFO     | __main__:95 | Embedding documents (may take 15–30s)...
+2026-03-29 23:34:26 | INFO     | __main__:97 | Embedded 15 documents
+2026-03-29 23:34:26 | INFO     | __main__:100 | Running retrieval smoke test...
+2026-03-29 23:34:27 | INFO     | __main__:110 |   Query: 'Senior Python developer 5+ years'
+2026-03-29 23:34:27 | INFO     | __main__:111 |     Top match: jd_008 — Junior Python Developer (dist=0.543)
+2026-03-29 23:34:27 | INFO     | __main__:112 |     Weights: sk=3.0 ex=2.0 ed=3.0
+2026-03-29 23:34:27 | INFO     | __main__:110 |   Query: 'Entry level HR coordinator'
+2026-03-29 23:34:27 | INFO     | __main__:111 |     Top match: jd_023 — Entry-Level HR Coordinator (dist=0.534)
+2026-03-29 23:34:27 | INFO     | __main__:112 |     Weights: sk=2.0 ex=2.5 ed=3.0
+2026-03-29 23:34:27 | INFO     | __main__:110 |   Query: 'Mid level finance analyst remote'
+2026-03-29 23:34:27 | INFO     | __main__:111 |     Top match: jd_034 — Vice President of Finance (dist=0.988)
+2026-03-29 23:34:27 | INFO     | __main__:112 |     Weights: sk=2.0 ex=5.0 ed=1.5
+2026-03-29 23:34:27 | INFO     | __main__:114 | =================================================================
+2026-03-29 23:34:27 | INFO     | __main__:115 | DONE — embeddings created successfully
+2026-03-29 23:34:27 | INFO     | __main__:116 | Collection : jd_few_shot_weights
+2026-03-29 23:34:27 | INFO     | __main__:117 | Documents  : 15
+2026-03-29 23:34:27 | INFO     | __main__:118 | Location   : data\vector_db
+2026-03-29 23:34:27 | INFO     | __main__:119 | =================================================================
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:29 | Initializing ChromaDB client for tests...
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:36 | ChromaDB path: C:\my_thesis_project\data\vector_db
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:38 | ✅ ChromaDB client initialized
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:56 | Test: Checking if collection exists...
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:60 | Available collections: ['jd_weights_hassam_few_shots', 'jd_few_shot_weights']
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:65 | ✅ Collection 'jd_few_shot_weights' exists
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:44 | Loading collection: jd_few_shot_weights
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:47 | ✅ Collection loaded successfully
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:48 | Collection metadata: {'description': 'Few-shot weight examples for Dynamic-Weight-Assign-Agent'}
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:69 | Test: Checking document count...
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:71 | Document count: 15
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:74 | ✅ Correct document count: 15
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:105 | Test: Validating weight sums...
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_001: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_002: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_005: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_008: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_011: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_013: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_015: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_017: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_021: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_023: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_025: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_028: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_030: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_032: Sum = 10.0
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:118 | jd_034: Sum = 10.0
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:127 | ✅ All weights sum to 10.0
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:131 | Test: Checking retrieval functionality...
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:133 | Test query: 'Senior Python developer'
+2026-03-29 23:34:42 | DEBUG    | tests.test_embeddings:140 | Retrieved 3 results
+2026-03-29 23:34:42 | INFO     | tests.test_embeddings:145 | ✅ Retrieval works: 3 results returned
+2026-03-29 23:59:55 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:01:29 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:01:29 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.0)
+2026-03-30 00:15:17 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:15:17 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:15:17 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_011 — distance 1.021 > threshold 1.0
+2026-03-30 00:15:17 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 1.033 > threshold 1.0
+2026-03-30 00:15:17 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 1.125 > threshold 1.0
+2026-03-30 00:15:17 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=1.0)
+2026-03-30 00:25:10 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:25:10 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:25:10 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 1.125 > threshold 1.1
+2026-03-30 00:25:10 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 2 relevant examples (1 filtered out, threshold=1.1)
+2026-03-30 00:36:06 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-30 00:36:07 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:43:10 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:46:18 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:49:06 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:51:27 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:55:26 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 00:58:02 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:00:58 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:03:27 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:06:33 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:08:54 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:14:05 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:19:48 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:28:11 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:32:48 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:36:04 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:39:36 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 01:41:50 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-03-30 01:41:50 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-03-30 01:46:15 | DEBUG    | src.graph.nodes.intent_node:17 | intent_node → LEAVE_SUBMIT (1.00)
+2026-03-30 01:46:15 | INFO     | src.graph.main_graph:209 | Graph completed: intent=LEAVE_SUBMIT allowed=True missing=[]
+2026-03-30 01:55:08 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 02:03:00 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-03-30 02:03:00 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-03-30 02:10:25 | DEBUG    | src.graph.nodes.intent_node:17 | intent_node → GENERAL_QUERY (1.00)
+2026-03-30 02:10:25 | INFO     | src.graph.main_graph:209 | Graph completed: intent=GENERAL_QUERY allowed=True missing=[]
+2026-03-30 02:19:42 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 02:31:25 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)

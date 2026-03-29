@@ -1,0 +1,218 @@
+"""
+Main LangGraph Orchestrator — HR Management System
+
+Single StateGraph that all agents flow through. Adding a new module
+means: add intents to permissions.py + add/replace a node here.
+Nothing else changes.
+
+Flow:
+  START
+    │
+    ▼
+  intent_node       ← LLM classifies message, extracts slots
+    │
+    ▼
+  auth_node         ← checks role vs intent permissions
+    │
+    ├─ BLOCKED ────► END  (response = denial message)
+    │
+    ▼
+  slot_check_node   ← verifies required slots are filled
+    │
+    ├─ MISSING ────► END  (response = follow-up question)
+    │
+    ▼
+  route_by_intent   ← conditional edge → correct domain node
+    │
+    ├──► leave_node
+    ├──► hr_pipeline_node
+    ├──► finance_node
+    └──► general_node
+    │
+    ▼
+  END  →  state.response returned to Streamlit
+
+Author: Hassam Kafeel
+Thesis: Multi-Agent HR Recruitment System
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from langgraph.graph import END, START, StateGraph
+
+from src.graph.permissions import (
+    MODULE_FINANCE, MODULE_HR, MODULE_LEAVE,
+    Intent,
+)
+from src.graph.state import AgentState
+from src.graph.nodes import (
+    auth_node,
+    finance_node,
+    general_node,
+    hr_pipeline_node,
+    intent_node,
+    leave_node,
+    slot_check_node,
+)
+from src.utils.logger import get_logger
+
+logger = get_logger(__name__)
+
+
+# ── routing functions (conditional edges) ─────────────────────────────────────
+
+def _after_auth(state: AgentState) -> str:
+    """If blocked, go straight to END. Otherwise check slots."""
+    if not state.get("allowed", True):
+        return "end"
+    return "slot_check"
+
+
+def _after_slot_check(state: AgentState) -> str:
+    """If slots missing, go to END (with follow-up). Otherwise route by intent."""
+    if state.get("missing_slots"):
+        return "end"
+    return "route"
+
+
+def _route_by_intent(state: AgentState) -> str:
+    """Map intent to the correct domain node."""
+    intent_str = state.get("intent", "UNKNOWN")
+
+    try:
+        intent = Intent(intent_str)
+    except ValueError:
+        return "general"
+
+    if intent in MODULE_LEAVE:
+        return "leave"
+    if intent in MODULE_HR:
+        return "hr_pipeline"
+    if intent in MODULE_FINANCE:
+        return "finance"
+
+    # GENERAL_QUERY, UNKNOWN, ADMIN intents (UI-driven, chat just explains)
+    return "general"
+
+
+# ── graph builder ──────────────────────────────────────────────────────────────
+
+def build_graph() -> StateGraph:
+    graph = StateGraph(AgentState)
+
+    # ── nodes ──────────────────────────────────────────────────────────────────
+    graph.add_node("intent",       intent_node.run)
+    graph.add_node("auth",         auth_node.run)
+    graph.add_node("slot_check",   slot_check_node.run)
+    graph.add_node("leave",        leave_node.run)
+    graph.add_node("hr_pipeline",  hr_pipeline_node.run)
+    graph.add_node("finance",      finance_node.run)
+    graph.add_node("general",      general_node.run)
+
+    # ── edges ───────────────────────────────────────────────────────────────────
+    graph.add_edge(START, "intent")
+    graph.add_edge("intent", "auth")
+
+    graph.add_conditional_edges(
+        "auth",
+        _after_auth,
+        {"end": END, "slot_check": "slot_check"},
+    )
+
+    graph.add_conditional_edges(
+        "slot_check",
+        _after_slot_check,
+        {"end": END, "route": "route_intent"},
+    )
+
+    # dummy pass-through node for routing (conditional edges need a node target)
+    graph.add_node("route_intent", lambda s: s)
+    graph.add_conditional_edges(
+        "route_intent",
+        _route_by_intent,
+        {
+            "leave":       "leave",
+            "hr_pipeline": "hr_pipeline",
+            "finance":     "finance",
+            "general":     "general",
+        },
+    )
+
+    graph.add_edge("leave",       END)
+    graph.add_edge("hr_pipeline", END)
+    graph.add_edge("finance",     END)
+    graph.add_edge("general",     END)
+
+    return graph
+
+
+# ── compiled singleton (cached — compiled once per process) ───────────────────
+
+@lru_cache(maxsize=1)
+def get_compiled_graph():
+    logger.info("Compiling LangGraph orchestrator...")
+    compiled = build_graph().compile()
+    logger.info("LangGraph orchestrator ready")
+    return compiled
+
+
+# ── public API ────────────────────────────────────────────────────────────────
+
+def run_graph(
+    message: str,
+    user_id: int,
+    user_name: str,
+    user_role: str,
+    slots: dict | None = None,
+    history: list[dict] | None = None,
+) -> str:
+    """
+    Process one user message through the full agent graph.
+
+    Args:
+        message:   Raw user text.
+        user_id:   DB user id.
+        user_name: Full name (for greetings).
+        user_role: Role string (DBA / HR / Finance / IT / Other).
+        slots:     Accumulated slots from previous turn (for multi-turn filling).
+        history:   Chat history list for context in general_node.
+
+    Returns:
+        Response string to display in the chat UI.
+    """
+    graph = get_compiled_graph()
+
+    initial_state: AgentState = {
+        "user_id":           user_id,
+        "user_name":         user_name,
+        "user_role":         user_role,
+        "messages":          history or [],
+        "raw_input":         message,
+        "intent":            None,
+        "intent_confidence": 0.0,
+        "intent_label":      None,
+        "allowed":           True,
+        "slots":             slots or {},
+        "missing_slots":     [],
+        "follow_up":         None,
+        "response":          None,
+        "error":             None,
+        "next_node":         None,
+    }
+
+    try:
+        final_state = graph.invoke(initial_state)
+        response    = final_state.get("response") or "I could not process that request."
+
+        logger.info(
+            f"Graph completed: intent={final_state.get('intent')} "
+            f"allowed={final_state.get('allowed')} "
+            f"missing={final_state.get('missing_slots')}"
+        )
+        return response, final_state
+
+    except Exception as exc:
+        logger.error(f"Graph execution error: {exc}", exc_info=True)
+        return "Something went wrong. Please try again.", initial_state

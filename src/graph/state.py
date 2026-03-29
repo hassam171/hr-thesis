@@ -1,0 +1,73 @@
+"""
+Shared LangGraph State — flows through every node in the system.
+
+Every current and future agent reads from / writes to this state.
+Adding a new module never requires changing existing nodes — they
+only read the fields they care about.
+
+Author: Hassam Kafeel
+"""
+
+from __future__ import annotations
+
+import operator
+from typing import Annotated, Any
+from typing_extensions import TypedDict
+
+
+class AgentState(TypedDict, total=False):
+    """
+    Central state object passed through the LangGraph StateGraph.
+
+    Fields marked Annotated[list, operator.add] are append-only —
+    LangGraph merges them automatically across parallel branches.
+
+    Design rules:
+      - Nodes READ any field, WRITE only their own output fields
+      - `next_node` is set by routing nodes to control graph flow
+      - `response` is the final text shown to the user
+      - `slots` is a generic dict — each agent reads its own keys
+    """
+
+    # ── who is talking ────────────────────────────────────────────────────────
+    user_id:    int
+    user_name:  str
+    user_role:  str          # DBA | HR | Finance | IT | Other
+
+    # ── conversation ─────────────────────────────────────────────────────────
+    # Annotated[list, operator.add] = LangGraph appends, never overwrites
+    messages:   Annotated[list[dict], operator.add]
+    raw_input:  str          # the latest user message, unchanged
+
+    # ── intent classification ─────────────────────────────────────────────────
+    intent:           str | None     # Intent enum value
+    intent_confidence: float         # 0.0 – 1.0
+    intent_label:     str | None     # human-readable label
+
+    # ── authorisation ─────────────────────────────────────────────────────────
+    allowed:    bool                 # set by auth_node
+
+    # ── slot filling ──────────────────────────────────────────────────────────
+    slots:         dict[str, Any]    # extracted + accumulated slot values
+    missing_slots: list[str]         # required slots not yet filled
+    follow_up:     str | None        # question to ask user for next slot
+
+    # ── agent outputs ─────────────────────────────────────────────────────────
+    # Each agent node writes `response`. The graph returns it to the UI.
+    response:   str | None
+
+    # HR pipeline — populated by recruitment nodes (future)
+    scored_resumes:   list[dict] | None
+    ranked_resumes:   list[dict] | None
+    bias_report:      dict | None
+    explanation:      str | None
+
+    # Finance — populated by finance node (future)
+    finance_result:   dict | None
+
+    # ── error handling ────────────────────────────────────────────────────────
+    error:      str | None
+
+    # ── routing control ───────────────────────────────────────────────────────
+    # Set by intent_node / slot_check_node to guide conditional edges
+    next_node:  str | None
