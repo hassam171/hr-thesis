@@ -63,3 +63,49 @@
 2026-03-30 17:18:49 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
 2026-03-30 17:37:01 | DEBUG    | src.db.database:107 | Schema initialised
 2026-03-30 17:37:01 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:01:59 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:01:59 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:02:24 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:02:24 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:02:24 | INFO     | src.db.database:158 | User created: Tariq Mahmood | role=Other | pin=01-100-001
+2026-03-30 20:02:25 | INFO     | src.db.database:158 | User created: Nadia Hussain | role=HR | pin=01-100-002
+2026-03-30 20:02:25 | INFO     | src.db.database:158 | User created: Bilal Ahmed | role=HR | pin=01-100-003
+2026-03-30 20:02:25 | INFO     | src.db.database:158 | User created: Zara Khan | role=Finance | pin=01-100-004
+2026-03-30 20:02:26 | INFO     | src.db.database:158 | User created: Usman Farooq | role=Finance | pin=01-100-005
+2026-03-30 20:02:26 | INFO     | src.db.database:158 | User created: Kamran Iqbal | role=IT | pin=01-100-006
+2026-03-30 20:02:26 | INFO     | src.db.database:158 | User created: Sana Malik | role=Other | pin=01-100-007
+2026-03-30 20:02:26 | INFO     | src.db.database:158 | User created: Asad Raza | role=Other | pin=01-100-008
+2026-03-30 20:02:27 | INFO     | src.db.database:158 | User created: Faisal Sheikh | role=Other | pin=01-100-009
+2026-03-30 20:02:27 | INFO     | src.db.database:577 | Payroll processed for 2026-01 — 11 employees
+2026-03-30 20:02:27 | INFO     | src.db.database:577 | Payroll processed for 2026-02 — 11 employees
+2026-03-30 20:04:05 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:04:05 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:04:29 | INFO     | src.db.database:199 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 20:06:00 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:11 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:15 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:20 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:22 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:22 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:22 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:22 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:38 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:06:48 | INFO     | src.db.database:199 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 20:07:30 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:07:41 | INFO     | src.db.database:199 | Login OK: Umair Khan (Other)
+2026-03-30 20:08:19 | INFO     | src.db.database:199 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 20:09:42 | INFO     | src.db.database:199 | Login OK: Tariq Mahmood (Other)
+2026-03-30 20:13:33 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:13:33 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:13:41 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:13:41 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:14:01 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:14:01 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:19:52 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:19:52 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:21:42 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:21:42 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:21:58 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 20:21:58 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 20:22:15 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 20:22:36 | INFO     | src.db.database:199 | Login OK: Hassam Kafeel (DBA)

@@ -14,6 +14,8 @@ Thesis: Multi-Agent HR Recruitment System
 """
 from __future__ import annotations
 
+from datetime import date
+
 from src.db.database import db
 from src.graph.permissions import Intent
 from src.graph.state import AgentState
@@ -66,52 +68,79 @@ def _view_salaries(state: AgentState) -> AgentState:
 
 
 def _run_payroll(state: AgentState) -> AgentState:
-    slots  = state.get("slots", {})
-    month  = slots.get("month", "").strip()
+    slots   = state.get("slots", {})
+    month   = slots.get("month", "").strip()
     user_id = state.get("user_id")
 
+    # default to current month if not provided
     if not month:
-        return {**state, "response": "Please specify the month to process payroll for (e.g. **2026-03**)."}
+        today = date.today()
+        month = today.strftime("%Y-%m")
+        defaulted = True
+    else:
+        defaulted = False
 
-    # validate format loosely
+    # validate format YYYY-MM
     parts = month.split("-")
-    if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
-        return {**state, "response": f"Month format should be YYYY-MM (e.g. 2026-03). Got: `{month}`"}
-
-    if db.is_payroll_processed(month):
-        summary = db.get_payroll_summary(month)
-        total   = sum(r["net_salary"] for r in summary)
+    if len(parts) != 2 or len(parts[0]) != 4 or not parts[0].isdigit() or not parts[1].isdigit():
         return {
             **state,
             "response": (
-                f"Payroll for **{month}** was already processed. "
-                f"{len(summary)} employees | Total net: {_fmt(total)}\n\n"
-                f"Use a different month or contact DBA if you need to reprocess."
+                f"Month format should be YYYY-MM (e.g. 2026-03). Got: `{month}`\n\n"
+                "Please try again, e.g. *'run payroll for 2026-03'*."
             ),
         }
 
+    month_label = date(int(parts[0]), int(parts[1]), 1).strftime("%B %Y")
+    note        = f"\n> _No month specified — defaulting to current month ({month_label})._\n" if defaulted else ""
+
+    # already processed — show existing summary
+    if db.is_payroll_processed(month):
+        summary = db.get_payroll_summary(month)
+        total   = sum(r["net_salary"] for r in summary)
+
+        lines = [
+            f"{note}",
+            f"### Payroll for {month_label} — Already Processed",
+            "",
+            "Payroll was previously run for this month. Here is the existing record:",
+            "",
+            "| Employee | Department | Net Salary |",
+            "|---|---|---|",
+        ]
+        for r in summary:
+            lines.append(f"| {r['employee_name']} | {r['department']} | {_fmt(r['net_salary'])} |")
+        lines.append(f"\n**Total net paid: {_fmt(total)}** ({len(summary)} employees)")
+        lines.append("\nTo process a different month, say e.g. *'run payroll for 2026-04'*.")
+        return {**state, "response": "\n".join(lines)}
+
+    # run payroll
     records = db.run_payroll(month, processed_by=user_id)
     if not records:
-        return {**state, "response": "No active employees with salary configurations found."}
+        return {**state, "response": "No active employees with salary configurations found. Run the seed script first."}
 
     total_basic      = sum(r["basic_salary"] for r in records)
     total_allowances = sum(r["allowances"]   for r in records)
     total_deductions = sum(r["deductions"]   for r in records)
     total_net        = sum(r["net_salary"]   for r in records)
 
-    lines = [f"### Payroll Processed — {month}\n"]
-    lines.append("| Employee | Department | Net Salary |")
-    lines.append("|---|---|---|")
+    lines = [f"{note}", f"### Payroll Processed — {month_label}", ""]
+    lines.append("| Employee | Department | Basic | Allowances | Deductions | Net |")
+    lines.append("|---|---|---|---|---|---|")
     for r in records:
-        lines.append(f"| {r['employee_name']} | {r['department']} | {_fmt(r['net_salary'])} |")
+        lines.append(
+            f"| {r['employee_name']} | {r['department']} "
+            f"| {_fmt(r['basic_salary'])} | {_fmt(r['allowances'])} "
+            f"| {_fmt(r['deductions'])} | **{_fmt(r['net_salary'])}** |"
+        )
 
     lines.append("")
     lines.append("**Summary**")
-    lines.append(f"- Total Basic:       {_fmt(total_basic)}")
-    lines.append(f"- Total Allowances:  {_fmt(total_allowances)}")
-    lines.append(f"- Total Deductions:  {_fmt(total_deductions)}")
-    lines.append(f"- **Net Payroll:     {_fmt(total_net)}**")
-    lines.append(f"\n✅ {len(records)} employees paid. All employees have been notified.")
+    lines.append(f"- Total Basic:      {_fmt(total_basic)}")
+    lines.append(f"- Total Allowances: {_fmt(total_allowances)}")
+    lines.append(f"- Total Deductions: {_fmt(total_deductions)}")
+    lines.append(f"- **Net Payroll:    {_fmt(total_net)}**")
+    lines.append(f"\nPayroll processed. {len(records)} employees notified.")
 
     return {**state, "response": "\n".join(lines)}
 
@@ -156,8 +185,9 @@ def _give_increment(state: AgentState) -> AgentState:
         f"| Deductions | {_fmt(info['deductions'])} | {_fmt(info['deductions'])} |\n"
         f"| **Net Salary** | {_fmt(info['old_basic'] + info['allowances'] - info['deductions'])} "
         f"| **{_fmt(info['new_net'])}** |\n\n"
-        f"Increment: **{pct}%** (+{_fmt(info['increase'])} to basic). "
-        f"Effective from next payroll run."
+        f"Increment: **{pct}%** (+{_fmt(info['increase'])} to basic).\n\n"
+        f"> The updated salary is saved immediately in the system. "
+        f"It will reflect in the **next payroll run** — any month processed after this point will use the new figures."
     )
     return {**state, "response": response}
 

@@ -6,11 +6,14 @@ Runs the agent on all 20 test JDs (test_weights.jsonl) and computes:
   • ME   (Mean Error)                  — signed bias (over/under assignment)
   • Pearson r                          — ranking consistency with ground truth
 
-Metrics are reported per section and overall, matching the thesis proposal
-evaluation framework (Section 7.9.2, Tables 9–11).
+Metrics are reported:
+  - Per section and overall
+  - Per domain (mern_stack / python / computer_vision / hr / finance)
+  - Per seniority (entry / mid / senior)
+  - By few-shot domain match quality (all same-domain vs cross-domain)
 
 Results are saved to:
-    evaluations/weight_assignment/results_{timestamp}.json
+    evaluations/weight_assignment/weight_eval_{N}of{total}jd_{model}_{timestamp}.json
 
 Usage:
     python scripts/evaluate_weight_agent.py
@@ -43,9 +46,25 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-SECTIONS      = ["basic_info", "skills", "experience", "education", "self_evaluation"]
-TEST_FILE     = Config.GROUND_TRUTH_DIR / "test_weights.jsonl"
-EVAL_OUT_DIR  = Config.WEIGHT_EVAL_DIR
+SECTIONS       = ["basic_info", "skills", "experience", "education", "self_evaluation"]
+TEST_FILE      = Config.GROUND_TRUTH_DIR / "test_weights.jsonl"
+FEW_SHOT_FILE  = Config.GROUND_TRUTH_DIR / "few_shot_weights.jsonl"
+EVAL_OUT_DIR   = Config.WEIGHT_EVAL_DIR
+
+
+def load_fewshot_domain_map() -> dict[str, str]:
+    """
+    Returns {jd_id: domain} for every record in few_shot_weights.jsonl.
+    Used to determine whether retrieved few-shots share the test JD's domain.
+    """
+    mapping: dict[str, str] = {}
+    with open(FEW_SHOT_FILE, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                rec = json.loads(line)
+                mapping[rec["jd_id"]] = rec["domain"]
+    return mapping
 
 
 def load_test_set(limit: int | None = None) -> list[dict]:
@@ -146,6 +165,127 @@ def print_metrics_table(metrics: dict, n: int) -> None:
     print(f"  Average error per section: ±{mae:.4f} weight points")
 
 
+def compute_domain_metrics(run_log: list[dict]) -> dict:
+    """
+    Groups successful run_log entries by domain and computes MAE/ME/Pearson r.
+    Returns: {domain: {"n": int, "metrics": {section: {mae, me, pearson_r}}}}
+    """
+    from collections import defaultdict
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for entry in run_log:
+        if entry["status"] == "ok":
+            groups[entry["domain"]].append(entry)
+
+    result = {}
+    for domain, entries in sorted(groups.items()):
+        if len(entries) < 2:
+            logger.warning("Domain '%s' has only %d entry — skipping metrics.", domain, len(entries))
+            continue
+        result[domain] = {
+            "n":       len(entries),
+            "metrics": compute_metrics(
+                [e["predicted"]    for e in entries],
+                [e["ground_truth"] for e in entries],
+            ),
+        }
+    return result
+
+
+def compute_seniority_metrics(run_log: list[dict]) -> dict:
+    """
+    Groups successful run_log entries by seniority and computes MAE/ME/Pearson r.
+    Returns: {seniority: {"n": int, "metrics": {section: {mae, me, pearson_r}}}}
+    """
+    from collections import defaultdict
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for entry in run_log:
+        if entry["status"] == "ok":
+            groups[entry["seniority"]].append(entry)
+
+    result = {}
+    for seniority in ["entry", "mid", "senior"]:
+        entries = groups.get(seniority, [])
+        if len(entries) < 2:
+            logger.warning("Seniority '%s' has only %d entries — skipping.", seniority, len(entries))
+            continue
+        result[seniority] = {
+            "n":       len(entries),
+            "metrics": compute_metrics(
+                [e["predicted"]    for e in entries],
+                [e["ground_truth"] for e in entries],
+            ),
+        }
+    return result
+
+
+def compute_fewshot_quality_metrics(
+    run_log: list[dict],
+    fewshot_domain_map: dict[str, str],
+) -> dict:
+    """
+    Splits successful entries into:
+      full_match   — all retrieved few-shots share the test JD's domain
+      partial_match — at least one retrieved few-shot is from a different domain
+
+    Zero-shot entries (no few_shot_ids) are excluded from both groups.
+
+    Returns per-group: n, description, overall_mae, per_section_mae.
+    """
+    full_match: list[dict]    = []
+    partial_match: list[dict] = []
+
+    for entry in run_log:
+        if entry["status"] != "ok":
+            continue
+        few_shot_ids: list[str] = entry.get("few_shot_ids") or []
+        if not few_shot_ids:
+            continue  # zero-shot: excluded from quality comparison
+        test_domain = entry["domain"]
+        all_same = all(
+            fewshot_domain_map.get(fsid) == test_domain
+            for fsid in few_shot_ids
+        )
+        if all_same:
+            full_match.append(entry)
+        else:
+            partial_match.append(entry)
+
+    def _overall_mae(entries: list[dict]) -> float | None:
+        if not entries:
+            return None
+        errors = [
+            abs(e["predicted"][s] - e["ground_truth"][s])
+            for e in entries
+            for s in SECTIONS
+        ]
+        return round(float(np.mean(errors)), 4)
+
+    def _per_section_mae(entries: list[dict]) -> dict[str, float | None]:
+        if not entries:
+            return {s: None for s in SECTIONS}
+        return {
+            s: round(float(np.mean([
+                abs(e["predicted"][s] - e["ground_truth"][s]) for e in entries
+            ])), 4)
+            for s in SECTIONS
+        }
+
+    return {
+        "full_match": {
+            "n":               len(full_match),
+            "description":     "All retrieved few-shots are from the same domain as the test JD",
+            "overall_mae":     _overall_mae(full_match),
+            "per_section_mae": _per_section_mae(full_match),
+        },
+        "partial_match": {
+            "n":               len(partial_match),
+            "description":     "At least one retrieved few-shot is from a different domain (cross-domain)",
+            "overall_mae":     _overall_mae(partial_match),
+            "per_section_mae": _per_section_mae(partial_match),
+        },
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate WeightAssignAgent")
     parser.add_argument(
@@ -158,11 +298,13 @@ def main() -> None:
     print("  WEIGHT ASSIGNMENT AGENT — EVALUATION")
     print("═" * 60)
 
-    # Load test set
-    records = load_test_set(limit=args.limit)
-    print(f"\n  Test set  : {len(records)} JDs")
-    print(f"  Model     : {Config.OLLAMA_MODEL}")
-    print(f"  Threshold : {Config.RELEVANCE_THRESHOLD}\n")
+    # Load test set + few-shot domain map (for quality analysis)
+    records            = load_test_set(limit=args.limit)
+    fewshot_domain_map = load_fewshot_domain_map()
+    print(f"\n  Test set       : {len(records)} JDs")
+    print(f"  Few-shot pool  : {len(fewshot_domain_map)} examples")
+    print(f"  Model          : {Config.OLLAMA_MODEL}")
+    print(f"  Threshold      : {Config.RELEVANCE_THRESHOLD}\n")
 
     agent = WeightAssignAgent()
 
@@ -187,25 +329,36 @@ def main() -> None:
             per_section_err = {
                 s: round(pred_w[s] - gt_w[s], 3) for s in SECTIONS
             }
+
+            # Compute few-shot domain match quality for this entry
+            few_shot_ids   = result.few_shot_ids or []
+            same_domain_ct = sum(
+                1 for fsid in few_shot_ids
+                if fewshot_domain_map.get(fsid) == rec["domain"]
+            )
+
             print(
                 f"  ok  attempts={result.attempts}"
                 f"  few_shots={result.few_shots_used}"
+                f"  domain_match={same_domain_ct}/{len(few_shot_ids)}"
                 f"  {result.latency_ms:.0f}ms"
             )
 
             run_log.append({
-                "jd_id":          jd_id,
-                "role_title":     rec["role_title"],
-                "domain":         rec["domain"],
-                "seniority":      rec["seniority"],
-                "predicted":      pred_w,
-                "ground_truth":   gt_w,
-                "section_errors": per_section_err,
-                "few_shots_used": result.few_shots_used,
-                "few_shot_ids":   result.few_shot_ids,
-                "attempts":       result.attempts,
-                "latency_ms":     round(result.latency_ms, 1),
-                "status":         "ok",
+                "jd_id":                    jd_id,
+                "role_title":               rec["role_title"],
+                "domain":                   rec["domain"],
+                "seniority":                rec["seniority"],
+                "predicted":                pred_w,
+                "ground_truth":             gt_w,
+                "section_errors":           per_section_err,
+                "few_shots_used":           result.few_shots_used,
+                "few_shot_ids":             result.few_shot_ids,
+                "few_shot_same_domain_count": same_domain_ct,
+                "few_shot_match_pct":       round(same_domain_ct / len(few_shot_ids), 4) if few_shot_ids else 0.0,
+                "attempts":                 result.attempts,
+                "latency_ms":               round(result.latency_ms, 1),
+                "status":                   "ok",
             })
 
         except RuntimeError as exc:
@@ -216,7 +369,7 @@ def main() -> None:
                 "error":   str(exc),
             })
 
-    elapsed = (time.monotonic() - total_start)
+    elapsed    = time.monotonic() - total_start
     successful = [r for r in run_log if r["status"] == "ok"]
     failed     = [r for r in run_log if r["status"] != "ok"]
 
@@ -226,14 +379,21 @@ def main() -> None:
         print("  No successful predictions — cannot compute metrics.")
         sys.exit(1)
 
-    # Metrics
-    metrics = compute_metrics(predicted, ground_truth)
+    # ── Metrics ───────────────────────────────────────────────────────────────
+    metrics           = compute_metrics(predicted, ground_truth)
+    domain_metrics    = compute_domain_metrics(run_log)
+    seniority_metrics = compute_seniority_metrics(run_log)
+    fewshot_quality   = compute_fewshot_quality_metrics(run_log, fewshot_domain_map)
+
     print_metrics_table(metrics, len(predicted))
 
-    # Save results
+    # ── Save results ──────────────────────────────────────────────────────────
     EVAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path  = EVAL_OUT_DIR / f"results_{timestamp}.json"
+    timestamp   = datetime.now().strftime("%Y%m%d_%H%M%S")
+    model_slug  = Config.OLLAMA_MODEL.replace(":", "-").replace("/", "-")
+    out_path    = EVAL_OUT_DIR / (
+        f"weight_eval_{len(successful)}of{len(records)}jd_{model_slug}_{timestamp}.json"
+    )
 
     output = {
         "metadata": {
@@ -245,14 +405,17 @@ def main() -> None:
             "failed":           len(failed),
             "total_elapsed_s":  round(elapsed, 1),
         },
-        "metrics":  metrics,
-        "run_log":  run_log,
+        "metrics":           metrics,
+        "domain_metrics":    domain_metrics,
+        "seniority_metrics": seniority_metrics,
+        "fewshot_quality":   fewshot_quality,
+        "run_log":           run_log,
     }
 
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    print(f"\n  Results saved: {out_path}")
+    print(f"\n  Results saved: {out_path.name}")
     print("═" * 60 + "\n")
 
 

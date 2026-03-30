@@ -25,15 +25,15 @@ logger = get_logger("seed")
 
 EMPLOYEES = [
     # (full_name, pin, password, role, designation, department)
-    ("Tariq Mahmood",  "01-100-001", "Tariq@123",  "Other",   "Chief Executive Officer",  "Admin"),
-    ("Nadia Hussain",  "01-100-002", "Nadia@123",  "HR",      "HR Manager",               "HR"),
-    ("Bilal Ahmed",    "01-100-003", "Bilal@123",  "HR",      "HR Associate",             "HR"),
-    ("Zara Khan",      "01-100-004", "Zara@123",   "Finance", "Finance Manager",          "Finance"),
-    ("Usman Farooq",   "01-100-005", "Usman@123",  "Finance", "Finance Associate",        "Finance"),
-    ("Kamran Iqbal",   "01-100-006", "Kamran@123", "IT",      "IT Manager",               "IT"),
-    ("Sana Malik",     "01-100-007", "Sana@123",   "Other",   "Senior Engineer",          "Engineering"),
-    ("Asad Raza",      "01-100-008", "Asad@123",   "Other",   "Software Engineer",        "Engineering"),
-    ("Faisal Sheikh",  "01-100-009", "Faisal@123", "Other",   "Junior Engineer",          "Engineering"),
+    ("Tariq Mahmood",  "01-249232-001", "Tariq@123",  "Other",   "Chief Executive Officer",  "Admin"),
+    ("Nadia Hussain",  "01-249232-002", "Nadia@123",  "HR",      "HR Manager",               "HR"),
+    ("Bilal Ahmed",    "01-249232-003", "Bilal@123",  "HR",      "HR Associate",             "HR"),
+    ("Zara Khan",      "01-249232-004", "Zara@123",   "Finance", "Finance Manager",          "Finance"),
+    ("Usman Farooq",   "01-249232-005", "Usman@123",  "Finance", "Finance Associate",        "Finance"),
+    ("Kamran Iqbal",   "01-249232-006", "Kamran@123", "IT",      "IT Manager",               "IT"),
+    ("Sana Malik",     "01-249232-007", "Sana@123",   "Other",   "Senior Engineer",          "Engineering"),
+    ("Asad Raza",      "01-249232-010", "Asad@123",   "Other",   "Software Engineer",        "Engineering"),
+    ("Faisal Sheikh",  "01-249232-011", "Faisal@123", "Other",   "Junior Engineer",          "Engineering"),
 ]
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -42,19 +42,17 @@ EMPLOYEES = [
 # ──────────────────────────────────────────────────────────────────────────────
 
 SALARIES: dict[str, tuple] = {
-    # existing employees
     "01-249232-009": (90_000,  25_000,  8_000),   # Hassam Kafeel  (DBA)
     "01-249232-008": (85_000,  23_000,  8_000),   # Umair Khan     (Data Analyst)
-    # new employees
-    "01-100-001":    (250_000, 75_000, 30_000),   # Tariq Mahmood  (CEO)
-    "01-100-002":    (120_000, 35_000, 12_000),   # Nadia Hussain  (HR Mgr)
-    "01-100-003":    (65_000,  18_000,  6_000),   # Bilal Ahmed    (HR Assoc)
-    "01-100-004":    (130_000, 38_000, 13_000),   # Zara Khan      (Finance Mgr)
-    "01-100-005":    (70_000,  20_000,  7_000),   # Usman Farooq   (Finance Assoc)
-    "01-100-006":    (110_000, 30_000, 10_000),   # Kamran Iqbal   (IT Mgr)
-    "01-100-007":    (100_000, 28_000,  9_000),   # Sana Malik     (Sr. Engineer)
-    "01-100-008":    (80_000,  22_000,  7_500),   # Asad Raza      (SW Engineer)
-    "01-100-009":    (55_000,  15_000,  5_000),   # Faisal Sheikh  (Jr. Engineer)
+    "01-249232-001": (250_000, 75_000, 30_000),   # Tariq Mahmood  (CEO)
+    "01-249232-002": (120_000, 35_000, 12_000),   # Nadia Hussain  (HR Mgr)
+    "01-249232-003": (65_000,  18_000,  6_000),   # Bilal Ahmed    (HR Assoc)
+    "01-249232-004": (130_000, 38_000, 13_000),   # Zara Khan      (Finance Mgr)
+    "01-249232-005": (70_000,  20_000,  7_000),   # Usman Farooq   (Finance Assoc)
+    "01-249232-006": (110_000, 30_000, 10_000),   # Kamran Iqbal   (IT Mgr)
+    "01-249232-007": (100_000, 28_000,  9_000),   # Sana Malik     (Sr. Engineer)
+    "01-249232-010": (80_000,  22_000,  7_500),   # Asad Raza      (SW Engineer)
+    "01-249232-011": (55_000,  15_000,  5_000),   # Faisal Sheikh  (Jr. Engineer)
 }
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -109,13 +107,13 @@ def seed_employees() -> dict[str, int]:
             db.store_credential(dba["id"], "Hassam@1")
             logger.info("  Stored credential for Hassam Kafeel")
 
-    # store Umair's credential if missing
+    # store Umair's credential if missing (real password is Osama@1)
     umair = db.get_user_by_pin("01-249232-008")
     if umair:
         existing_cred = db.get_credential(umair["id"])
         if not existing_cred:
-            db.store_credential(umair["id"], "Umair@123")
-            logger.info("  Stored credential for Umair Khan (default)")
+            db.store_credential(umair["id"], "Osama@1")
+            logger.info("  Stored credential for Umair Khan")
 
     return pin_to_id
 
@@ -161,22 +159,22 @@ def seed_sample_payroll() -> None:
 # ──────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    print("\n── Seeding employees ─────────────────────────────────────────")
+    print("\nSeeding employees...")
     pin_to_id = seed_employees()
 
-    print("\n── Seeding salary configurations ────────────────────────────")
+    print("\nSeeding salary configurations...")
     seed_salaries(pin_to_id)
 
-    print("\n── Seeding department budgets ────────────────────────────────")
+    print("\nSeeding department budgets...")
     seed_budgets()
 
-    print("\n── Seeding historical payroll (Jan + Feb 2026) ───────────────")
+    print("\nSeeding historical payroll (Jan + Feb 2026)...")
     seed_sample_payroll()
 
-    print("\n✅  Seed complete.\n")
+    print("\nSeed complete.\n")
     print("Credentials summary (for DBA reference):")
-    print("─" * 45)
+    print("-" * 60)
     for user in db.get_all_users():
-        cred = db.get_credential(user["id"]) or "—"
+        cred = db.get_credential(user["id"]) or "N/A"
         print(f"  {user['full_name']:<22} PIN: {user['pin']:<15} PW: {cred}")
     print()

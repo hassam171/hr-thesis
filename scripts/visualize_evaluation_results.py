@@ -434,6 +434,179 @@ def fig6_diagnostics(data: dict) -> plt.Figure:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 7 — Per-Domain Accuracy
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig7_domain(data: dict) -> plt.Figure:
+    dm = data["domain_metrics"]
+    DOMAINS = sorted(dm.keys())
+    DOMAIN_LABELS = [d.replace("_", " ").title().replace("Mern", "MERN") for d in DOMAINS]
+
+    fig = plt.figure(figsize=(14, 5), facecolor="white")
+    fig.subplots_adjust(wspace=0.45, bottom=0.22)
+    gs = GridSpec(1, 2, figure=fig)
+
+    # ── Panel (a): overall MAE per domain ─────────────────────────────────────
+    ax1 = fig.add_subplot(gs[0])
+    overall_maes = [dm[d]["metrics"]["overall"]["mae"] for d in DOMAINS]
+    x = np.arange(len(DOMAINS))
+    bars = ax1.bar(x, overall_maes, color=SECTION_COLORS[:len(DOMAINS)], width=0.5, zorder=3)
+    for bar, val in zip(bars, overall_maes):
+        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.005,
+                 f"{val:.3f}", ha="center", va="bottom", fontsize=10,
+                 fontweight="bold", color=C["dark"])
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(DOMAIN_LABELS, rotation=15, ha="right", fontsize=9)
+    ax1.set_ylim(0, max(overall_maes) * 1.5)
+    # n= annotations
+    for xi, d in zip(x, DOMAINS):
+        ax1.text(xi, -max(overall_maes) * 0.14, f"n={dm[d]['n']}",
+                 ha="center", fontsize=8, color=C["gray"])
+    style_ax(ax1, title="(a) Overall MAE per Domain", ylabel="MAE (weight points)")
+
+    # ── Panel (b): MAE heatmap ─────────────────────────────────────────────────
+    ax2 = fig.add_subplot(gs[1])
+    matrix = np.array([
+        [dm[d]["metrics"][s]["mae"] for d in DOMAINS]
+        for s in SECTIONS
+    ])
+    im = ax2.imshow(matrix, aspect="auto", cmap="YlOrRd", vmin=0)
+    ax2.set_xticks(range(len(DOMAINS)))
+    ax2.set_xticklabels(DOMAIN_LABELS, rotation=20, ha="right", fontsize=9)
+    ax2.set_yticks(range(len(SECTIONS)))
+    ax2.set_yticklabels(LABELS, fontsize=9)
+    vmax = matrix.max()
+    for i in range(len(SECTIONS)):
+        for j in range(len(DOMAINS)):
+            ax2.text(j, i, f"{matrix[i, j]:.3f}", ha="center", va="center",
+                     fontsize=8,
+                     color="white" if matrix[i, j] > vmax * 0.7 else "black")
+    plt.colorbar(im, ax=ax2, label="MAE", fraction=0.046, pad=0.04)
+    ax2.set_title("(b) MAE Heatmap (Sections × Domains)", fontsize=11,
+                  fontweight="bold", color=C["dark"], pad=10)
+
+    fig.suptitle("Figure 7: Per-Domain Weight Assignment Accuracy",
+                 fontsize=13, fontweight="bold", color=C["dark"], y=1.04)
+    fig.text(0.5, 0.01,
+             "(a) Overall MAE per domain — lower is better. n = test JDs per domain. "
+             "(b) Heatmap of MAE per section × domain — darker = higher error.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 8 — Per-Seniority Accuracy
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig8_seniority(data: dict) -> plt.Figure:
+    sm = data["seniority_metrics"]
+    SENIORITY_ORDER = [s for s in ["entry", "mid", "senior"] if s in sm]
+
+    fig, ax = plt.subplots(figsize=(11, 5), facecolor="white")
+    width = 0.13
+    x = np.arange(len(SENIORITY_ORDER))
+
+    for k, (sec, lbl, color) in enumerate(zip(SECTIONS, LABELS, SECTION_COLORS)):
+        offsets = x + (k - 2) * width
+        vals = [sm[s]["metrics"][sec]["mae"] for s in SENIORITY_ORDER]
+        ax.bar(offsets, vals, width=width * 0.92, color=color,
+               zorder=3, label=lbl, alpha=0.87)
+
+    # Overall MAE line overlay
+    overall_maes = [sm[s]["metrics"]["overall"]["mae"] for s in SENIORITY_ORDER]
+    ax.plot(x, overall_maes, color=C["dark"], linewidth=2.5, marker="o",
+            markersize=7, zorder=5, label="Overall MAE")
+    for xi, val in zip(x, overall_maes):
+        ax.text(xi, val + 0.013, f"{val:.3f}", ha="center", va="bottom",
+                fontsize=10, fontweight="bold", color=C["dark"])
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([s.capitalize() for s in SENIORITY_ORDER], fontsize=12)
+    for xi, s in zip(x, SENIORITY_ORDER):
+        ax.text(xi, -max(overall_maes) * 0.18, f"n={sm[s]['n']}",
+                ha="center", fontsize=8.5, color=C["gray"])
+
+    ax.set_ylim(0, max(overall_maes) * 1.75)
+    ax.legend(fontsize=9, framealpha=0.9, ncol=3, loc="upper right")
+    style_ax(ax,
+             title="Figure 8: Per-Seniority MAE — Grouped by Resume Section",
+             ylabel="MAE (weight points)",
+             xlabel="Seniority Level")
+    fig.text(0.5, 0.01,
+             "Each group of bars shows per-section MAE for entry / mid / senior JDs. "
+             "The dark line shows overall MAE per seniority level. n = test JDs per level.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    fig.tight_layout(rect=[0, 0.07, 1, 1])
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 9 — Few-Shot Domain Match Quality
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig9_fewshot(data: dict) -> plt.Figure:
+    fq      = data["fewshot_quality"]
+    full    = fq["full_match"]
+    partial = fq["partial_match"]
+
+    groups      = ["Full Domain Match", "Partial /\nCross-Domain"]
+    maes        = [full["overall_mae"] or 0.0, partial["overall_mae"] or 0.0]
+    ns          = [full["n"], partial["n"]]
+    bar_colors  = [C["green"], C["orange"]]
+
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 5), facecolor="white")
+    fig.subplots_adjust(wspace=0.35)
+
+    # ── Left panel: overall MAE comparison ────────────────────────────────────
+    x = np.arange(2)
+    bars = ax.bar(x, maes, color=bar_colors, width=0.4, zorder=3)
+    for bar, val, n in zip(bars, maes, ns):
+        if n == 0:
+            ax.text(bar.get_x() + bar.get_width() / 2, 0.01,
+                    "No cases", ha="center", va="bottom",
+                    fontsize=9, color=C["gray"], style="italic")
+        else:
+            ax.text(bar.get_x() + bar.get_width() / 2, val + 0.005,
+                    f"{val:.4f}\n(n={n})", ha="center", va="bottom",
+                    fontsize=11, fontweight="bold", color=C["dark"])
+    ax.set_xticks(x)
+    ax.set_xticklabels(groups, fontsize=11)
+    ax.set_ylim(0, (max(maes) if max(maes) > 0 else 1.0) * 1.65)
+    full_patch    = mpatches.Patch(color=C["green"],  label="Full Domain Match")
+    partial_patch = mpatches.Patch(color=C["orange"], label="Partial / Cross-Domain")
+    ax.legend(handles=[full_patch, partial_patch], fontsize=9, framealpha=0.9)
+    style_ax(ax, title="(a) Overall MAE by Few-Shot Match Quality",
+             ylabel="Overall MAE (weight points)")
+
+    # ── Right panel: per-section MAE comparison ───────────────────────────────
+    fm_section = full.get("per_section_mae", {})
+    pm_section = partial.get("per_section_mae", {})
+    sec_x      = np.arange(len(SECTIONS))
+    w          = 0.28
+
+    fm_vals = [fm_section.get(s) or 0.0 for s in SECTIONS]
+    pm_vals = [pm_section.get(s) or 0.0 for s in SECTIONS]
+
+    ax2.bar(sec_x - w / 2, fm_vals, width=w, color=C["green"],  alpha=0.87, zorder=3, label="Full Match")
+    ax2.bar(sec_x + w / 2, pm_vals, width=w, color=C["orange"], alpha=0.87, zorder=3, label="Partial Match")
+    ax2.set_xticks(sec_x)
+    ax2.set_xticklabels(LABELS, fontsize=10)
+    ax2.set_ylim(0, max(max(fm_vals), max(pm_vals)) * 1.55)
+    ax2.legend(fontsize=9, framealpha=0.9)
+    style_ax(ax2, title="(b) Per-Section MAE: Full vs Partial Match",
+             ylabel="MAE (weight points)")
+
+    fig.suptitle("Figure 9: Impact of Few-Shot Domain Match on Weight Assignment Accuracy",
+                 fontsize=13, fontweight="bold", color=C["dark"], y=1.03)
+    fig.text(0.5, 0.01,
+             "Full Domain Match: all retrieved few-shots share the test JD's domain. "
+             "Partial/Cross-Domain: at least one few-shot is from a different domain. "
+             "Lower MAE = more accurate weight assignment.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # MAIN
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -453,6 +626,12 @@ def main() -> None:
     if n < 3:
         print(f"WARNING: Only {n} successful JDs — Pearson r may be unreliable.")
 
+    # Figures 7-9 require the enriched JSON from the updated evaluate script
+    has_extended = all(k in data for k in ("domain_metrics", "seniority_metrics", "fewshot_quality"))
+    if not has_extended:
+        print("WARNING: domain_metrics / seniority_metrics / fewshot_quality not found.")
+        print("         Figures 7-9 will be skipped. Re-run evaluate_weight_agent.py to get them.")
+
     print(f"  Generating thesis figures for {n} JDs...")
 
     figures = [
@@ -463,6 +642,12 @@ def main() -> None:
         ("fig5_scatter",        fig5_scatter(data)),
         ("fig6_diagnostics",    fig6_diagnostics(data)),
     ]
+    if has_extended:
+        figures += [
+            ("fig7_domain",    fig7_domain(data)),
+            ("fig8_seniority", fig8_seniority(data)),
+            ("fig9_fewshot",   fig9_fewshot(data)),
+        ]
 
     # Save individual files
     for name, fig in figures:
@@ -481,11 +666,17 @@ def main() -> None:
         fig5_scatter(data2),
         fig6_diagnostics(data2),
     ]
+    if has_extended:
+        fig_list += [
+            fig7_domain(data2),
+            fig8_seniority(data2),
+            fig9_fewshot(data2),
+        ]
     with PdfPages(combined_pdf) as pdf:
         for fig in fig_list:
             pdf.savefig(fig, bbox_inches="tight", facecolor="white")
             plt.close(fig)
-    print(f"\n  Combined PDF: {combined_pdf}")
+    print(f"\n  Combined PDF: {combined_pdf.name}")
     print(f"  All figures saved to: {OUT_DIR}")
     print("Done.")
 

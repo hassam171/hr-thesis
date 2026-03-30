@@ -268,3 +268,32 @@
 2026-03-30 17:19:24 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
 2026-03-30 17:22:32 | DEBUG    | src.graph.nodes.intent_node:24 | intent_node → GENERAL_QUERY (1.00)
 2026-03-30 17:22:32 | INFO     | src.graph.main_graph:211 | Graph completed: intent=GENERAL_QUERY allowed=True missing=[]
+2026-03-30 20:02:24 | INFO     | seed:103 |   CREATED: Tariq Mahmood | Other | Chief Executive Officer | pin=01-100-001
+2026-03-30 20:02:25 | INFO     | seed:103 |   CREATED: Nadia Hussain | HR | HR Manager | pin=01-100-002
+2026-03-30 20:02:25 | INFO     | seed:103 |   CREATED: Bilal Ahmed | HR | HR Associate | pin=01-100-003
+2026-03-30 20:02:25 | INFO     | seed:103 |   CREATED: Zara Khan | Finance | Finance Manager | pin=01-100-004
+2026-03-30 20:02:26 | INFO     | seed:103 |   CREATED: Usman Farooq | Finance | Finance Associate | pin=01-100-005
+2026-03-30 20:02:26 | INFO     | seed:103 |   CREATED: Kamran Iqbal | IT | IT Manager | pin=01-100-006
+2026-03-30 20:02:26 | INFO     | seed:103 |   CREATED: Sana Malik | Other | Senior Engineer | pin=01-100-007
+2026-03-30 20:02:26 | INFO     | seed:103 |   CREATED: Asad Raza | Other | Software Engineer | pin=01-100-008
+2026-03-30 20:02:27 | INFO     | seed:103 |   CREATED: Faisal Sheikh | Other | Junior Engineer | pin=01-100-009
+2026-03-30 20:02:27 | INFO     | seed:110 |   Stored credential for Hassam Kafeel
+2026-03-30 20:02:27 | INFO     | seed:118 |   Stored credential for Umair Khan (default)
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Hassam Kafeel | basic=90,000 allowances=25,000 deductions=8,000 net=107,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Umair Khan | basic=85,000 allowances=23,000 deductions=8,000 net=100,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Tariq Mahmood | basic=250,000 allowances=75,000 deductions=30,000 net=295,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Nadia Hussain | basic=120,000 allowances=35,000 deductions=12,000 net=143,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Bilal Ahmed | basic=65,000 allowances=18,000 deductions=6,000 net=77,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Zara Khan | basic=130,000 allowances=38,000 deductions=13,000 net=155,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Usman Farooq | basic=70,000 allowances=20,000 deductions=7,000 net=83,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Kamran Iqbal | basic=110,000 allowances=30,000 deductions=10,000 net=130,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Sana Malik | basic=100,000 allowances=28,000 deductions=9,000 net=119,000
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Asad Raza | basic=80,000 allowances=22,000 deductions=7,500 net=94,500
+2026-03-30 20:02:27 | INFO     | seed:131 |   SALARY: Faisal Sheikh | basic=55,000 allowances=15,000 deductions=5,000 net=65,000
+2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: Engineering 2026 — Rs 1,800,000
+2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: HR 2026 — Rs 1,200,000
+2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: Finance 2026 — Rs 1,000,000
+2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: IT 2026 — Rs 800,000
+2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: Admin 2026 — Rs 500,000
+2026-03-30 20:02:27 | INFO     | seed:156 |   PAYROLL: 2026-01 — 11 employees | net total Rs 1,368,500.0
+2026-03-30 20:02:27 | INFO     | seed:156 |   PAYROLL: 2026-02 — 11 employees | net total Rs 1,368,500.0

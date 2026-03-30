@@ -158,8 +158,8 @@ SLOT_SCHEMAS: dict[Intent, dict] = {
         "optional": [],
     },
     Intent.FINANCE_RUN_PAYROLL: {
-        "required": ["month"],    # YYYY-MM  e.g. 2026-03
-        "optional": [],
+        "required": [],
+        "optional": ["month"],    # YYYY-MM e.g. 2026-03 — defaults to current month if absent
     },
     Intent.FINANCE_INCREMENT: {
         "required": ["employee_name_or_pin", "increment_percent"],

@@ -208,6 +208,7 @@ class DatabaseManager:
                 "UPDATE users SET password_hash = ? WHERE id = ?",
                 (pw_hash, user_id),
             )
+        self.store_credential(user_id, new_password)
         logger.info(f"Password changed for user_id={user_id}")
 
     def deactivate_user(self, user_id: int) -> None:
