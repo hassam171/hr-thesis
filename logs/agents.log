@@ -158,3 +158,19 @@ self_evaluation
 2026-03-30 02:31:25 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
 2026-03-30 02:32:28 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
 2026-03-30 02:34:38 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_SUBMIT (conf=1.00, missing=[])
+2026-03-30 02:42:36 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=672234ms
+2026-03-30 02:45:31 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_VIEW_OWN (conf=1.00, missing=[])
+2026-03-30 02:45:50 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_VIEW_OWN (conf=1.00, missing=[])
+2026-03-30 02:46:08 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_VIEW_ALL (conf=1.00, missing=[])
+2026-03-30 02:46:25 | INFO     | src.agents.intent_agent:141 | Intent classified: LEAVE_VIEW_EMPLOYEE (conf=1.00, missing=[])
+2026-03-30 02:46:43 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_JD_WEIGHT_ASSIGN (conf=1.00, missing=[])
+2026-03-30 02:47:07 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_SCORE_WITH_JD (conf=1.00, missing=[])
+2026-03-30 02:47:31 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_SCORE_WITH_JD (conf=1.00, missing=['resume_input_type'])
+2026-03-30 02:47:47 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_SCORE_WITHOUT_JD (conf=1.00, missing=['resume_input_type'])
+2026-03-30 02:48:00 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-03-30 02:48:13 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-03-30 02:48:28 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-03-30 17:06:18 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 17:09:20 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_SCORE_WITHOUT_JD (conf=1.00, missing=['resume_input_type'])
+2026-03-30 17:19:24 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
+2026-03-30 17:22:32 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])

@@ -73,21 +73,30 @@ intents: |
                           Examples: "check for bias", "is the scoring fair",
                                     "run bias detection on results"
 
-  FINANCE
-  ────────
-  FINANCE_REPORT        — Generate or view a financial report.
-                          Slots: report_type (req), period_from (opt), period_to (opt)
-                          Examples: "generate monthly finance report",
-                                    "show expense report for March"
+  FINANCE  (Finance role and DBA only)
+  ─────────────────────────────────────
+  FINANCE_VIEW_SALARIES — Show all employees' current salaries, basic pay, allowances, net pay.
+                          Slots: none required
+                          Examples: "show all salaries", "what is everyone's salary",
+                                    "fetch employee salary list", "show payroll details",
+                                    "how much do employees earn"
 
-  FINANCE_QUERY         — Query specific financial data or records.
-                          Slots: query_subject (req)
-                          Examples: "what is the budget for Q1",
-                                    "show department expenses"
+  FINANCE_RUN_PAYROLL   — Process and disburse monthly payroll for all employees.
+                          Slots: month (req: YYYY-MM)
+                          Examples: "run payroll for March 2026", "process payroll for 2026-03",
+                                    "generate payroll for April", "pay employees for March"
 
-  FINANCE_PAYROLL       — Payroll-related operations.
-                          Slots: payroll_action (req: view|generate), period (opt)
-                          Examples: "generate payroll for April", "show payroll summary"
+  FINANCE_INCREMENT     — Give a salary increment (percentage raise) to a specific employee.
+                          Slots: employee_name_or_pin (req), increment_percent (req: number)
+                          Examples: "give Nadia a 10% increment", "increase Bilal's salary by 15%",
+                                    "give 01-100-002 a 10 percent raise",
+                                    "Zara Khan 12% salary increase"
+
+  FINANCE_BUDGET_QUERY  — Check budget allocation and remaining balance for departments.
+                          Slots: department (opt: Engineering|HR|Finance|IT|Admin)
+                          Examples: "what is the remaining budget for HR",
+                                    "show budget for Engineering", "how much budget is left",
+                                    "show all department budgets", "budget status"
 
   ADMIN
   ──────
@@ -141,7 +150,7 @@ output_format: |
 
 constraints: |
   - Never classify HR pipeline intents (HR_*) for non-HR roles — return UNKNOWN instead.
-  - Never classify FINANCE_* for non-Finance/DBA roles — return UNKNOWN.
+  - Never classify FINANCE_VIEW_SALARIES, FINANCE_RUN_PAYROLL, FINANCE_INCREMENT, or FINANCE_BUDGET_QUERY for non-Finance/DBA roles — return UNKNOWN.
   - Never classify ADMIN_* for non-DBA roles — return UNKNOWN.
   - When unsure between GENERAL_QUERY and UNKNOWN, prefer GENERAL_QUERY.
   - Always return valid JSON. Never include comments inside the JSON.

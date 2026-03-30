@@ -167,6 +167,7 @@ def run_graph(
     user_role: str,
     slots: dict | None = None,
     history: list[dict] | None = None,
+    uploaded_files: list[dict] | None = None,
 ) -> str:
     """
     Process one user message through the full agent graph.
@@ -200,6 +201,7 @@ def run_graph(
         "response":          None,
         "error":             None,
         "next_node":         None,
+        "uploaded_files":    uploaded_files or [],
     }
 
     try:

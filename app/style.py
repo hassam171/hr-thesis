@@ -28,31 +28,39 @@ def _img_to_b64(path: Path) -> str | None:
 
 
 def inject_global_css() -> None:
-    """Inject global CSS — call once from main.py."""
+    """
+    Inject global CSS — call once from main.py on every render.
+    This is the ONLY CSS that runs on the logged-in pages.
+    """
     st.markdown("""
     <style>
-        /* hide default streamlit chrome */
-        #MainMenu {visibility: hidden;}
-        footer    {visibility: hidden;}
-        header    {visibility: hidden;}
+        /* ── hide chrome ──────────────────────────────────────────────────── */
+        #MainMenu { visibility: hidden; }
+        footer     { visibility: hidden; }
+        /* hide only the deploy/hamburger section of the header,
+           NOT the whole header — otherwise the sidebar toggle disappears */
+        header [data-testid="stToolbar"]     { visibility: hidden; }
+        header [data-testid="stDecoration"]  { visibility: hidden; }
+        /* keep sidebar expand/collapse buttons always accessible */
+        [data-testid="stExpandSidebarButton"],
+        [data-testid="stSidebarCollapseButton"] {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
 
-        /* scrollbar */
+        /* ── scrollbar ────────────────────────────────────────────────────── */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
 
-        /* ══ SIDEBAR ═══════════════════════════════════════════════════════ */
-        /* Outer section gets navy gradient */
+        /* ── SIDEBAR styling (DO NOT touch display/visibility/transform) ──── */
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #1B2A6B 0%, #0f1a45 100%) !important;
         }
-        /* Inner wrapper divs must be transparent so gradient shows through */
         [data-testid="stSidebar"] > div,
-        [data-testid="stSidebar"] > div > div,
         [data-testid="stSidebarContent"] {
             background: transparent !important;
         }
-        /* Force all text in sidebar white */
         [data-testid="stSidebar"] p,
         [data-testid="stSidebar"] span,
         [data-testid="stSidebar"] label,
@@ -62,11 +70,9 @@ def inject_global_css() -> None:
         [data-testid="stSidebar"] .stMarkdown {
             color: white !important;
         }
-        /* Divider */
         [data-testid="stSidebar"] hr {
             border-color: rgba(255,255,255,0.2) !important;
         }
-        /* Nav buttons */
         [data-testid="stSidebar"] .stButton > button {
             background: rgba(255,255,255,0.08) !important;
             border: 1px solid rgba(255,255,255,0.15) !important;
@@ -87,13 +93,13 @@ def inject_global_css() -> None:
             border-color: #C9A84C !important;
         }
 
-        /* main content area */
+        /* ── main content ─────────────────────────────────────────────────── */
         .main .block-container {
             padding-top: 1.5rem;
             max-width: 1100px;
         }
 
-        /* cards */
+        /* ── cards ────────────────────────────────────────────────────────── */
         .bu-card {
             background: white;
             border-radius: 12px;
@@ -102,7 +108,7 @@ def inject_global_css() -> None:
             margin-bottom: 16px;
         }
 
-        /* badges */
+        /* ── badges ───────────────────────────────────────────────────────── */
         .badge {
             display: inline-block;
             padding: 2px 10px;
@@ -116,12 +122,12 @@ def inject_global_css() -> None:
         .badge-it      { background:#0369A1; color:white; }
         .badge-other   { background:#6B7280; color:white; }
 
-        /* leave status pills */
+        /* ── leave status pills ───────────────────────────────────────────── */
         .status-pending  { background:#FEF3C7; color:#92400E; }
         .status-approved { background:#D1FAE5; color:#065F46; }
         .status-rejected { background:#FEE2E2; color:#991B1B; }
 
-        /* chat bubbles */
+        /* ── chat bubbles ─────────────────────────────────────────────────── */
         .chat-user {
             background: #1B2A6B;
             color: white;
@@ -140,17 +146,7 @@ def inject_global_css() -> None:
             max-width: 75%;
         }
 
-        /* notification dot */
-        .notif-dot {
-            display: inline-block;
-            width: 8px; height: 8px;
-            background: #EF4444;
-            border-radius: 50%;
-            margin-left: 4px;
-            vertical-align: middle;
-        }
-
-        /* page title */
+        /* ── page title ───────────────────────────────────────────────────── */
         .page-title {
             font-size: 1.6rem;
             font-weight: 700;
@@ -164,9 +160,7 @@ def inject_global_css() -> None:
 
 
 def login_page_css() -> None:
-    """Full-screen background for the login page."""
-    # Use static-served URL (works with enableStaticServing = true in config.toml).
-    # Fallback to gradient if the file isn't present.
+    """Full-screen background for the login page only."""
     static_img = Path(__file__).resolve().parent / "static" / "bu_building.jpg"
 
     if static_img.exists():
@@ -179,7 +173,6 @@ def login_page_css() -> None:
     st.markdown(f"""
     <style>
         {bg_css}
-        /* light overlay */
         .stApp::before {{
             content: '';
             position: fixed;
@@ -187,22 +180,23 @@ def login_page_css() -> None:
             {overlay}
             z-index: 0;
         }}
-        /* push card above overlay */
         .main .block-container {{ position: relative; z-index: 1; }}
         #MainMenu, footer, header {{ visibility: hidden; }}
+        /* hide only the sidebar toggle arrows on the login page — do not
+           touch sidebar width/display/visibility to avoid breaking post-login state */
+        [data-testid="stExpandSidebarButton"]  {{ display: none !important; }}
+        [data-testid="stSidebarCollapseButton"]{{ display: none !important; }}
     </style>
     """, unsafe_allow_html=True)
 
 
 def logo_html(size: int = 90) -> str:
-    """Return an <img> tag for the BU logo, or a text fallback."""
     b64 = _img_to_b64(ASSETS_DIR / "bahria-university-logo.png")
     if b64:
         return (
             f'<img src="data:image/png;base64,{b64}" '
             f'width="{size}" style="border-radius:50%;" />'
         )
-    # fallback: gold circle with BU text
     return (
         f'<div style="width:{size}px;height:{size}px;border-radius:50%;'
         f'background:#C9A84C;display:flex;align-items:center;'

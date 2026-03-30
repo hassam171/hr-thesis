@@ -133,6 +133,7 @@ class DatabaseManager:
         designation: str,
         department: str,
         created_by: int | None,
+        plain_password: str | None = None,
     ) -> int:
         """Create a new user. Returns new user id."""
         if role not in ROLES:
@@ -151,8 +152,11 @@ class DatabaseManager:
                 (full_name, pin.strip(), pw_hash, role,
                  designation, department, created_by),
             )
+        new_id = cur.lastrowid
+        if plain_password:
+            self.store_credential(new_id, plain_password)
         logger.info(f"User created: {full_name} | role={role} | pin={pin}")
-        return cur.lastrowid
+        return new_id
 
     def get_user_by_pin(self, pin: str) -> dict | None:
         with self._conn() as con:
@@ -436,6 +440,313 @@ class DatabaseManager:
                 (user_id,),
             ).fetchone()
         return row[0] if row else 0
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # CREDENTIALS (DBA view only)
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def store_credential(self, user_id: int, plain_password: str) -> None:
+        with self._conn() as con:
+            con.execute(
+                """
+                INSERT INTO user_credentials (user_id, plain_password)
+                VALUES (?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET plain_password = excluded.plain_password
+                """,
+                (user_id, plain_password),
+            )
+
+    def get_credential(self, user_id: int) -> str | None:
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT plain_password FROM user_credentials WHERE user_id = ?",
+                (user_id,),
+            ).fetchone()
+        return row["plain_password"] if row else None
+
+    def get_all_credentials(self) -> dict[int, str]:
+        """Return {user_id: plain_password} map — for DBA page only."""
+        with self._conn() as con:
+            rows = con.execute("SELECT user_id, plain_password FROM user_credentials").fetchall()
+        return {r["user_id"]: r["plain_password"] for r in rows}
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # SALARY CONFIG
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def upsert_salary_config(
+        self, employee_id: int, basic: float, allowances: float, deductions: float
+    ) -> None:
+        with self._conn() as con:
+            con.execute(
+                """
+                INSERT INTO salary_config (employee_id, basic_salary, allowances, deductions, updated_at)
+                VALUES (?, ?, ?, ?, datetime('now', 'localtime'))
+                ON CONFLICT(employee_id) DO UPDATE SET
+                    basic_salary = excluded.basic_salary,
+                    allowances   = excluded.allowances,
+                    deductions   = excluded.deductions,
+                    updated_at   = excluded.updated_at
+                """,
+                (employee_id, basic, allowances, deductions),
+            )
+
+    def get_all_salary_configs(self) -> list[dict]:
+        """All active employees with salary details."""
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT u.id, u.full_name, u.designation, u.department, u.role,
+                       sc.basic_salary, sc.allowances, sc.deductions,
+                       (sc.basic_salary + sc.allowances - sc.deductions) AS net_salary,
+                       sc.updated_at
+                FROM   users u
+                JOIN   salary_config sc ON sc.employee_id = u.id
+                WHERE  u.is_active = 1
+                ORDER  BY u.department, u.full_name
+                """
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_salary_config(self, employee_id: int) -> dict | None:
+        with self._conn() as con:
+            row = con.execute(
+                """
+                SELECT u.id, u.full_name, u.designation, u.department,
+                       sc.basic_salary, sc.allowances, sc.deductions,
+                       (sc.basic_salary + sc.allowances - sc.deductions) AS net_salary
+                FROM   users u
+                JOIN   salary_config sc ON sc.employee_id = u.id
+                WHERE  u.id = ?
+                """,
+                (employee_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # PAYROLL
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def is_payroll_processed(self, month: str) -> bool:
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT COUNT(*) FROM payroll_records WHERE month = ?", (month,)
+            ).fetchone()
+        return row[0] > 0
+
+    def run_payroll(self, month: str, processed_by: int) -> list[dict]:
+        """
+        Process payroll for all active employees for the given month (YYYY-MM).
+        Returns list of processed records with employee details.
+        """
+        employees = self.get_all_salary_configs()
+        if not employees:
+            return []
+
+        records = []
+        with self._conn() as con:
+            for emp in employees:
+                net = emp["basic_salary"] + emp["allowances"] - emp["deductions"]
+                con.execute(
+                    """
+                    INSERT OR IGNORE INTO payroll_records
+                        (employee_id, month, basic_salary, allowances, deductions, net_salary, processed_by)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (emp["id"], month, emp["basic_salary"], emp["allowances"],
+                     emp["deductions"], net, processed_by),
+                )
+                records.append({
+                    "employee_name": emp["full_name"],
+                    "department":    emp["department"],
+                    "designation":   emp["designation"],
+                    "basic_salary":  emp["basic_salary"],
+                    "allowances":    emp["allowances"],
+                    "deductions":    emp["deductions"],
+                    "net_salary":    net,
+                })
+
+        # notify all employees
+        for emp in employees:
+            self.create_notification(
+                emp["id"],
+                f"Your salary for {month} has been processed. "
+                f"Net amount: Rs {emp['basic_salary'] + emp['allowances'] - emp['deductions']:,.0f}",
+            )
+
+        logger.info(f"Payroll processed for {month} — {len(records)} employees")
+        return records
+
+    def get_payroll_summary(self, month: str) -> list[dict]:
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT pr.*, u.full_name AS employee_name,
+                       u.department, u.designation
+                FROM   payroll_records pr
+                JOIN   users u ON u.id = pr.employee_id
+                WHERE  pr.month = ?
+                ORDER  BY u.department, u.full_name
+                """,
+                (month,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # INCREMENT
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def find_employee(self, name_or_pin: str) -> dict | None:
+        """Find active employee by partial name (case-insensitive) or exact PIN."""
+        with self._conn() as con:
+            # try exact pin first
+            row = con.execute(
+                "SELECT * FROM users WHERE pin = ? AND is_active = 1",
+                (name_or_pin.strip(),),
+            ).fetchone()
+            if row:
+                return dict(row)
+            # try partial name match
+            rows = con.execute(
+                "SELECT * FROM users WHERE LOWER(full_name) LIKE ? AND is_active = 1",
+                (f"%{name_or_pin.strip().lower()}%",),
+            ).fetchall()
+        if len(rows) == 1:
+            return dict(rows[0])
+        if len(rows) > 1:
+            return {"_multiple": [dict(r) for r in rows]}
+        return None
+
+    def give_increment(self, employee_id: int, increment_pct: float) -> dict:
+        """
+        Apply a percentage increment to an employee's basic salary.
+        Returns a dict with old and new salary details.
+        """
+        config = self.get_salary_config(employee_id)
+        if not config:
+            raise ValueError(f"No salary config found for employee_id={employee_id}")
+
+        old_basic = config["basic_salary"]
+        new_basic = round(old_basic * (1 + increment_pct / 100), 2)
+        increase  = round(new_basic - old_basic, 2)
+
+        self.upsert_salary_config(
+            employee_id,
+            basic=new_basic,
+            allowances=config["allowances"],
+            deductions=config["deductions"],
+        )
+        logger.info(
+            f"Increment applied: employee_id={employee_id} "
+            f"{old_basic} → {new_basic} ({increment_pct}%)"
+        )
+        return {
+            "employee_name": config["full_name"],
+            "designation":   config["designation"],
+            "old_basic":     old_basic,
+            "new_basic":     new_basic,
+            "increase":      increase,
+            "pct":           increment_pct,
+            "allowances":    config["allowances"],
+            "deductions":    config["deductions"],
+            "new_net":       new_basic + config["allowances"] - config["deductions"],
+        }
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # DEPARTMENT BUDGET
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def upsert_budget(
+        self, department: str, fiscal_year: int, allocated: float, notes: str = ""
+    ) -> None:
+        with self._conn() as con:
+            con.execute(
+                """
+                INSERT INTO department_budget (department, fiscal_year, allocated_amount, notes)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(department, fiscal_year) DO UPDATE SET
+                    allocated_amount = excluded.allocated_amount,
+                    notes            = excluded.notes
+                """,
+                (department, fiscal_year, allocated, notes),
+            )
+
+    def get_budget_status(self, department: str | None = None, fiscal_year: int = 2026) -> list[dict]:
+        """
+        Returns budget allocated vs spent (from processed payroll) per department.
+        If department is given, returns just that one.
+        """
+        with self._conn() as con:
+            if department:
+                budgets = con.execute(
+                    "SELECT * FROM department_budget WHERE department = ? AND fiscal_year = ?",
+                    (department, fiscal_year),
+                ).fetchall()
+            else:
+                budgets = con.execute(
+                    "SELECT * FROM department_budget WHERE fiscal_year = ? ORDER BY department",
+                    (fiscal_year,),
+                ).fetchall()
+
+        results = []
+        for b in budgets:
+            dept = b["department"]
+            with self._conn() as con:
+                spent_row = con.execute(
+                    """
+                    SELECT COALESCE(SUM(pr.net_salary), 0) AS spent
+                    FROM   payroll_records pr
+                    JOIN   users u ON u.id = pr.employee_id
+                    WHERE  u.department = ? AND pr.month LIKE ?
+                    """,
+                    (dept, f"{fiscal_year}-%"),
+                ).fetchone()
+            spent     = spent_row["spent"] if spent_row else 0
+            allocated = b["allocated_amount"]
+            results.append({
+                "department":  dept,
+                "fiscal_year": fiscal_year,
+                "allocated":   allocated,
+                "spent":       spent,
+                "remaining":   allocated - spent,
+                "pct_used":    round((spent / allocated * 100), 1) if allocated else 0,
+                "notes":       b["notes"],
+            })
+        return results
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # CHAT HISTORY OPERATIONS
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def save_chat_message(self, user_id: int, role: str, content: str) -> int:
+        """Persist a single chat turn. role must be 'user' or 'assistant'."""
+        with self._conn() as con:
+            cur = con.execute(
+                "INSERT INTO chat_messages (user_id, role, content) VALUES (?, ?, ?)",
+                (user_id, role, content),
+            )
+        return cur.lastrowid
+
+    def get_chat_history(self, user_id: int, limit: int = 100) -> list[dict]:
+        """Return the last `limit` messages for a user, oldest first."""
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT role, content, created_at
+                FROM   chat_messages
+                WHERE  user_id = ?
+                ORDER  BY id DESC
+                LIMIT  ?
+                """,
+                (user_id, limit),
+            ).fetchall()
+        return [dict(r) for r in reversed(rows)]
+
+    def clear_chat_history(self, user_id: int) -> None:
+        """Delete all chat messages for a user (e.g. on explicit reset)."""
+        with self._conn() as con:
+            con.execute("DELETE FROM chat_messages WHERE user_id = ?", (user_id,))
+        logger.info(f"Chat history cleared for user_id={user_id}")
 
     # ── internal helper ───────────────────────────────────────────────────────
 

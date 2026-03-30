@@ -6,11 +6,18 @@ from src.graph.permissions import INTENT_LABELS, Intent
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
-_agent = IntentAgent()   # singleton — loaded once when graph compiles
+_agent = None
+
+
+def _get_agent() -> IntentAgent:
+    global _agent
+    if _agent is None:
+        _agent = IntentAgent()
+    return _agent
 
 
 def run(state: AgentState) -> AgentState:
-    result = _agent.classify(
+    result = _get_agent().classify(
         message=state["raw_input"],
         role=state["user_role"],
     )

@@ -259,3 +259,12 @@
 2026-03-30 02:10:25 | INFO     | src.graph.main_graph:209 | Graph completed: intent=GENERAL_QUERY allowed=True missing=[]
 2026-03-30 02:19:42 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
 2026-03-30 02:31:25 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-30 17:06:18 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-03-30 17:06:18 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-03-30 17:09:20 | DEBUG    | src.graph.nodes.intent_node:24 | intent_node → HR_SCORE_WITHOUT_JD (1.00)
+2026-03-30 17:09:20 | WARNING  | src.graph.nodes.auth_node:33 | auth_node BLOCKED: intent=HR_SCORE_WITHOUT_JD role=Other
+2026-03-30 17:09:20 | INFO     | src.graph.main_graph:211 | Graph completed: intent=HR_SCORE_WITHOUT_JD allowed=False missing=['resume_input_type']
+2026-03-30 17:19:23 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-03-30 17:19:24 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-03-30 17:22:32 | DEBUG    | src.graph.nodes.intent_node:24 | intent_node → GENERAL_QUERY (1.00)
+2026-03-30 17:22:32 | INFO     | src.graph.main_graph:211 | Graph completed: intent=GENERAL_QUERY allowed=True missing=[]

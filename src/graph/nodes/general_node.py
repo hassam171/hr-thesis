@@ -30,11 +30,18 @@ _CAPABILITIES: dict[str, str] = {
     "Other":   "submit leave requests and view your leave history.",
 }
 
-_llm = ChatOllama(
-    model=Config.OLLAMA_MODEL,
-    base_url=Config.OLLAMA_BASE_URL,
-    temperature=0.4,
-)
+_llm = None
+
+
+def _get_llm():
+    global _llm
+    if _llm is None:
+        _llm = ChatOllama(
+            model=Config.OLLAMA_MODEL,
+            base_url=Config.OLLAMA_BASE_URL,
+            temperature=0.4,
+        )
+    return _llm
 
 
 def run(state: AgentState) -> AgentState:
@@ -79,7 +86,7 @@ def run(state: AgentState) -> AgentState:
             f"Recent conversation:\n{context}\n\n"
             f"User says: {message}"
         )
-        resp = _llm.invoke([
+        resp = _get_llm().invoke([
             SystemMessage(content=_SYSTEM),
             HumanMessage(content=user_prompt),
         ])

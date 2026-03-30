@@ -33,10 +33,11 @@ class Intent(str, Enum):
     HR_EXPLAIN_SCORE      = "HR_EXPLAIN_SCORE"       # explain why a candidate scored X
     HR_BIAS_CHECK         = "HR_BIAS_CHECK"          # detect bias in scoring results
 
-    # ── Finance (Finance + DBA) ───────────────────────────────────────────────
-    FINANCE_REPORT        = "FINANCE_REPORT"         # generate financial report
-    FINANCE_QUERY         = "FINANCE_QUERY"          # query financial data / records
-    FINANCE_PAYROLL       = "FINANCE_PAYROLL"        # payroll-related operations
+    # ── Finance (Finance + DBA only) ─────────────────────────────────────────
+    FINANCE_VIEW_SALARIES = "FINANCE_VIEW_SALARIES"  # show all employee salaries
+    FINANCE_RUN_PAYROLL   = "FINANCE_RUN_PAYROLL"    # process monthly payroll
+    FINANCE_INCREMENT     = "FINANCE_INCREMENT"      # give salary increment
+    FINANCE_BUDGET_QUERY  = "FINANCE_BUDGET_QUERY"   # check department budget
 
     # ── Admin / DBA only ──────────────────────────────────────────────────────
     ADMIN_ADD_USER        = "ADMIN_ADD_USER"         # register a new employee
@@ -69,10 +70,11 @@ PERMISSIONS: dict[Intent, set[str]] = {
     Intent.HR_EXPLAIN_SCORE:    {"HR"},
     Intent.HR_BIAS_CHECK:       {"HR"},
 
-    # Finance — Finance role + DBA
-    Intent.FINANCE_REPORT:      {"Finance", "DBA"},
-    Intent.FINANCE_QUERY:       {"Finance", "DBA"},
-    Intent.FINANCE_PAYROLL:     {"Finance", "DBA"},
+    # Finance — Finance role + DBA only
+    Intent.FINANCE_VIEW_SALARIES: {"Finance", "DBA"},
+    Intent.FINANCE_RUN_PAYROLL:   {"Finance", "DBA"},
+    Intent.FINANCE_INCREMENT:     {"Finance", "DBA"},
+    Intent.FINANCE_BUDGET_QUERY:  {"Finance", "DBA"},
 
     # Admin — DBA only
     Intent.ADMIN_ADD_USER:      {"DBA"},
@@ -151,17 +153,21 @@ SLOT_SCHEMAS: dict[Intent, dict] = {
     },
 
     # ── Finance ───────────────────────────────────────────────────────────────
-    Intent.FINANCE_REPORT: {
-        "required": ["report_type"],
-        "optional": ["period_from", "period_to"],
-    },
-    Intent.FINANCE_QUERY: {
-        "required": ["query_subject"],
+    Intent.FINANCE_VIEW_SALARIES: {
+        "required": [],
         "optional": [],
     },
-    Intent.FINANCE_PAYROLL: {
-        "required": ["payroll_action"],   # "view" | "generate"
-        "optional": ["period"],
+    Intent.FINANCE_RUN_PAYROLL: {
+        "required": ["month"],    # YYYY-MM  e.g. 2026-03
+        "optional": [],
+    },
+    Intent.FINANCE_INCREMENT: {
+        "required": ["employee_name_or_pin", "increment_percent"],
+        "optional": [],
+    },
+    Intent.FINANCE_BUDGET_QUERY: {
+        "required": [],
+        "optional": ["department"],
     },
 
     # ── Admin ─────────────────────────────────────────────────────────────────
@@ -199,9 +205,10 @@ INTENT_LABELS: dict[Intent, str] = {
     Intent.HR_RANK_RESUMES:       "Rank Candidates",
     Intent.HR_EXPLAIN_SCORE:      "Explain Candidate Score",
     Intent.HR_BIAS_CHECK:         "Bias Detection Check",
-    Intent.FINANCE_REPORT:        "Generate Finance Report",
-    Intent.FINANCE_QUERY:         "Query Financial Data",
-    Intent.FINANCE_PAYROLL:       "Payroll Operations",
+    Intent.FINANCE_VIEW_SALARIES: "View All Employee Salaries",
+    Intent.FINANCE_RUN_PAYROLL:   "Run Monthly Payroll",
+    Intent.FINANCE_INCREMENT:     "Give Salary Increment",
+    Intent.FINANCE_BUDGET_QUERY:  "Department Budget Status",
     Intent.ADMIN_ADD_USER:        "Add New Employee",
     Intent.ADMIN_VIEW_USERS:      "View Employees",
     Intent.ADMIN_MANAGE_USER:     "Manage Employee Account",
@@ -221,8 +228,8 @@ MODULE_HR       = {Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD,
                    Intent.HR_JD_WEIGHT_ASSIGN, Intent.HR_RANK_RESUMES,
                    Intent.HR_EXPLAIN_SCORE, Intent.HR_BIAS_CHECK}
 
-MODULE_FINANCE  = {Intent.FINANCE_REPORT, Intent.FINANCE_QUERY,
-                   Intent.FINANCE_PAYROLL}
+MODULE_FINANCE  = {Intent.FINANCE_VIEW_SALARIES, Intent.FINANCE_RUN_PAYROLL,
+                   Intent.FINANCE_INCREMENT, Intent.FINANCE_BUDGET_QUERY}
 
 MODULE_ADMIN    = {Intent.ADMIN_ADD_USER, Intent.ADMIN_VIEW_USERS,
                    Intent.ADMIN_MANAGE_USER}

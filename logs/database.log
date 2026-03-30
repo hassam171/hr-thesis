@@ -41,3 +41,25 @@
 2026-03-30 02:32:05 | DEBUG    | src.db.database:107 | Schema initialised
 2026-03-30 02:32:05 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
 2026-03-30 02:32:15 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 15:54:49 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 15:54:49 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 15:55:02 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 16:01:49 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 16:01:49 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 16:02:00 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 16:06:53 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 16:06:53 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 16:07:02 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 16:11:33 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 16:11:33 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 16:11:41 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 16:27:06 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 16:27:06 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 16:27:16 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 16:28:57 | WARNING  | src.db.database:197 | Login failed for PIN 01-249232-008 — wrong password
+2026-03-30 16:29:00 | INFO     | src.db.database:195 | Login OK: Umair Khan (Other)
+2026-03-30 17:18:40 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 17:18:40 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-30 17:18:49 | INFO     | src.db.database:195 | Login OK: Hassam Kafeel (DBA)
+2026-03-30 17:37:01 | DEBUG    | src.db.database:107 | Schema initialised
+2026-03-30 17:37:01 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db

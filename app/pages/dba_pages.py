@@ -65,6 +65,7 @@ def show_add_employee() -> None:
                     designation=designation.strip(),
                     department=department,
                     created_by=st.session_state.user["id"],
+                    plain_password=password,
                 )
                 st.success(
                     f"Account created for **{full_name.strip()}** "
@@ -83,7 +84,8 @@ def show_manage_employees() -> None:
     st.markdown('<div class="page-title">👥 Manage Employees</div>',
                 unsafe_allow_html=True)
 
-    users = db.get_all_users()
+    users       = db.get_all_users()
+    credentials = db.get_all_credentials()   # {user_id: plain_password}
 
     # ── filters ───────────────────────────────────────────────────────────────
     col1, col2, col3 = st.columns([2, 1, 1])
@@ -127,12 +129,14 @@ def show_manage_employees() -> None:
             expanded=False,
         ):
             c1, c2, c3 = st.columns([2, 2, 1])
+            plain_pw = credentials.get(user["id"], "—")
             with c1:
                 st.markdown(f"**PIN:** `{user['pin']}`")
+                st.markdown(f"**Password:** `{plain_pw}`")
                 st.markdown(f"**Role:** {user['role']}")
-                st.markdown(f"**Department:** {user['department']}")
             with c2:
                 st.markdown(f"**Designation:** {user['designation']}")
+                st.markdown(f"**Department:** {user['department']}")
                 st.markdown(f"**Status:** {'Active' if is_active else 'Inactive'}")
                 st.markdown(f"**Created:** {user['created_at'][:10]}")
             with c3:

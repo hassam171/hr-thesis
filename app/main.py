@@ -23,7 +23,7 @@ st.set_page_config(
     page_title="BUAIC — HR System",
     page_icon="🎓",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="expanded",  # Streamlit handles expand/collapse natively
 )
 
 from app.style import inject_global_css
@@ -49,17 +49,29 @@ if st.session_state.user is None:
     login.show()
 
 else:
-    # ── logged in → sidebar + page routing ───────────────────────────────────
+    # ── logged in → sidebar first, then page routing ──────────────────────────
     from app import sidebar
-    from app.pages import (
-        chat,
-        my_leaves,
-        hr_dashboard,
-        dba_pages,
-        change_password,
-    )
+    try:
+        sidebar.render()
+    except Exception as _sidebar_err:
+        st.sidebar.error(f"Sidebar error: {_sidebar_err}")
 
-    sidebar.render()
+    # One-shot: expand the sidebar the first time after login in case
+    # Streamlit kept it in a collapsed state from the login page.
+    if not st.session_state.get("_sidebar_expanded"):
+        st.session_state["_sidebar_expanded"] = True
+        import streamlit.components.v1 as _c
+        _c.html("""
+        <script>
+          setTimeout(function(){
+            try {
+              var btn = window.parent.document
+                          .querySelector('[data-testid="stExpandSidebarButton"]');
+              if (btn) btn.click();
+            } catch(e){}
+          }, 300);
+        </script>
+        """, height=0, scrolling=False)
 
     page = st.session_state.get("page", "chat")
     user = st.session_state.user
@@ -77,23 +89,29 @@ else:
         st.error("Access denied.")
         st.stop()
 
-    # ── render page ───────────────────────────────────────────────────────────
+    # ── render page (imports are inside show() to prevent startup failures) ───
     if page == "chat":
+        from app.pages import chat
         chat.show()
 
     elif page == "my_leaves":
+        from app.pages import my_leaves
         my_leaves.show()
 
     elif page == "hr_dashboard":
+        from app.pages import hr_dashboard
         hr_dashboard.show()
 
     elif page == "add_employee":
+        from app.pages import dba_pages
         dba_pages.show_add_employee()
 
     elif page == "manage_employees":
+        from app.pages import dba_pages
         dba_pages.show_manage_employees()
 
     elif page == "change_password":
+        from app.pages import change_password
         change_password.show()
 
     else:

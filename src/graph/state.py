@@ -68,6 +68,10 @@ class AgentState(TypedDict, total=False):
     # ── error handling ────────────────────────────────────────────────────────
     error:      str | None
 
+    # ── file uploads (set by UI, consumed by HR pipeline nodes) ──────────────
+    # Each entry: {"name": str, "bytes": bytes, "type": str}
+    uploaded_files: list[dict] | None
+
     # ── routing control ───────────────────────────────────────────────────────
     # Set by intent_node / slot_check_node to guide conditional edges
     next_node:  str | None

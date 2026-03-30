@@ -12,6 +12,8 @@ from src.db.database import db
 
 def show() -> None:
     login_page_css()
+    # keep sidebar initialised (empty) so Streamlit never marks it as "absent"
+    st.sidebar.empty()
 
     # ── centre column ─────────────────────────────────────────────────────────
     _, col, _ = st.columns([1, 1.2, 1])
@@ -86,6 +88,7 @@ def show() -> None:
                     st.session_state.page         = "chat"
                     st.session_state.chat_history = []
                     st.session_state.agent_state  = {}
+                    st.session_state.chat_loaded  = False
                     st.rerun()
                 else:
                     st.error("Invalid PIN or password. Please try again.")
