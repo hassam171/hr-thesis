@@ -110,15 +110,6 @@ python scripts/create_embeddings.py
 streamlit run app/main.py
 ```
 
-## Default Login
-
-| Role | Name | PIN | Password |
-|---|---|---|---|
-| DBA | Hassam Kafeel | 01-249232-009 | Hassam@1 |
-| Finance Manager | Zara Khan | 01-100-004 | Zara@123 |
-| HR Manager | Nadia Hussain | 01-100-002 | Nadia@123 |
-
-Full credentials visible to DBA in the Manage Employees page.
 
 ## Database Schema
 
