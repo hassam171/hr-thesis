@@ -82,6 +82,8 @@ def show() -> None:
     # ── session state init ────────────────────────────────────────────────────
     if "pending_slots" not in st.session_state:
         st.session_state.pending_slots = {}
+    if "pending_intent" not in st.session_state:
+        st.session_state.pending_intent = None
     if "attached_files" not in st.session_state:
         st.session_state.attached_files = []
     if "chat_loaded" not in st.session_state:
@@ -138,6 +140,18 @@ def show() -> None:
                 st.rerun()
         return
 
+    # ── LLM status indicator ──────────────────────────────────────────────────
+    llm_ready = st.session_state.get("_llm_ready", None)
+    if llm_ready is True:
+        st.caption("🟢 LLM ready — llama-3.3-70b-versatile (Groq)")
+    elif llm_ready is False:
+        st.warning(
+            "LLM offline — responses may fail. "
+            "Check your GROQ_API_KEY and network connection.",
+            icon="🔴",
+        )
+    # if None: ping hasn't run yet (shouldn't happen after main.py check)
+
     # ── input ─────────────────────────────────────────────────────────────────
     if prompt := st.chat_input("Type your message..."):
         files = st.session_state.get("attached_files", [])
@@ -165,13 +179,23 @@ def show() -> None:
                     slots=st.session_state.pending_slots,
                     history=st.session_state.chat_history[-10:],
                     uploaded_files=files,
+                    pending_intent=st.session_state.get("pending_intent"),
                 )
 
         # accumulate slots for multi-turn filling
-        if final_state.get("missing_slots"):
-            st.session_state.pending_slots = final_state.get("slots", {})
-        else:
+        # If the user switched intent mid-slot-filling, discard stale slots
+        new_intent     = final_state.get("intent")
+        pending_intent = st.session_state.get("pending_intent")
+        if pending_intent and new_intent and new_intent != pending_intent:
+            # User changed topic — reset accumulated slots for previous intent
             st.session_state.pending_slots = {}
+
+        if final_state.get("missing_slots"):
+            st.session_state.pending_slots  = final_state.get("slots", {})
+            st.session_state.pending_intent = new_intent
+        else:
+            st.session_state.pending_slots  = {}
+            st.session_state.pending_intent = None
 
         st.session_state.chat_history.append({"role": "assistant", "content": response})
         db.save_chat_message(user["id"], "assistant", response)

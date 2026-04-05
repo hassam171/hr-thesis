@@ -13,6 +13,8 @@ _DENIAL: dict[str, str] = {
     "ADMIN_":    "Admin operations are available to the DBA only.",
     "LEAVE_VIEW_ALL":      "Viewing all employee leaves requires HR or DBA access.",
     "LEAVE_VIEW_EMPLOYEE": "Viewing another employee's leaves requires HR or DBA access.",
+    "LEAVE_APPROVE":       "Approving leave requests requires HR or DBA access.",
+    "LEAVE_REJECT":        "Rejecting leave requests requires HR or DBA access.",
 }
 
 

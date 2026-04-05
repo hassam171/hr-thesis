@@ -12,11 +12,11 @@ import sys
 from pathlib import Path
 from datetime import date
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.db.database import db
 
-DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
+DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
 DOCS_DIR.mkdir(exist_ok=True)
 
 # ── fetch data ────────────────────────────────────────────────────────────────

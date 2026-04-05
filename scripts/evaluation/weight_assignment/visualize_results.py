@@ -37,7 +37,7 @@ from matplotlib.gridspec import GridSpec
 import numpy as np
 
 # ── paths ────────────────────────────────────────────────────────────────────
-BASE_DIR  = Path(__file__).resolve().parent.parent
+BASE_DIR  = Path(__file__).resolve().parents[3]
 EVAL_DIR  = BASE_DIR / "evaluations" / "weight_assignment"
 OUT_DIR   = EVAL_DIR / "thesis_figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -68,11 +68,14 @@ def load_latest(path: Path | None = None) -> dict:
     if path:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
-    files = sorted(EVAL_DIR.glob("results_*.json"), reverse=True)
+    # Prefer new naming (weight_eval_*fewshot*), fall back to old naming
+    files = sorted(EVAL_DIR.glob("weight_eval_*fewshot*.json"), reverse=True)
     if not files:
-        print("ERROR: No results_*.json found in", EVAL_DIR)
+        files = sorted(EVAL_DIR.glob("results_*.json"), reverse=True)
+    if not files:
+        print("ERROR: No fewshot eval JSON found in", EVAL_DIR)
         sys.exit(1)
-    print(f"Loading: {files[0].name}")
+    print(f"  Few-shot file  : {files[0].name}")
     with open(files[0], encoding="utf-8") as f:
         return json.load(f)
 
@@ -607,18 +610,384 @@ def fig9_fewshot(data: dict) -> plt.Figure:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 10 — Zero-Shot vs Few-Shot Ablation
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig10_zeroshot(fewshot_data: dict, zeroshot_data: dict) -> plt.Figure:
+    """Compare few-shot vs zero-shot MAE per section and overall."""
+    fs_metrics = fewshot_data["metrics"]
+    zs_metrics = zeroshot_data["metrics"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5), facecolor="white")
+    fig.subplots_adjust(wspace=0.35)
+
+    # ── Panel (a): per-section MAE comparison ────────────────────────────────
+    x   = np.arange(len(SECTIONS))
+    w   = 0.3
+    fs_vals = [fs_metrics[s]["mae"] for s in SECTIONS]
+    zs_vals = [zs_metrics[s]["mae"] for s in SECTIONS]
+
+    ax1.bar(x - w/2, fs_vals, width=w, color=C["blue"],   alpha=0.87, zorder=3, label="Few-Shot (RAG)")
+    ax1.bar(x + w/2, zs_vals, width=w, color=C["orange"], alpha=0.87, zorder=3, label="Zero-Shot (rubric only)")
+
+    for xi, fv, zv in zip(x, fs_vals, zs_vals):
+        ax1.text(xi - w/2, fv + 0.008, f"{fv:.3f}", ha="center", va="bottom", fontsize=8, color=C["dark"])
+        ax1.text(xi + w/2, zv + 0.008, f"{zv:.3f}", ha="center", va="bottom", fontsize=8, color=C["dark"])
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(LABELS, fontsize=10)
+    ax1.set_ylim(0, max(max(fs_vals), max(zs_vals)) * 1.5)
+    ax1.legend(fontsize=9, framealpha=0.9)
+    style_ax(ax1, title="(a) Per-Section MAE: Few-Shot vs Zero-Shot", ylabel="MAE (weight points)")
+
+    # ── Panel (b): overall MAE + improvement bar ──────────────────────────────
+    fs_overall = fs_metrics["overall"]["mae"]
+    zs_overall = zs_metrics["overall"]["mae"]
+    improvement_pct = round((zs_overall - fs_overall) / zs_overall * 100, 1)
+
+    bars = ax2.bar(["Few-Shot\n(RAG)", "Zero-Shot\n(rubric only)"],
+                   [fs_overall, zs_overall],
+                   color=[C["blue"], C["orange"]], width=0.4, zorder=3)
+    for bar, val in zip(bars, [fs_overall, zs_overall]):
+        ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.005,
+                 f"{val:.4f}", ha="center", va="bottom", fontsize=12,
+                 fontweight="bold", color=C["dark"])
+
+    # Improvement annotation
+    ax2.annotate(
+        f"{improvement_pct:+.1f}% MAE\nreduction\nwith RAG",
+        xy=(0, fs_overall), xytext=(0.5, (fs_overall + zs_overall) / 2),
+        fontsize=10, color=C["green"], fontweight="bold",
+        ha="center", va="center",
+        arrowprops=dict(arrowstyle="-", color=C["green"], lw=1.5),
+    )
+    ax2.set_ylim(0, max(fs_overall, zs_overall) * 1.6)
+    style_ax(ax2, title="(b) Overall MAE Comparison", ylabel="Overall MAE (weight points)")
+
+    fs_n = fewshot_data["metadata"]["successful"]
+    zs_n = zeroshot_data["metadata"]["successful"]
+    fig.suptitle("Figure 10: Zero-Shot Ablation — Does Retrieval-Augmented Few-Shot Help?",
+                 fontsize=13, fontweight="bold", color=C["dark"], y=1.03)
+    fig.text(0.5, 0.01,
+             f"Few-Shot (RAG): n={fs_n} JDs, uses ChromaDB-retrieved examples as calibration. "
+             f"Zero-Shot: n={zs_n} JDs, rubric-only prompt with no examples. "
+             "Lower MAE = more accurate weight assignment.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 11 — Unseen LinkedIn JD Validation
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig11_unseen(unseen_data: dict) -> plt.Figure:
+    """Predicted vs ground truth for each unseen JD, plus per-section error bars."""
+    run_log    = [r for r in unseen_data["run_log"] if r["status"] == "ok"]
+    if not run_log:
+        fig, ax = plt.subplots(figsize=(8, 4), facecolor="white")
+        ax.text(0.5, 0.5, "No successful unseen JD results", ha="center", va="center",
+                transform=ax.transAxes, fontsize=12, color=C["gray"])
+        return fig
+
+    n_jds = len(run_log)
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), facecolor="white")
+    fig.subplots_adjust(wspace=0.38)
+
+    # ── Panel (a): grouped bars — predicted vs GT per section per JD ─────────
+    ax = axes[0]
+    jd_labels = [f"{r['unseen_id']}\n{r['company']}" for r in run_log]
+    x = np.arange(len(SECTIONS))
+    bar_w = 0.18
+    jd_colors = [C["blue"], C["green"], C["orange"]][:n_jds]
+
+    for ji, (r, color, jlbl) in enumerate(zip(run_log, jd_colors, jd_labels)):
+        pred_vals = [r["predicted"][s]    for s in SECTIONS]
+        gt_vals   = [r["ground_truth"][s] for s in SECTIONS]
+        offset = (ji - (n_jds-1)/2) * bar_w
+        bars = ax.bar(x + offset, pred_vals, width=bar_w*0.85, color=color,
+                      alpha=0.85, zorder=3, label=f"{r['unseen_id']} predicted")
+        # GT as horizontal tick marks
+        for xi, gv in zip(x + offset, gt_vals):
+            ax.plot([xi - bar_w*0.4, xi + bar_w*0.4], [gv, gv],
+                    color="black", linewidth=2, zorder=5)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(LABELS, fontsize=10)
+    ax.set_ylim(0, 6.0)
+    ax.legend(fontsize=8, framealpha=0.9, loc="upper right")
+    # GT legend proxy
+    from matplotlib.lines import Line2D
+    gt_line = Line2D([0], [0], color="black", linewidth=2, label="Ground truth")
+    handles, lbls = ax.get_legend_handles_labels()
+    ax.legend(handles + [gt_line], lbls + ["Ground truth"], fontsize=8,
+              framealpha=0.9, loc="upper right")
+    style_ax(ax, title="(a) Predicted vs Ground Truth per Section",
+             ylabel="Weight")
+
+    # ── Panel (b): MAE per JD + per-section error heatmap ────────────────────
+    ax2 = axes[1]
+    # Build error matrix: rows=sections, cols=JDs
+    matrix = np.array([
+        [r["section_errors"][s] for r in run_log]
+        for s in SECTIONS
+    ])
+    jd_short = [r["unseen_id"] for r in run_log]
+    im = ax2.imshow(matrix, aspect="auto", cmap="RdBu_r", vmin=-2, vmax=2)
+    ax2.set_xticks(range(n_jds))
+    ax2.set_xticklabels(jd_short, fontsize=10)
+    ax2.set_yticks(range(len(SECTIONS)))
+    ax2.set_yticklabels(LABELS, fontsize=9)
+    for i in range(len(SECTIONS)):
+        for j in range(n_jds):
+            ax2.text(j, i, f"{matrix[i, j]:+.2f}", ha="center", va="center",
+                     fontsize=9, color="black")
+    plt.colorbar(im, ax=ax2, label="Error (pred - GT)", fraction=0.08, pad=0.04)
+    # MAE annotation below each JD
+    for j, r in enumerate(run_log):
+        ax2.text(j, len(SECTIONS) - 0.05, f"MAE={r['overall_mae']:.3f}",
+                 ha="center", va="bottom", fontsize=7.5,
+                 color=C["dark"], transform=ax2.get_xaxis_transform())
+    ax2.set_title("(b) Section Error Heatmap (pred - GT)", fontsize=11,
+                  fontweight="bold", color=C["dark"], pad=10)
+
+    avg_mae = unseen_data.get("avg_mae", "N/A")
+    fig.suptitle("Figure 11: Real-World Validation — 3 Unseen LinkedIn JDs",
+                 fontsize=13, fontweight="bold", color=C["dark"], y=1.03)
+    fig.text(0.5, 0.01,
+             "(a) Bars = agent predicted weights; black lines = human ground-truth weights. "
+             "(b) Signed error per section (blue = under-assignment, red = over-assignment). "
+             f"Average MAE across 3 unseen JDs: {avg_mae}.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 12 — Confidence vs MAE Analysis
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig12_confidence_mae(data: dict) -> plt.Figure:
+    """
+    Two panels:
+      (a) Scatter — per-JD confidence vs overall MAE with confidence level bands
+      (b) Bar — average MAE grouped by confidence level (tests the hypothesis)
+    """
+    run_log = [r for r in data["run_log"] if r["status"] == "ok"
+               and "confidence" in r]
+    if not run_log:
+        fig, ax = plt.subplots(figsize=(8, 4), facecolor="white")
+        ax.text(0.5, 0.5, "No confidence data in results", ha="center", va="center",
+                transform=ax.transAxes, fontsize=12, color=C["gray"])
+        return fig
+
+    confidences = [r["confidence"] for r in run_log]
+    maes = [float(np.mean([abs(r["predicted"][s] - r["ground_truth"][s])
+                           for s in SECTIONS])) for r in run_log]
+    levels = [r.get("confidence_level", "unknown") for r in run_log]
+
+    level_colors = {
+        "very_high": C["green"],
+        "high":      C["blue"],
+        "medium":    C["orange"],
+        "low":       "#F59E0B",
+        "very_low":  C["red"],
+        "unknown":   C["gray"],
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5), facecolor="white")
+    fig.subplots_adjust(wspace=0.38)
+
+    # Panel (a): scatter confidence vs MAE
+    for conf, mae, lvl in zip(confidences, maes, levels):
+        ax1.scatter(conf, mae, color=level_colors.get(lvl, C["gray"]),
+                    s=70, alpha=0.85, zorder=3)
+
+    # trend line
+    if len(confidences) > 2:
+        z = np.polyfit(confidences, maes, 1)
+        p = np.poly1d(z)
+        xs = np.linspace(min(confidences), max(confidences), 100)
+        ax1.plot(xs, p(xs), color=C["gray"], linewidth=1.5,
+                 linestyle="--", alpha=0.7, label="Trend")
+
+    # legend patches
+    import matplotlib.patches as mpatches
+    patches = [mpatches.Patch(color=v, label=k.replace("_", " ").title())
+               for k, v in level_colors.items() if k in set(levels)]
+    ax1.legend(handles=patches, fontsize=8, framealpha=0.9)
+    style_ax(ax1, title="(a) Confidence Score vs MAE per JD",
+             xlabel="Confidence Score", ylabel="Overall MAE (weight points)")
+
+    # Panel (b): avg MAE per confidence level
+    level_order = ["very_high", "high", "medium", "low", "very_low"]
+    from collections import defaultdict
+    level_maes: dict[str, list] = defaultdict(list)
+    for conf, mae, lvl in zip(confidences, maes, levels):
+        level_maes[lvl].append(mae)
+
+    present = [l for l in level_order if l in level_maes]
+    avg_maes = [float(np.mean(level_maes[l])) for l in present]
+    ns       = [len(level_maes[l]) for l in present]
+    colors   = [level_colors[l] for l in present]
+    bar_lbls = [l.replace("_", "\n").title() for l in present]
+
+    bars = ax2.bar(bar_lbls, avg_maes, color=colors, alpha=0.87, zorder=3)
+    for bar, val, n in zip(bars, avg_maes, ns):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + 0.005,
+                 f"{val:.4f}\n(n={n})", ha="center", va="bottom",
+                 fontsize=10, fontweight="bold", color=C["dark"])
+    ax2.set_ylim(0, max(avg_maes) * 1.6 if avg_maes else 1.0)
+    style_ax(ax2, title="(b) Average MAE per Confidence Level",
+             xlabel="Confidence Level", ylabel="Average MAE (weight points)")
+
+    fig.suptitle("Figure 12: Confidence Score Analysis — Does Higher Confidence Mean Lower Error?",
+                 fontsize=13, fontweight="bold", color=C["dark"], y=1.03)
+    fig.text(0.5, 0.01,
+             "(a) Each point = one JD; colour = confidence band; dashed = linear trend. "
+             "(b) Lower MAE for higher confidence bands confirms the scoring is calibrated. "
+             "Confidence signals: retrieval quantity (S1), attempts penalty (S2), "
+             "distance (S3), cohesion (S4).",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FIGURE 13 — Consistency Analysis
+# ══════════════════════════════════════════════════════════════════════════════
+
+def fig13_consistency(consistency_data: dict) -> plt.Figure:
+    """
+    Two panels:
+      (a) Heatmap — per-section std deviation for each JD
+      (b) Bar — distribution of max_spread across JDs + pass/fail threshold line
+    """
+    results = [r for r in consistency_data["results"] if r["status"] == "ok"]
+    if not results:
+        fig, ax = plt.subplots(figsize=(8, 4), facecolor="white")
+        ax.text(0.5, 0.5, "No consistency data available", ha="center", va="center",
+                transform=ax.transAxes, fontsize=12, color=C["gray"])
+        return fig
+
+    agg   = consistency_data.get("aggregate", {})
+    meta  = consistency_data.get("metadata", {})
+    n_runs = meta.get("n_runs", 3)
+    threshold = consistency_data.get("metadata", {}).get("consistency_threshold",
+                consistency_data.get("aggregate", {}).get("consistency_threshold", 0.10))
+
+    # Sort by max_spread descending so worst JDs are on top of heatmap
+    results_sorted = sorted(results, key=lambda r: r["max_spread"], reverse=True)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, max(5, len(results) * 0.35 + 2)),
+                                    facecolor="white")
+    fig.subplots_adjust(wspace=0.42)
+
+    # Panel (a): heatmap of std per section per JD
+    matrix = np.array([
+        [r["std_per_section"][s] for s in SECTIONS]
+        for r in results_sorted
+    ])
+    jd_labels = [f"{r['jd_id']}" for r in results_sorted]
+
+    im = ax1.imshow(matrix.T, aspect="auto", cmap="YlOrRd", vmin=0, vmax=0.30)
+    ax1.set_xticks(range(len(results_sorted)))
+    ax1.set_xticklabels(jd_labels, rotation=45, ha="right", fontsize=7)
+    ax1.set_yticks(range(len(SECTIONS)))
+    ax1.set_yticklabels(LABELS, fontsize=9)
+
+    for si in range(len(SECTIONS)):
+        for ji in range(len(results_sorted)):
+            val = matrix[ji, si]
+            color = "white" if val > 0.15 else C["dark"]
+            ax1.text(ji, si, f"{val:.3f}", ha="center", va="center",
+                     fontsize=6.5, color=color)
+
+    plt.colorbar(im, ax=ax1, label="Std Dev (weight points)", fraction=0.06, pad=0.02)
+    ax1.set_title("(a) Per-Section Std Dev Across Runs\n(sorted by max_spread ↓)",
+                  fontsize=10, fontweight="bold", color=C["dark"], pad=8)
+
+    # Panel (b): bar chart of max_spread per JD + threshold line
+    max_spreads = [r["max_spread"] for r in results]
+    jd_ids      = [r["jd_id"] for r in results]
+    bar_colors  = [C["green"] if v < threshold else C["red"] for v in max_spreads]
+
+    y_pos = np.arange(len(results))
+    ax2.barh(y_pos, max_spreads, color=bar_colors, alpha=0.87, zorder=3)
+    ax2.axvline(threshold, color=C["orange"], linestyle="--", linewidth=1.5,
+                label=f"Threshold = {threshold}", zorder=4)
+    ax2.set_yticks(y_pos)
+    ax2.set_yticklabels(jd_ids, fontsize=7)
+    ax2.invert_yaxis()
+    ax2.legend(fontsize=9, framealpha=0.9)
+
+    # Count consistent
+    consistent_n = sum(1 for v in max_spreads if v < threshold)
+    consistent_pct = agg.get("consistent_pct", round(100.0 * consistent_n / len(results), 1))
+    ax2.set_title(
+        f"(b) Max-Section Std Dev per JD\n"
+        f"Consistent (green): {consistent_n}/{len(results)} ({consistent_pct}%)",
+        fontsize=10, fontweight="bold", color=C["dark"], pad=8,
+    )
+    style_ax(ax2, xlabel="Max Std Dev across sections")
+    ax2.set_facecolor("white")
+    ax2.grid(axis="x", color=C["grid"], linewidth=0.7, zorder=0)
+
+    avg_std = agg.get("avg_max_spread", round(float(np.mean(max_spreads)), 4))
+    fig.suptitle(
+        f"Figure 13: Output Consistency — {len(results)} JDs × {n_runs} Runs "
+        f"(Temperature = 0.0)",
+        fontsize=13, fontweight="bold", color=C["dark"], y=1.03,
+    )
+    fig.text(0.5, 0.01,
+             f"Each JD ran {n_runs} times with identical inputs. "
+             f"Green = consistent (max std < {threshold}). "
+             f"Red = variable output. "
+             f"Average max-section std: {avg_std:.4f}. "
+             "Temperature=0.0 should yield deterministic outputs.",
+             ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
+    plt.tight_layout()
+    return fig
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # MAIN
 # ══════════════════════════════════════════════════════════════════════════════
+
+def load_latest_zeroshot() -> dict | None:
+    """Load the latest zero-shot results JSON, or None if not found."""
+    files = sorted(EVAL_DIR.glob("weight_eval_*zeroshot*.json"), reverse=True)
+    if not files:
+        return None
+    print(f"  Zero-shot file : {files[0].name}")
+    with open(files[0], encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_latest_unseen() -> dict | None:
+    """Load the latest unseen JD evaluation JSON, or None if not found."""
+    unseen_dir = EVAL_DIR / "unseen_jd_samples"
+    files = sorted(unseen_dir.glob("unseen_eval_*.json"), reverse=True)
+    if not files:
+        return None
+    print(f"  Unseen JD file : {files[0].name}")
+    with open(files[0], encoding="utf-8") as f:
+        return json.load(f)
+
 
 def main() -> None:
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--file", type=Path, default=None,
-                        help="Path to a specific results JSON (default: latest)")
+    parser.add_argument("--file",        type=Path, default=None,
+                        help="Path to few-shot results JSON (default: latest fewshot)")
+    parser.add_argument("--zeroshot",    type=Path, default=None,
+                        help="Path to zero-shot results JSON (default: latest zeroshot)")
+    parser.add_argument("--unseen",      type=Path, default=None,
+                        help="Path to unseen JD eval JSON (default: latest unseen_eval)")
+    parser.add_argument("--consistency", type=Path, default=None,
+                        help="Path to consistency JSON (default: latest consistency_*.json)")
     args = parser.parse_args()
 
+    # Load few-shot results (primary)
     data = load_latest(args.file)
     meta = data["metadata"]
     n    = meta["successful"]
@@ -626,13 +995,38 @@ def main() -> None:
     if n < 3:
         print(f"WARNING: Only {n} successful JDs — Pearson r may be unreliable.")
 
-    # Figures 7-9 require the enriched JSON from the updated evaluate script
     has_extended = all(k in data for k in ("domain_metrics", "seniority_metrics", "fewshot_quality"))
     if not has_extended:
-        print("WARNING: domain_metrics / seniority_metrics / fewshot_quality not found.")
-        print("         Figures 7-9 will be skipped. Re-run evaluate_weight_agent.py to get them.")
+        print("WARNING: domain_metrics/seniority_metrics/fewshot_quality missing — Figs 7-9 skipped.")
 
-    print(f"  Generating thesis figures for {n} JDs...")
+    # Load optional zero-shot + unseen + consistency results
+    zs_data     = load_latest_zeroshot() if args.zeroshot    is None else json.load(open(args.zeroshot))
+    unseen_data = load_latest_unseen()   if args.unseen      is None else json.load(open(args.unseen))
+
+    # Consistency: auto-detect latest consistency_*.json
+    if args.consistency:
+        consistency_data = json.load(open(args.consistency))
+    else:
+        c_files = sorted(EVAL_DIR.glob("consistency_*.json"), reverse=True)
+        consistency_data = json.load(open(c_files[0])) if c_files else None
+        if consistency_data:
+            print(f"  Consistency    : {c_files[0].name}")
+
+    if zs_data:
+        print(f"  Zero-shot      : {zs_data['metadata']['successful']} JDs")
+    else:
+        print("  Zero-shot      : not found — Fig 10 skipped")
+    if unseen_data:
+        print(f"  Unseen JDs     : {unseen_data['metadata']['successful']} JDs")
+    else:
+        print("  Unseen JDs     : not found — Fig 11 skipped")
+    if consistency_data:
+        agg = consistency_data.get("aggregate", {})
+        print(f"  Consistency    : {agg.get('consistent_count','?')}/{consistency_data['metadata']['n_jds']} consistent")
+    else:
+        print("  Consistency    : not found — Fig 13 skipped")
+
+    print(f"\n  Generating thesis figures for {n} JDs...")
 
     figures = [
         ("fig1_metrics_table",  fig1_metrics_table(data)),
@@ -648,6 +1042,14 @@ def main() -> None:
             ("fig8_seniority", fig8_seniority(data)),
             ("fig9_fewshot",   fig9_fewshot(data)),
         ]
+    if zs_data:
+        figures.append(("fig10_zeroshot", fig10_zeroshot(data, zs_data)))
+    if unseen_data:
+        figures.append(("fig11_unseen",   fig11_unseen(unseen_data)))
+    if data.get("run_log") and any("confidence" in r for r in data["run_log"] if r.get("status") == "ok"):
+        figures.append(("fig12_confidence_mae", fig12_confidence_mae(data)))
+    if consistency_data:
+        figures.append(("fig13_consistency", fig13_consistency(consistency_data)))
 
     # Save individual files
     for name, fig in figures:
@@ -657,21 +1059,22 @@ def main() -> None:
 
     # Save combined multi-page PDF
     combined_pdf = OUT_DIR / "thesis_weight_evaluation_all_figures.pdf"
-    data2 = load_latest(args.file)   # reload (figures were closed)
+
     fig_list = [
-        fig1_metrics_table(data2),
-        fig2_mae(data2),
-        fig3_bias(data2),
-        fig4_pearson(data2),
-        fig5_scatter(data2),
-        fig6_diagnostics(data2),
+        fig1_metrics_table(data), fig2_mae(data), fig3_bias(data),
+        fig4_pearson(data), fig5_scatter(data), fig6_diagnostics(data),
     ]
     if has_extended:
-        fig_list += [
-            fig7_domain(data2),
-            fig8_seniority(data2),
-            fig9_fewshot(data2),
-        ]
+        fig_list += [fig7_domain(data), fig8_seniority(data), fig9_fewshot(data)]
+    if zs_data:
+        fig_list.append(fig10_zeroshot(data, zs_data))
+    if unseen_data:
+        fig_list.append(fig11_unseen(unseen_data))
+    if data.get("run_log") and any("confidence" in r for r in data["run_log"] if r.get("status") == "ok"):
+        fig_list.append(fig12_confidence_mae(data))
+    if consistency_data:
+        fig_list.append(fig13_consistency(consistency_data))
+
     with PdfPages(combined_pdf) as pdf:
         for fig in fig_list:
             pdf.savefig(fig, bbox_inches="tight", facecolor="white")

@@ -47,7 +47,7 @@ FEW_SHOTS = [
 ATTEMPTS  = 1
 LATENCY_S = 130.7
 
-OUT_DIR = Path(__file__).resolve().parent.parent / "evaluations" / "weight_assignment" / "unseen_jd_samples"
+OUT_DIR = Path(__file__).resolve().parents[2] / "evaluations" / "weight_assignment" / "unseen_jd_samples"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── colour palette ───────────────────────────────────────────────────────────

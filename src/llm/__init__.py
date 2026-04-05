@@ -1,9 +1,10 @@
 """
-LLM interaction layer for HR Multi-Agent System.
+LLM interaction layer — HR Multi-Agent System.
 
-This package provides unified access to LLM capabilities.
+All agents use get_llm() from groq_client for inference.
+Embeddings remain local via sentence-transformers (see src/vector_store/).
 """
 
-from .ollama_client import OllamaClient
+from .groq_client import get_llm
 
-__all__ = ["OllamaClient"]
+__all__ = ["get_llm"]

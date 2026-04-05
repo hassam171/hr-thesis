@@ -14,17 +14,20 @@ University: Bahria University Islamabad
 # ── users ─────────────────────────────────────────────────────────────────────
 CREATE_USERS_TABLE = """
 CREATE TABLE IF NOT EXISTS users (
-    id            INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name     TEXT    NOT NULL,
-    pin           TEXT    NOT NULL UNIQUE,          -- CNIC / employee ID, used as login
-    password_hash TEXT    NOT NULL,
-    role          TEXT    NOT NULL CHECK(role IN ('DBA', 'HR', 'Finance', 'IT', 'Other')),
-    designation   TEXT    NOT NULL,
-    department    TEXT    NOT NULL CHECK(department IN
-                      ('Engineering', 'HR', 'Finance', 'IT', 'Admin', 'Other')),
-    is_active     INTEGER NOT NULL DEFAULT 1,
-    created_by    INTEGER REFERENCES users(id),     -- NULL for seed DBA
-    created_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name         TEXT    NOT NULL,
+    pin               TEXT    NOT NULL UNIQUE,          -- CNIC / employee ID, used as login
+    password_hash     TEXT    NOT NULL,
+    role              TEXT    NOT NULL CHECK(role IN ('DBA', 'HR', 'Finance', 'IT', 'Other')),
+    designation       TEXT    NOT NULL,
+    department        TEXT    NOT NULL CHECK(department IN
+                          ('Engineering', 'HR', 'Finance', 'IT', 'Admin', 'Other')),
+    employment_status TEXT    NOT NULL DEFAULT 'Permanent'
+                          CHECK(employment_status IN
+                          ('Probationary', 'Permanent', 'Contract', 'Intern')),
+    is_active         INTEGER NOT NULL DEFAULT 1,
+    created_by        INTEGER REFERENCES users(id),     -- NULL for seed DBA
+    created_at        TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
 );
 """
 
@@ -105,6 +108,38 @@ CREATE TABLE IF NOT EXISTS department_budget (
 );
 """
 
+# ── leave_balance (annual entitlement per employee) ──────────────────────────
+# Balances are initialised on user creation based on LEAVE_ENTITLEMENTS policy.
+# HR/DBA can manually adjust. Deducted on leave approval; restored on rejection.
+CREATE_LEAVE_BALANCE_TABLE = """
+CREATE TABLE IF NOT EXISTS leave_balance (
+    employee_id   INTEGER PRIMARY KEY REFERENCES users(id),
+    annual        INTEGER NOT NULL DEFAULT 0,
+    casual        INTEGER NOT NULL DEFAULT 0,
+    sick          INTEGER NOT NULL DEFAULT 0,
+    emergency     INTEGER NOT NULL DEFAULT 0,
+    other         INTEGER NOT NULL DEFAULT 0,
+    updated_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+"""
+
+# ── weight_feedback (HR-corrected weight assignments — learning loop) ─────────
+# When HR overrides the agent's weights for a JD, the correction is stored here
+# and later written back to ChromaDB as a new few-shot with human_validated=True.
+CREATE_WEIGHT_FEEDBACK_TABLE = """
+CREATE TABLE IF NOT EXISTS weight_feedback (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    jd_text           TEXT    NOT NULL,
+    jd_ref            TEXT,                           -- optional external reference / ID
+    original_weights  TEXT    NOT NULL,               -- JSON {"basic_info": 1.0, ...}
+    corrected_weights TEXT    NOT NULL,               -- JSON, must sum to 10.0
+    corrected_by      INTEGER REFERENCES users(id),   -- HR/DBA user who corrected
+    correction_notes  TEXT,                           -- free-text rationale
+    embedded          INTEGER NOT NULL DEFAULT 0,     -- 1 once written to ChromaDB
+    created_at        TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+"""
+
 # ── chat_messages ─────────────────────────────────────────────────────────────
 CREATE_CHAT_MESSAGES_TABLE = """
 CREATE TABLE IF NOT EXISTS chat_messages (
@@ -113,6 +148,26 @@ CREATE TABLE IF NOT EXISTS chat_messages (
     role          TEXT    NOT NULL CHECK(role IN ('user', 'assistant')),
     content       TEXT    NOT NULL,
     created_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+"""
+
+# ── candidates (extracted resumes) ───────────────────────────────────────────
+CREATE_CANDIDATES_TABLE = """
+CREATE TABLE IF NOT EXISTS candidates (
+    id                    INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name             TEXT    NOT NULL,
+    email                 TEXT,
+    phone                 TEXT,
+    linkedin              TEXT,
+    github                TEXT,
+    source_file           TEXT    NOT NULL,
+    domain                TEXT,
+    role_applied          TEXT,
+    extracted_json_path   TEXT    NOT NULL,
+    completeness_score    REAL    NOT NULL DEFAULT 0.0,
+    flags                 TEXT    NOT NULL DEFAULT '[]',   -- JSON array of anomaly strings
+    extraction_timestamp  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
+    extracted_by          INTEGER REFERENCES users(id)
 );
 """
 
@@ -126,22 +181,57 @@ CREATE_INDEXES = [
     "CREATE INDEX IF NOT EXISTS idx_chat_user         ON chat_messages(user_id);",
     "CREATE INDEX IF NOT EXISTS idx_payroll_month     ON payroll_records(month);",
     "CREATE INDEX IF NOT EXISTS idx_payroll_employee  ON payroll_records(employee_id);",
+    "CREATE INDEX IF NOT EXISTS idx_candidates_email  ON candidates(email);",
+    "CREATE INDEX IF NOT EXISTS idx_candidates_domain ON candidates(domain);",
 ]
 
 # ── all DDL in order ──────────────────────────────────────────────────────────
 ALL_TABLES = [
     CREATE_USERS_TABLE,
     CREATE_LEAVE_REQUESTS_TABLE,
+    CREATE_LEAVE_BALANCE_TABLE,
     CREATE_NOTIFICATIONS_TABLE,
     CREATE_USER_CREDENTIALS_TABLE,
     CREATE_SALARY_CONFIG_TABLE,
     CREATE_PAYROLL_RECORDS_TABLE,
     CREATE_DEPARTMENT_BUDGET_TABLE,
+    CREATE_WEIGHT_FEEDBACK_TABLE,
     CREATE_CHAT_MESSAGES_TABLE,
+    CREATE_CANDIDATES_TABLE,
 ]
 
 # ── valid values (shared across DB layer + UI) ────────────────────────────────
-ROLES        = ["DBA", "HR", "Finance", "IT", "Other"]
-DEPARTMENTS  = ["Engineering", "HR", "Finance", "IT", "Admin", "Other"]
-LEAVE_TYPES  = ["Casual", "Sick", "Annual", "Emergency", "Other"]
-LEAVE_STATUS = ["PENDING", "APPROVED", "REJECTED"]
+ROLES              = ["DBA", "HR", "Finance", "IT", "Other"]
+DEPARTMENTS        = ["Engineering", "HR", "Finance", "IT", "Admin", "Other"]
+LEAVE_TYPES        = ["Casual", "Sick", "Annual", "Emergency", "Other"]
+LEAVE_STATUS       = ["PENDING", "APPROVED", "REJECTED"]
+EMPLOYMENT_STATUSES = ["Probationary", "Permanent", "Contract", "Intern"]
+
+# ── leave policy: annual entitlement (days) per employment_status ─────────────
+# Probationary employees may not take Annual leave.
+# "Other" type is always 0 — discretionary, granted manually by HR.
+LEAVE_ENTITLEMENTS: dict[str, dict[str, int]] = {
+    "Permanent":    {"Annual": 15, "Casual": 7, "Sick": 10, "Emergency": 3, "Other": 0},
+    "Contract":     {"Annual": 10, "Casual": 5, "Sick":  7, "Emergency": 2, "Other": 0},
+    "Probationary": {"Annual":  0, "Casual": 5, "Sick":  7, "Emergency": 2, "Other": 0},
+    "Intern":       {"Annual":  0, "Casual": 3, "Sick":  5, "Emergency": 1, "Other": 0},
+}
+
+# ── leave policy: submission rules ───────────────────────────────────────────
+LEAVE_POLICY = {
+    "min_notice_days": {          # minimum working days notice before leave start
+        "Annual":    2,
+        "Casual":    1,
+        "Sick":      0,           # no notice required for sick leave
+        "Emergency": 0,
+        "Other":     1,
+    },
+    "max_consecutive_days": {     # max continuous days per single request
+        "Annual":    15,
+        "Casual":    3,
+        "Sick":      7,
+        "Emergency": 3,
+        "Other":     5,
+    },
+    "probationary_blocked": ["Annual"],   # leave types blocked during probation
+}

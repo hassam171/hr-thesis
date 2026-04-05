@@ -109,3 +109,181 @@
 2026-03-30 20:21:58 | INFO     | src.db.database:80 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
 2026-03-30 20:22:15 | WARNING  | src.db.database:201 | Login failed for PIN 01-249232-008 — wrong password
 2026-03-30 20:22:36 | INFO     | src.db.database:199 | Login OK: Hassam Kafeel (DBA)
+2026-03-31 21:37:16 | DEBUG    | src.db.database:108 | Schema initialised
+2026-03-31 21:37:16 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-31 21:37:25 | DEBUG    | src.db.database:108 | Schema initialised
+2026-03-31 21:37:25 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-31 21:37:53 | INFO     | src.db.database:121 | Migration: added users.employment_status
+2026-03-31 21:37:53 | DEBUG    | src.db.database:109 | Schema initialised
+2026-03-31 21:37:53 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-31 21:42:42 | DEBUG    | src.db.database:109 | Schema initialised
+2026-03-31 21:42:42 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-31 21:42:42 | DEBUG    | src.db.database:109 | Schema initialised
+2026-03-31 21:42:42 | INFO     | src.db.database:187 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-03-31 21:42:42 | INFO     | src.db.database:135 | Seed DBA account created — Hassam Kafeel
+2026-03-31 21:42:42 | INFO     | src.db.database:81 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpwwiyj95m.db
+2026-03-31 21:43:04 | DEBUG    | src.db.database:109 | Schema initialised
+2026-03-31 21:43:04 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-03-31 21:43:04 | DEBUG    | src.db.database:109 | Schema initialised
+2026-03-31 21:43:05 | INFO     | src.db.database:187 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-03-31 21:43:05 | INFO     | src.db.database:135 | Seed DBA account created — Hassam Kafeel
+2026-03-31 21:43:05 | INFO     | src.db.database:81 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpiariz02r.db
+2026-03-31 21:43:05 | INFO     | src.db.database:187 | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-03-31 21:43:05 | INFO     | src.db.database:187 | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-03-31 21:43:05 | INFO     | src.db.database:187 | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-03-31 21:43:06 | INFO     | src.db.database:187 | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-03-31 21:43:06 | INFO     | src.db.database:294 | Leave submitted: id=1 by employee_id=2
+2026-03-31 21:43:06 | INFO     | src.db.database:476 | Leave balance deducted: employee=2 type=Annual days=15
+2026-03-31 21:43:06 | INFO     | src.db.database:294 | Leave submitted: id=2 by employee_id=4
+2026-03-31 21:43:06 | INFO     | src.db.database:294 | Leave submitted: id=3 by employee_id=3
+2026-03-31 21:43:06 | INFO     | src.db.database:294 | Leave submitted: id=4 by employee_id=4
+2026-04-01 17:34:08 | DEBUG    | src.db.database:109 | Schema initialised
+2026-04-01 17:34:08 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-01 17:34:34 | DEBUG    | src.db.database:109 | Schema initialised
+2026-04-01 17:34:34 | INFO     | src.db.database:187 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-01 17:34:34 | INFO     | src.db.database:135 | Seed DBA account created — Hassam Kafeel
+2026-04-01 17:34:34 | INFO     | src.db.database:81 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpdwpjp8ng.db
+2026-04-01 17:34:35 | INFO     | src.db.database:187 | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-01 17:34:35 | INFO     | src.db.database:187 | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-01 17:34:35 | INFO     | src.db.database:187 | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-01 17:34:35 | INFO     | src.db.database:187 | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-01 17:34:36 | INFO     | src.db.database:187 | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-01 17:34:36 | INFO     | src.db.database:294 | Leave submitted: id=1 by employee_id=2
+2026-04-01 17:34:36 | INFO     | src.db.database:476 | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-01 17:34:36 | INFO     | src.db.database:294 | Leave submitted: id=2 by employee_id=4
+2026-04-01 17:34:36 | INFO     | src.db.database:294 | Leave submitted: id=3 by employee_id=3
+2026-04-01 17:34:36 | INFO     | src.db.database:294 | Leave submitted: id=4 by employee_id=4
+2026-04-01 17:34:36 | INFO     | src.db.database:294 | Leave submitted: id=5 by employee_id=2
+2026-04-01 17:34:39 | INFO     | src.db.database:378 | Leave 5 approved by user 6
+2026-04-01 17:34:39 | INFO     | src.db.database:476 | Leave balance deducted: employee=2 type=Casual days=2
+2026-04-01 17:35:06 | DEBUG    | src.db.database:109 | Schema initialised
+2026-04-01 17:35:06 | INFO     | src.db.database:81 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-01 17:35:15 | DEBUG    | src.db.database:109 | Schema initialised
+2026-04-01 17:35:15 | INFO     | src.db.database:187 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-01 17:35:15 | INFO     | src.db.database:135 | Seed DBA account created — Hassam Kafeel
+2026-04-01 17:35:15 | INFO     | src.db.database:81 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpu4bq2x7v.db
+2026-04-01 17:35:15 | INFO     | src.db.database:187 | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-01 17:35:16 | INFO     | src.db.database:187 | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-01 17:35:16 | INFO     | src.db.database:187 | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-01 17:35:17 | INFO     | src.db.database:187 | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-01 17:35:17 | INFO     | src.db.database:187 | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-01 17:35:17 | INFO     | src.db.database:294 | Leave submitted: id=1 by employee_id=2
+2026-04-01 17:35:17 | INFO     | src.db.database:476 | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-01 17:35:17 | INFO     | src.db.database:294 | Leave submitted: id=2 by employee_id=4
+2026-04-01 17:35:17 | INFO     | src.db.database:294 | Leave submitted: id=3 by employee_id=3
+2026-04-01 17:35:17 | INFO     | src.db.database:294 | Leave submitted: id=4 by employee_id=4
+2026-04-01 17:35:17 | INFO     | src.db.database:294 | Leave submitted: id=5 by employee_id=2
+2026-04-01 17:35:20 | INFO     | src.db.database:378 | Leave 5 approved by user 6
+2026-04-01 17:35:20 | INFO     | src.db.database:476 | Leave balance deducted: employee=2 type=Casual days=2
+2026-04-01 18:55:01 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-01 18:55:01 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-01 18:55:01 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-01 18:55:01 | INFO     | src.db.database:199 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-01 18:55:01 | INFO     | src.db.database:147 | Seed DBA account created — Hassam Kafeel
+2026-04-01 18:55:01 | INFO     | src.db.database:83 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpdslk9k6r.db
+2026-04-01 18:55:01 | INFO     | src.db.database:910 | Weight feedback stored: id=1 corrected_by=1 jd_ref='test_jd_001'
+2026-04-01 18:55:01 | INFO     | src.db.database:949 | Feedback id=1 marked as embedded
+2026-04-04 19:27:22 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 19:27:22 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 19:33:34 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 19:33:34 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 19:39:29 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 19:39:29 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 19:44:14 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 19:44:14 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 19:52:17 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 19:52:17 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 19:52:17 | INFO     | src.db.database:199 | User created: Waqar Ahmed | role=Other | status=Permanent | pin=01-249232-012
+2026-04-04 19:52:18 | INFO     | src.db.database:199 | User created: Omar Shaikh | role=Other | status=Permanent | pin=01-249232-013
+2026-04-04 19:52:18 | INFO     | src.db.database:199 | User created: Rizwan Butt | role=Other | status=Permanent | pin=01-249232-014
+2026-04-04 19:52:18 | INFO     | src.db.database:199 | User created: Sadia Parveen | role=Other | status=Probationary | pin=01-249232-015
+2026-04-04 19:52:18 | INFO     | src.db.database:199 | User created: Junaid Ali | role=Other | status=Contract | pin=01-249232-016
+2026-04-04 19:52:19 | INFO     | src.db.database:199 | User created: Rabia Noor | role=IT | status=Permanent | pin=01-249232-017
+2026-04-04 19:52:19 | INFO     | src.db.database:199 | User created: Saad Zafar | role=IT | status=Permanent | pin=01-249232-018
+2026-04-04 19:52:19 | INFO     | src.db.database:199 | User created: Talha Nawaz | role=IT | status=Contract | pin=01-249232-019
+2026-04-04 19:52:20 | INFO     | src.db.database:199 | User created: Hira Baig | role=HR | status=Contract | pin=01-249232-020
+2026-04-04 19:52:20 | INFO     | src.db.database:199 | User created: Nimra Javed | role=HR | status=Permanent | pin=01-249232-021
+2026-04-04 19:52:20 | INFO     | src.db.database:199 | User created: Maham Tariq | role=Finance | status=Permanent | pin=01-249232-022
+2026-04-04 19:52:21 | INFO     | src.db.database:199 | User created: Hassan Mirza | role=Finance | status=Contract | pin=01-249232-023
+2026-04-04 19:52:21 | INFO     | src.db.database:199 | User created: Amna Siddiqui | role=Other | status=Permanent | pin=01-249232-024
+2026-04-04 19:52:21 | INFO     | src.db.database:199 | User created: Ayesha Qureshi | role=Other | status=Contract | pin=01-249232-025
+2026-04-04 19:52:22 | INFO     | src.db.database:742 | Payroll processed for 2026-03 — 25 employees
+2026-04-04 20:02:57 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 20:02:57 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 20:03:25 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 20:03:25 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 20:04:08 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 20:04:08 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 20:08:11 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 20:08:11 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-04 20:09:26 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-04 20:09:26 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:35:30 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:35:30 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:36:15 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:36:15 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:36:21 | INFO     | src.db.database:804 | Increment applied: employee_id=14 145000.0 → 162400.0 (12.0%)
+2026-04-05 13:36:34 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:36:34 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:36:39 | INFO     | src.db.database:742 | Payroll processed for 2026-04 — 25 employees
+2026-04-05 13:36:51 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:36:51 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:37:01 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:37:01 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 13:37:19 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 13:37:19 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:00:33 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:00:33 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:00:34 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:00:34 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:02:36 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:02:36 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:02:49 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:02:49 | INFO     | src.db.database:199 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-05 14:02:49 | INFO     | src.db.database:147 | Seed DBA account created — Hassam Kafeel
+2026-04-05 14:02:49 | INFO     | src.db.database:83 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpeyxe2cxq.db
+2026-04-05 14:02:50 | INFO     | src.db.database:199 | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-05 14:02:51 | INFO     | src.db.database:199 | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-05 14:02:51 | INFO     | src.db.database:199 | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-05 14:02:52 | INFO     | src.db.database:199 | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-05 14:02:53 | INFO     | src.db.database:199 | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-05 14:02:56 | INFO     | src.db.database:306 | Leave submitted: id=1 by employee_id=2
+2026-04-05 14:03:00 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-05 14:03:22 | INFO     | src.db.database:306 | Leave submitted: id=2 by employee_id=4
+2026-04-05 14:03:39 | INFO     | src.db.database:306 | Leave submitted: id=3 by employee_id=2
+2026-04-05 14:04:49 | INFO     | src.db.database:306 | Leave submitted: id=4 by employee_id=3
+2026-04-05 14:05:23 | INFO     | src.db.database:306 | Leave submitted: id=5 by employee_id=2
+2026-04-05 14:06:18 | INFO     | src.db.database:306 | Leave submitted: id=6 by employee_id=4
+2026-04-05 14:08:02 | INFO     | src.db.database:306 | Leave submitted: id=7 by employee_id=2
+2026-04-05 14:08:34 | INFO     | src.db.database:306 | Leave submitted: id=8 by employee_id=2
+2026-04-05 14:08:43 | INFO     | src.db.database:390 | Leave 8 approved by user 6
+2026-04-05 14:08:43 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Sick days=1
+2026-04-05 14:09:56 | INFO     | src.db.database:306 | Leave submitted: id=9 by employee_id=2
+2026-04-05 14:20:31 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:20:31 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:20:35 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 14:20:36 | INFO     | src.db.database:199 | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-05 14:20:36 | INFO     | src.db.database:147 | Seed DBA account created — Hassam Kafeel
+2026-04-05 14:20:36 | INFO     | src.db.database:83 | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpdienn_nc.db
+2026-04-05 14:20:36 | INFO     | src.db.database:199 | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-05 14:20:36 | INFO     | src.db.database:199 | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-05 14:20:37 | INFO     | src.db.database:199 | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-05 14:20:37 | INFO     | src.db.database:199 | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-05 14:20:37 | INFO     | src.db.database:199 | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-05 15:30:00 | INFO     | src.db.database:306 | Leave submitted: id=10 by employee_id=4
+2026-04-05 15:30:00 | INFO     | src.db.database:390 | Leave 10 approved by user 6
+2026-04-05 15:30:00 | INFO     | src.db.database:533 | Leave balance deducted: employee=4 type=Annual days=2
+2026-04-05 16:22:31 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Casual days=7
+2026-04-05 18:35:08 | INFO     | src.db.database:306 | Leave submitted: id=1 by employee_id=2
+2026-04-05 18:35:13 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-05 18:43:39 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 18:43:39 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 18:44:00 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 18:44:00 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 18:53:28 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 18:53:28 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 18:55:46 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-05 18:55:46 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 20:16:08 | INFO     | src.db.database:306 | Leave submitted: id=11 by employee_id=2
+2026-04-05 20:42:32 | INFO     | src.db.database:390 | Leave 11 approved by user 6
+2026-04-05 20:42:32 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Annual days=1

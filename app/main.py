@@ -40,6 +40,14 @@ if "page"         not in st.session_state:
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
+# ── LLM health check (once per browser session) ───────────────────────────────
+if "_llm_ready" not in st.session_state:
+    try:
+        from src.llm.groq_client import ping_llm
+        st.session_state._llm_ready = ping_llm()
+    except Exception:
+        st.session_state._llm_ready = False
+
 # ══════════════════════════════════════════════════════════════════════════════
 # ROUTING
 # ══════════════════════════════════════════════════════════════════════════════

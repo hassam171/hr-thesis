@@ -24,8 +24,12 @@ class Intent(str, Enum):
     LEAVE_VIEW_OWN        = "LEAVE_VIEW_OWN"         # see own leave history/status
     LEAVE_VIEW_ALL        = "LEAVE_VIEW_ALL"         # HR/DBA: see all employee leaves
     LEAVE_VIEW_EMPLOYEE   = "LEAVE_VIEW_EMPLOYEE"    # HR/DBA: specific employee history
+    LEAVE_CANCEL          = "LEAVE_CANCEL"           # employee: cancel own PENDING leave
+    LEAVE_APPROVE         = "LEAVE_APPROVE"          # HR/DBA: approve a leave request
+    LEAVE_REJECT          = "LEAVE_REJECT"           # HR/DBA: reject a leave request
 
     # ── HR Recruitment Pipeline (HR only) ─────────────────────────────────────
+    HR_EXTRACT_RESUME     = "HR_EXTRACT_RESUME"      # extract structured data from resume(s)
     HR_SCORE_WITH_JD      = "HR_SCORE_WITH_JD"       # score resumes against a JD
     HR_SCORE_WITHOUT_JD   = "HR_SCORE_WITHOUT_JD"    # general resume quality check
     HR_JD_WEIGHT_ASSIGN   = "HR_JD_WEIGHT_ASSIGN"    # assign importance weights to JD
@@ -61,14 +65,18 @@ PERMISSIONS: dict[Intent, set[str]] = {
     Intent.LEAVE_VIEW_OWN:      {"DBA", "HR", "Finance", "IT", "Other"},
     Intent.LEAVE_VIEW_ALL:      {"DBA", "HR"},
     Intent.LEAVE_VIEW_EMPLOYEE: {"DBA", "HR"},
+    Intent.LEAVE_CANCEL:        {"DBA", "HR", "Finance", "IT", "Other"},
+    Intent.LEAVE_APPROVE:       {"DBA", "HR"},
+    Intent.LEAVE_REJECT:        {"DBA", "HR"},
 
     # HR pipeline — HR only
-    Intent.HR_SCORE_WITH_JD:    {"HR"},
-    Intent.HR_SCORE_WITHOUT_JD: {"HR"},
-    Intent.HR_JD_WEIGHT_ASSIGN: {"HR"},
-    Intent.HR_RANK_RESUMES:     {"HR"},
-    Intent.HR_EXPLAIN_SCORE:    {"HR"},
-    Intent.HR_BIAS_CHECK:       {"HR"},
+    Intent.HR_EXTRACT_RESUME:   {"HR", "DBA"},
+    Intent.HR_SCORE_WITH_JD:    {"HR", "DBA"},
+    Intent.HR_SCORE_WITHOUT_JD: {"HR", "DBA"},
+    Intent.HR_JD_WEIGHT_ASSIGN: {"HR", "DBA"},
+    Intent.HR_RANK_RESUMES:     {"HR", "DBA"},
+    Intent.HR_EXPLAIN_SCORE:    {"HR", "DBA"},
+    Intent.HR_BIAS_CHECK:       {"HR", "DBA"},
 
     # Finance — Finance role + DBA only
     Intent.FINANCE_VIEW_SALARIES: {"Finance", "DBA"},
@@ -123,8 +131,25 @@ SLOT_SCHEMAS: dict[Intent, dict] = {
         "required": ["employee_name_or_pin"],
         "optional": ["status_filter"],
     },
+    Intent.LEAVE_CANCEL: {
+        "required": ["leave_id"],
+        "optional": [],
+    },
+    Intent.LEAVE_APPROVE: {
+        "required": ["leave_id"],
+        "optional": ["comments"],
+    },
+    Intent.LEAVE_REJECT: {
+        "required": ["leave_id"],
+        "optional": ["comments"],
+    },
 
     # ── HR Pipeline ───────────────────────────────────────────────────────────
+    Intent.HR_EXTRACT_RESUME: {
+        "required": ["resume_input_type"],
+        # resume_input_type: "pdf_single" | "pdf_bulk" | "text"
+        "optional": ["resume_files", "domain", "role_applied"],
+    },
     Intent.HR_SCORE_WITH_JD: {
         "required": ["jd_input_type", "resume_input_type"],
         # jd_input_type  : "text" | "pdf_single" | "pdf_bulk"
@@ -199,6 +224,10 @@ INTENT_LABELS: dict[Intent, str] = {
     Intent.LEAVE_VIEW_OWN:        "View My Leaves",
     Intent.LEAVE_VIEW_ALL:        "View All Leaves",
     Intent.LEAVE_VIEW_EMPLOYEE:   "View Employee Leave History",
+    Intent.LEAVE_CANCEL:          "Cancel Leave Request",
+    Intent.LEAVE_APPROVE:         "Approve Leave Request",
+    Intent.LEAVE_REJECT:          "Reject Leave Request",
+    Intent.HR_EXTRACT_RESUME:     "Extract Resume Sections",
     Intent.HR_SCORE_WITH_JD:      "Score Resumes Against JD",
     Intent.HR_SCORE_WITHOUT_JD:   "General Resume Assessment",
     Intent.HR_JD_WEIGHT_ASSIGN:   "Assign JD Section Weights",
@@ -222,9 +251,11 @@ INTENT_LABELS: dict[Intent, str] = {
 # ══════════════════════════════════════════════════════════════════════════════
 
 MODULE_LEAVE    = {Intent.LEAVE_SUBMIT, Intent.LEAVE_VIEW_OWN,
-                   Intent.LEAVE_VIEW_ALL, Intent.LEAVE_VIEW_EMPLOYEE}
+                   Intent.LEAVE_VIEW_ALL, Intent.LEAVE_VIEW_EMPLOYEE,
+                   Intent.LEAVE_CANCEL, Intent.LEAVE_APPROVE, Intent.LEAVE_REJECT}
 
-MODULE_HR       = {Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD,
+MODULE_HR       = {Intent.HR_EXTRACT_RESUME,
+                   Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD,
                    Intent.HR_JD_WEIGHT_ASSIGN, Intent.HR_RANK_RESUMES,
                    Intent.HR_EXPLAIN_SCORE, Intent.HR_BIAS_CHECK}
 

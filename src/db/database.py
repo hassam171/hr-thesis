@@ -26,9 +26,12 @@ from typing import Any
 
 import bcrypt
 
+import json as _json
+
 from src.db.models import (
     ALL_TABLES, CREATE_INDEXES,
-    ROLES, DEPARTMENTS, LEAVE_TYPES,
+    ROLES, DEPARTMENTS, LEAVE_TYPES, EMPLOYMENT_STATUSES,
+    LEAVE_ENTITLEMENTS,
 )
 from src.utils.config import Config
 from src.utils.logger import get_logger
@@ -104,7 +107,35 @@ class DatabaseManager:
                 con.execute(ddl)
             for idx in CREATE_INDEXES:
                 con.execute(idx)
+            self._migrate(con)
         logger.debug("Schema initialised")
+
+    def _migrate(self, con: "sqlite3.Connection") -> None:
+        """Add columns / tables introduced after initial schema (safe to re-run)."""
+        existing_cols = {
+            row[1] for row in con.execute("PRAGMA table_info(users)").fetchall()
+        }
+        if "employment_status" not in existing_cols:
+            con.execute(
+                "ALTER TABLE users ADD COLUMN employment_status TEXT "
+                "NOT NULL DEFAULT 'Permanent'"
+            )
+            logger.info("Migration: added users.employment_status")
+
+        # weight_feedback table — added in thesis v2 (true-agent upgrade)
+        existing_tables = {
+            row[0] for row in
+            con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        if "weight_feedback" not in existing_tables:
+            from src.db.models import CREATE_WEIGHT_FEEDBACK_TABLE
+            con.execute(CREATE_WEIGHT_FEEDBACK_TABLE)
+            logger.info("Migration: created weight_feedback table")
+
+        if "candidates" not in existing_tables:
+            from src.db.models import CREATE_CANDIDATES_TABLE
+            con.execute(CREATE_CANDIDATES_TABLE)
+            logger.info("Migration: created candidates table")
 
     def _seed_dba(self) -> None:
         if self.get_user_by_pin(_SEED_DBA["pin"]):
@@ -134,28 +165,43 @@ class DatabaseManager:
         department: str,
         created_by: int | None,
         plain_password: str | None = None,
+        employment_status: str = "Permanent",
     ) -> int:
-        """Create a new user. Returns new user id."""
+        """Create a new user and initialise their leave balance. Returns new user id."""
         if role not in ROLES:
             raise ValueError(f"Invalid role '{role}'. Must be one of {ROLES}")
         if department not in DEPARTMENTS:
             raise ValueError(f"Invalid department '{department}'. Must be one of {DEPARTMENTS}")
+        if employment_status not in EMPLOYMENT_STATUSES:
+            raise ValueError(f"Invalid employment_status '{employment_status}'. Must be one of {EMPLOYMENT_STATUSES}")
 
         pw_hash = _hash_password(password)
         with self._conn() as con:
             cur = con.execute(
                 """
                 INSERT INTO users (full_name, pin, password_hash, role,
-                                   designation, department, created_by)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                                   designation, department, employment_status, created_by)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (full_name, pin.strip(), pw_hash, role,
-                 designation, department, created_by),
+                 designation, department, employment_status, created_by),
             )
-        new_id = cur.lastrowid
+            new_id = cur.lastrowid
+            # Initialise leave balance based on employment status policy
+            entitlement = LEAVE_ENTITLEMENTS.get(employment_status, LEAVE_ENTITLEMENTS["Permanent"])
+            con.execute(
+                """
+                INSERT OR IGNORE INTO leave_balance
+                    (employee_id, annual, casual, sick, emergency, other)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (new_id, entitlement["Annual"], entitlement["Casual"],
+                 entitlement["Sick"], entitlement["Emergency"], entitlement["Other"]),
+            )
+
         if plain_password:
             self.store_credential(new_id, plain_password)
-        logger.info(f"User created: {full_name} | role={role} | pin={pin}")
+        logger.info(f"User created: {full_name} | role={role} | status={employment_status} | pin={pin}")
         return new_id
 
     def get_user_by_pin(self, pin: str) -> dict | None:
@@ -364,6 +410,51 @@ class DatabaseManager:
             self.create_notification(leave["employee_id"], msg)
         logger.info(f"Leave {leave_id} rejected by user {reviewed_by}")
 
+    def cancel_leave(self, leave_id: int, cancelled_by: int) -> None:
+        """
+        Cancel a PENDING leave request. Marks as REJECTED with a cancellation note.
+        Does NOT deduct balance (never was approved). Notifies the employee.
+        """
+        self._update_leave_status(leave_id, "REJECTED", cancelled_by, "Cancelled by employee")
+        leave = self.get_leave_by_id(leave_id)
+        if leave:
+            self.create_notification(
+                leave["employee_id"],
+                f"Your {leave['leave_type']} leave request "
+                f"({leave['from_date']} to {leave['to_date']}) has been cancelled."
+            )
+        logger.info(f"Leave {leave_id} cancelled by user {cancelled_by}")
+
+    def get_team_leaves(
+        self,
+        department: str,
+        from_date: str,
+        to_date: str,
+    ) -> list[dict]:
+        """
+        Return all PENDING or APPROVED leave requests for employees in a given
+        department that overlap with the specified date range.
+        Used by LeaveAgent to detect team availability conflicts.
+        """
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT lr.*,
+                       emp.full_name   AS employee_name,
+                       emp.department  AS employee_department,
+                       emp.designation AS employee_designation
+                FROM   leave_requests lr
+                JOIN   users emp ON emp.id = lr.employee_id
+                WHERE  emp.department = ?
+                  AND  lr.status IN ('PENDING', 'APPROVED')
+                  AND  lr.from_date <= ?
+                  AND  lr.to_date   >= ?
+                ORDER  BY lr.from_date ASC
+                """,
+                (department, to_date, from_date),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
     def _update_leave_status(
         self,
         leave_id: int,
@@ -382,6 +473,84 @@ class DatabaseManager:
                 """,
                 (status, reviewed_by, comments, leave_id),
             )
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # LEAVE BALANCE OPERATIONS
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def get_leave_balance(self, employee_id: int) -> dict | None:
+        """Return the leave balance row for an employee, or None if not initialised."""
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT * FROM leave_balance WHERE employee_id = ?",
+                (employee_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def get_all_leave_balances(self) -> list[dict]:
+        """All employees' leave balances with name/department. For HR/DBA view."""
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT lb.*,
+                       u.full_name        AS employee_name,
+                       u.department       AS department,
+                       u.designation      AS designation,
+                       u.employment_status AS employment_status
+                FROM   leave_balance lb
+                JOIN   users u ON u.id = lb.employee_id
+                WHERE  u.is_active = 1
+                ORDER  BY u.full_name ASC
+                """,
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def ensure_leave_balance(self, employee_id: int, employment_status: str = "Permanent") -> None:
+        """
+        Create a leave_balance row for an existing employee if one does not exist.
+        Safe to call multiple times (uses INSERT OR IGNORE).
+        """
+        entitlement = LEAVE_ENTITLEMENTS.get(employment_status, LEAVE_ENTITLEMENTS["Permanent"])
+        with self._conn() as con:
+            con.execute(
+                """
+                INSERT OR IGNORE INTO leave_balance
+                    (employee_id, annual, casual, sick, emergency, other)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (employee_id, entitlement["Annual"], entitlement["Casual"],
+                 entitlement["Sick"], entitlement["Emergency"], entitlement["Other"]),
+            )
+
+    def deduct_leave_balance(self, employee_id: int, leave_type: str, days: int) -> None:
+        """Deduct days from an employee's balance. Called on leave approval."""
+        col_map = {"Annual": "annual", "Casual": "casual", "Sick": "sick",
+                   "Emergency": "emergency", "Other": "other"}
+        col = col_map.get(leave_type)
+        if not col:
+            return
+        with self._conn() as con:
+            con.execute(
+                f"UPDATE leave_balance SET {col} = MAX(0, {col} - ?), "
+                f"updated_at = datetime('now','localtime') WHERE employee_id = ?",
+                (days, employee_id),
+            )
+        logger.info(f"Leave balance deducted: employee={employee_id} type={leave_type} days={days}")
+
+    def restore_leave_balance(self, employee_id: int, leave_type: str, days: int) -> None:
+        """Restore days to an employee's balance. Called on leave rejection/cancellation."""
+        col_map = {"Annual": "annual", "Casual": "casual", "Sick": "sick",
+                   "Emergency": "emergency", "Other": "other"}
+        col = col_map.get(leave_type)
+        if not col:
+            return
+        with self._conn() as con:
+            con.execute(
+                f"UPDATE leave_balance SET {col} = {col} + ?, "
+                f"updated_at = datetime('now','localtime') WHERE employee_id = ?",
+                (days, employee_id),
+            )
+        logger.info(f"Leave balance restored: employee={employee_id} type={leave_type} days={days}")
 
     # ══════════════════════════════════════════════════════════════════════════
     # NOTIFICATION OPERATIONS
@@ -748,6 +917,224 @@ class DatabaseManager:
         with self._conn() as con:
             con.execute("DELETE FROM chat_messages WHERE user_id = ?", (user_id,))
         logger.info(f"Chat history cleared for user_id={user_id}")
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # WEIGHT FEEDBACK (learning loop)
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def add_weight_feedback(
+        self,
+        jd_text: str,
+        original_weights: dict,
+        corrected_weights: dict,
+        corrected_by: int | None = None,
+        correction_notes: str = "",
+        jd_ref: str = "",
+    ) -> int:
+        """
+        Store an HR-validated weight correction.
+
+        The correction is embedded=0 until write_feedback_to_chroma() picks it up
+        and writes it back to ChromaDB as a new few-shot document.
+
+        Returns the new feedback row id.
+        """
+        with self._conn() as con:
+            cur = con.execute(
+                """
+                INSERT INTO weight_feedback
+                    (jd_text, jd_ref, original_weights, corrected_weights,
+                     corrected_by, correction_notes, embedded)
+                VALUES (?, ?, ?, ?, ?, ?, 0)
+                """,
+                (
+                    jd_text,
+                    jd_ref or "",
+                    _json.dumps(original_weights),
+                    _json.dumps(corrected_weights),
+                    corrected_by,
+                    correction_notes,
+                ),
+            )
+        feedback_id = cur.lastrowid
+        logger.info(
+            f"Weight feedback stored: id={feedback_id} "
+            f"corrected_by={corrected_by} jd_ref={jd_ref!r}"
+        )
+        return feedback_id
+
+    def get_weight_feedback(self, feedback_id: int) -> dict | None:
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT * FROM weight_feedback WHERE id = ?", (feedback_id,)
+            ).fetchone()
+        if not row:
+            return None
+        r = dict(row)
+        r["original_weights"]  = _json.loads(r["original_weights"])
+        r["corrected_weights"] = _json.loads(r["corrected_weights"])
+        return r
+
+    def get_unembedded_feedback(self) -> list[dict]:
+        """Return all feedback rows not yet written to ChromaDB."""
+        with self._conn() as con:
+            rows = con.execute(
+                "SELECT * FROM weight_feedback WHERE embedded = 0 ORDER BY created_at"
+            ).fetchall()
+        result = []
+        for r in rows:
+            d = dict(r)
+            d["original_weights"]  = _json.loads(d["original_weights"])
+            d["corrected_weights"] = _json.loads(d["corrected_weights"])
+            result.append(d)
+        return result
+
+    def mark_feedback_embedded(self, feedback_id: int) -> None:
+        """Mark a feedback row as embedded in ChromaDB."""
+        with self._conn() as con:
+            con.execute(
+                "UPDATE weight_feedback SET embedded = 1 WHERE id = ?",
+                (feedback_id,),
+            )
+        logger.info(f"Feedback id={feedback_id} marked as embedded")
+
+    def get_all_weight_feedback(self) -> list[dict]:
+        """Return all feedback rows (for HR dashboard review)."""
+        with self._conn() as con:
+            rows = con.execute(
+                """
+                SELECT wf.*, u.full_name AS corrected_by_name
+                FROM   weight_feedback wf
+                LEFT JOIN users u ON u.id = wf.corrected_by
+                ORDER  BY wf.created_at DESC
+                """
+            ).fetchall()
+        result = []
+        for r in rows:
+            d = dict(r)
+            d["original_weights"]  = _json.loads(d["original_weights"])
+            d["corrected_weights"] = _json.loads(d["corrected_weights"])
+            result.append(d)
+        return result
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # CANDIDATE OPERATIONS
+    # ══════════════════════════════════════════════════════════════════════════
+
+    def store_candidate(
+        self,
+        full_name: str,
+        source_file: str,
+        extracted_json_path: str,
+        completeness_score: float,
+        email: str | None = None,
+        phone: str | None = None,
+        linkedin: str | None = None,
+        github: str | None = None,
+        domain: str | None = None,
+        role_applied: str | None = None,
+        flags: list[str] | None = None,
+        extracted_by: int | None = None,
+    ) -> int:
+        """
+        Insert or update a candidate row. Matches on email if present,
+        otherwise on source_file. Returns the candidate id.
+        """
+        flags_json = _json.dumps(flags or [])
+
+        with self._conn() as con:
+            # Try to find existing record by email or source_file
+            existing = None
+            if email:
+                existing = con.execute(
+                    "SELECT id FROM candidates WHERE email = ?", (email,)
+                ).fetchone()
+            if not existing:
+                existing = con.execute(
+                    "SELECT id FROM candidates WHERE source_file = ?", (source_file,)
+                ).fetchone()
+
+            if existing:
+                con.execute(
+                    """
+                    UPDATE candidates
+                    SET full_name=?, email=?, phone=?, linkedin=?, github=?,
+                        domain=?, role_applied=?, extracted_json_path=?,
+                        completeness_score=?, flags=?,
+                        extraction_timestamp=datetime('now','localtime'),
+                        extracted_by=?
+                    WHERE id=?
+                    """,
+                    (full_name, email, phone, linkedin, github, domain,
+                     role_applied, extracted_json_path, completeness_score,
+                     flags_json, extracted_by, existing["id"]),
+                )
+                return existing["id"]
+            else:
+                cur = con.execute(
+                    """
+                    INSERT INTO candidates
+                        (full_name, email, phone, linkedin, github, source_file,
+                         domain, role_applied, extracted_json_path,
+                         completeness_score, flags, extracted_by)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                    """,
+                    (full_name, email, phone, linkedin, github, source_file,
+                     domain, role_applied, extracted_json_path,
+                     completeness_score, flags_json, extracted_by),
+                )
+                return cur.lastrowid
+
+    def get_candidate(self, candidate_id: int) -> dict | None:
+        """Return a single candidate row as dict, or None."""
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT * FROM candidates WHERE id=?", (candidate_id,)
+            ).fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["flags"] = _json.loads(d["flags"])
+        return d
+
+    def get_candidates(
+        self,
+        domain: str | None = None,
+        role_applied: str | None = None,
+    ) -> list[dict]:
+        """Return all candidates, optionally filtered by domain and/or role."""
+        clauses, params = [], []
+        if domain:
+            clauses.append("domain = ?")
+            params.append(domain)
+        if role_applied:
+            clauses.append("role_applied = ?")
+            params.append(role_applied)
+
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        with self._conn() as con:
+            rows = con.execute(
+                f"SELECT * FROM candidates {where} ORDER BY extraction_timestamp DESC",
+                params,
+            ).fetchall()
+        result = []
+        for r in rows:
+            d = dict(r)
+            d["flags"] = _json.loads(d["flags"])
+            result.append(d)
+        return result
+
+    def get_candidate_by_email(self, email: str) -> dict | None:
+        """Look up a candidate by email."""
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT * FROM candidates WHERE email=?", (email,)
+            ).fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["flags"] = _json.loads(d["flags"])
+        return d
 
     # ── internal helper ───────────────────────────────────────────────────────
 

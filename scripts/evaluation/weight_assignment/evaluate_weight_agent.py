@@ -38,11 +38,13 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 import numpy as np
 from scipy.stats import pearsonr
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from src.agents.weight_assign_agent import WeightAssignAgent
 from src.utils.config import Config
 from src.utils.logger import get_logger
+
+GROQ_DELAY = Config.GROQ_REQUEST_DELAY   # between agent calls, prevents rate-limit
 
 logger = get_logger(__name__)
 
@@ -286,11 +288,159 @@ def compute_fewshot_quality_metrics(
     }
 
 
+def compute_confidence_mae_table(run_log: list[dict]) -> dict:
+    """
+    Groups successful entries by confidence_level and computes average MAE per group.
+    Tests the hypothesis: higher confidence → lower MAE.
+
+    Returns:
+        {confidence_level: {"n": int, "avg_mae": float, "avg_confidence": float}}
+    """
+    from collections import defaultdict
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for entry in run_log:
+        if entry["status"] == "ok":
+            groups[entry["confidence_level"]].append(entry)
+
+    order = ["very_high", "high", "medium", "low", "very_low"]
+    result = {}
+    for level in order:
+        entries = groups.get(level, [])
+        if not entries:
+            continue
+        maes = [
+            float(np.mean([abs(e["predicted"][s] - e["ground_truth"][s]) for s in SECTIONS]))
+            for e in entries
+        ]
+        result[level] = {
+            "n":              len(entries),
+            "avg_mae":        round(float(np.mean(maes)), 4),
+            "avg_confidence": round(float(np.mean([e["confidence"] for e in entries])), 4),
+        }
+    return result
+
+
+def run_consistency_test(
+    records: list[dict],
+    agent: "WeightAssignAgent",
+    n_runs: int = 3,
+    n_jds: int = 4,
+    zero_shot: bool = False,
+) -> dict:
+    """
+    Re-run the first `n_jds` JDs `n_runs` times each and measure weight variance.
+
+    Temperature=0.0 means the model should be deterministic for identical inputs.
+    Any variation reveals sensitivity to non-determinism in the Groq API or prompt
+    assembly differences.
+
+    Returns:
+        {
+            "n_jds": int, "n_runs": int,
+            "results": [
+                {
+                    "jd_id": str,
+                    "role_title": str,
+                    "runs": [ {weights dict} * n_runs ],
+                    "std_per_section": {section: float},
+                    "max_spread":      float,   # max(section_std) across sections
+                    "is_consistent":   bool,    # True if max_spread < 0.10
+                }
+            ],
+            "overall_avg_std": float,
+            "consistent_pct":  float,
+        }
+    """
+    sample   = records[:n_jds]
+    results  = []
+    all_stds = []
+
+    print(f"\n  Consistency test: {n_jds} JDs x {n_runs} runs each")
+    print("  " + "-" * 55)
+
+    for rec in sample:
+        jd_id = rec["jd_id"]
+        runs:  list[dict[str, float]] = []
+
+        for run_i in range(1, n_runs + 1):
+            if run_i > 1 or (rec != sample[0]):
+                time.sleep(GROQ_DELAY)
+            try:
+                result = agent.run(
+                    rec["jd_text"],
+                    retrieval_threshold=0.0 if zero_shot else None,
+                )
+                runs.append(result.weights.to_dict())
+            except RuntimeError:
+                pass  # skip failed runs
+
+        if len(runs) < 2:
+            continue
+
+        std_per = {
+            s: round(float(np.std([r[s] for r in runs])), 4)
+            for s in SECTIONS
+        }
+        max_spread = round(max(std_per.values()), 4)
+        is_ok      = max_spread < 0.10
+
+        all_stds.append(max_spread)
+        results.append({
+            "jd_id":           jd_id,
+            "role_title":      rec["role_title"][:45],
+            "runs":            runs,
+            "std_per_section": std_per,
+            "max_spread":      max_spread,
+            "is_consistent":   is_ok,
+        })
+
+        marker = "OK" if is_ok else "VARIABLE"
+        print(
+            f"  {jd_id:<12} {rec['role_title'][:28]:<28}"
+            f"  max_std={max_spread:.4f}  [{marker}]"
+        )
+
+    if not results:
+        return {"n_jds": n_jds, "n_runs": n_runs, "results": []}
+
+    consistent_ct  = sum(1 for r in results if r["is_consistent"])
+    overall_avg_std = round(float(np.mean(all_stds)), 4)
+    consistent_pct  = round(100.0 * consistent_ct / len(results), 1)
+
+    print(f"\n  Consistency: {consistent_ct}/{len(results)} JDs stable (max_std < 0.10)")
+    print(f"  Average max-section std: {overall_avg_std:.4f}")
+
+    return {
+        "n_jds":           n_jds,
+        "n_runs":          n_runs,
+        "threshold_std":   0.10,
+        "results":         results,
+        "overall_avg_std": overall_avg_std,
+        "consistent_pct":  consistent_pct,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate WeightAssignAgent")
     parser.add_argument(
         "--limit", type=int, default=None,
         help="Evaluate only first N JDs (default: all 20)",
+    )
+    parser.add_argument(
+        "--zero-shot", action="store_true",
+        help="Disable ChromaDB retrieval — test agent on rubric-only (no few-shots)",
+    )
+    parser.add_argument(
+        "--consistency", action="store_true",
+        help="Run consistency test: re-run 4 JDs 3 times each to measure output variance",
+    )
+    parser.add_argument(
+        "--consistency-runs", type=int, default=3,
+        help="Number of repetitions per JD in the consistency test (default: 3)",
+    )
+    parser.add_argument(
+        "--consistency-jds", type=int, default=4,
+        help="Number of JDs to test in the consistency check (default: 4)",
     )
     args = parser.parse_args()
 
@@ -301,10 +451,16 @@ def main() -> None:
     # Load test set + few-shot domain map (for quality analysis)
     records            = load_test_set(limit=args.limit)
     fewshot_domain_map = load_fewshot_domain_map()
+    zero_shot          = args.zero_shot
+
     print(f"\n  Test set       : {len(records)} JDs")
     print(f"  Few-shot pool  : {len(fewshot_domain_map)} examples")
-    print(f"  Model          : {Config.OLLAMA_MODEL}")
-    print(f"  Threshold      : {Config.RELEVANCE_THRESHOLD}\n")
+    print(f"  Mode           : {'ZERO-SHOT (no retrieval)' if zero_shot else 'FEW-SHOT (ChromaDB retrieval)'}")
+    print(f"  Model          : {Config.GROQ_MODEL}")
+    print(f"  Threshold      : {Config.RELEVANCE_THRESHOLD}")
+    if args.consistency:
+        print(f"  Consistency    : {args.consistency_jds} JDs x {args.consistency_runs} runs")
+    print()
 
     agent = WeightAssignAgent()
 
@@ -312,62 +468,90 @@ def main() -> None:
     ground_truth: list[dict[str, float]] = []
     run_log:      list[dict]             = []
 
-    total_start = time.monotonic()
+    total_start  = time.monotonic()
+    partial_path = None  # set once we start writing incremental saves
 
-    for i, rec in enumerate(records, 1):
-        jd_id = rec["jd_id"]
-        print(f"  [{i:02d}/{len(records)}] {jd_id}  {rec['role_title'][:45]}", end="", flush=True)
+    def _save_partial(suffix: str = "partial") -> None:
+        """Write whatever run_log we have so far so progress is not lost."""
+        if not run_log:
+            return
+        EVAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
+        ts         = datetime.now().strftime("%Y%m%d_%H%M%S")
+        model_slug = Config.GROQ_MODEL.replace(":", "-").replace("/", "-")
+        mode_tag   = "zeroshot" if zero_shot else "fewshot"
+        p = EVAL_OUT_DIR / f"weight_eval_partial_{len(run_log)}jd_{model_slug}_{mode_tag}_{ts}_{suffix}.json"
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump({"metadata": {"partial": True, "saved_at": ts}, "run_log": run_log}, fh, indent=2)
+        print(f"\n  [partial save] {p.name}")
 
-        try:
-            result  = agent.run(rec["jd_text"])
-            pred_w  = result.weights.to_dict()
-            gt_w    = rec["weights"]
+    try:
+        for i, rec in enumerate(records, 1):
+            jd_id = rec["jd_id"]
+            print(f"  [{i:02d}/{len(records)}] {jd_id}  {rec['role_title'][:45]}", end="", flush=True)
 
-            predicted.append(pred_w)
-            ground_truth.append(gt_w)
+            if i > 1:
+                time.sleep(GROQ_DELAY)
 
-            per_section_err = {
-                s: round(pred_w[s] - gt_w[s], 3) for s in SECTIONS
-            }
+            try:
+                result  = agent.run(rec["jd_text"], retrieval_threshold=0.0 if zero_shot else None)
+                pred_w  = result.weights.to_dict()
+                gt_w    = rec["weights"]
 
-            # Compute few-shot domain match quality for this entry
-            few_shot_ids   = result.few_shot_ids or []
-            same_domain_ct = sum(
-                1 for fsid in few_shot_ids
-                if fewshot_domain_map.get(fsid) == rec["domain"]
-            )
+                predicted.append(pred_w)
+                ground_truth.append(gt_w)
 
-            print(
-                f"  ok  attempts={result.attempts}"
-                f"  few_shots={result.few_shots_used}"
-                f"  domain_match={same_domain_ct}/{len(few_shot_ids)}"
-                f"  {result.latency_ms:.0f}ms"
-            )
+                per_section_err = {
+                    s: round(pred_w[s] - gt_w[s], 3) for s in SECTIONS
+                }
 
-            run_log.append({
-                "jd_id":                    jd_id,
-                "role_title":               rec["role_title"],
-                "domain":                   rec["domain"],
-                "seniority":                rec["seniority"],
-                "predicted":                pred_w,
-                "ground_truth":             gt_w,
-                "section_errors":           per_section_err,
-                "few_shots_used":           result.few_shots_used,
-                "few_shot_ids":             result.few_shot_ids,
-                "few_shot_same_domain_count": same_domain_ct,
-                "few_shot_match_pct":       round(same_domain_ct / len(few_shot_ids), 4) if few_shot_ids else 0.0,
-                "attempts":                 result.attempts,
-                "latency_ms":               round(result.latency_ms, 1),
-                "status":                   "ok",
-            })
+                # Compute few-shot domain match quality for this entry
+                few_shot_ids   = result.few_shot_ids or []
+                same_domain_ct = sum(
+                    1 for fsid in few_shot_ids
+                    if fewshot_domain_map.get(fsid) == rec["domain"]
+                )
 
-        except RuntimeError as exc:
-            print(f"  FAILED: {exc}")
-            run_log.append({
-                "jd_id":   jd_id,
-                "status":  "failed",
-                "error":   str(exc),
-            })
+                print(
+                    f"  ok  attempts={result.attempts}"
+                    f"  conf={result.confidence:.3f}({result.confidence_level})"
+                    f"  few_shots={result.few_shots_used}"
+                    f"  domain_match={same_domain_ct}/{len(few_shot_ids)}"
+                    f"  {result.latency_ms:.0f}ms"
+                    + ("  [NORM]" if result.normalized else "")
+                )
+
+                run_log.append({
+                    "jd_id":                    jd_id,
+                    "role_title":               rec["role_title"],
+                    "domain":                   rec["domain"],
+                    "seniority":                rec["seniority"],
+                    "predicted":                pred_w,
+                    "ground_truth":             gt_w,
+                    "section_errors":           per_section_err,
+                    "few_shots_used":           result.few_shots_used,
+                    "few_shot_ids":             result.few_shot_ids,
+                    "few_shot_same_domain_count": same_domain_ct,
+                    "few_shot_match_pct":       round(same_domain_ct / len(few_shot_ids), 4) if few_shot_ids else 0.0,
+                    "attempts":                 result.attempts,
+                    "confidence":               round(result.confidence, 4),
+                    "confidence_level":         result.confidence_level,
+                    "normalized":               result.normalized,
+                    "latency_ms":               round(result.latency_ms, 1),
+                    "status":                   "ok",
+                })
+
+            except RuntimeError as exc:
+                print(f"  FAILED: {exc}")
+                run_log.append({
+                    "jd_id":   jd_id,
+                    "status":  "failed",
+                    "error":   str(exc),
+                })
+
+    except Exception as exc:
+        print(f"\n  UNEXPECTED ERROR at JD {i}: {exc}")
+        _save_partial("crash")
+        raise
 
     elapsed    = time.monotonic() - total_start
     successful = [r for r in run_log if r["status"] == "ok"]
@@ -380,40 +564,78 @@ def main() -> None:
         sys.exit(1)
 
     # ── Metrics ───────────────────────────────────────────────────────────────
-    metrics           = compute_metrics(predicted, ground_truth)
-    domain_metrics    = compute_domain_metrics(run_log)
-    seniority_metrics = compute_seniority_metrics(run_log)
-    fewshot_quality   = compute_fewshot_quality_metrics(run_log, fewshot_domain_map)
+    metrics              = compute_metrics(predicted, ground_truth)
+    domain_metrics       = compute_domain_metrics(run_log)
+    seniority_metrics    = compute_seniority_metrics(run_log)
+    fewshot_quality      = compute_fewshot_quality_metrics(run_log, fewshot_domain_map)
+    confidence_mae_table = compute_confidence_mae_table(run_log)
 
     print_metrics_table(metrics, len(predicted))
+
+    # ── Confidence vs MAE table ────────────────────────────────────────────────
+    if confidence_mae_table:
+        print(f"  {'Confidence':<12}  {'N':>4}  {'Avg Confidence':>15}  {'Avg MAE':>8}")
+        print("  " + "-" * 45)
+        for level, m in confidence_mae_table.items():
+            print(
+                f"  {level:<12}  {m['n']:>4}  "
+                f"{m['avg_confidence']:>15.4f}  {m['avg_mae']:>8.4f}"
+            )
+        print()
+
+    # ── Consistency test (optional) ───────────────────────────────────────────
+    consistency_result: dict = {}
+    if args.consistency:
+        consistency_result = run_consistency_test(
+            records=records,
+            agent=agent,
+            n_runs=args.consistency_runs,
+            n_jds=args.consistency_jds,
+            zero_shot=zero_shot,
+        )
 
     # ── Save results ──────────────────────────────────────────────────────────
     EVAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
     timestamp   = datetime.now().strftime("%Y%m%d_%H%M%S")
-    model_slug  = Config.OLLAMA_MODEL.replace(":", "-").replace("/", "-")
+    model_slug  = Config.GROQ_MODEL.replace(":", "-").replace("/", "-")
+    mode_tag    = "zeroshot" if zero_shot else "fewshot"
     out_path    = EVAL_OUT_DIR / (
-        f"weight_eval_{len(successful)}of{len(records)}jd_{model_slug}_{timestamp}.json"
+        f"weight_eval_{len(successful)}of{len(records)}jd_{model_slug}_{mode_tag}_{timestamp}.json"
     )
+
+    avg_confidence = round(float(np.mean([r["confidence"] for r in successful])), 4) if successful else 0.0
+    normalized_ct  = sum(1 for r in successful if r.get("normalized"))
 
     output = {
         "metadata": {
             "timestamp":        timestamp,
-            "model":            Config.OLLAMA_MODEL,
+            "model":            Config.GROQ_MODEL,
             "threshold":        Config.RELEVANCE_THRESHOLD,
             "test_set_size":    len(records),
             "successful":       len(successful),
             "failed":           len(failed),
+            "avg_confidence":   avg_confidence,
+            "normalized_count": normalized_ct,
             "total_elapsed_s":  round(elapsed, 1),
         },
-        "metrics":           metrics,
-        "domain_metrics":    domain_metrics,
-        "seniority_metrics": seniority_metrics,
-        "fewshot_quality":   fewshot_quality,
-        "run_log":           run_log,
+        "metrics":              metrics,
+        "domain_metrics":       domain_metrics,
+        "seniority_metrics":    seniority_metrics,
+        "fewshot_quality":      fewshot_quality,
+        "confidence_mae_table": confidence_mae_table,
+        "run_log":              run_log,
     }
+
+    if consistency_result:
+        output["consistency"] = consistency_result
 
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
+
+    if successful:
+        print(f"  Average confidence : {avg_confidence:.4f}")
+        if normalized_ct:
+            print(f"  Normalized fallback: {normalized_ct}/{len(successful)} JDs")
 
     print(f"\n  Results saved: {out_path.name}")
     print("═" * 60 + "\n")

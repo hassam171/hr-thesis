@@ -70,19 +70,22 @@ class Config:
     WEIGHT_COLLECTION_NAME = "jd_few_shot_weights"
     RELEVANCE_THRESHOLD    = 1.1   # L2 distance — results above this are too dissimilar
 
-    # ========== LLM CONFIGURATION ==========
-    # Model is FIXED - all agents must use the same model for fair comparison
-    # To change model: Edit .env file, not code
-    OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3:8b")
+    # ========== LLM CONFIGURATION (Groq) ==========
+    # Model is FIXED — all agents use the same model for fair comparison.
+    # Llama 3.3 70B via Groq cloud inference (reliable tool calling, free tier).
+    # Embeddings remain fully local via sentence-transformers + ChromaDB.
+    GROQ_MODEL    = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    GROQ_API_KEY  = os.getenv("GROQ_API_KEY", "")
 
-    # Ollama server URL (rarely changes)
-    OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    # Delay between Groq API calls in bulk scripts (seconds).
+    # 70B free tier: ~30 req/min. 4.0 s is safe for evaluation runs.
+    # Reduce to 1.5 for interactive single-user production use.
+    GROQ_REQUEST_DELAY = float(os.getenv("GROQ_REQUEST_DELAY", "4.0"))
 
-    # Note: Temperature and max_tokens are NOT in config
-    # Each agent sets these based on its specific needs
-    # Example:
-    #   - Weight assignment: temperature=0.0 (deterministic)
-    #   - Explanation: temperature=0.5 (creative)
+    # Legacy Ollama settings — kept for reference, no longer used by agents.
+    # Embeddings still run locally; these are not needed for inference.
+    OLLAMA_MODEL    = os.getenv("OLLAMA_MODEL", "llama3:8b")      # unused
+    OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")  # unused
 
     # ========== LOGGING CONFIGURATION ==========
     # File logging level: DEBUG (capture everything for analysis)

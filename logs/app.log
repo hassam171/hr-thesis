@@ -297,3 +297,662 @@
 2026-03-30 20:02:27 | INFO     | seed:142 |   BUDGET: Admin 2026 — Rs 500,000
 2026-03-30 20:02:27 | INFO     | seed:156 |   PAYROLL: 2026-01 — 11 employees | net total Rs 1,368,500.0
 2026-03-30 20:02:27 | INFO     | seed:156 |   PAYROLL: 2026-02 — 11 employees | net total Rs 1,368,500.0
+2026-03-31 16:56:41 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 16:56:42 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:03:39 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:06:26 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:09:37 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:12:03 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:15:51 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:18:23 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:21:06 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:23:28 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:26:03 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:28:13 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:32:53 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:37:34 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:44:31 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:48:29 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:51:08 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:53:25 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:57:18 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 18:01:11 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 18:03:49 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 18:33:50 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 18:33:51 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 1.164 > threshold 1.1
+2026-03-31 18:33:51 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_032 — distance 1.189 > threshold 1.1
+2026-03-31 18:33:51 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 1.202 > threshold 1.1
+2026-03-31 18:33:51 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=1.1)
+2026-03-31 18:34:25 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 18:34:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.351 > threshold 0.0
+2026-03-31 18:34:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.389 > threshold 0.0
+2026-03-31 18:34:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.613 > threshold 0.0
+2026-03-31 18:34:25 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:34:54 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 18:34:54 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.351 > threshold 0.0
+2026-03-31 18:34:54 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.389 > threshold 0.0
+2026-03-31 18:34:54 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.613 > threshold 0.0
+2026-03-31 18:34:54 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:36:59 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 18:36:59 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.351 > threshold 0.0
+2026-03-31 18:36:59 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.389 > threshold 0.0
+2026-03-31 18:36:59 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.613 > threshold 0.0
+2026-03-31 18:36:59 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:46:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.564 > threshold 0.0
+2026-03-31 18:46:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.713 > threshold 0.0
+2026-03-31 18:46:25 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.836 > threshold 0.0
+2026-03-31 18:46:25 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:47:43 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.404 > threshold 0.0
+2026-03-31 18:47:43 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.425 > threshold 0.0
+2026-03-31 18:47:43 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.459 > threshold 0.0
+2026-03-31 18:47:43 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:52:29 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.430 > threshold 0.0
+2026-03-31 18:52:29 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_002 — distance 0.532 > threshold 0.0
+2026-03-31 18:52:29 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.644 > threshold 0.0
+2026-03-31 18:52:29 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:54:19 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_008 — distance 0.422 > threshold 0.0
+2026-03-31 18:54:19 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_011 — distance 0.439 > threshold 0.0
+2026-03-31 18:54:19 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 0.731 > threshold 0.0
+2026-03-31 18:54:19 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:55:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_011 — distance 0.552 > threshold 0.0
+2026-03-31 18:55:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_008 — distance 0.722 > threshold 0.0
+2026-03-31 18:55:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 0.838 > threshold 0.0
+2026-03-31 18:55:36 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:56:49 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_008 — distance 0.332 > threshold 0.0
+2026-03-31 18:56:49 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_011 — distance 0.359 > threshold 0.0
+2026-03-31 18:56:49 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 0.813 > threshold 0.0
+2026-03-31 18:56:49 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 18:58:12 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_011 — distance 0.442 > threshold 0.0
+2026-03-31 18:58:12 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_008 — distance 0.589 > threshold 0.0
+2026-03-31 18:58:12 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 0.674 > threshold 0.0
+2026-03-31 18:58:12 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:00:30 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_015 — distance 0.519 > threshold 0.0
+2026-03-31 19:00:30 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_021 — distance 0.582 > threshold 0.0
+2026-03-31 19:00:30 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_017 — distance 0.589 > threshold 0.0
+2026-03-31 19:00:30 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:01:42 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_015 — distance 0.632 > threshold 0.0
+2026-03-31 19:01:42 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_021 — distance 0.844 > threshold 0.0
+2026-03-31 19:01:42 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_017 — distance 0.998 > threshold 0.0
+2026-03-31 19:01:42 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:03:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_015 — distance 0.526 > threshold 0.0
+2026-03-31 19:03:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_021 — distance 0.534 > threshold 0.0
+2026-03-31 19:03:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_017 — distance 0.641 > threshold 0.0
+2026-03-31 19:03:33 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:09:23 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_017 — distance 0.616 > threshold 0.0
+2026-03-31 19:09:23 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_015 — distance 0.646 > threshold 0.0
+2026-03-31 19:09:23 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_021 — distance 0.725 > threshold 0.0
+2026-03-31 19:09:23 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:11:20 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_021 — distance 0.746 > threshold 0.0
+2026-03-31 19:11:20 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_015 — distance 0.760 > threshold 0.0
+2026-03-31 19:11:20 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_017 — distance 0.815 > threshold 0.0
+2026-03-31 19:11:20 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:15:22 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_023 — distance 0.579 > threshold 0.0
+2026-03-31 19:15:22 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_028 — distance 0.919 > threshold 0.0
+2026-03-31 19:15:22 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_001 — distance 0.978 > threshold 0.0
+2026-03-31 19:15:22 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:16:35 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 0.982 > threshold 0.0
+2026-03-31 19:16:35 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_028 — distance 0.998 > threshold 0.0
+2026-03-31 19:16:35 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_023 — distance 1.010 > threshold 0.0
+2026-03-31 19:16:35 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:17:44 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_023 — distance 0.823 > threshold 0.0
+2026-03-31 19:17:44 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 0.902 > threshold 0.0
+2026-03-31 19:17:44 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_028 — distance 0.936 > threshold 0.0
+2026-03-31 19:17:44 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:18:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_028 — distance 0.776 > threshold 0.0
+2026-03-31 19:18:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 0.921 > threshold 0.0
+2026-03-31 19:18:36 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_005 — distance 0.984 > threshold 0.0
+2026-03-31 19:18:36 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:19:47 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_032 — distance 0.889 > threshold 0.0
+2026-03-31 19:19:47 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_034 — distance 0.943 > threshold 0.0
+2026-03-31 19:19:47 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_030 — distance 1.079 > threshold 0.0
+2026-03-31 19:19:47 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:21:01 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_032 — distance 0.744 > threshold 0.0
+2026-03-31 19:21:01 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_034 — distance 0.941 > threshold 0.0
+2026-03-31 19:21:01 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_030 — distance 0.984 > threshold 0.0
+2026-03-31 19:21:01 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:22:11 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_032 — distance 0.528 > threshold 0.0
+2026-03-31 19:22:11 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_034 — distance 0.745 > threshold 0.0
+2026-03-31 19:22:11 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_030 — distance 0.963 > threshold 0.0
+2026-03-31 19:22:11 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=0.0)
+2026-03-31 19:23:33 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-03-31 19:23:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 1.164 > threshold 1.1
+2026-03-31 19:23:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_032 — distance 1.189 > threshold 1.1
+2026-03-31 19:23:33 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_013 — distance 1.202 > threshold 1.1
+2026-03-31 19:23:33 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 0 relevant examples (3 filtered out, threshold=1.1)
+2026-03-31 19:25:14 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 19:28:03 | DEBUG    | src.vector_store.chroma_manager:112 | Skipping jd_025 — distance 1.116 > threshold 1.1
+2026-03-31 19:28:03 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 2 relevant examples (1 filtered out, threshold=1.1)
+2026-04-01 17:34:36 | DEBUG    | src.graph.nodes.slot_check_node:16 | slot_check_node: missing=['leave_type']
+2026-04-01 17:34:39 | WARNING  | src.graph.nodes.leave_node:251 | LLM reasoning failed, using fallback: model requires more system memory (4.6 GiB) than is available (2.9 GiB) (status code: 500)
+2026-04-01 17:34:39 | INFO     | src.graph.nodes.leave_node:283 | LLM reasoning for leave #5: Request is for 2 day(s) of Casual leave with 7 day(s) remaining in balance. Employee has 0 approved leave(s) this year.
+2026-04-01 17:34:39 | WARNING  | src.graph.nodes.auth_node:35 | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-01 17:35:17 | DEBUG    | src.graph.nodes.slot_check_node:16 | slot_check_node: missing=['leave_type']
+2026-04-01 17:35:20 | WARNING  | src.graph.nodes.leave_node:251 | LLM reasoning failed, using fallback: model requires more system memory (4.6 GiB) than is available (2.4 GiB) (status code: 500)
+2026-04-01 17:35:20 | INFO     | src.graph.nodes.leave_node:283 | LLM reasoning for leave #5: Request is for 2 day(s) of Casual leave with 7 day(s) remaining in balance. Employee has 0 approved leave(s) this year.
+2026-04-01 17:35:20 | WARNING  | src.graph.nodes.auth_node:35 | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-01 18:55:13 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 18:55:28 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 18:55:29 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 18:56:08 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 18:56:09 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:15:16 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:15:45 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:15:47 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:18:10 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:18:11 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:41:03 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:41:06 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:41:11 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:41:16 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:41:58 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:42:15 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:42:32 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:42:56 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:43:33 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:43:38 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:44:12 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:44:46 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:45:03 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:45:08 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:45:31 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 19:46:07 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:46:22 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:46:29 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:52:42 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-01 19:52:44 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 20:01:00 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-01 20:50:30 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Tariq Mahmood (01-249232-001)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Nadia Hussain (01-249232-002)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Bilal Ahmed (01-249232-003)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Zara Khan (01-249232-004)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Usman Farooq (01-249232-005)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Kamran Iqbal (01-249232-006)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Sana Malik (01-249232-007)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Asad Raza (01-249232-010)
+2026-04-04 19:52:17 | INFO     | seed:122 |   SKIP (exists): Faisal Sheikh (01-249232-011)
+2026-04-04 19:52:17 | INFO     | seed:136 |   CREATED: Waqar Ahmed | Other | Lead Engineer | pin=01-249232-012
+2026-04-04 19:52:18 | INFO     | seed:136 |   CREATED: Omar Shaikh | Other | Senior Software Engineer | pin=01-249232-013
+2026-04-04 19:52:18 | INFO     | seed:136 |   CREATED: Rizwan Butt | Other | DevOps Engineer | pin=01-249232-014
+2026-04-04 19:52:18 | INFO     | seed:136 |   CREATED: Sadia Parveen | Other | QA Engineer | pin=01-249232-015
+2026-04-04 19:52:18 | INFO     | seed:136 |   CREATED: Junaid Ali | Other | Software Engineer | pin=01-249232-016
+2026-04-04 19:52:19 | INFO     | seed:136 |   CREATED: Rabia Noor | IT | Data Analyst | pin=01-249232-017
+2026-04-04 19:52:19 | INFO     | seed:136 |   CREATED: Saad Zafar | IT | IT Support Engineer | pin=01-249232-018
+2026-04-04 19:52:19 | INFO     | seed:136 |   CREATED: Talha Nawaz | IT | Network Engineer | pin=01-249232-019
+2026-04-04 19:52:20 | INFO     | seed:136 |   CREATED: Hira Baig | HR | HR Specialist | pin=01-249232-020
+2026-04-04 19:52:20 | INFO     | seed:136 |   CREATED: Nimra Javed | HR | Recruitment Specialist | pin=01-249232-021
+2026-04-04 19:52:20 | INFO     | seed:136 |   CREATED: Maham Tariq | Finance | Accounts Officer | pin=01-249232-022
+2026-04-04 19:52:21 | INFO     | seed:136 |   CREATED: Hassan Mirza | Finance | Junior Finance Analyst | pin=01-249232-023
+2026-04-04 19:52:21 | INFO     | seed:136 |   CREATED: Amna Siddiqui | Other | Executive Assistant | pin=01-249232-024
+2026-04-04 19:52:21 | INFO     | seed:136 |   CREATED: Ayesha Qureshi | Other | Admin Officer | pin=01-249232-025
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Hassam Kafeel | basic=90,000 allowances=25,000 deductions=8,000 net=107,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Umair Khan | basic=85,000 allowances=23,000 deductions=8,000 net=100,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Tariq Mahmood | basic=250,000 allowances=75,000 deductions=30,000 net=295,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Nadia Hussain | basic=120,000 allowances=35,000 deductions=12,000 net=143,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Bilal Ahmed | basic=65,000 allowances=18,000 deductions=6,000 net=77,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Zara Khan | basic=130,000 allowances=38,000 deductions=13,000 net=155,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Usman Farooq | basic=70,000 allowances=20,000 deductions=7,000 net=83,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Kamran Iqbal | basic=110,000 allowances=30,000 deductions=10,000 net=130,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Sana Malik | basic=100,000 allowances=28,000 deductions=9,000 net=119,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Asad Raza | basic=80,000 allowances=22,000 deductions=7,500 net=94,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Faisal Sheikh | basic=55,000 allowances=15,000 deductions=5,000 net=65,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Waqar Ahmed | basic=145,000 allowances=42,000 deductions=14,000 net=173,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Omar Shaikh | basic=105,000 allowances=30,000 deductions=10,000 net=125,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Rizwan Butt | basic=95,000 allowances=27,000 deductions=9,000 net=113,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Sadia Parveen | basic=52,000 allowances=14,000 deductions=5,000 net=61,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Junaid Ali | basic=78,000 allowances=21,000 deductions=7,500 net=91,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Rabia Noor | basic=88,000 allowances=24,000 deductions=8,500 net=103,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Saad Zafar | basic=68,000 allowances=19,000 deductions=6,500 net=80,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Talha Nawaz | basic=82,000 allowances=23,000 deductions=8,000 net=97,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Hira Baig | basic=72,000 allowances=20,000 deductions=7,000 net=85,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Nimra Javed | basic=70,000 allowances=19,000 deductions=6,500 net=82,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Maham Tariq | basic=78,000 allowances=22,000 deductions=7,500 net=92,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Hassan Mirza | basic=58,000 allowances=16,000 deductions=5,500 net=68,500
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Amna Siddiqui | basic=55,000 allowances=15,000 deductions=5,000 net=65,000
+2026-04-04 19:52:21 | INFO     | seed:164 |   SALARY: Ayesha Qureshi | basic=52,000 allowances=14,000 deductions=5,000 net=61,000
+2026-04-04 19:52:21 | INFO     | seed:175 |   BUDGET: Engineering 2026 — Rs 3,200,000
+2026-04-04 19:52:21 | INFO     | seed:175 |   BUDGET: HR 2026 — Rs 1,500,000
+2026-04-04 19:52:21 | INFO     | seed:175 |   BUDGET: Finance 2026 — Rs 1,300,000
+2026-04-04 19:52:21 | INFO     | seed:175 |   BUDGET: IT 2026 — Rs 1,200,000
+2026-04-04 19:52:21 | INFO     | seed:175 |   BUDGET: Admin 2026 — Rs 700,000
+2026-04-04 19:52:21 | INFO     | seed:185 |   SKIP payroll (already exists): 2026-01
+2026-04-04 19:52:21 | INFO     | seed:185 |   SKIP payroll (already exists): 2026-02
+2026-04-04 19:52:22 | INFO     | seed:189 |   PAYROLL: 2026-03 — 25 employees | net total Rs 2,667,500.0
+2026-04-05 13:37:05 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-04-05 13:37:05 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-04-05 13:37:07 | DEBUG    | src.graph.nodes.intent_node:24 | intent_node → FINANCE_BUDGET_QUERY (1.00)
+2026-04-05 13:37:07 | DEBUG    | src.graph.nodes.finance_node:71 | finance_node: intent=FINANCE_BUDGET_QUERY user_id=4
+2026-04-05 13:37:08 | INFO     | src.graph.main_graph:212 | Graph completed: intent=FINANCE_BUDGET_QUERY allowed=True missing=[]
+2026-04-05 13:37:23 | INFO     | src.graph.main_graph:155 | Compiling LangGraph orchestrator...
+2026-04-05 13:37:23 | INFO     | src.graph.main_graph:157 | LangGraph orchestrator ready
+2026-04-05 13:37:24 | DEBUG    | src.graph.nodes.intent_node:24 | intent_node → GENERAL_QUERY (1.00)
+2026-04-05 13:37:25 | INFO     | src.graph.main_graph:212 | Graph completed: intent=GENERAL_QUERY allowed=True missing=[]
+2026-04-05 16:22:27 | WARNING  | src.graph.nodes.auth_node:35 | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-05 18:44:36 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Arslan Ali.pdf — 4523 chars
+2026-04-05 18:53:32 | INFO     | src.graph.main_graph:173 | Compiling LangGraph orchestrator...
+2026-04-05 18:53:32 | INFO     | src.graph.main_graph:175 | LangGraph orchestrator ready
+2026-04-05 18:55:50 | INFO     | src.graph.main_graph:173 | Compiling LangGraph orchestrator...
+2026-04-05 18:55:50 | INFO     | src.graph.main_graph:175 | LangGraph orchestrator ready
+2026-04-05 19:39:37 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 19:44:03 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 19:47:16 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:06:52 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:06:52 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:06:52 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:06:52 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:06:52 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:06:53 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:06:54 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:06:55 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:06:56 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:12:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:12:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:12:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:12:22 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:12:23 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:12:24 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ahtasham Zafar.pdf — 1493 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Hussain.pdf — 4464 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Nazir.pdf — 7485 chars
+2026-04-05 20:15:07 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Omar Ur Rasool Al Shafiq.pdf — 5274 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahzad Hussain.pdf — 2335 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SULIMAN LATIF.pdf — 1549 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Athar Saleem.pdf — 5183 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azhar Mehmood.pdf — 1350 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azwa Shafi.pdf — 2931 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Farooq Arshid.pdf — 9105 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghazala Shahzadi.pdf — 9001 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Hafiz Muhammad Ilyas.pdf — 6855 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: HAFIZ MUZAMMAL HUSSAIN.pdf — 4110 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ABDUL REHMAN.pdf — 5125 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abeela Samreen.pdf — 3758 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Adnan khan.pdf — 7837 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaan Javed.pdf — 963 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Rehan Qureshi.pdf — 2371 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sabahat Zahra.pdf — 2710 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Awais Rafi.pdf — 3242 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Junaid Sirraj.pdf — 3267 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Khizra Aziz.pdf — 1528 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rana Sarfraz Tufail.pdf — 6416 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: SAIRA KAUSAR.pdf — 1438 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Sana Ameer.pdf — 1660 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shaaban Ali.pdf — 1874 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 14. MUKHTAR_HUSSAIN_638695206179748192.pdf — 1859 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:15:08 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Farid_Aftab_638705009427730008.pdf — 15667 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 6. Syed Sohaib _Raza_638705730757376263.pdf — 6768 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Arooj_Kiran_638705512708941571.pdf — 3211 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: 9. Farah_Shaheen_638704055026958689.pdf — 10710 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Haris_Khan_638700430146045366.pdf — 11264 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Syed Muhammad Adnan_Haider_638705921268075520.pdf — 3927 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal_Wajid_638439575447746154.pdf — 7762 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Humaira_Hameed_638439691200604652.pdf — 1494 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Marriam_Khalid_638614517442714111.pdf — 3787 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad Anwar _Rashid _638439198739301530.pdf — 1601 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Rasikh_Aziz_638431913706514967.pdf — 6336 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Shahid_Iqbal_638435955741904841.pdf — 6799 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asadullah Aziz.pdf — 3838 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asif Masood.pdf — 1180 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asim Mushtaq.pdf — 1767 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Asjad Rehman.pdf — 1953 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Azeem Zahid.pdf — 4122 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali zain resume 200k plus benefits.pdf — 3443 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Otmane-Frontend Developer.pdf — 3358 chars
+2026-04-05 20:15:09 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Mudassar Hanif-Python Developer.pdf — 3071 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muhammad's Resume.pdf — 2568 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Muzammil-Python Developer.pdf — 5151 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ali Haider Mern Stack.pdf — 3856 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Bilal- open to negotiate saalry.pdf — 5063 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Ghassan Gillani Resume.pdf — 3038 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Naveed Jameel.pdf — 4569 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Astek-Mahady-Computer Vision Engineer.pdf — 3633 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Resume_Rahul.pdf — 3908 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:15:10 | DEBUG    | src.utils.document_parser:66 | PDF extracted: ShahadAljalsi_CV_2023.pdf — 6231 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Abdul wahab.pdf — 4221 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars

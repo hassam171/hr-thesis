@@ -174,3 +174,786 @@ self_evaluation
 2026-03-30 17:09:20 | INFO     | src.agents.intent_agent:141 | Intent classified: HR_SCORE_WITHOUT_JD (conf=1.00, missing=['resume_input_type'])
 2026-03-30 17:19:24 | INFO     | src.agents.intent_agent:99 | IntentAgent ready
 2026-03-30 17:22:32 | INFO     | src.agents.intent_agent:141 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-03-31 16:56:41 | DEBUG    | src.agents.weight_assign_agent:225 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 16:56:41 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 16:56:41 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 16:56:42 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-03-31 16:56:42 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:03:38 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=417016ms
+2026-03-31 17:03:38 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:03:39 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-31 17:03:39 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:06:26 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=168297ms
+2026-03-31 17:06:26 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:06:26 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-31 17:06:26 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:09:37 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=190469ms
+2026-03-31 17:09:37 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:09:37 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_001', 'jd_002', 'jd_005'])
+2026-03-31 17:09:37 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:12:02 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=145547ms
+2026-03-31 17:12:02 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:12:03 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-31 17:12:03 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:14:40 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-31 17:14:40 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:15:50 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=3.2 exp=2.8 edu=1.5 latency=227984ms
+2026-03-31 17:15:50 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:15:51 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-31 17:15:51 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:18:23 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=152344ms
+2026-03-31 17:18:23 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:18:23 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-31 17:18:23 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:21:06 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=163063ms
+2026-03-31 17:21:06 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:21:06 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-31 17:21:06 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:23:28 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=142016ms
+2026-03-31 17:23:28 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:23:28 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:23:28 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:26:02 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=154594ms
+2026-03-31 17:26:02 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:26:03 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:26:03 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:28:12 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=130015ms
+2026-03-31 17:28:12 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:28:13 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:28:13 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:31:37 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 17:31:37 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:32:52 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=4.0 edu=1.0 latency=280203ms
+2026-03-31 17:32:52 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:32:53 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_017', 'jd_015', 'jd_021'])
+2026-03-31 17:32:53 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:36:20 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.000. Current distribution: basic_inf
+2026-03-31 17:36:20 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:37:33 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=3.0 exp=4.0 edu=1.5 latency=280782ms
+2026-03-31 17:37:33 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:37:34 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_021', 'jd_015', 'jd_017'])
+2026-03-31 17:37:34 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:40:52 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.500. Current distribution: basic_inf
+2026-03-31 17:40:52 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:42:05 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 2 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 17:42:05 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 3/5
+2026-03-31 17:43:03 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 3 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 17:43:03 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 4/5
+2026-03-31 17:44:14 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 4 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 17:44:14 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 5/5
+2026-03-31 17:44:31 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 5 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 17:44:31 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:44:31 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_028', 'jd_001'])
+2026-03-31 17:44:31 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:47:18 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.000. Current distribution: basic_info
+2026-03-31 17:47:18 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:48:29 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=3.0 edu=2.0 latency=237984ms
+2026-03-31 17:48:29 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:48:29 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_025', 'jd_028', 'jd_023'])
+2026-03-31 17:48:29 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:51:07 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=158453ms
+2026-03-31 17:51:07 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:51:08 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_025', 'jd_028'])
+2026-03-31 17:51:08 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:53:25 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.0 exp=4.0 edu=1.0 latency=137313ms
+2026-03-31 17:53:25 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:53:25 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_028', 'jd_025', 'jd_005'])
+2026-03-31 17:53:25 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:56:07 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-31 17:56:07 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 17:57:17 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=4.0 edu=1.0 latency=232719ms
+2026-03-31 17:57:17 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 17:57:18 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 17:57:18 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 17:59:59 | WARNING  | src.agents.weight_assign_agent:212 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 8.500. Current distribution: basic_info
+2026-03-31 17:59:59 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 2/5
+2026-03-31 18:01:10 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 2 — skills=2.8 exp=3.0 edu=2.0 latency=232890ms
+2026-03-31 18:01:10 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 18:01:11 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 18:01:11 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 18:03:49 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.0 exp=4.0 edu=1.5 latency=158641ms
+2026-03-31 18:03:49 | INFO     | src.agents.weight_assign_agent:141 | WeightAssignAgent.run() — starting
+2026-03-31 18:03:49 | INFO     | src.agents.weight_assign_agent:145 | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 18:03:49 | DEBUG    | src.agents.weight_assign_agent:158 | Attempt 1/5
+2026-03-31 18:06:33 | INFO     | src.agents.weight_assign_agent:193 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=164437ms
+2026-03-31 18:33:50 | DEBUG    | src.agents.weight_assign_agent:228 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 18:33:50 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 18:33:50 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:33:51 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:33:51 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:34:25 | DEBUG    | src.agents.weight_assign_agent:228 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 18:34:25 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 18:34:25 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:34:25 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:34:25 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:34:54 | DEBUG    | src.agents.weight_assign_agent:228 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 18:34:54 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 18:34:54 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:34:54 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:34:54 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:36:59 | DEBUG    | src.agents.weight_assign_agent:228 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 18:36:59 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 18:36:59 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:36:59 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:36:59 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:42:38 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.600. Current distribution: basic_info
+2026-03-31 18:42:38 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 18:43:44 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 2 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 18:43:44 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 3/5
+2026-03-31 18:44:35 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 3 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 18:44:35 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 4/5
+2026-03-31 18:45:34 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 4 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 18:45:34 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 5/5
+2026-03-31 18:46:25 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 5 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 18:46:25 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:46:25 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:46:25 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:47:42 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=77734ms
+2026-03-31 18:47:42 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:47:43 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:47:43 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:49:03 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 18:49:03 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 18:49:55 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 2 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 18:49:55 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 3/5
+2026-03-31 18:50:54 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 3 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 18:50:54 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 4/5
+2026-03-31 18:51:44 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 4 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 18:51:44 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 5/5
+2026-03-31 18:52:28 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 5 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 18:52:28 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:52:29 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:52:29 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:53:21 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 18:53:21 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 18:54:19 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 2 — skills=2.9 exp=3.3 edu=2.0 latency=110985ms
+2026-03-31 18:54:19 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:54:19 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:54:19 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:55:36 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=76531ms
+2026-03-31 18:55:36 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:55:36 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:55:36 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:56:49 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=73016ms
+2026-03-31 18:56:49 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:56:49 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:56:49 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:58:11 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=82516ms
+2026-03-31 18:58:11 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 18:58:12 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 18:58:12 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 18:59:27 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 18:59:27 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 19:00:29 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 2 — skills=2.9 exp=3.3 edu=2.0 latency=138031ms
+2026-03-31 19:00:29 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:00:30 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:00:30 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:01:42 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=72625ms
+2026-03-31 19:01:42 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:01:42 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:01:42 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:02:34 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 19:02:34 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 19:03:32 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 2 — skills=2.9 exp=3.3 edu=2.0 latency=110266ms
+2026-03-31 19:03:32 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:03:33 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:03:33 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:05:27 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:05:27 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 19:06:24 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 2 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 19:06:24 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 3/5
+2026-03-31 19:07:27 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 3 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:07:27 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 4/5
+2026-03-31 19:08:20 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 4 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.600. Current distribution: basic_inf
+2026-03-31 19:08:20 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 5/5
+2026-03-31 19:09:22 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 5 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:09:22 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:09:23 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:09:23 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:11:20 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=117109ms
+2026-03-31 19:11:20 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:11:20 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:11:20 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:13:08 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 1 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:13:08 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 2/5
+2026-03-31 19:14:03 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 2 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:14:03 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 3/5
+2026-03-31 19:14:50 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 3 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:14:50 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 4/5
+2026-03-31 19:15:06 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 4 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:15:06 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 5/5
+2026-03-31 19:15:21 | WARNING  | src.agents.weight_assign_agent:215 | Attempt 5 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 19:15:21 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:15:22 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:15:22 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:16:35 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=73438ms
+2026-03-31 19:16:35 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:16:35 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:16:35 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:17:44 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=69171ms
+2026-03-31 19:17:44 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:17:44 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:17:44 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:18:36 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=51860ms
+2026-03-31 19:18:36 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:18:36 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:18:36 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:19:47 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=70765ms
+2026-03-31 19:19:47 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:19:47 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:19:47 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:21:01 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=2.8 exp=3.5 edu=2.0 latency=74391ms
+2026-03-31 19:21:01 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:21:01 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:21:01 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:22:11 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=69750ms
+2026-03-31 19:22:11 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:22:11 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:22:11 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:23:23 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=72656ms
+2026-03-31 19:23:33 | DEBUG    | src.agents.weight_assign_agent:228 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-03-31 19:23:33 | INFO     | src.agents.weight_assign_agent:117 | WeightAssignAgent ready — model=llama3:8b temp=0.0
+2026-03-31 19:23:33 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:23:33 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 0 (ids: [])
+2026-03-31 19:23:33 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:25:14 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.0 exp=3.5 edu=2.0 latency=101156ms
+2026-03-31 19:25:14 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:25:14 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 3 (ids: ['jd_025', 'jd_023', 'jd_028'])
+2026-03-31 19:25:14 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:28:03 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=169344ms
+2026-03-31 19:28:03 | INFO     | src.agents.weight_assign_agent:144 | WeightAssignAgent.run() — starting
+2026-03-31 19:28:03 | INFO     | src.agents.weight_assign_agent:148 | Few-shots retrieved: 2 (ids: ['jd_011', 'jd_013'])
+2026-03-31 19:28:03 | DEBUG    | src.agents.weight_assign_agent:161 | Attempt 1/5
+2026-03-31 19:30:43 | INFO     | src.agents.weight_assign_agent:196 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 latency=159734ms
+2026-04-01 18:55:28 | DEBUG    | src.agents.weight_assign_agent:415 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 18:55:28 | INFO     | src.agents.weight_assign_agent:153 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0
+2026-04-01 18:55:28 | INFO     | src.agents.weight_assign_agent:180 | WeightAssignAgent.run() — starting
+2026-04-01 18:55:29 | INFO     | src.agents.weight_assign_agent:191 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-04-01 18:55:29 | DEBUG    | src.agents.weight_assign_agent:204 | Attempt 1/5
+2026-04-01 18:55:29 | DEBUG    | src.agents.weight_assign_agent:350 | Confidence: 0.8419 (high) s1=0.350 s2=0.250 s3=0.125 s4=0.117
+2026-04-01 18:55:29 | INFO     | src.agents.weight_assign_agent:242 | Weights assigned on attempt 1 — skills=3.5 exp=4.0 edu=1.0 confidence=0.842 latency=1140ms
+2026-04-01 18:56:08 | DEBUG    | src.agents.weight_assign_agent:415 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 18:56:08 | INFO     | src.agents.weight_assign_agent:153 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0
+2026-04-01 18:56:08 | INFO     | src.agents.weight_assign_agent:180 | WeightAssignAgent.run() — starting
+2026-04-01 18:56:09 | INFO     | src.agents.weight_assign_agent:191 | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-04-01 18:56:09 | DEBUG    | src.agents.weight_assign_agent:204 | Attempt 1/5
+2026-04-01 18:56:10 | WARNING  | src.agents.weight_assign_agent:265 | Attempt 1 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-04-01 18:56:10 | DEBUG    | src.agents.weight_assign_agent:204 | Attempt 2/5
+2026-04-01 18:56:10 | WARNING  | src.agents.weight_assign_agent:265 | Attempt 2 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-04-01 18:56:10 | DEBUG    | src.agents.weight_assign_agent:204 | Attempt 3/5
+2026-04-01 18:56:12 | DEBUG    | src.agents.weight_assign_agent:350 | Confidence: 0.7321 (high) s1=0.350 s2=0.150 s3=0.115 s4=0.117
+2026-04-01 18:56:12 | INFO     | src.agents.weight_assign_agent:242 | Weights assigned on attempt 3 — skills=3.5 exp=4.0 edu=1.0 confidence=0.732 latency=3266ms
+2026-04-01 19:15:16 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:15:16 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:15:45 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:15:45 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:15:45 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:15:45 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:15:47 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-04-01 19:15:47 | WARNING  | src.agents.weight_assign_agent:296 | Tool: validate_weights — validation error call 1
+2026-04-01 19:15:47 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 2/8
+2026-04-01 19:15:48 | WARNING  | src.agents.weight_assign_agent:296 | Tool: validate_weights — validation error call 2
+2026-04-01 19:15:48 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 3/8
+2026-04-01 19:15:49 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 3 sum=10.00
+2026-04-01 19:15:49 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:15:49 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7337 (high) s1=0.350 s2=0.150 s3=0.117 s4=0.117
+2026-04-01 19:15:49 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=3 confidence=0.734 latency=3313ms
+2026-04-01 19:18:10 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:18:10 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:18:10 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:18:10 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:18:11 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_023', 'jd_028', 'jd_025'])
+2026-04-01 19:18:11 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:18:11 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:18:11 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7347 (high) s1=0.350 s2=0.250 s3=0.018 s4=0.117
+2026-04-01 19:18:11 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=2.5 exp=4.5 edu=1.5 validate_calls=1 confidence=0.735 latency=921ms
+2026-04-01 19:41:03 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:41:04 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:41:04 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:41:04 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:41:06 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-04-01 19:41:06 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:41:06 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:41:06 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8641 (very_high) s1=0.350 s2=0.250 s3=0.147 s4=0.117
+2026-04-01 19:41:06 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.864 latency=2032ms
+2026-04-01 19:41:10 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:41:10 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:41:11 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-04-01 19:41:11 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:41:11 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:41:11 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8066 (high) s1=0.350 s2=0.250 s3=0.090 s4=0.117
+2026-04-01 19:41:11 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.807 latency=1375ms
+2026-04-01 19:41:15 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:41:15 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:41:16 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-04-01 19:41:16 | WARNING  | src.agents.weight_assign_agent:296 | Tool: validate_weights — validation error call 1
+2026-04-01 19:41:16 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 2/8
+2026-04-01 19:41:21 | WARNING  | src.agents.weight_assign_agent:296 | Tool: validate_weights — validation error call 2
+2026-04-01 19:41:21 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 3/8
+2026-04-01 19:41:40 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 3 sum=10.00
+2026-04-01 19:41:40 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:41:40 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7690 (high) s1=0.350 s2=0.150 s3=0.152 s4=0.117
+2026-04-01 19:41:40 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=3 confidence=0.769 latency=25000ms
+2026-04-01 19:41:44 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:41:44 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:41:58 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_001', 'jd_002', 'jd_005'])
+2026-04-01 19:41:58 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:41:58 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:41:58 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8451 (high) s1=0.350 s2=0.250 s3=0.128 s4=0.117
+2026-04-01 19:41:58 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=1 confidence=0.845 latency=14343ms
+2026-04-01 19:42:02 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:42:03 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:42:15 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-04-01 19:42:15 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:42:15 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:42:15 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8460 (high) s1=0.350 s2=0.250 s3=0.129 s4=0.117
+2026-04-01 19:42:15 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.0 exp=2.5 edu=2.0 validate_calls=1 confidence=0.846 latency=12641ms
+2026-04-01 19:42:19 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:42:19 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:42:32 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-04-01 19:42:32 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:42:32 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:42:32 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8068 (high) s1=0.350 s2=0.250 s3=0.090 s4=0.117
+2026-04-01 19:42:32 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.807 latency=12453ms
+2026-04-01 19:42:36 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:42:36 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:42:56 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-04-01 19:42:56 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:42:56 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:42:56 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8527 (very_high) s1=0.350 s2=0.250 s3=0.136 s4=0.117
+2026-04-01 19:42:56 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.853 latency=19953ms
+2026-04-01 19:43:00 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:43:00 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:43:33 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-04-01 19:43:33 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:43:33 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:43:33 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8375 (high) s1=0.350 s2=0.250 s3=0.121 s4=0.117
+2026-04-01 19:43:33 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=1 confidence=0.838 latency=33453ms
+2026-04-01 19:43:37 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:43:37 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:43:38 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-04-01 19:43:38 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:43:38 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:43:38 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8386 (high) s1=0.350 s2=0.250 s3=0.122 s4=0.117
+2026-04-01 19:43:38 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.839 latency=1422ms
+2026-04-01 19:43:42 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:43:42 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:44:12 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-04-01 19:44:12 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:44:12 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:44:12 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7792 (high) s1=0.350 s2=0.250 s3=0.063 s4=0.117
+2026-04-01 19:44:12 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.779 latency=29953ms
+2026-04-01 19:44:16 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:44:16 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:44:46 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-04-01 19:44:46 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:44:46 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:44:46 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8378 (high) s1=0.350 s2=0.250 s3=0.121 s4=0.117
+2026-04-01 19:44:46 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=1 confidence=0.838 latency=30078ms
+2026-04-01 19:44:50 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:44:50 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:45:03 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_017', 'jd_015', 'jd_021'])
+2026-04-01 19:45:03 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:45:03 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:45:03 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.8162 (high) s1=0.350 s2=0.250 s3=0.099 s4=0.117
+2026-04-01 19:45:03 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.5 edu=1.0 validate_calls=1 confidence=0.816 latency=12313ms
+2026-04-01 19:45:07 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:45:07 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:45:08 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_021', 'jd_015', 'jd_017'])
+2026-04-01 19:45:08 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:45:08 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:45:08 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7908 (high) s1=0.350 s2=0.250 s3=0.074 s4=0.117
+2026-04-01 19:45:08 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=3.5 exp=4.0 edu=1.0 validate_calls=1 confidence=0.791 latency=1656ms
+2026-04-01 19:45:12 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:45:12 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:45:31 | INFO     | src.agents.weight_assign_agent:233 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_023', 'jd_028', 'jd_001'])
+2026-04-01 19:45:31 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 2/8
+2026-04-01 19:45:55 | INFO     | src.agents.weight_assign_agent:283 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:45:55 | DEBUG    | src.agents.weight_assign_agent:338 | Validation passed — exiting tool loop early
+2026-04-01 19:45:55 | DEBUG    | src.agents.weight_assign_agent:460 | Confidence: 0.7624 (high) s1=0.350 s2=0.250 s3=0.062 s4=0.100
+2026-04-01 19:45:55 | INFO     | src.agents.weight_assign_agent:393 | Weights assigned — skills=2.5 exp=2.5 edu=2.5 validate_calls=1 confidence=0.762 latency=42969ms
+2026-04-01 19:45:59 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:45:59 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:46:07 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:46:15 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:46:15 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:46:15 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:46:22 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:46:23 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:46:23 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:46:23 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:46:29 | DEBUG    | src.agents.weight_assign_agent:525 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:46:31 | INFO     | src.agents.weight_assign_agent:176 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:46:31 | INFO     | src.agents.weight_assign_agent:203 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:46:31 | DEBUG    | src.agents.weight_assign_agent:319 | Tool loop iteration 1/8
+2026-04-01 19:52:42 | DEBUG    | src.agents.weight_assign_agent:560 | Loaded prompt YAML: ['role', 'task', 'weight_ranges', 'rubric_guidelines', 'company_policy', 'output_format', 'constraints', 'reasoning_process']
+2026-04-01 19:52:42 | INFO     | src.agents.weight_assign_agent:195 | WeightAssignAgent ready — model=llama-3.3-70b-versatile temp=0.0 tool_calling=True
+2026-04-01 19:52:42 | INFO     | src.agents.weight_assign_agent:222 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:52:42 | DEBUG    | src.agents.weight_assign_agent:338 | Tool loop iteration 1/8
+2026-04-01 19:52:44 | INFO     | src.agents.weight_assign_agent:252 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-04-01 19:52:44 | INFO     | src.agents.weight_assign_agent:302 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 19:52:44 | DEBUG    | src.agents.weight_assign_agent:373 | Validation passed — exiting tool loop early
+2026-04-01 19:52:44 | DEBUG    | src.agents.weight_assign_agent:495 | Confidence: 0.8641 (very_high) s1=0.350 s2=0.250 s3=0.147 s4=0.117
+2026-04-01 19:52:44 | INFO     | src.agents.weight_assign_agent:428 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.864 latency=1406ms
+2026-04-01 19:52:48 | INFO     | src.agents.weight_assign_agent:222 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 19:52:48 | DEBUG    | src.agents.weight_assign_agent:338 | Tool loop iteration 1/8
+2026-04-01 19:52:48 | WARNING  | src.agents.weight_assign_agent:348 | Groq rate-limit hit — waiting 490s (retry 1/4)
+2026-04-01 20:01:00 | INFO     | src.agents.weight_assign_agent:252 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-04-01 20:01:00 | INFO     | src.agents.weight_assign_agent:302 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 20:01:00 | DEBUG    | src.agents.weight_assign_agent:373 | Validation passed — exiting tool loop early
+2026-04-01 20:01:00 | DEBUG    | src.agents.weight_assign_agent:495 | Confidence: 0.8066 (high) s1=0.350 s2=0.250 s3=0.090 s4=0.117
+2026-04-01 20:01:00 | INFO     | src.agents.weight_assign_agent:428 | Weights assigned — skills=3.5 exp=3.5 edu=1.5 validate_calls=1 confidence=0.807 latency=491828ms
+2026-04-01 20:01:04 | INFO     | src.agents.weight_assign_agent:222 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 20:01:04 | DEBUG    | src.agents.weight_assign_agent:338 | Tool loop iteration 1/8
+2026-04-01 20:01:04 | WARNING  | src.agents.weight_assign_agent:348 | Groq rate-limit hit — waiting 2964s (retry 1/4)
+2026-04-01 20:50:30 | INFO     | src.agents.weight_assign_agent:252 | Tool: retrieve_similar_jds — 3 examples (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-04-01 20:50:30 | INFO     | src.agents.weight_assign_agent:302 | Tool: validate_weights — VALID on call 1 sum=10.00
+2026-04-01 20:50:30 | DEBUG    | src.agents.weight_assign_agent:373 | Validation passed — exiting tool loop early
+2026-04-01 20:50:30 | DEBUG    | src.agents.weight_assign_agent:495 | Confidence: 0.8690 (very_high) s1=0.350 s2=0.250 s3=0.152 s4=0.117
+2026-04-01 20:50:30 | INFO     | src.agents.weight_assign_agent:428 | Weights assigned — skills=3.5 exp=4.0 edu=1.0 validate_calls=1 confidence=0.869 latency=2966188ms
+2026-04-01 20:50:34 | INFO     | src.agents.weight_assign_agent:222 | WeightAssignAgent.run() — starting (tool-calling mode)
+2026-04-01 20:50:34 | DEBUG    | src.agents.weight_assign_agent:338 | Tool loop iteration 1/8
+2026-04-01 20:50:34 | WARNING  | src.agents.weight_assign_agent:348 | Groq rate-limit hit — waiting 2517s (retry 1/4)
+2026-04-04 20:03:34 | DEBUG    | src.agents.finance_agent:568 | FinanceAgent tool: get_budget_status({}) → Budget status (2026):
+  Admin: allocated Rs 700,000 | spent Rs 1,011,000 | remaining Rs -311,000 | 144.4% used 🔴 OVER BU
+2026-04-04 20:03:34 | DEBUG    | src.agents.finance_agent:568 | FinanceAgent tool: get_budget_status({}) → Budget status (2026):
+  Admin: allocated Rs 700,000 | spent Rs 1,011,000 | remaining Rs -311,000 | 144.4% used 🔴 OVER BU
+2026-04-04 20:03:35 | INFO     | src.agents.finance_agent:601 | FinanceAgent done: action=none tools=['get_budget_status', 'get_budget_status'] iterations=3 confidence=0.617 (medium) latency=2762ms
+2026-04-04 20:08:20 | WARNING  | src.agents.finance_agent:554 | FinanceAgent: tool-format error (retry 1/2): Error code: 400 - {'error': {'message': 'tool call validation failed: attempted to call tool \'find_employee {"name_or_pin": "Faisal Sheikh"}\' which was not in request.tools', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=find_employee {"name_or_pin": "Faisal Sheikh"}></function>\n'}}
+2026-04-04 20:08:20 | WARNING  | src.agents.finance_agent:554 | FinanceAgent: tool-format error (retry 2/2): Error code: 400 - {'error': {'message': 'tool call validation failed: attempted to call tool \'find_employee {"name_or_pin": "Faisal Sheikh"}\' which was not in request.tools', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=find_employee {"name_or_pin": "Faisal Sheikh"}></function>\n'}}
+2026-04-04 20:09:31 | WARNING  | src.agents.finance_agent:556 | FinanceAgent: tool-format error (retry 1/2): Error code: 400 - {'error': {'message': 'tool call validation failed: attempted to call tool \'find_employee {"name_or_pin": "Faisal Sheikh"}\' which was not in request.tools', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=find_employee {"name_or_pin": "Faisal Sheikh"}></function>\n'}}
+2026-04-04 20:09:32 | WARNING  | src.agents.finance_agent:556 | FinanceAgent: tool-format error (retry 2/2): Error code: 400 - {'error': {'message': 'tool call validation failed: attempted to call tool \'find_employee {"name_or_pin": "Faisal Sheikh"}\' which was not in request.tools', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=find_employee {"name_or_pin": "Faisal Sheikh"}></function>\n'}}
+2026-04-04 20:09:33 | ERROR    | src.agents.finance_agent:564 | FinanceAgent: unrecoverable tool error, falling back: Error code: 400 - {'error': {'message': 'tool call validation failed: attempted to call tool \'find_employee {"name_or_pin": "Faisal Sheikh"}\' which was not in request.tools', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=find_employee {"name_or_pin": "Faisal Sheikh"}></function>\n'}}
+2026-04-04 20:09:34 | INFO     | src.agents.finance_agent:633 | FinanceAgent done: action=none tools=[] iterations=1 confidence=0.45 (low) latency=3468ms
+2026-04-05 13:36:04 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_employee_salary({'name_or_pin': 'Faisal Sheikh'}) → SALARY: Faisal Sheikh (Junior Engineer, Engineering)
+  Basic:      Rs 55,000
+  Allowances: Rs 15,000
+  Deductions: Rs 5,
+2026-04-05 13:36:05 | INFO     | src.agents.finance_agent:627 | FinanceAgent done: action=none tools=['get_employee_salary'] iterations=2 confidence=0.583 (medium) latency=1773ms
+2026-04-05 13:36:21 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: give_increment({'increment_percent': 12, 'name_or_pin': 'Waqar Ahmed'}) → SUCCESS: Increment applied to Waqar Ahmed.
+  Increment:      12.0%
+  Basic before:   Rs 145,000
+  Basic after:    Rs 162
+2026-04-05 13:36:21 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_employee_salary({'name_or_pin': 'Waqar Ahmed'}) → SALARY: Waqar Ahmed (Lead Engineer, Engineering)
+  Basic:      Rs 162,400
+  Allowances: Rs 42,000
+  Deductions: Rs 14,00
+2026-04-05 13:36:22 | INFO     | src.agents.finance_agent:627 | FinanceAgent done: action=increment tools=['give_increment', 'get_employee_salary'] iterations=2 confidence=0.383 (low) latency=1604ms
+2026-04-05 13:36:39 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_processed_months({}) → Processed months: 2026-01, 2026-02, 2026-03
+2026-04-05 13:36:39 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_budget_status({}) → Budget status (2026):
+  Admin: allocated Rs 700,000 | spent Rs 1,011,000 | remaining Rs -311,000 | 144.4% used 🔴 OVER BU
+2026-04-05 13:36:39 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: run_payroll({'month': '2026-04'}) → SUCCESS: Payroll processed for April 2026.
+  Employees:         25
+  Total basic:       Rs 2,270,400
+  Total allowances:
+2026-04-05 13:36:40 | INFO     | src.agents.finance_agent:627 | FinanceAgent done: action=payroll_run tools=['get_processed_months', 'get_budget_status', 'run_payroll'] iterations=2 confidence=0.767 (high) latency=2386ms
+2026-04-05 13:37:06 | INFO     | src.agents.intent_agent:94 | IntentAgent ready — model=llama-3.3-70b-versatile
+2026-04-05 13:37:07 | INFO     | src.agents.intent_agent:136 | Intent classified: FINANCE_BUDGET_QUERY (conf=1.00, missing=[])
+2026-04-05 13:37:07 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_budget_status({'department': ''}) → Budget status (2026):
+  Admin: allocated Rs 700,000 | spent Rs 1,432,000 | remaining Rs -732,000 | 204.6% used 🔴 OVER BU
+2026-04-05 13:37:07 | DEBUG    | src.agents.finance_agent:594 | FinanceAgent tool: get_budget_status({'department': ''}) → Budget status (2026):
+  Admin: allocated Rs 700,000 | spent Rs 1,432,000 | remaining Rs -732,000 | 204.6% used 🔴 OVER BU
+2026-04-05 13:37:08 | INFO     | src.agents.finance_agent:627 | FinanceAgent done: action=none tools=['get_budget_status', 'get_budget_status'] iterations=3 confidence=0.617 (medium) latency=1410ms
+2026-04-05 13:37:24 | INFO     | src.agents.intent_agent:94 | IntentAgent ready — model=llama-3.3-70b-versatile
+2026-04-05 13:37:24 | INFO     | src.agents.intent_agent:136 | Intent classified: GENERAL_QUERY (conf=1.00, missing=[])
+2026-04-05 14:02:54 | INFO     | src.agents.leave_agent:263 | LeaveAgent ready — model=llama-3.3-70b-versatile  tool_calling=True
+2026-04-05 14:02:54 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:02:54 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 15 day(s) remaining.
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: annual leave from 2026-04-10 to 2026-04-11 (1 working day(s)) passes all policy checks.
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Annual leave balance: 15 day(s) remaining.
+2026-04-05 14:02:55 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: Annual leave from 2026-04-10 to 2026-04-11 (1 working day(s)) passes all policy checks.
+2026-04-05 14:02:56 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:02:56 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #1 submitted. Annual from 2026-04-10 to 2026-04-11 (1 working days). Remaining Annual balance aft
+2026-04-05 14:02:56 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:02:56 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:02:56 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=1 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=2672ms
+2026-04-05 14:03:00 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:03:00 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:03:01 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 0 day(s) remaining.
+2026-04-05 14:03:01 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient annual balance. You have 0 day(s) but requested 3. Consider splitting across leave types or reduci
+2026-04-05 14:03:01 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-15 to 2026-04-17.
+2026-04-05 14:03:01 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:03:01 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:03:02 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 7 day(s)
+  Sick: 10 day(s)
+  Emergency: 3 day(s)
+2026-04-05 14:03:02 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:03:03 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:03:03 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance'] confidence=0.900(very_high) latency=2344ms
+2026-04-05 14:03:07 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=4 role=Other
+2026-04-05 14:03:07 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:03:11 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → sick leave balance: 7 day(s) remaining.
+2026-04-05 14:03:11 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Cannot apply for past dates (today is 2026-04-05).
+2026-04-05 14:03:11 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-02 to 2026-04-04.
+2026-04-05 14:03:11 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'sick'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:03:11 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:03:22 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Sick leave balance: 7 day(s) remaining.
+2026-04-05 14:03:22 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: Sick leave from 2026-04-06 to 2026-04-08 (3 working day(s)) passes all policy checks.
+2026-04-05 14:03:22 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-06 to 2026-04-08.
+2026-04-05 14:03:22 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #2 submitted. Sick from 2026-04-06 to 2026-04-08 (3 working days). Remaining Sick balance after a
+2026-04-05 14:03:22 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:03:35 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:03:35 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=2 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=28125ms
+2026-04-05 14:03:39 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:03:39 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:03:45 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → casual leave balance: 7 day(s) remaining.
+2026-04-05 14:03:45 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Overlaps with existing PENDING Annual leave (#3, 2026-04-20 to 2026-04-21).
+2026-04-05 14:03:45 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-20 to 2026-04-20.
+2026-04-05 14:03:45 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'casual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:03:45 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:03:56 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:03:56 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=viewed leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.700(high) latency=17563ms
+2026-04-05 14:04:01 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=3 role=Other
+2026-04-05 14:04:01 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:04:06 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 0 day(s) remaining.
+2026-04-05 14:04:06 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient annual balance. You have 0 day(s) but requested 1. Consider splitting across leave types or reduci
+2026-04-05 14:04:06 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:04:06 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:04:06 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:04:16 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 5 day(s)
+  Sick: 7 day(s)
+  Emergency: 2 day(s)
+2026-04-05 14:04:16 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:04:28 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:04:28 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance'] confidence=0.900(very_high) latency=27828ms
+2026-04-05 14:04:32 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=3 role=Other
+2026-04-05 14:04:32 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:04:38 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → sick leave balance: 7 day(s) remaining.
+2026-04-05 14:04:38 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: sick leave from 2026-04-06 to 2026-04-07 (2 working day(s)) passes all policy checks.
+2026-04-05 14:04:38 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-06 to 2026-04-07.
+2026-04-05 14:04:38 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'sick'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:04:38 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:04:49 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Sick leave balance: 7 day(s) remaining.
+2026-04-05 14:04:49 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: Sick leave from 2026-04-06 to 2026-04-07 (2 working day(s)) passes all policy checks.
+2026-04-05 14:04:49 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-06 to 2026-04-07.
+2026-04-05 14:04:49 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #4 submitted. Sick from 2026-04-06 to 2026-04-07 (2 working days). Remaining Sick balance after a
+2026-04-05 14:04:49 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:05:02 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:05:02 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=4 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=29875ms
+2026-04-05 14:05:06 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:05:06 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:05:11 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → casual leave balance: 7 day(s) remaining.
+2026-04-05 14:05:11 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Overlaps with existing PENDING Annual leave (#1, 2026-04-10 to 2026-04-11).
+2026-04-05 14:05:11 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-14.
+2026-04-05 14:05:11 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'casual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:05:11 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:05:23 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Casual leave balance: 7 day(s) remaining.
+2026-04-05 14:05:23 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Overlaps with existing PENDING Annual leave (#1, 2026-04-10 to 2026-04-11).
+2026-04-05 14:05:23 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-14.
+2026-04-05 14:05:23 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #5 submitted. Casual from 2026-04-10 to 2026-04-14 (3 working days). Remaining Casual balance aft
+2026-04-05 14:05:23 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:05:36 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:05:36 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=5 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=30000ms
+2026-04-05 14:05:40 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=4 role=Other
+2026-04-05 14:05:40 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:05:45 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 10 day(s) remaining.
+2026-04-05 14:05:45 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Overlaps with existing PENDING Sick leave (#2, 2026-04-06 to 2026-04-08).
+2026-04-05 14:05:45 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-06 to 2026-04-07.
+2026-04-05 14:05:45 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:05:45 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:05:56 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:05:56 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.900(very_high) latency=16391ms
+2026-04-05 14:06:01 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=4 role=Other
+2026-04-05 14:06:01 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:06:07 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 10 day(s) remaining.
+2026-04-05 14:06:07 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: annual leave from 2026-04-10 to 2026-04-11 (1 working day(s)) passes all policy checks.
+2026-04-05 14:06:07 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:06:07 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:06:07 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:06:18 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Annual leave balance: 10 day(s) remaining.
+2026-04-05 14:06:18 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: Annual leave from 2026-04-10 to 2026-04-11 (1 working day(s)) passes all policy checks.
+2026-04-05 14:06:18 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:06:18 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #6 submitted. Annual from 2026-04-10 to 2026-04-11 (1 working days). Remaining Annual balance aft
+2026-04-05 14:06:18 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:06:30 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:06:30 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=6 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=29844ms
+2026-04-05 14:06:34 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=5 role=Other
+2026-04-05 14:06:34 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:06:40 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 0 day(s) remaining.
+2026-04-05 14:06:40 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient annual balance. You have 0 day(s) but requested 1. Consider splitting across leave types or reduci
+2026-04-05 14:06:40 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-10 to 2026-04-11.
+2026-04-05 14:06:40 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:06:40 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:06:50 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 3 day(s)
+  Sick: 5 day(s)
+  Emergency: 1 day(s)
+2026-04-05 14:06:50 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:07:02 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:07:02 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance'] confidence=0.900(very_high) latency=27343ms
+2026-04-05 14:07:06 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:07:06 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:07:12 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 0 day(s) remaining.
+2026-04-05 14:07:12 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient annual balance. You have 0 day(s) but requested 1. Consider splitting across leave types or reduci
+2026-04-05 14:07:12 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:07:21 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 7 day(s)
+  Sick: 10 day(s)
+  Emergency: 3 day(s)
+2026-04-05 14:07:21 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:07:32 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:07:32 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=26547ms
+2026-04-05 14:07:36 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:07:36 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:07:41 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → sick leave balance: 10 day(s) remaining.
+2026-04-05 14:07:41 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: sick leave from 2026-04-06 to 2026-04-08 (3 working day(s)) passes all policy checks.
+2026-04-05 14:07:41 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:07:52 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'sick'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 14:07:52 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 14:08:02 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Sick leave balance: 10 day(s) remaining.
+2026-04-05 14:08:02 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: Sick leave from 2026-04-06 to 2026-04-08 (3 working day(s)) passes all policy checks.
+2026-04-05 14:08:02 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #7 submitted. Sick from 2026-04-06 to 2026-04-08 (3 working days). Remaining Sick balance after a
+2026-04-05 14:08:02 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 4/10
+2026-04-05 14:08:14 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:08:14 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=7 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'submit_leave_request'] confidence=0.950(very_high) latency=37610ms
+2026-04-05 14:08:18 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=4 role=Other
+2026-04-05 14:08:18 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:08:23 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → casual leave balance: 5 day(s) remaining.
+2026-04-05 14:08:23 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Overlaps with existing PENDING Sick leave (#2, 2026-04-06 to 2026-04-08).
+2026-04-05 14:08:23 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:08:34 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:08:34 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.830(high) latency=16485ms
+2026-04-05 14:08:38 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=6 role=HR
+2026-04-05 14:08:38 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:08:43 | DEBUG    | src.agents.leave_agent:773 | Tool approve_leave_request → SUCCESS: Leave #8 approved for Test Permanent. Sick from 2026-04-10 to 2026-04-11 (1 days). Balance deducted.
+2026-04-05 14:08:43 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:09:56 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 14:09:56 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=approved leave_id=8 tools=['approve_leave_request'] confidence=0.250(very_low) latency=77359ms
+2026-04-05 14:10:00 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:10:00 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:10:00 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1594s (retry 1/4)
+2026-04-05 14:20:37 | INFO     | src.agents.leave_agent:263 | LeaveAgent ready — model=llama-3.3-70b-versatile  tool_calling=True
+2026-04-05 14:20:37 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:20:37 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 14:20:38 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 939s (retry 1/4)
+2026-04-05 14:36:17 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 15 day(s) remaining.
+2026-04-05 14:36:17 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → VALID: annual leave from 2026-04-10 to 2026-04-11 (1 working day(s)) passes all policy checks.
+2026-04-05 14:36:17 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 14:36:17 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1704s (retry 1/4)
+2026-04-05 14:36:34 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1624s (retry 2/4)
+2026-04-05 15:03:39 | DEBUG    | src.agents.leave_agent:773 | Tool cancel_leave_request → SUCCESS: Leave request #9 cancelled. (Casual from 2026-04-13 to 2026-04-13)
+2026-04-05 15:03:39 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 15:03:39 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1581s (retry 1/4)
+2026-04-05 15:04:42 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1589s (retry 2/4)
+2026-04-05 15:30:00 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 15:30:00 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=cancelled leave_id=9 tools=['cancel_leave_request'] confidence=0.350(low) latency=4800203ms
+2026-04-05 15:30:04 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=6 role=HR
+2026-04-05 15:30:04 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 15:30:04 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1620s (retry 1/4)
+2026-04-05 15:31:11 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1633s (retry 3/4)
+2026-04-05 15:57:06 | WARNING  | src.agents.leave_agent:755 | LeaveAgent: tool-format error (retry 2/2): Error code: 400 - {'error': {'message': 'tool call validation failed: parameters for tool approve_leave_request did not match schema: errors: [`/leave_id`: expected integer, but got string, `/reviewer_id`: expected integer, but got string]', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=approve_leave_request>{"leave_id": "10", "reviewer_id": "6"}</function>'}}
+2026-04-05 15:57:06 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1521s (retry 3/4)
+2026-04-05 15:58:25 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1568s (retry 4/4)
+2026-04-05 16:22:31 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 16:22:31 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 16:22:32 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1575s (retry 1/4)
+2026-04-05 18:35:08 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 18:35:08 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 18:35:08 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → SUCCESS: Leave request #1 submitted. Annual from 2026-04-10 to 2026-04-11 (1 working days). Remaining Annual balance aft
+2026-04-05 18:35:08 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 4/10
+2026-04-05 18:35:09 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 18:35:09 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=submitted leave_id=1 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=15271438ms
+2026-04-05 18:35:13 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=2 role=Other
+2026-04-05 18:35:13 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 18:35:14 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → annual leave balance: 0 day(s) remaining.
+2026-04-05 18:35:14 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient annual balance. You have 0 day(s) but requested 3. Consider splitting across leave types or reduci
+2026-04-05 18:35:14 | DEBUG    | src.agents.leave_agent:773 | Tool get_team_leaves → No team conflicts in user_department during 2026-04-15 to 2026-04-17.
+2026-04-05 18:35:14 | DEBUG    | src.agents.leave_agent:773 | Tool submit_leave_request → ERROR: Invalid leave_type 'annual'. Must be one of ['Casual', 'Sick', 'Annual', 'Emergency', 'Other']
+2026-04-05 18:35:14 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 18:35:14 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1040s (retry 1/4)
+2026-04-05 18:52:34 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 7 day(s)
+  Sick: 10 day(s)
+  Emergency: 3 day(s)
+2026-04-05 18:52:34 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 18:52:35 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1853s (retry 1/4)
+2026-04-05 18:59:21 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1152s (retry 2/4)
+2026-04-05 19:18:34 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → casual leave balance: 0 day(s) remaining.
+2026-04-05 19:18:34 | DEBUG    | src.agents.leave_agent:773 | Tool validate_leave_policy → INVALID: Insufficient casual balance. You have 0 day(s) but requested 2. Consider splitting across leave types or reduci
+2026-04-05 19:18:34 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 19:18:34 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1700s (retry 1/4)
+2026-04-05 19:23:28 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1592s (retry 2/4)
+2026-04-05 19:46:54 | DEBUG    | src.agents.leave_agent:773 | Tool check_leave_balance → Leave balances:
+  Annual: 0 day(s)
+  Casual: 0 day(s)
+  Sick: 9 day(s)
+  Emergency: 3 day(s)
+2026-04-05 19:46:54 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 3/10
+2026-04-05 19:46:55 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1753s (retry 1/4)
+2026-04-05 19:50:00 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1753s (retry 3/4)
+2026-04-05 20:16:08 | DEBUG    | src.agents.leave_agent:765 | No tool calls — LLM considers task complete
+2026-04-05 20:16:08 | INFO     | src.agents.leave_agent:809 | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=14016797ms
+2026-04-05 20:16:12 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=6 role=HR
+2026-04-05 20:16:12 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 20:16:12 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1579s (retry 1/4)
+2026-04-05 20:19:12 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1802s (retry 4/4)
+2026-04-05 20:42:32 | DEBUG    | src.agents.leave_agent:773 | Tool get_leave_details → Leave #11: Test Permanent — Annual from 2026-04-17 to 2026-04-18 (1 working days). Status: PENDING. Reason: Family trip.
+2026-04-05 20:42:32 | DEBUG    | src.agents.leave_agent:773 | Tool get_employee_profile → Employee: Test HR Manager (Permanent, HR). Balance — Annual:15 Casual:7 Sick:10 Emergency:3. Approved leaves this year: 
+2026-04-05 20:42:32 | DEBUG    | src.agents.leave_agent:773 | Tool approve_leave_request → SUCCESS: Leave #11 approved for Test Permanent. Annual from 2026-04-17 to 2026-04-18 (1 days). Balance deducted.
+2026-04-05 20:42:32 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 2/10
+2026-04-05 20:42:32 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1758s (retry 1/4)
+2026-04-05 20:49:19 | INFO     | src.agents.leave_agent:733 | LeaveAgent.run() — user=4 role=Other
+2026-04-05 20:49:19 | DEBUG    | src.agents.leave_agent:738 | Leave tool loop iteration 1/10
+2026-04-05 20:49:19 | WARNING  | src.agents.leave_agent:748 | Groq rate-limit — waiting 1185s (retry 1/4)

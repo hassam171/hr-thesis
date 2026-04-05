@@ -137,6 +137,66 @@ class ChromaManager:
         )
         return examples
 
+    def add_feedback_document(
+        self,
+        jd_text: str,
+        feedback_id: int,
+        corrected_weights: dict[str, float],
+        role_title: str = "HR Correction",
+        seniority: str = "unknown",
+        domain: str = "hr_correction",
+        reasoning: str = "",
+    ) -> str:
+        """
+        Write an HR-validated weight correction back to ChromaDB as a new few-shot.
+
+        The document is stored with:
+          - source = "hr_correction"
+          - human_validated = True
+          - jd_id = "feedback_{feedback_id}"
+
+        These corrections are retrieved alongside normal few-shots during inference
+        and carry the same relevance-filtering logic. The `human_validated` flag
+        allows evaluation scripts to identify and report on the quality of the
+        feedback loop.
+
+        Args:
+            jd_text:           Full JD text (used as the embedding document).
+            feedback_id:       DB row id from weight_feedback table.
+            corrected_weights: HR-validated weights dict (must sum to 10.0).
+            role_title:        Optional role title for the few-shot display.
+            seniority:         Optional seniority label (entry/mid/senior/unknown).
+            domain:            Optional domain label.
+            reasoning:         Free-text rationale provided by HR.
+
+        Returns:
+            The ChromaDB document id ("feedback_{feedback_id}").
+        """
+        doc_id = f"feedback_{feedback_id}"
+        self._collection.add(
+            ids=[doc_id],
+            documents=[jd_text],
+            metadatas=[{
+                "jd_id":                   doc_id,
+                "role_title":              role_title,
+                "seniority":               seniority,
+                "domain":                  domain,
+                "weight_basic_info":       corrected_weights["basic_info"],
+                "weight_skills":           corrected_weights["skills"],
+                "weight_experience":       corrected_weights["experience"],
+                "weight_education":        corrected_weights["education"],
+                "weight_self_evaluation":  corrected_weights["self_evaluation"],
+                "reasoning":               reasoning,
+                "source":                  "hr_correction",
+                "human_validated":         True,
+            }],
+        )
+        logger.info(
+            f"Feedback document added to ChromaDB: id={doc_id} "
+            f"domain={domain} seniority={seniority}"
+        )
+        return doc_id
+
     def collection_info(self) -> dict:
         """Return basic collection stats — useful for diagnostics."""
         return {

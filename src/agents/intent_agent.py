@@ -23,10 +23,10 @@ from pathlib import Path
 
 import yaml
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field, field_validator
 
 from src.graph.permissions import Intent, SLOT_SCHEMAS, INTENT_LABELS
+from src.llm.groq_client import get_llm
 from src.utils.config import Config
 from src.utils.logger import get_logger
 
@@ -88,15 +88,10 @@ class IntentAgent:
     """
 
     def __init__(self) -> None:
-        self._llm = ChatOllama(
-            model=Config.OLLAMA_MODEL,
-            base_url=Config.OLLAMA_BASE_URL,
-            temperature=TEMPERATURE,
-            format="json",
-        )
+        self._llm         = get_llm(temperature=TEMPERATURE)
         self._prompt_yaml = self._load_prompt()
         self._system_text = self._build_system()
-        logger.info("IntentAgent ready")
+        logger.info(f"IntentAgent ready — model={Config.GROQ_MODEL}")
 
     # ── public ────────────────────────────────────────────────────────────────
 
@@ -239,6 +234,7 @@ _FOLLOW_UP_TEMPLATES: dict[str, str] = {
     "from_date":              "What date would you like the leave to start? (DD Month YYYY)",
     "to_date":                "What date will the leave end? (DD Month YYYY)",
     "leave_type":             "What type of leave? (Casual / Sick / Annual / Emergency / Other)",
+    "leave_id":               "Which leave request ID would you like to action? (e.g. #12)",
     "employee_name_or_pin":   "Which employee? Please provide their name or PIN.",
     "jd_input_type":          "How would you like to provide the Job Description? "
                               "(paste text / upload a single PDF / upload multiple PDFs)",

@@ -1,36 +1,37 @@
 """
 Main LangGraph Orchestrator — HR Management System
 
-Single StateGraph that all agents flow through. Adding a new module
-means: add intents to permissions.py + add/replace a node here.
-Nothing else changes.
+Single StateGraph that all agents flow through. Adding a new agent
+means: (1) add intents to permissions.py, (2) add a node here.
+Nothing else changes — the intent classifier and auth check are shared.
 
 Flow:
   START
     │
     ▼
-  intent_node       ← LLM classifies message, extracts slots
+  intent_node         ← LLM classifies message, extracts slots
     │
     ▼
-  auth_node         ← checks role vs intent permissions
+  auth_node           ← checks role vs intent permissions table
     │
-    ├─ BLOCKED ────► END  (response = denial message)
-    │
-    ▼
-  slot_check_node   ← verifies required slots are filled
-    │
-    ├─ MISSING ────► END  (response = follow-up question)
+    ├─ BLOCKED ──────► END  (response = denial message)
     │
     ▼
-  route_by_intent   ← conditional edge → correct domain node
+  slot_check_node     ← verifies required slots are filled
     │
-    ├──► leave_node
-    ├──► hr_pipeline_node
-    ├──► finance_node
-    └──► general_node
+    ├─ MISSING ──────► END  (response = follow-up question)
     │
     ▼
-  END  →  state.response returned to Streamlit
+  route_intent        ← pass-through node for conditional routing
+    │
+    ├──► leave_node         LEAVE_* intents
+    ├──► resume_node        HR_EXTRACT_RESUME
+    ├──► hr_pipeline_node   HR_SCORE_* / HR_JD_* / HR_RANK_* / HR_BIAS_*
+    ├──► finance_node       FINANCE_* intents
+    └──► general_node       GENERAL_QUERY / UNKNOWN / ADMIN_*
+    │
+    ▼
+  END  →  state["response"] returned to Streamlit
 
 Author: Hassam Kafeel
 Thesis: Multi-Agent HR Recruitment System
@@ -54,6 +55,7 @@ from src.graph.nodes import (
     hr_pipeline_node,
     intent_node,
     leave_node,
+    resume_node,
     slot_check_node,
 )
 from src.utils.logger import get_logger
@@ -78,7 +80,13 @@ def _after_slot_check(state: AgentState) -> str:
 
 
 def _route_by_intent(state: AgentState) -> str:
-    """Map intent to the correct domain node."""
+    """
+    Map classified intent to the correct domain node name.
+
+    Resume extraction gets its own node (resume_node) so it can be
+    invoked independently of the rest of the HR pipeline (weight
+    assignment, scoring, ranking) which live in hr_pipeline_node.
+    """
     intent_str = state.get("intent", "UNKNOWN")
 
     try:
@@ -88,12 +96,19 @@ def _route_by_intent(state: AgentState) -> str:
 
     if intent in MODULE_LEAVE:
         return "leave"
+
+    # Resume extraction has its own dedicated node
+    if intent == Intent.HR_EXTRACT_RESUME:
+        return "resume"
+
+    # Remaining HR pipeline intents (weight assign, score, rank, bias)
     if intent in MODULE_HR:
         return "hr_pipeline"
+
     if intent in MODULE_FINANCE:
         return "finance"
 
-    # GENERAL_QUERY, UNKNOWN, ADMIN intents (UI-driven, chat just explains)
+    # GENERAL_QUERY, UNKNOWN, ADMIN intents (admin is UI-driven, chat explains)
     return "general"
 
 
@@ -107,7 +122,8 @@ def build_graph() -> StateGraph:
     graph.add_node("auth",         auth_node.run)
     graph.add_node("slot_check",   slot_check_node.run)
     graph.add_node("leave",        leave_node.run)
-    graph.add_node("hr_pipeline",  hr_pipeline_node.run)
+    graph.add_node("resume",       resume_node.run)       # HR_EXTRACT_RESUME
+    graph.add_node("hr_pipeline",  hr_pipeline_node.run)  # weight assign, score, rank
     graph.add_node("finance",      finance_node.run)
     graph.add_node("general",      general_node.run)
 
@@ -134,6 +150,7 @@ def build_graph() -> StateGraph:
         _route_by_intent,
         {
             "leave":       "leave",
+            "resume":      "resume",
             "hr_pipeline": "hr_pipeline",
             "finance":     "finance",
             "general":     "general",
@@ -141,6 +158,7 @@ def build_graph() -> StateGraph:
     )
 
     graph.add_edge("leave",       END)
+    graph.add_edge("resume",      END)
     graph.add_edge("hr_pipeline", END)
     graph.add_edge("finance",     END)
     graph.add_edge("general",     END)
@@ -168,6 +186,7 @@ def run_graph(
     slots: dict | None = None,
     history: list[dict] | None = None,
     uploaded_files: list[dict] | None = None,
+    pending_intent: str | None = None,
 ) -> str:
     """
     Process one user message through the full agent graph.
@@ -195,7 +214,7 @@ def run_graph(
         "intent_confidence": 0.0,
         "intent_label":      None,
         "allowed":           True,
-        "slots":             slots or {},
+        "slots":             {**(slots or {}), "_pending_intent": pending_intent or ""},
         "missing_slots":     [],
         "follow_up":         None,
         "response":          None,

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import chromadb
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.utils.logger import get_logger
 
 GROUND_TRUTH_DIR = Path("data/ground_truth/weight_assignment")
