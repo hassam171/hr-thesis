@@ -56,13 +56,14 @@ class AgentState(TypedDict, total=False):
     # Each agent node writes `response`. The graph returns it to the UI.
     response:   str | None
 
-    # HR pipeline — populated by recruitment nodes (future)
-    scored_resumes:   list[dict] | None
-    ranked_resumes:   list[dict] | None
-    bias_report:      dict | None
-    explanation:      str | None
+    # HR pipeline — populated by recruitment nodes
+    scored_resumes:   list[dict] | None   # set by scoring_node batch run
+    ranked_resumes:   list[dict] | None   # reserved for future ranking node
+    bias_report:      dict | None         # set by scoring_node (auto) or bias_node (manual)
+    explanation:      str | None          # reserved for future explain node
+    agent_output:     dict | None         # generic structured output from any HR agent
 
-    # Finance — populated by finance node (future)
+    # Finance — populated by finance node
     finance_result:   dict | None
 
     # ── error handling ────────────────────────────────────────────────────────

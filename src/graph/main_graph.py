@@ -26,7 +26,10 @@ Flow:
     │
     ├──► leave_node         LEAVE_* intents
     ├──► resume_node        HR_EXTRACT_RESUME
-    ├──► hr_pipeline_node   HR_SCORE_* / HR_JD_* / HR_RANK_* / HR_BIAS_*
+    ├──► scoring_node       HR_SCORE_WITH_JD / HR_SCORE_WITHOUT_JD (auto-chains BiasAgent on batch)
+    ├──► bias_node          HR_BIAS_CHECK (standalone audit)
+    ├──► explain_node       HR_EXPLAIN_SCORE (score explanation + XAI)
+    ├──► hr_pipeline_node   HR_JD_WEIGHT_ASSIGN / HR_RANK_*
     ├──► finance_node       FINANCE_* intents
     └──► general_node       GENERAL_QUERY / UNKNOWN / ADMIN_*
     │
@@ -50,12 +53,15 @@ from src.graph.permissions import (
 from src.graph.state import AgentState
 from src.graph.nodes import (
     auth_node,
+    bias_node,
+    explain_node,
     finance_node,
     general_node,
     hr_pipeline_node,
     intent_node,
     leave_node,
     resume_node,
+    scoring_node,
     slot_check_node,
 )
 from src.utils.logger import get_logger
@@ -101,7 +107,19 @@ def _route_by_intent(state: AgentState) -> str:
     if intent == Intent.HR_EXTRACT_RESUME:
         return "resume"
 
-    # Remaining HR pipeline intents (weight assign, score, rank, bias)
+    # Scoring intents go to dedicated scoring node
+    if intent in (Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD):
+        return "scoring"
+
+    # Standalone bias audit
+    if intent == Intent.HR_BIAS_CHECK:
+        return "bias"
+
+    # Score explanation
+    if intent == Intent.HR_EXPLAIN_SCORE:
+        return "explain"
+
+    # Remaining HR pipeline intents (weight assign, rank)
     if intent in MODULE_HR:
         return "hr_pipeline"
 
@@ -122,8 +140,11 @@ def build_graph() -> StateGraph:
     graph.add_node("auth",         auth_node.run)
     graph.add_node("slot_check",   slot_check_node.run)
     graph.add_node("leave",        leave_node.run)
-    graph.add_node("resume",       resume_node.run)       # HR_EXTRACT_RESUME
-    graph.add_node("hr_pipeline",  hr_pipeline_node.run)  # weight assign, score, rank
+    graph.add_node("resume",       resume_node.run)        # HR_EXTRACT_RESUME
+    graph.add_node("scoring",      scoring_node.scoring_node)  # HR_SCORE_WITH_JD / WITHOUT_JD (+ auto-bias)
+    graph.add_node("bias",         bias_node.run)           # HR_BIAS_CHECK standalone
+    graph.add_node("explain",      explain_node.run)         # HR_EXPLAIN_SCORE
+    graph.add_node("hr_pipeline",  hr_pipeline_node.run)    # weight assign, rank
     graph.add_node("finance",      finance_node.run)
     graph.add_node("general",      general_node.run)
 
@@ -151,6 +172,9 @@ def build_graph() -> StateGraph:
         {
             "leave":       "leave",
             "resume":      "resume",
+            "scoring":     "scoring",
+            "bias":        "bias",
+            "explain":     "explain",
             "hr_pipeline": "hr_pipeline",
             "finance":     "finance",
             "general":     "general",
@@ -159,6 +183,9 @@ def build_graph() -> StateGraph:
 
     graph.add_edge("leave",       END)
     graph.add_edge("resume",      END)
+    graph.add_edge("scoring",     END)
+    graph.add_edge("bias",        END)
+    graph.add_edge("explain",     END)
     graph.add_edge("hr_pipeline", END)
     graph.add_edge("finance",     END)
     graph.add_edge("general",     END)

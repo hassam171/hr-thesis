@@ -9,17 +9,24 @@
 #   slot_check_node  — asks follow-up questions if required slots are missing
 #   leave_node       — LEAVE_* intents → LeaveAgent (11 tools)
 #   resume_node      — HR_EXTRACT_RESUME → ResumeExtractorAgent (7 tools)
-#   hr_pipeline_node — HR weight-assign / score / rank / bias intents
+#   scoring_node     — HR_SCORE_WITH_JD / HR_SCORE_WITHOUT_JD → ResumeScoringAgent (13 tools)
+#                      auto-chains BiasAgent when batch >= 2 candidates
+#   bias_node        — HR_BIAS_CHECK → BiasAgent (7 tools), standalone audit
+#   explain_node     — HR_EXPLAIN_SCORE → ExplainAgent (5 tools), score explanation
+#   hr_pipeline_node — HR_JD_WEIGHT_ASSIGN / HR_RANK_*
 #   finance_node     — FINANCE_* intents → FinanceAgent (7 tools)
 #   general_node     — GENERAL_QUERY / UNKNOWN / ADMIN_* (freeform Q&A)
 
 from src.graph.nodes import (  # noqa: F401 — re-exported for main_graph convenience
     auth_node,
+    bias_node,
+    explain_node,
     finance_node,
     general_node,
     hr_pipeline_node,
     intent_node,
     leave_node,
     resume_node,
+    scoring_node,
     slot_check_node,
 )

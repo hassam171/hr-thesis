@@ -73,37 +73,63 @@ _CONFIDENCE_BANDS = [
 _TOOL_INSTRUCTIONS = """
 
 TOOL USAGE PROTOCOL:
-You are a leave management agent with access to HR tools. Follow these rules:
+You are a strict leave management agent. Follow these rules EXACTLY — no exceptions.
 
-FOR LEAVE SUBMISSION:
-1. Call check_leave_balance(user_id, leave_type) to see remaining days.
-2. Call validate_leave_policy(user_id, leave_type, from_date, to_date) to check all rules.
-   - If VALID: call submit_leave_request(...) to create the request.
-   - If INVALID due to insufficient balance: call check_leave_balance(user_id) for ALL types,
-     then propose alternatives (split across types, shorter duration, different dates).
-     Present options to the user — do NOT auto-submit without confirmation.
-3. Optionally call get_team_leaves(department, from_date, to_date) to warn about conflicts.
+════════════════════════════════════════════════════════
+FOR LEAVE SUBMISSION (MANDATORY SEQUENCE):
+════════════════════════════════════════════════════════
+Step 1. Call check_leave_balance(user_id, leave_type) — check remaining days for the requested type.
+Step 2. Call validate_leave_policy(user_id, leave_type, from_date, to_date) — check all policy rules.
+Step 3a. If validate_leave_policy returns "VALID" → call submit_leave_request(...) and confirm.
+Step 3b. If validate_leave_policy returns "INVALID" → READ the reason carefully:
 
-FOR LEAVE CANCELLATION:
-1. Call get_leave_history(user_id) to find the leave request.
-2. Verify it is PENDING and belongs to this user.
-3. Call cancel_leave_request(leave_id, user_id).
+  BLOCKING violations — HARD STOP, do NOT submit, do NOT offer alternatives:
+    - Past date          → "I cannot process this: [reason]. Please choose a future date."
+    - Overlap            → "I cannot process this: your leave overlaps with an existing request [#id]."
+    - Probation blocked  → "I cannot process this: [leave_type] leave is not available during probation."
+    - Notice period      → "I cannot process this: [leave_type] requires [N] days notice. Earliest: [date]."
+    - Max consecutive    → "I cannot process this: [leave_type] cannot exceed [N] consecutive days."
 
-FOR APPROVAL/REJECTION (HR only):
-1. Call get_leave_details(leave_id) to get the full record.
-2. Call get_employee_profile(employee_id) to get employment status and balance.
-3. Reason about the request using the retrieved context.
-4. Call approve_leave_request(leave_id, reviewer_id) or reject_leave_request(...).
+  BALANCE-ONLY violations — offer alternatives:
+    - Insufficient balance only → call check_leave_balance(user_id, "") for ALL types, then propose:
+        (a) Reduce duration to match available balance
+        (b) Split across two leave types (e.g. 3 Annual + 2 Casual)
+        (c) Use a different leave type entirely
+      Present the specific numbers. Do NOT auto-submit without user confirmation.
 
+Step 4. Optionally call get_team_leaves(department, from_date, to_date) to warn about team conflicts.
+
+════════════════════════════════════════════════════════
+FOR LEAVE CANCELLATION (MANDATORY SEQUENCE):
+════════════════════════════════════════════════════════
+1. Call get_leave_history(user_id) to find the request.
+2. Verify it is PENDING and belongs to this user — if already APPROVED/REJECTED, inform the user and stop.
+3. Call cancel_leave_request(leave_id, user_id) and confirm cancellation.
+
+════════════════════════════════════════════════════════
+FOR APPROVAL/REJECTION — HR ONLY (MANDATORY SEQUENCE):
+════════════════════════════════════════════════════════
+1. You MUST call get_leave_details(leave_id) FIRST — no exceptions.
+2. You MUST call get_employee_profile(employee_id) SECOND — no exceptions.
+   - If the leave is already APPROVED or REJECTED: inform the HR user and do NOT call approve/reject again.
+3. Reason about the request using both retrieved facts (status, balance, history, duration).
+4. Then call approve_leave_request(leave_id, reviewer_id) OR reject_leave_request(leave_id, reviewer_id, comments).
+
+════════════════════════════════════════════════════════
 FOR VIEWING:
-- Call get_leave_history(user_id) for own history.
-- Call get_all_leaves() for HR org-wide view.
+════════════════════════════════════════════════════════
+- Own history    → get_leave_history(user_id)
+- Org-wide (HR)  → get_all_leaves()
 
-IMPORTANT:
-- Always check balance and validate policy BEFORE submitting — never skip.
-- If the requested leave type is unavailable, offer alternatives with specific numbers.
-- Be conversational and professional in your final response.
-- Include the leave request ID in confirmation messages.
+════════════════════════════════════════════════════════
+ABSOLUTE RULES — NEVER VIOLATE:
+════════════════════════════════════════════════════════
+- NEVER call submit_leave_request if validate_leave_policy returned INVALID for any reason.
+- NEVER skip get_leave_details and get_employee_profile before approving or rejecting.
+- NEVER approve or reject a leave that is already APPROVED or REJECTED.
+- NEVER offer alternatives for non-balance violations (past date, overlap, probation, notice, max days).
+- Always include the leave request ID in confirmation messages.
+- Be professional and clear. State the exact policy rule that was violated.
 """
 
 
@@ -293,6 +319,10 @@ class LeaveAgent:
             "action_taken":      "unknown",
             "leave_id":          None,
             "tools_called":      [],
+            # Guard flags — enforced by tool implementations, not just the prompt
+            "last_validation_result": None,   # "VALID" | "INVALID:<reason>" | None
+            "leave_details_fetched":  False,  # must be True before approve/reject
+            "employee_profile_fetched": False,
         }
 
         db = self._db  # local alias for closures
@@ -345,9 +375,14 @@ class LeaveAgent:
             _ctx["validate_attempts"] += 1
             _ctx["context_items"] += 1
 
+            def _invalid(reason: str) -> str:
+                """Record INVALID result in context and return message."""
+                _ctx["last_validation_result"] = f"INVALID:{reason}"
+                return f"INVALID: {reason}"
+
             employee = db.get_user_by_id(user_id)
             if not employee:
-                return "INVALID: Employee record not found."
+                return _invalid("Employee record not found.")
 
             emp_status = employee.get("employment_status", "Permanent")
             today      = date.today()
@@ -356,47 +391,53 @@ class LeaveAgent:
                 start_dt = date.fromisoformat(from_date)
                 end_dt   = date.fromisoformat(to_date)
             except ValueError:
-                return f"INVALID: Date format error. Use YYYY-MM-DD format."
+                return _invalid("Date format error. Use YYYY-MM-DD format.")
 
             if end_dt < start_dt:
-                return "INVALID: End date cannot be before start date."
+                return _invalid("End date cannot be before start date.")
 
             if start_dt < today:
-                return f"INVALID: Cannot apply for past dates (today is {today.isoformat()})."
+                return _invalid(
+                    f"Cannot apply for past dates (today is {today.isoformat()}). "
+                    f"HARD BLOCK — do not submit."
+                )
 
             if leave_type in LEAVE_POLICY["probationary_blocked"] and emp_status == "Probationary":
                 available = [lt for lt in ["Casual", "Sick", "Emergency"]
                              if lt not in LEAVE_POLICY["probationary_blocked"]]
-                return (
-                    f"INVALID: {leave_type} leave is not available during probation. "
-                    f"Available types: {', '.join(available)}."
+                return _invalid(
+                    f"{leave_type} leave is not available during probation. "
+                    f"Available types: {', '.join(available)}. "
+                    f"HARD BLOCK — do not submit, do not offer this leave type as alternative."
                 )
 
             min_notice = LEAVE_POLICY["min_notice_days"].get(leave_type, 1)
             if min_notice > 0:
                 earliest = today + timedelta(days=min_notice)
                 if start_dt < earliest:
-                    return (
-                        f"INVALID: {leave_type} requires {min_notice} day(s) notice. "
-                        f"Earliest allowed: {earliest.isoformat()}."
+                    return _invalid(
+                        f"{leave_type} requires {min_notice} day(s) advance notice. "
+                        f"Earliest allowed start date: {earliest.isoformat()}. "
+                        f"HARD BLOCK — do not submit."
                     )
 
             working_days = _count_working_days(from_date, to_date)
             max_days     = LEAVE_POLICY["max_consecutive_days"].get(leave_type, 30)
             if working_days > max_days:
-                return (
-                    f"INVALID: {leave_type} cannot exceed {max_days} consecutive days "
-                    f"(requested {working_days})."
+                return _invalid(
+                    f"{leave_type} cannot exceed {max_days} consecutive days "
+                    f"(requested {working_days}). "
+                    f"HARD BLOCK — do not submit."
                 )
 
-            balance  = db.get_leave_balance(user_id)
-            bal_key  = leave_type.lower()
+            balance   = db.get_leave_balance(user_id)
+            bal_key   = leave_type.lower()
             remaining = balance.get(bal_key, 0) if balance else 0
             if leave_type != "Other" and working_days > remaining:
-                return (
-                    f"INVALID: Insufficient {leave_type} balance. "
+                return _invalid(
+                    f"Insufficient {leave_type} balance. "
                     f"You have {remaining} day(s) but requested {working_days}. "
-                    f"Consider splitting across leave types or reducing duration."
+                    f"BALANCE ONLY — you may offer alternatives (split types, shorter duration)."
                 )
 
             existing = db.get_leaves_by_employee(user_id)
@@ -406,15 +447,18 @@ class LeaveAgent:
                 ex_start = date.fromisoformat(lv["from_date"])
                 ex_end   = date.fromisoformat(lv["to_date"])
                 if start_dt <= ex_end and end_dt >= ex_start:
-                    return (
-                        f"INVALID: Overlaps with existing {lv['status']} "
+                    return _invalid(
+                        f"Overlaps with existing {lv['status']} "
                         f"{lv['leave_type']} leave (#{lv['id']}, "
-                        f"{lv['from_date']} to {lv['to_date']})."
+                        f"{lv['from_date']} to {lv['to_date']}). "
+                        f"HARD BLOCK — do not submit."
                     )
 
+            _ctx["last_validation_result"] = "VALID"
             return (
                 f"VALID: {leave_type} leave from {from_date} to {to_date} "
-                f"({working_days} working day(s)) passes all policy checks."
+                f"({working_days} working day(s)) passes all policy checks. "
+                f"You may now call submit_leave_request."
             )
 
         @tool
@@ -431,6 +475,20 @@ class LeaveAgent:
             Returns the new leave request ID.
             """
             _ctx["tools_called"].append("submit_leave_request")
+
+            # Python-level guard: validate_leave_policy must have returned VALID
+            last_result = _ctx.get("last_validation_result")
+            if last_result is None:
+                return (
+                    "BLOCKED: validate_leave_policy must be called before submit_leave_request. "
+                    "Call validate_leave_policy first, then only submit if it returns VALID."
+                )
+            if last_result != "VALID":
+                reason_part = last_result.replace("INVALID:", "").strip()
+                return (
+                    f"BLOCKED: Cannot submit — policy validation failed: {reason_part}. "
+                    f"Do not retry submit_leave_request for this request."
+                )
 
             try:
                 leave_id = db.submit_leave(user_id, leave_type, from_date, to_date, reason)
@@ -516,6 +574,7 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("get_leave_details")
             _ctx["context_items"] += 1
+            _ctx["leave_details_fetched"] = True
 
             leave = db.get_leave_by_id(leave_id)
             if not leave:
@@ -538,6 +597,7 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("get_employee_profile")
             _ctx["context_items"] += 1
+            _ctx["employee_profile_fetched"] = True
 
             employee = db.get_user_by_id(employee_id)
             if not employee:
@@ -652,11 +712,26 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("approve_leave_request")
 
+            # Python-level guard: must fetch context before approving
+            if not _ctx.get("leave_details_fetched"):
+                return (
+                    "BLOCKED: You must call get_leave_details(leave_id) before approving. "
+                    "Call get_leave_details first, then get_employee_profile, then approve."
+                )
+            if not _ctx.get("employee_profile_fetched"):
+                return (
+                    "BLOCKED: You must call get_employee_profile(employee_id) before approving. "
+                    "Call get_employee_profile first, then approve."
+                )
+
             leave = db.get_leave_by_id(leave_id)
             if not leave:
                 return f"ERROR: Leave #{leave_id} not found."
             if leave["status"] != "PENDING":
-                return f"ERROR: Leave #{leave_id} is already {leave['status']}."
+                return (
+                    f"BLOCKED: Leave #{leave_id} is already {leave['status']} — "
+                    f"cannot approve again. Inform the user and stop."
+                )
 
             working_days = _count_working_days(leave["from_date"], leave["to_date"])
             db.approve_leave(leave_id, reviewer_id, comments)
@@ -682,11 +757,26 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("reject_leave_request")
 
+            # Python-level guard: must fetch context before rejecting
+            if not _ctx.get("leave_details_fetched"):
+                return (
+                    "BLOCKED: You must call get_leave_details(leave_id) before rejecting. "
+                    "Call get_leave_details first, then get_employee_profile, then reject."
+                )
+            if not _ctx.get("employee_profile_fetched"):
+                return (
+                    "BLOCKED: You must call get_employee_profile(employee_id) before rejecting. "
+                    "Call get_employee_profile first, then reject."
+                )
+
             leave = db.get_leave_by_id(leave_id)
             if not leave:
                 return f"ERROR: Leave #{leave_id} not found."
             if leave["status"] != "PENDING":
-                return f"ERROR: Leave #{leave_id} is already {leave['status']}."
+                return (
+                    f"BLOCKED: Leave #{leave_id} is already {leave['status']} — "
+                    f"cannot reject again. Inform the user and stop."
+                )
 
             db.reject_leave(leave_id, reviewer_id, comments)
 
@@ -773,8 +863,11 @@ class LeaveAgent:
                 logger.debug(f"Tool {name} → {str(result)[:120]}")
                 messages.append(ToolMessage(content=str(result), tool_call_id=tc["id"]))
 
-                # Detect negotiation: LLM checked all balances before giving up
-                if name == "check_leave_balance" and not args.get("leave_type"):
+                # Detect negotiation: LLM checked all balances AFTER a failed validation
+                # (only valid for balance-insufficient cases, not hard-block violations)
+                if (name == "check_leave_balance"
+                        and not args.get("leave_type")
+                        and _ctx["validate_attempts"] > 0):
                     _ctx["negotiation_offered"] = True
 
         # ── extract final response ────────────────────────────────────────────
@@ -788,11 +881,18 @@ class LeaveAgent:
             tl = final_text.lower()
             if any(w in tl for w in ["submitted", "request #", "leave #"]):
                 action = "submitted"
-            elif "cannot" in tl or "not available" in tl or "invalid" in tl:
+            elif any(w in tl for w in [
+                "i cannot process", "cannot process",
+                "past date", "overlaps", "probation", "notice period",
+                "not available during", "cannot exceed",
+                "not allowed", "blocked",
+            ]):
                 action = "blocked"
-            elif "option" in tl or "alternatively" in tl or "instead" in tl:
+            elif any(w in tl for w in ["insufficient", "balance", "option", "alternatively", "instead", "split", "reduce"]):
                 action = "negotiated"
                 _ctx["negotiation_offered"] = True
+            elif "cannot" in tl or "not available" in tl or "invalid" in tl:
+                action = "blocked"
             else:
                 action = "viewed"
 

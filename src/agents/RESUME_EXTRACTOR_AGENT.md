@@ -1,7 +1,7 @@
 # Resume Extractor Agent — Architecture & Schema Design
 
-**File:** `src/agents/resume_extractor_agent.py` (to be built)
-**Node:** `src/graph/nodes/resume_node.py` (to be built)
+**File:** `src/agents/resume_extractor_agent.py`
+**Node:** `src/graph/nodes/resume_node.py`
 **Thesis:** Multi-Agent HR Recruitment System — Bahria University
 **Author:** Hassam Kafeel
 
@@ -328,14 +328,14 @@ Used by the future Scoring Agent to query candidates without scanning the file s
 
 ---
 
-## Downstream Agents (not yet built)
+## Downstream Pipeline
 
 ```
 Resume Extractor Agent  →  candidates DB + extracted JSON
         ↓
-Resume Scoring Agent    →  score each section against JD weights
-        ↓
-Candidate Ranking Agent →  rank N candidates for a JD
+Resume Scoring Agent    →  score each section against JD weights (auto-chains BiasAgent on batch)
         ↓
 Bias Detection Agent    →  flag demographic signals in scoring
+        ↓
+Explain Agent           →  XAI — 1-2 sentence explanation per candidate score
 ```

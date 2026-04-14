@@ -204,3 +204,106 @@ class ChromaManager:
             "count": self._collection.count(),
             "path":  str(Config.VECTOR_DB_DIR),
         }
+
+    # ── Generic multi-collection API (used by scoring agent) ──────────────────
+
+    def _get_or_create_collection(self, collection_name: str):
+        """Get or create a named ChromaDB collection."""
+        try:
+            return self._client.get_collection(collection_name)
+        except Exception:
+            return self._client.get_or_create_collection(collection_name)
+
+    def query_similar(
+        self,
+        query_text: str,
+        n_results: int = 3,
+        threshold: float | None = None,
+    ) -> list[dict]:
+        """
+        Query the default weight collection for similar JDs.
+        Returns list of dicts with 'weights', 'role_title', 'domain', 'distance'.
+        Used by scoring agent to retrieve JD weights.
+        """
+        if threshold is None:
+            threshold = Config.RELEVANCE_THRESHOLD
+
+        total = self._collection.count()
+        if total == 0:
+            return []
+
+        n_query = min(n_results, total)
+        results = self._collection.query(
+            query_texts=[query_text],
+            n_results=n_query,
+        )
+
+        output = []
+        for meta, dist in zip(results["metadatas"][0], results["distances"][0]):
+            if threshold is not None and dist > threshold:
+                continue
+            output.append({
+                "weights": {
+                    "basic_info":      meta.get("weight_basic_info", 1.0),
+                    "skills":          meta.get("weight_skills", 3.0),
+                    "experience":      meta.get("weight_experience", 3.5),
+                    "education":       meta.get("weight_education", 2.0),
+                    "self_evaluation": meta.get("weight_self_evaluation", 0.5),
+                },
+                "role_title": meta.get("role_title", ""),
+                "domain":     meta.get("domain", ""),
+                "distance":   dist,
+            })
+        return output
+
+    def query_collection(
+        self,
+        collection_name: str,
+        query_text: str,
+        n_results: int = 3,
+    ) -> list[dict]:
+        """
+        Query any named collection (e.g. 'scoring_examples').
+        Returns list of dicts with 'document', 'metadata', 'distance'.
+        Returns empty list if collection doesn't exist or is empty.
+        """
+        try:
+            col = self._get_or_create_collection(collection_name)
+            if col.count() == 0:
+                return []
+            n_query = min(n_results, col.count())
+            results = col.query(query_texts=[query_text], n_results=n_query)
+            output = []
+            for doc, meta, dist in zip(
+                results["documents"][0],
+                results["metadatas"][0],
+                results["distances"][0],
+            ):
+                output.append({"document": doc, "metadata": meta, "distance": dist})
+            return output
+        except Exception as e:
+            logger.warning(f"query_collection '{collection_name}' failed: {e}")
+            return []
+
+    def add_to_collection(
+        self,
+        collection_name: str,
+        document: str,
+        metadata: dict,
+        doc_id: str,
+    ) -> None:
+        """
+        Add or update a document in a named collection.
+        Creates the collection if it doesn't exist.
+        """
+        try:
+            col = self._get_or_create_collection(collection_name)
+            # Use upsert to avoid duplicate-id errors
+            col.upsert(
+                ids=[doc_id],
+                documents=[document],
+                metadatas=[metadata],
+            )
+            logger.debug(f"ChromaDB upsert: collection='{collection_name}' id='{doc_id}'")
+        except Exception as e:
+            logger.warning(f"add_to_collection '{collection_name}' failed: {e}")

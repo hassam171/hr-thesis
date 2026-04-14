@@ -9,7 +9,8 @@ Agents:
   --agent leave    Leave Management Agent   (Groq llama-3.3-70b)
   --agent finance  Finance Agent            (Groq llama-3.3-70b)
   --agent resume   Resume Extractor Agent   (Groq llama-3.3-70b, no-run by default)
-  --agent all      All agents in sequence (WARNING: uses ~380k+ tokens — 4+ day budget)
+  --agent scoring  Resume Scoring Agent     (Groq llama-3.3-70b)
+  --agent all      All agents in sequence (WARNING: uses ~600k+ tokens — 6+ day budget)
 
 Weight-agent pipeline (steps 1-6):
   1. Delete old weight-agent artefacts
@@ -37,17 +38,31 @@ Resume Extractor pipeline (steps 1-3):
   NOTE: Step 1 uses --no-run by default (score only, no LLM calls).
         To actually run extraction, pass --resume-run.
 
+Scoring agent pipeline (steps 1-4):
+  0. Seed ChromaDB scoring_examples with 15 stratified few-shot pairs
+  1. Few-shot evaluation (~51 held-out pairs, retrieve_scoring_examples ON)
+  2. Zero-shot ablation  (~51 pairs, retrieve_scoring_examples disabled)
+  3. Generate thesis figures (fig1–7)
+  4. Generate evaluation report PDF
+  NOTE: Seed pairs (15) are excluded from eval — train/test split.
+        Use --scoring-limit N for quick test.
+        Use --scoring-domain finance/hr/python for domain-only evaluation.
+
 Token estimates (Groq 100k TPD):
   Weight  : ~120k tokens (2-day budget, needs local Ollama or two sessions)
   Leave   : ~80k  tokens (within 1-day budget)
   Finance : ~70k  tokens (within 1-day budget)
   Resume  : ~0k   tokens (scoring only, no LLM calls by default)
+  Scoring : ~200k tokens (2–3 day budget — 66 pairs × ~3k tokens each)
 
 Usage:
     python scripts/evaluation/run_all_evaluations.py --agent leave
     python scripts/evaluation/run_all_evaluations.py --agent finance
     python scripts/evaluation/run_all_evaluations.py --agent resume
     python scripts/evaluation/run_all_evaluations.py --agent resume --resume-run
+    python scripts/evaluation/run_all_evaluations.py --agent scoring
+    python scripts/evaluation/run_all_evaluations.py --agent scoring --scoring-limit 6
+    python scripts/evaluation/run_all_evaluations.py --agent scoring --scoring-domain finance
     python scripts/evaluation/run_all_evaluations.py --agent weight --skip-consistency
     python scripts/evaluation/run_all_evaluations.py --agent all --dry-run
 
@@ -69,6 +84,7 @@ WEIGHT_EVAL_DIR   = BASE_DIR / "evaluations" / "weight_assignment"
 LEAVE_EVAL_DIR    = BASE_DIR / "evaluations" / "leave_management"
 FINANCE_EVAL_DIR  = BASE_DIR / "evaluations" / "finance"
 RESUME_EVAL_DIR   = BASE_DIR / "evaluations" / "resume_extraction"
+SCORING_EVAL_DIR  = BASE_DIR / "evaluations" / "scoring"
 PYTHON            = sys.executable
 
 SCRIPTS = BASE_DIR / "scripts" / "evaluation"
@@ -289,6 +305,52 @@ def run_resume_pipeline(args) -> tuple[int, int]:
     return steps_ok, steps_fail
 
 
+# ── Scoring Agent Pipeline ────────────────────────────────────────────────────
+
+def run_scoring_pipeline(args) -> tuple[int, int]:
+    banner("RESUME SCORING AGENT — EVALUATION PIPELINE")
+    print("  Token estimate : ~100k few-shot + ~100k zero-shot (2-3 day budget)")
+    print("  Eval pairs     : ~51 held-out  |  15 used as ChromaDB seeds")
+    print("  Train/test     : scoring_few_shot.jsonl (seed) / scoring_gt.jsonl (eval)")
+
+    steps_ok = steps_fail = 0
+    dry_run  = args.dry_run
+
+    base_eval_cmd = [PYTHON, SCRIPTS / "scoring" / "evaluate_scoring_agent.py"]
+    if getattr(args, "scoring_limit", None):
+        base_eval_cmd += ["--limit", str(args.scoring_limit)]
+    if getattr(args, "scoring_domain", None):
+        base_eval_cmd += ["--domain", args.scoring_domain]
+
+    banner("STEP 0 — Seed ChromaDB scoring_examples (15 few-shot pairs)", "-")
+    ok = run_step("Seed scoring examples",
+                  [PYTHON, BASE_DIR / "scripts" / "tools" / "seed_scoring_examples.py", "--clear"],
+                  dry_run)
+    steps_ok += ok; steps_fail += not ok
+
+    banner("STEP 1 — Few-Shot Evaluation (~51 held-out pairs, RAG calibration ON)", "-")
+    ok = run_step("Few-shot scoring eval", base_eval_cmd, dry_run)
+    steps_ok += ok; steps_fail += not ok
+
+    banner("STEP 2 — Zero-Shot Ablation (~51 pairs, no few-shot calibration)", "-")
+    ok = run_step("Zero-shot scoring eval", base_eval_cmd + ["--zero-shot"], dry_run)
+    steps_ok += ok; steps_fail += not ok
+
+    banner("STEP 3 — Generate Thesis Figures (Fig 1-7)", "-")
+    ok = run_step("Visualize results",
+                  [PYTHON, SCRIPTS / "scoring" / "visualize_results.py"],
+                  dry_run)
+    steps_ok += ok; steps_fail += not ok
+
+    banner("STEP 4 — Generate Evaluation Report PDF", "-")
+    ok = run_step("Generate report",
+                  [PYTHON, SCRIPTS / "scoring" / "generate_report.py"],
+                  dry_run)
+    steps_ok += ok; steps_fail += not ok
+
+    return steps_ok, steps_fail
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -297,7 +359,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--agent",
-        choices=["weight", "leave", "finance", "resume", "all"],
+        choices=["weight", "leave", "finance", "resume", "scoring", "all"],
         default="leave",
         help="Which agent to evaluate (default: leave)",
     )
@@ -313,6 +375,12 @@ def main() -> None:
                         help="[resume] Actually run extraction (default: score-only mode)")
     parser.add_argument("--resume-limit", type=int, default=None,
                         help="[resume] Limit number of resumes to evaluate")
+    # Scoring-specific flags
+    parser.add_argument("--scoring-limit", type=int, default=None,
+                        help="[scoring] Evaluate only first N pairs (default: all 66)")
+    parser.add_argument("--scoring-domain", type=str, default=None,
+                        choices=["finance", "hr", "it"],
+                        help="[scoring] Evaluate only this domain subset")
     parser.add_argument("--dry-run", action="store_true",
                         help="Show plan without executing anything")
     args = parser.parse_args()
@@ -332,6 +400,11 @@ def main() -> None:
         limit_str = str(args.resume_limit) if args.resume_limit else "all"
         print(f"  Resume mode : {mode}")
         print(f"  Resume limit: {limit_str}")
+    if args.agent in ("scoring", "all"):
+        s_limit = str(args.scoring_limit) if args.scoring_limit else "all 66"
+        s_domain = args.scoring_domain or "all domains"
+        print(f"  Scoring pairs : {s_limit}")
+        print(f"  Scoring domain: {s_domain}")
 
     total_start = time.monotonic()
     total_ok = total_fail = 0
@@ -352,9 +425,13 @@ def main() -> None:
         ok, fail = run_resume_pipeline(args)
         total_ok += ok; total_fail += fail
 
+    elif args.agent == "scoring":
+        ok, fail = run_scoring_pipeline(args)
+        total_ok += ok; total_fail += fail
+
     elif args.agent == "all":
-        print("\n  WARNING: Running all agents uses ~380k+ tokens across multiple days.")
-        for fn in (run_leave_pipeline, run_finance_pipeline, run_weight_pipeline, run_resume_pipeline):
+        print("\n  WARNING: Running all agents uses ~600k+ tokens across multiple days.")
+        for fn in (run_leave_pipeline, run_finance_pipeline, run_weight_pipeline, run_resume_pipeline, run_scoring_pipeline):
             ok, fail = fn(args)
             total_ok += ok; total_fail += fail
 
@@ -376,6 +453,8 @@ def main() -> None:
             dirs_to_check.append(WEIGHT_EVAL_DIR)
         if args.agent in ("resume", "all"):
             dirs_to_check.append(RESUME_EVAL_DIR)
+        if args.agent in ("scoring", "all"):
+            dirs_to_check.append(SCORING_EVAL_DIR)
         for d in dirs_to_check:
             for f in sorted(d.glob("*_eval_*.json")):
                 print(f"    {f.relative_to(BASE_DIR)}")

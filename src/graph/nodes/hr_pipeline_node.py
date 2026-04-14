@@ -1,16 +1,16 @@
 """
 HR Pipeline node — routes HR recruitment intents to the correct agent.
 
-Weight Assignment Agent is fully wired and operational.
-Scoring / ranking / bias agents are stubs pending implementation.
-
-Intents handled:
+Intents handled here:
   HR_JD_WEIGHT_ASSIGN   → WeightAssignAgent (tool-calling, RAG, fully built)
-  HR_SCORE_WITH_JD      → stub
-  HR_SCORE_WITHOUT_JD   → stub
-  HR_RANK_RESUMES       → stub
-  HR_EXPLAIN_SCORE      → stub
-  HR_BIAS_CHECK         → stub
+  HR_RANK_RESUMES       → stub (post-scoring ranking)
+  HR_EXPLAIN_SCORE      → stub (score explanation)
+
+Intents handled in dedicated nodes (NOT here):
+  HR_SCORE_WITH_JD      → scoring_node (auto-chains bias on batch ≥ 2)
+  HR_SCORE_WITHOUT_JD   → scoring_node
+  HR_EXTRACT_RESUME     → resume_node
+  HR_BIAS_CHECK         → bias_node (standalone audit on prior batch)
 
 Author: Hassam Kafeel
 Thesis: Multi-Agent HR Recruitment System
@@ -35,28 +35,18 @@ def _get_weight_agent():
     return _weight_agent
 
 
-# ── stub responses for unbuilt agents ────────────────────────────────────────
+# ── stub responses for agents not yet fully implemented ──────────────────────
 _STUBS: dict[str, str] = {
-    Intent.HR_SCORE_WITH_JD: (
-        "The **Resume Scoring Pipeline** is not yet connected to chat.\n\n"
-        "It will be available here once the extractor and scoring agents are built.\n"
-        "_Coming in the next development phase._"
-    ),
-    Intent.HR_SCORE_WITHOUT_JD: (
-        "**General Resume Assessment** is not yet connected to chat.\n"
-        "_Coming in the next development phase._"
-    ),
     Intent.HR_RANK_RESUMES: (
-        "**Candidate Ranking** will be available after scoring is complete.\n"
-        "_Coming in the next development phase._"
+        "**Candidate Ranking**\n\n"
+        "Candidates are automatically ranked by overall score when you score a batch. "
+        "To re-rank, please run a new batch scoring session by uploading resumes with a JD."
     ),
     Intent.HR_EXPLAIN_SCORE: (
-        "**Score Explanation** agent is not yet connected.\n"
-        "_Coming in the next development phase._"
-    ),
-    Intent.HR_BIAS_CHECK: (
-        "**Bias Detection** agent is not yet connected.\n"
-        "_Coming in the next development phase._"
+        "**Score Explanation**\n\n"
+        "To understand a specific score, please ask: "
+        "\"explain the score for [candidate name]\" and I'll retrieve their detailed breakdown.\n"
+        "_Full score explanation agent coming in the next phase._"
     ),
 }
 

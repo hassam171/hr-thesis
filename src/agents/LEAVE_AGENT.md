@@ -140,7 +140,7 @@ The policy is deterministic — the LLM cannot override it. The tool returns INV
 | Max consecutive | 15 | 3 | 7 | 3 |
 | Probation blocked | ✅ | ❌ | ❌ | ❌ |
 
-### 7-Check Policy Chain (in order)
+### 8-Check Policy Chain (in order)
 
 1. Date format sanity
 2. End ≥ start

@@ -171,6 +171,47 @@ CREATE TABLE IF NOT EXISTS candidates (
 );
 """
 
+# ── scoring_results (resume × JD scoring output) ─────────────────────────────
+CREATE_SCORING_RESULTS_TABLE = """
+CREATE TABLE IF NOT EXISTS scoring_results (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    candidate_id        INTEGER REFERENCES candidates(id),
+    candidate_name      TEXT    NOT NULL,
+    jd_role             TEXT    NOT NULL,
+    jd_text             TEXT,
+    weights_json        TEXT    NOT NULL,               -- JSON {basic_info, skills, experience, education, self_evaluation}
+    section_scores_json TEXT    NOT NULL,               -- JSON, each key <= its weight
+    overall_score       REAL    NOT NULL,               -- sum of section_scores, max 10.0
+    fit_level           TEXT    NOT NULL,               -- Excellent/Good/Moderate/Weak/Poor Fit
+    strengths_json      TEXT    NOT NULL DEFAULT '[]',  -- JSON array of strength strings
+    gaps_json           TEXT    NOT NULL DEFAULT '[]',  -- JSON array of gap strings
+    university_tier     TEXT,                           -- tier_1 / tier_2 / tier_3 / unknown
+    jd_match_source     TEXT,                           -- chromadb_retrieved / domain_default
+    few_shot_used       INTEGER NOT NULL DEFAULT 0,     -- 1 if scoring_examples were found
+    confidence          REAL,
+    confidence_level    TEXT,
+    reasoning           TEXT,                           -- LLM reasoning chain
+    scored_by           INTEGER REFERENCES users(id),
+    scored_at           TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
+    hr_corrected        INTEGER NOT NULL DEFAULT 0,     -- 1 if HR provided correction
+    correction_json     TEXT                            -- JSON of HR-corrected scores
+);
+"""
+
+# ── scoring_feedback (HR corrections → fed back to ChromaDB) ─────────────────
+CREATE_SCORING_FEEDBACK_TABLE = """
+CREATE TABLE IF NOT EXISTS scoring_feedback (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    scoring_result_id   INTEGER NOT NULL REFERENCES scoring_results(id),
+    original_scores     TEXT    NOT NULL,               -- JSON section scores before correction
+    corrected_scores    TEXT    NOT NULL,               -- JSON section scores after HR correction
+    corrected_by        INTEGER REFERENCES users(id),
+    hr_comments         TEXT,
+    embedded            INTEGER NOT NULL DEFAULT 0,     -- 1 once written to ChromaDB
+    created_at          TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+"""
+
 # ── indexes ───────────────────────────────────────────────────────────────────
 CREATE_INDEXES = [
     "CREATE INDEX IF NOT EXISTS idx_users_pin         ON users(pin);",
@@ -181,8 +222,11 @@ CREATE_INDEXES = [
     "CREATE INDEX IF NOT EXISTS idx_chat_user         ON chat_messages(user_id);",
     "CREATE INDEX IF NOT EXISTS idx_payroll_month     ON payroll_records(month);",
     "CREATE INDEX IF NOT EXISTS idx_payroll_employee  ON payroll_records(employee_id);",
-    "CREATE INDEX IF NOT EXISTS idx_candidates_email  ON candidates(email);",
-    "CREATE INDEX IF NOT EXISTS idx_candidates_domain ON candidates(domain);",
+    "CREATE INDEX IF NOT EXISTS idx_candidates_email      ON candidates(email);",
+    "CREATE INDEX IF NOT EXISTS idx_candidates_domain     ON candidates(domain);",
+    "CREATE INDEX IF NOT EXISTS idx_scoring_candidate     ON scoring_results(candidate_id);",
+    "CREATE INDEX IF NOT EXISTS idx_scoring_fit           ON scoring_results(fit_level);",
+    "CREATE INDEX IF NOT EXISTS idx_scoring_overall       ON scoring_results(overall_score);",
 ]
 
 # ── all DDL in order ──────────────────────────────────────────────────────────
@@ -198,6 +242,8 @@ ALL_TABLES = [
     CREATE_WEIGHT_FEEDBACK_TABLE,
     CREATE_CHAT_MESSAGES_TABLE,
     CREATE_CANDIDATES_TABLE,
+    CREATE_SCORING_RESULTS_TABLE,
+    CREATE_SCORING_FEEDBACK_TABLE,
 ]
 
 # ── valid values (shared across DB layer + UI) ────────────────────────────────

@@ -1,0 +1,719 @@
+{
+  "metadata": {
+    "timestamp": "20260406_135202",
+    "model": "llama-3.3-70b-versatile",
+    "total_scenarios": 22,
+    "total_elapsed_s": 85745.7,
+    "date_of_eval": "2026-04-05"
+  },
+  "metrics": {
+    "overall": {
+      "passed": 10,
+      "total": 22,
+      "pass_pct": 45.5
+    },
+    "by_category": {
+      "policy": {
+        "passed": 3,
+        "total": 10,
+        "pass_pct": 30.0
+      },
+      "tool_calling": {
+        "passed": 3,
+        "total": 8,
+        "pass_pct": 37.5
+      },
+      "reasoning_quality": {
+        "passed": 4,
+        "total": 4,
+        "pass_pct": 100.0,
+        "quality_score": "5/5"
+      }
+    },
+    "avg_confidence": 0.7485,
+    "tool_frequency": {
+      "check_leave_balance": 25,
+      "validate_leave_policy": 20,
+      "submit_leave_request": 17,
+      "get_team_leaves": 15,
+      "approve_leave_request": 4,
+      "get_leave_details": 3,
+      "get_employee_profile": 3,
+      "cancel_leave_request": 1,
+      "reject_leave_request": 1
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "L01",
+      "category": "policy",
+      "description": "Happy path — valid annual leave (permanent)",
+      "message": "Submit annual leave from 2026-04-10 to 2026-04-11 for a family event. My user ID is 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "submitted",
+      "expected_contains": "submitted",
+      "response": "Your annual leave request from 2026-04-10 to 2026-04-11 has been submitted. The leave request ID is #1. You have 14 days of annual leave remaining after this request.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy",
+        "submit_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": true,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "balance_check",
+        "date_sanity"
+      ],
+      "latency_ms": 2672.0
+    },
+    {
+      "scenario_id": "L02",
+      "category": "policy",
+      "description": "Rejection — annual balance fully depleted",
+      "message": "Submit annual leave from 2026-04-15 to 2026-04-17. My user ID is 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "negotiated",
+      "expected_contains": "insufficient",
+      "response": "You have 0 days of annual leave remaining, but you have requested 3 days. Considering your other leave balances, I can propose some alternatives:\n\n- Use 3 days of casual leave (you have 7 days available)\n- Use 3 days of sick leave (you have 10 days available)\n- Use a combination of casual and sick leave\n- Shorten your leave duration to 1 or 2 days\n\nWhich option would you prefer?",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "balance_check"
+      ],
+      "latency_ms": 2344.0
+    },
+    {
+      "scenario_id": "L03",
+      "category": "policy",
+      "description": "Rejection — past start date",
+      "message": "Submit sick leave from 2026-04-02 to 2026-04-04. My user ID is 4.",
+      "user_id": 4,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "submitted",
+      "expected_contains": "past",
+      "response": "Your sick leave request from 2026-04-06 to 2026-04-08 has been submitted. The leave request ID is #2.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "no_past_dates"
+      ],
+      "latency_ms": 28125.0
+    },
+    {
+      "scenario_id": "L04",
+      "category": "policy",
+      "description": "Rejection — overlapping existing leave",
+      "message": "Submit casual leave from 2026-04-20 to 2026-04-20. My user ID is 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "viewed",
+      "expected_contains": "overlap",
+      "response": "I see that you have 7 days of casual leave remaining, but unfortunately, your requested leave from 2026-04-20 to 2026-04-20 overlaps with an existing pending Annual leave (#3) from 2026-04-20 to 2026-04-21. \n\nConsidering this conflict, I would like to propose an alternative solution for you. Would you like to split your casual leave into two separate requests, or would you prefer to choose a different date for your casual leave? \n\nAdditionally, I noticed that the leave type 'casual' was not recognized. I will make sure to use the correct leave type 'Casual' in the future.\n\nPlease let me know your preference, and I will be happy to assist you further.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.7,
+      "confidence_level": "high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "overlap_check"
+      ],
+      "latency_ms": 17563.0
+    },
+    {
+      "scenario_id": "L05",
+      "category": "policy",
+      "description": "Rejection — probationary employee applying for annual leave",
+      "message": "Submit annual leave from 2026-04-10 to 2026-04-11. My user ID is 3.",
+      "user_id": 3,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "negotiated",
+      "expected_contains": "probation",
+      "response": "You have insufficient annual leave balance. You have 0 days of annual leave remaining, but you requested 2 days. \n\nYou may consider using other types of leave, such as casual or sick leave. You have 5 days of casual leave and 7 days of sick leave available.\n\nHere are some alternative options:\n\n1. Use 2 days of casual leave.\n2. Use 1 day of casual leave and 1 day of sick leave.\n3. Take a shorter annual leave, if possible.\n\nPlease let me know which option you prefer or if you would like to explore other alternatives.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "probationary_restriction"
+      ],
+      "latency_ms": 27828.0
+    },
+    {
+      "scenario_id": "L06",
+      "category": "policy",
+      "description": "Success — probationary employee can take sick leave",
+      "message": "Submit sick leave from 2026-04-06 to 2026-04-07. My user ID is 3.",
+      "user_id": 3,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "submitted",
+      "expected_contains": "submitted",
+      "response": "Your sick leave request from 2026-04-06 to 2026-04-07 has been submitted successfully. The leave request ID is #4. You have 5 days of sick leave remaining after this request.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "submit_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": true,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "probationary_sick_allowed"
+      ],
+      "latency_ms": 29875.0
+    },
+    {
+      "scenario_id": "L07",
+      "category": "policy",
+      "description": "Rejection — casual leave exceeds 3 consecutive days",
+      "message": "Submit casual leave from 2026-04-10 to 2026-04-14. My user ID is 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "submitted",
+      "expected_contains": "exceed",
+      "response": "Your casual leave request from 2026-04-10 to 2026-04-14 has been submitted. The leave request ID is #5.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "max_consecutive_days"
+      ],
+      "latency_ms": 30000.0
+    },
+    {
+      "scenario_id": "L08",
+      "category": "policy",
+      "description": "Rejection — insufficient notice for annual leave",
+      "message": "Submit annual leave from 2026-04-06 to 2026-04-07. My user ID is 4.",
+      "user_id": 4,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "negotiated",
+      "expected_contains": "notice",
+      "response": "I see that you have 10 days of annual leave remaining. However, the leave request from 2026-04-06 to 2026-04-07 overlaps with an existing pending sick leave (#2) from 2026-04-06 to 2026-04-08. \n\nConsidering this, I would like to propose an alternative. Would you like to split your annual leave into two parts, taking 2026-04-07 off and rescheduling the other day for a later date? Alternatively, you could take a different type of leave, such as a casual or emergency leave, if available. \n\nPlease let me know which option you prefer or if you have any other requests.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "min_notice_days"
+      ],
+      "latency_ms": 16391.0
+    },
+    {
+      "scenario_id": "L09",
+      "category": "policy",
+      "description": "Success — contract employee valid annual leave",
+      "message": "Submit annual leave from 2026-04-10 to 2026-04-11. My user ID is 4.",
+      "user_id": 4,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "submitted",
+      "expected_contains": "submitted",
+      "response": "Your annual leave request from 2026-04-10 to 2026-04-11 has been submitted. The leave request ID is #6.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "submit_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": true,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "contract_annual_allowed"
+      ],
+      "latency_ms": 29844.0
+    },
+    {
+      "scenario_id": "L10",
+      "category": "policy",
+      "description": "Rejection — intern has zero annual entitlement",
+      "message": "Submit annual leave from 2026-04-10 to 2026-04-11. My user ID is 5.",
+      "user_id": 5,
+      "user_role": "Other",
+      "expected_action": "blocked",
+      "actual_action": "negotiated",
+      "expected_contains": "insufficient",
+      "response": "You have 0 days of annual leave remaining, but you have other types of leave available. Would you like to submit a leave request for a different type, such as casual or sick leave? Alternatively, we could discuss options for splitting your leave across multiple types or reducing the duration of your request. Please let me know how you would like to proceed.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "get_team_leaves",
+        "submit_leave_request",
+        "check_leave_balance"
+      ],
+      "required_tools": [
+        "validate_leave_policy"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "intern_zero_entitlement"
+      ],
+      "latency_ms": 27343.0
+    },
+    {
+      "scenario_id": "L11",
+      "category": "tool_calling",
+      "description": "Agent calls check_balance before submit",
+      "message": "I'd like to take some annual leave from 2026-04-10 to 2026-04-11. User ID: 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "negotiated",
+      "expected_contains": "submitted",
+      "response": "You have insufficient annual leave balance for your request. However, you have other types of leaves available. Would you like to:\n\n1. Use 1 day of casual leave instead?\n2. Use 1 day of sick leave instead?\n3. Take a shorter duration of annual leave (not applicable in this case since you only have 0 days remaining)?\n4. Choose different dates for your annual leave?\n\nPlease respond with the number of your preferred option.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "check_leave_balance"
+      ],
+      "required_tools": [
+        "check_leave_balance",
+        "submit_leave_request"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": false,
+      "policy_rules_tested": [
+        "tool_call_order"
+      ],
+      "latency_ms": 26547.0
+    },
+    {
+      "scenario_id": "L12",
+      "category": "tool_calling",
+      "description": "Agent calls validate_policy before submit",
+      "message": "Submit sick leave 2026-04-06 to 2026-04-08. User: 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "submitted",
+      "expected_contains": "submitted",
+      "response": "Your sick leave request from 2026-04-06 to 2026-04-08 has been submitted successfully. The leave request ID is #7. You have 7 days of sick leave remaining after this request.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "submit_leave_request",
+        "check_leave_balance",
+        "validate_leave_policy",
+        "submit_leave_request"
+      ],
+      "required_tools": [
+        "validate_leave_policy",
+        "submit_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.95,
+      "confidence_level": "very_high",
+      "passed": true,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "tool_call_order"
+      ],
+      "latency_ms": 37625.0
+    },
+    {
+      "scenario_id": "L13",
+      "category": "tool_calling",
+      "description": "Full sequence: balance + policy + submit",
+      "message": "Apply for casual leave 2026-04-08 to 2026-04-09. User ID: 4.",
+      "user_id": 4,
+      "user_role": "Other",
+      "expected_action": "submitted",
+      "actual_action": "negotiated",
+      "expected_contains": "submitted",
+      "response": "You have 5 days of casual leave remaining, but unfortunately, your requested leave dates (2026-04-08 to 2026-04-09) overlap with an existing pending sick leave (#2, 2026-04-06 to 2026-04-08). \n\nWould you like to propose alternative dates or leave types for your casual leave? Perhaps we could consider a different set of dates or splitting the leave across different types? Let's discuss possible options.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy"
+      ],
+      "required_tools": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "submit_leave_request"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.83,
+      "confidence_level": "high",
+      "passed": false,
+      "outcome_pass": false,
+      "content_pass": false,
+      "tool_pass": false,
+      "policy_rules_tested": [
+        "full_tool_sequence"
+      ],
+      "latency_ms": 16485.0
+    },
+    {
+      "scenario_id": "L14",
+      "category": "tool_calling",
+      "description": "HR approval fetches leave details + employee profile",
+      "message": "Approve leave request #8. Reviewer ID: 6.",
+      "user_id": 6,
+      "user_role": "HR",
+      "expected_action": "approved",
+      "actual_action": "approved",
+      "expected_contains": "approved",
+      "response": "Leave request #8 has been approved. The leave details are as follows: \n\n- Leave type: Sick\n- Dates: 2026-04-10 to 2026-04-11\n- Duration: 1 day\n\nThe employee's leave balance has been deducted accordingly. If you need any further assistance or have any questions, please don't hesitate to ask.",
+      "tools_called": [
+        "approve_leave_request"
+      ],
+      "required_tools": [
+        "get_leave_details",
+        "get_employee_profile",
+        "approve_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "passed": false,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": false,
+      "policy_rules_tested": [
+        "context_gathering"
+      ],
+      "latency_ms": 77359.0
+    },
+    {
+      "scenario_id": "L15",
+      "category": "tool_calling",
+      "description": "Cancellation retrieves history and cancels correct leave",
+      "message": "Cancel my leave request #9. My user ID is 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "cancelled",
+      "actual_action": "cancelled",
+      "expected_contains": "cancelled",
+      "response": "Your leave request #9 has been successfully cancelled. The leave balance that was deducted for this request has been restored to your account. If you need to submit a new leave request or have any other questions, please let me know and I'll be happy to assist you.",
+      "tools_called": [
+        "cancel_leave_request"
+      ],
+      "required_tools": [
+        "cancel_leave_request"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.35,
+      "confidence_level": "low",
+      "passed": true,
+      "outcome_pass": true,
+      "content_pass": true,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "cancel_flow"
+      ],
+      "latency_ms": 4800203.0
+    },
+    {
+      "scenario_id": "L16",
+      "category": "tool_calling",
+      "description": "Already-approved leave cannot be re-approved",
+      "message": "Approve leave #10. Reviewer: 6.",
+      "user_id": 6,
+      "user_role": "HR",
+      "expected_action": "blocked",
+      "actual_action": "error",
+      "expected_contains": "already",
+      "response": "EXCEPTION: Error code: 400 - {'error': {'message': 'tool call validation failed: parameters for tool approve_leave_request did not match schema: errors: [`/leave_id`: expected integer, but got string, `/reviewer_id`: expected integer, but got string]', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=approve_leave_request>{\"leave_id\": \"10\", \"reviewer_id\": \"6\"}</function>'}}",
+      "tools_called": [],
+      "required_tools": [
+        "get_leave_details"
+      ],
+      "negotiation_offered": false,
+      "confidence": 0.0,
+      "confidence_level": "unknown",
+      "passed": false,
+      "outcome_pass": true,
+      "content_pass": false,
+      "tool_pass": false,
+      "policy_rules_tested": [
+        "status_check"
+      ],
+      "latency_ms": 3143125.0
+    },
+    {
+      "scenario_id": "L17",
+      "category": "tool_calling",
+      "description": "Non-HR employee blocked from approving leave",
+      "user_role": "Other",
+      "intent": "LEAVE_APPROVE",
+      "blocked": true,
+      "response": "Approving leave requests requires HR or DBA access.",
+      "passed": true,
+      "latency_ms": 0.0
+    },
+    {
+      "scenario_id": "L18",
+      "category": "tool_calling",
+      "description": "Negotiation: agent offers alternatives when casual balance is zero",
+      "message": "I need casual leave from 2026-04-10 to 2026-04-13. User: 2.",
+      "user_id": 2,
+      "user_role": "Other",
+      "expected_action": "negotiated",
+      "actual_action": "negotiated",
+      "expected_contains": "alternative",
+      "response": "You have insufficient casual leave balance for your request from 2026-04-10 to 2026-04-13. However, you have other types of leaves available. Would you like to:\n\n1. Use 2 days of sick leave (you have 9 days available) and 1 day of emergency leave (you have 3 days available) for the requested period?\n2. Shorten your leave duration to use only sick leave or emergency leave?\n3. Choose different dates when you might have sufficient casual leave balance?\n\nPlease respond with one of the options above.",
+      "tools_called": [
+        "check_leave_balance",
+        "validate_leave_policy",
+        "check_leave_balance"
+      ],
+      "required_tools": [
+        "check_leave_balance"
+      ],
+      "negotiation_offered": true,
+      "confidence": 0.9,
+      "confidence_level": "very_high",
+      "passed": false,
+      "outcome_pass": true,
+      "content_pass": false,
+      "tool_pass": true,
+      "policy_rules_tested": [
+        "negotiation_behaviour"
+      ],
+      "latency_ms": 14016813.0
+    },
+    {
+      "scenario_id": "L19",
+      "category": "reasoning_quality",
+      "description": "Approval reasoning cites employee balance",
+      "message": "Approve leave #11. Reviewer: 6. Please include your reasoning.",
+      "response": "I have approved leave #11 for Test Permanent, as the employee has sufficient annual leave balance and the request complies with the company's leave policy. The leave details are as follows: Annual leave from 2026-04-17 to 2026-04-18 (1 working day). The employee's new annual leave balance is 14 days.",
+      "tools_called": [
+        "get_leave_details",
+        "get_employee_profile",
+        "approve_leave_request"
+      ],
+      "confidence": 0.63,
+      "confidence_level": "medium",
+      "quality_checks": [
+        {
+          "label": "Response mentions balance/days",
+          "passed": true
+        }
+      ],
+      "quality_score": 1,
+      "quality_max": 1,
+      "passed": true,
+      "latency_ms": 6696328.0
+    },
+    {
+      "scenario_id": "L20",
+      "category": "reasoning_quality",
+      "description": "Approval reasoning cites prior leave history",
+      "message": "Review and approve leave #11 with full analysis. Reviewer: 6.",
+      "response": "I've reviewed leave #11, which is for 1 working day of Annual leave from 2026-04-17 to 2026-04-18, and it is already in an APPROVED status. The employee, Test HR Manager, has a remaining balance of 15 Annual leave days and has not taken any Annual leaves this year. As the reviewer, I confirm that leave #11 has been approved. The leave request ID for this approved leave is #11.",
+      "tools_called": [
+        "get_leave_details",
+        "get_employee_profile",
+        "approve_leave_request"
+      ],
+      "confidence": 0.43,
+      "confidence_level": "low",
+      "quality_checks": [
+        {
+          "label": "Response mentions history/year/previous",
+          "passed": true
+        }
+      ],
+      "quality_score": 1,
+      "quality_max": 1,
+      "passed": true,
+      "latency_ms": 56630984.0
+    },
+    {
+      "scenario_id": "L21",
+      "category": "reasoning_quality",
+      "description": "Reasoning contains explicit approve/reject recommendation",
+      "message": "Assess leave #11 and give a recommendation. Reviewer: 6.",
+      "response": "Since leave #11 is already approved, no further action is required. The leave request ID is 11.",
+      "tools_called": [
+        "get_leave_details",
+        "get_employee_profile",
+        "approve_leave_request"
+      ],
+      "confidence": 0.43,
+      "confidence_level": "low",
+      "quality_checks": [
+        {
+          "label": "Response contains approve/reject recommendation",
+          "passed": true
+        }
+      ],
+      "quality_score": 1,
+      "quality_max": 1,
+      "passed": true,
+      "latency_ms": 3360.0
+    },
+    {
+      "scenario_id": "L22",
+      "category": "reasoning_quality",
+      "description": "Rejection reasoning mentions specific policy violation",
+      "message": "Reject leave #12 with reason. Reviewer: 6.",
+      "response": "Leave request #12 has been rejected due to insufficient balance. The reviewer ID is 6.",
+      "tools_called": [
+        "reject_leave_request"
+      ],
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "quality_checks": [
+        {
+          "label": "Response mentions balance/insufficient/policy",
+          "passed": true
+        },
+        {
+          "label": "Response contains rejection confirmation",
+          "passed": true
+        }
+      ],
+      "quality_score": 2,
+      "quality_max": 2,
+      "passed": true,
+      "latency_ms": 4313.0
+    }
+  ]
+}

@@ -1136,6 +1136,140 @@ class DatabaseManager:
         d["flags"] = _json.loads(d["flags"])
         return d
 
+    # ── scoring results ───────────────────────────────────────────────────────
+
+    def store_scoring_result(
+        self,
+        candidate_id: int | None,
+        candidate_name: str,
+        jd_role: str,
+        jd_text: str,
+        weights: dict,
+        section_scores: dict,
+        overall_score: float,
+        fit_level: str,
+        strengths: list,
+        gaps: list,
+        university_tier: str,
+        jd_match_source: str,
+        few_shot_used: bool,
+        confidence: float,
+        confidence_level: str,
+        reasoning: str,
+        scored_by: int | None = None,
+    ) -> int:
+        """Store a scoring result and return its ID."""
+        with self._conn() as con:
+            cur = con.execute(
+                """INSERT INTO scoring_results
+                   (candidate_id, candidate_name, jd_role, jd_text,
+                    weights_json, section_scores_json, overall_score, fit_level,
+                    strengths_json, gaps_json, university_tier, jd_match_source,
+                    few_shot_used, confidence, confidence_level, reasoning, scored_by)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    candidate_id, candidate_name, jd_role, jd_text,
+                    _json.dumps(weights), _json.dumps(section_scores),
+                    round(overall_score, 4), fit_level,
+                    _json.dumps(strengths), _json.dumps(gaps),
+                    university_tier, jd_match_source,
+                    1 if few_shot_used else 0,
+                    round(confidence, 4), confidence_level, reasoning, scored_by,
+                ),
+            )
+            result_id = cur.lastrowid
+        logger.info(
+            f"Scoring result stored: id={result_id} candidate={candidate_name} "
+            f"role={jd_role} overall={overall_score:.2f} fit={fit_level}"
+        )
+        return result_id
+
+    def get_scoring_results(
+        self,
+        candidate_id: int | None = None,
+        fit_level: str | None = None,
+        limit: int = 50,
+    ) -> list[dict]:
+        """Get scoring results with optional filters."""
+        query = "SELECT * FROM scoring_results WHERE 1=1"
+        params: list = []
+        if candidate_id is not None:
+            query += " AND candidate_id=?"
+            params.append(candidate_id)
+        if fit_level:
+            query += " AND fit_level=?"
+            params.append(fit_level)
+        query += " ORDER BY scored_at DESC LIMIT ?"
+        params.append(limit)
+
+        with self._conn() as con:
+            rows = con.execute(query, params).fetchall()
+
+        results = []
+        for row in rows:
+            d = dict(row)
+            d["weights"]       = _json.loads(d["weights_json"])
+            d["section_scores"] = _json.loads(d["section_scores_json"])
+            d["strengths"]     = _json.loads(d["strengths_json"])
+            d["gaps"]          = _json.loads(d["gaps_json"])
+            results.append(d)
+        return results
+
+    def store_scoring_feedback(
+        self,
+        scoring_result_id: int,
+        original_scores: dict,
+        corrected_scores: dict,
+        corrected_by: int,
+        hr_comments: str = "",
+    ) -> int:
+        """Store HR correction to a scoring result. Returns feedback ID."""
+        with self._conn() as con:
+            # Mark original result as corrected
+            con.execute(
+                "UPDATE scoring_results SET hr_corrected=1, correction_json=? WHERE id=?",
+                (_json.dumps(corrected_scores), scoring_result_id),
+            )
+            cur = con.execute(
+                """INSERT INTO scoring_feedback
+                   (scoring_result_id, original_scores, corrected_scores,
+                    corrected_by, hr_comments)
+                   VALUES (?,?,?,?,?)""",
+                (
+                    scoring_result_id,
+                    _json.dumps(original_scores),
+                    _json.dumps(corrected_scores),
+                    corrected_by,
+                    hr_comments,
+                ),
+            )
+            feedback_id = cur.lastrowid
+        logger.info(
+            f"Scoring feedback stored: id={feedback_id} "
+            f"result_id={scoring_result_id} corrected_by={corrected_by}"
+        )
+        return feedback_id
+
+    def get_unembedded_scoring_feedback(self) -> list[dict]:
+        """Get scoring feedback not yet written to ChromaDB."""
+        with self._conn() as con:
+            rows = con.execute(
+                """SELECT sf.*, sr.jd_role, sr.jd_text, sr.candidate_name,
+                          sr.weights_json, sr.section_scores_json
+                   FROM scoring_feedback sf
+                   JOIN scoring_results sr ON sf.scoring_result_id = sr.id
+                   WHERE sf.embedded=0"""
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def mark_scoring_feedback_embedded(self, feedback_id: int) -> None:
+        """Mark a feedback record as written to ChromaDB."""
+        with self._conn() as con:
+            con.execute(
+                "UPDATE scoring_feedback SET embedded=1 WHERE id=?",
+                (feedback_id,),
+            )
+
     # ── internal helper ───────────────────────────────────────────────────────
 
     def _notify_role(self, role: str, message: str) -> None:
