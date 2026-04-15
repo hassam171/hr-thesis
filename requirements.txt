@@ -6,14 +6,13 @@ python-dotenv==1.2.2
 PyYAML==6.0.3
 
 # LLM / Agents
-groq
-langchain-groq
+langchain-ollama
 langchain-core==1.2.23
 langgraph==1.1.3
 
-# Legacy (kept for reference — no longer used for inference)
-# ollama==0.6.1
-# langchain-ollama==1.0.1
+# Groq (kept for local dev — not used on server)
+# groq
+# langchain-groq
 
 # Vector DB / Embeddings
 chromadb==1.5.5
