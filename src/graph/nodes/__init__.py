@@ -15,17 +15,22 @@
 #   explain_node     — HR_EXPLAIN_SCORE → ExplainAgent (5 tools), score explanation
 #   hr_pipeline_node — HR_JD_WEIGHT_ASSIGN / HR_RANK_*
 #   finance_node     — FINANCE_* intents → FinanceAgent (7 tools)
+#   project_node     — PROJECT_* intents → ProjectManagementAgent (7 tools)
 #   general_node     — GENERAL_QUERY / UNKNOWN / ADMIN_* (freeform Q&A)
 
 from src.graph.nodes import (  # noqa: F401 — re-exported for main_graph convenience
     auth_node,
     bias_node,
+    correction_node,
     explain_node,
     finance_node,
     general_node,
     hr_pipeline_node,
     intent_node,
     leave_node,
+    parallel_extract_node,
+    parallel_weight_node,
+    project_node,
     resume_node,
     scoring_node,
     slot_check_node,

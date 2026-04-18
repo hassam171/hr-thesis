@@ -51,7 +51,7 @@ logger = get_logger(__name__)
 
 SECTIONS       = ["basic_info", "skills", "experience", "education", "self_evaluation"]
 LABELS         = ["Basic Info", "Skills", "Experience", "Education", "Self-Eval"]
-TEST_FILE      = Config.GROUND_TRUTH_DIR / "test_weights.jsonl"
+TEST_FILE      = Config.GT_WEIGHT_DIR / "test.jsonl"
 EVAL_OUT_DIR   = Config.WEIGHT_EVAL_DIR
 CONSISTENCY_THRESHOLD = 0.10   # max_spread < this → consistent
 

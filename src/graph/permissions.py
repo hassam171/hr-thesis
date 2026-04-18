@@ -48,6 +48,18 @@ class Intent(str, Enum):
     ADMIN_VIEW_USERS      = "ADMIN_VIEW_USERS"       # list / search employees
     ADMIN_MANAGE_USER     = "ADMIN_MANAGE_USER"      # deactivate / reactivate
 
+    # ── Project Management (DBA + HR) ─────────────────────────────────────────
+    PROJECT_OVERVIEW      = "PROJECT_OVERVIEW"       # portfolio summary — all projects
+    PROJECT_STATUS        = "PROJECT_STATUS"         # status of one project by ID
+    PROJECT_TIMELINE      = "PROJECT_TIMELINE"       # Gantt / phase timeline
+    PROJECT_MATERIAL      = "PROJECT_MATERIAL"       # PPC material status / shortages
+    PROJECT_TEAM          = "PROJECT_TEAM"           # team leads and members
+    PROJECT_QUERY         = "PROJECT_QUERY"          # freeform project question
+
+    # ── HR Feedback / Correction (HR only) ───────────────────────────────────
+    HR_CORRECT_WEIGHTS    = "HR_CORRECT_WEIGHTS"     # correct weights from last weight/scoring run
+    HR_CORRECT_SCORES     = "HR_CORRECT_SCORES"      # correct candidate scores from last scoring run
+
     # ── General (everyone) ────────────────────────────────────────────────────
     GENERAL_QUERY         = "GENERAL_QUERY"          # greetings, help, freeform Q&A
 
@@ -77,6 +89,8 @@ PERMISSIONS: dict[Intent, set[str]] = {
     Intent.HR_RANK_RESUMES:     {"HR", "DBA"},
     Intent.HR_EXPLAIN_SCORE:    {"HR", "DBA"},
     Intent.HR_BIAS_CHECK:       {"HR", "DBA"},
+    Intent.HR_CORRECT_WEIGHTS:  {"HR", "DBA"},
+    Intent.HR_CORRECT_SCORES:   {"HR", "DBA"},
 
     # Finance — Finance role + DBA only
     Intent.FINANCE_VIEW_SALARIES: {"Finance", "DBA"},
@@ -88,6 +102,14 @@ PERMISSIONS: dict[Intent, set[str]] = {
     Intent.ADMIN_ADD_USER:      {"DBA"},
     Intent.ADMIN_VIEW_USERS:    {"DBA"},
     Intent.ADMIN_MANAGE_USER:   {"DBA"},
+
+    # Project Management — DBA + HR
+    Intent.PROJECT_OVERVIEW:    {"DBA", "HR"},
+    Intent.PROJECT_STATUS:      {"DBA", "HR"},
+    Intent.PROJECT_TIMELINE:    {"DBA", "HR"},
+    Intent.PROJECT_MATERIAL:    {"DBA", "HR"},
+    Intent.PROJECT_TEAM:        {"DBA", "HR"},
+    Intent.PROJECT_QUERY:       {"DBA", "HR"},
 
     # General & unknown — everyone
     Intent.GENERAL_QUERY:       {"DBA", "HR", "Finance", "IT", "Other"},
@@ -176,6 +198,22 @@ SLOT_SCHEMAS: dict[Intent, dict] = {
         "required": [],
         "optional": ["session_id"],
     },
+    Intent.HR_CORRECT_WEIGHTS: {
+        "required": [],
+        "optional": [],
+    },
+    Intent.HR_CORRECT_SCORES: {
+        "required": [],
+        "optional": ["candidate_name"],
+    },
+
+    # ── Project Management ────────────────────────────────────────────────────
+    Intent.PROJECT_OVERVIEW: {"required": [], "optional": []},
+    Intent.PROJECT_STATUS:   {"required": [], "optional": ["project_id"]},
+    Intent.PROJECT_TIMELINE: {"required": [], "optional": ["project_id"]},
+    Intent.PROJECT_MATERIAL: {"required": [], "optional": ["project_id"]},
+    Intent.PROJECT_TEAM:     {"required": [], "optional": ["project_id"]},
+    Intent.PROJECT_QUERY:    {"required": [], "optional": ["query"]},
 
     # ── Finance ───────────────────────────────────────────────────────────────
     Intent.FINANCE_VIEW_SALARIES: {
@@ -234,6 +272,14 @@ INTENT_LABELS: dict[Intent, str] = {
     Intent.HR_RANK_RESUMES:       "Rank Candidates",
     Intent.HR_EXPLAIN_SCORE:      "Explain Candidate Score",
     Intent.HR_BIAS_CHECK:         "Bias Detection Check",
+    Intent.HR_CORRECT_WEIGHTS:    "Correct JD Weights",
+    Intent.HR_CORRECT_SCORES:     "Correct Candidate Scores",
+    Intent.PROJECT_OVERVIEW:        "Project Portfolio Overview",
+    Intent.PROJECT_STATUS:          "Project Status Report",
+    Intent.PROJECT_TIMELINE:        "Project Timeline / Gantt",
+    Intent.PROJECT_MATERIAL:        "Project Material Status",
+    Intent.PROJECT_TEAM:            "Project Team Information",
+    Intent.PROJECT_QUERY:           "Project Management Query",
     Intent.FINANCE_VIEW_SALARIES: "View All Employee Salaries",
     Intent.FINANCE_RUN_PAYROLL:   "Run Monthly Payroll",
     Intent.FINANCE_INCREMENT:     "Give Salary Increment",
@@ -257,10 +303,15 @@ MODULE_LEAVE    = {Intent.LEAVE_SUBMIT, Intent.LEAVE_VIEW_OWN,
 MODULE_HR       = {Intent.HR_EXTRACT_RESUME,
                    Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD,
                    Intent.HR_JD_WEIGHT_ASSIGN, Intent.HR_RANK_RESUMES,
-                   Intent.HR_EXPLAIN_SCORE, Intent.HR_BIAS_CHECK}
+                   Intent.HR_EXPLAIN_SCORE, Intent.HR_BIAS_CHECK,
+                   Intent.HR_CORRECT_WEIGHTS, Intent.HR_CORRECT_SCORES}
 
 MODULE_FINANCE  = {Intent.FINANCE_VIEW_SALARIES, Intent.FINANCE_RUN_PAYROLL,
                    Intent.FINANCE_INCREMENT, Intent.FINANCE_BUDGET_QUERY}
+
+MODULE_PROJECT  = {Intent.PROJECT_OVERVIEW, Intent.PROJECT_STATUS,
+                   Intent.PROJECT_TIMELINE, Intent.PROJECT_MATERIAL,
+                   Intent.PROJECT_TEAM, Intent.PROJECT_QUERY}
 
 MODULE_ADMIN    = {Intent.ADMIN_ADD_USER, Intent.ADMIN_VIEW_USERS,
                    Intent.ADMIN_MANAGE_USER}

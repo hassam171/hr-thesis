@@ -956,3 +956,103 @@
 2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Amar shehzad.pdf — 1625 chars
 2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
 2026-04-05 20:15:11 | DEBUG    | src.utils.document_parser:66 | PDF extracted: Fahad Sattar.pdf — 4984 chars
+2026-04-06 21:19:30 | WARNING  | src.graph.nodes.auth_node:35 | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-13 22:04:18 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-16 23:35:41 | INFO     | src.graph.main_graph:208 | Compiling LangGraph orchestrator...
+2026-04-16 23:35:41 | INFO     | src.graph.main_graph:210 | LangGraph orchestrator ready
+2026-04-16 23:36:16 | INFO     | src.graph.main_graph:208 | Compiling LangGraph orchestrator...
+2026-04-16 23:36:16 | INFO     | src.graph.main_graph:210 | LangGraph orchestrator ready
+2026-04-17 00:55:09 | INFO     | src.graph.main_graph:227 | Compiling LangGraph orchestrator...
+2026-04-17 00:55:09 | INFO     | src.graph.main_graph:229 | LangGraph orchestrator ready
+2026-04-17 00:55:29 | INFO     | src.graph.main_graph:227 | Compiling LangGraph orchestrator...
+2026-04-17 00:55:29 | INFO     | src.graph.main_graph:229 | LangGraph orchestrator ready
+2026-04-17 18:34:59 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 18:35:00 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_001'
+2026-04-17 18:35:00 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_002'
+2026-04-17 18:35:00 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_003'
+2026-04-17 18:35:01 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_004'
+2026-04-17 18:35:01 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_005'
+2026-04-17 18:35:01 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_006'
+2026-04-17 18:35:02 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_007'
+2026-04-17 18:35:02 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_008'
+2026-04-17 18:35:02 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_009'
+2026-04-17 18:35:02 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_010'
+2026-04-17 18:35:03 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_011'
+2026-04-17 18:35:03 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_012'
+2026-04-17 18:35:03 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_013'
+2026-04-17 18:35:03 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_014'
+2026-04-17 18:35:04 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_015'
+2026-04-17 18:35:04 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_016'
+2026-04-17 18:35:04 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_017'
+2026-04-17 18:35:04 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_018'
+2026-04-17 18:35:05 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_019'
+2026-04-17 18:35:05 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_020'
+2026-04-17 19:10:21 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 19:16:37 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='scoring_1'
+2026-04-17 19:18:51 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='scoring_2'
+2026-04-17 19:25:52 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 19:28:02 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='scoring_3'
+2026-04-17 19:58:18 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Abeela Samreen.pdf — 3758 chars
+2026-04-17 19:58:18 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Awais Rafi.pdf — 3242 chars
+2026-04-17 19:58:19 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Asadullah Aziz.pdf — 3838 chars
+2026-04-17 23:43:51 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 23:43:51 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_001'
+2026-04-17 23:43:52 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_002'
+2026-04-17 23:43:52 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_003'
+2026-04-17 23:43:52 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_004'
+2026-04-17 23:43:52 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_005'
+2026-04-17 23:43:53 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_006'
+2026-04-17 23:43:53 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_007'
+2026-04-17 23:43:53 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_008'
+2026-04-17 23:43:53 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_009'
+2026-04-17 23:43:54 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_010'
+2026-04-17 23:43:54 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_011'
+2026-04-17 23:43:54 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_012'
+2026-04-17 23:43:54 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_013'
+2026-04-17 23:43:55 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_014'
+2026-04-17 23:43:55 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_015'
+2026-04-17 23:43:55 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_016'
+2026-04-17 23:43:55 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_017'
+2026-04-17 23:43:56 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_018'
+2026-04-17 23:43:56 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_019'
+2026-04-17 23:43:56 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_020'
+2026-04-17 23:46:41 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 23:50:36 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-17 23:50:37 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_021'
+2026-04-17 23:50:37 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_022'
+2026-04-17 23:50:37 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_023'
+2026-04-17 23:50:38 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_024'
+2026-04-17 23:50:38 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_025'
+2026-04-17 23:50:38 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_026'
+2026-04-17 23:50:38 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_027'
+2026-04-17 23:50:39 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_028'
+2026-04-17 23:50:39 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_029'
+2026-04-17 23:50:39 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_030'
+2026-04-17 23:50:40 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_031'
+2026-04-17 23:50:40 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_032'
+2026-04-17 23:50:40 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_033'
+2026-04-17 23:50:41 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_034'
+2026-04-17 23:50:41 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='calib_cal_035'
+2026-04-18 12:09:44 | INFO     | src.graph.main_graph:235 | Compiling LangGraph orchestrator...
+2026-04-18 12:09:44 | INFO     | src.graph.main_graph:237 | LangGraph orchestrator ready
+2026-04-18 12:16:12 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:19:14 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:19:16 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-18 12:19:16 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:19:18 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:19:18 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:20:50 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='scoring_4'
+2026-04-18 12:28:09 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:28:10 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-18 12:28:10 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:28:12 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:28:14 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:29:19 | DEBUG    | src.vector_store.chroma_manager:307 | ChromaDB upsert: collection='scoring_examples' id='scoring_5'
+2026-04-18 12:30:05 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:30:06 | INFO     | src.vector_store.chroma_manager:134 | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-04-18 12:30:06 | DEBUG    | src.vector_store.chroma_manager:63 | ChromaManager connected — collection 'jd_few_shot_weights' (15 docs)
+2026-04-18 12:30:08 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:30:09 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:34:27 | DEBUG    | src.utils.document_parser:93 | PDF (digital): Ali Haider-Pyhton Developer.pdf — 3402 chars
+2026-04-18 12:41:41 | INFO     | src.graph.main_graph:235 | Compiling LangGraph orchestrator...
+2026-04-18 12:41:41 | INFO     | src.graph.main_graph:237 | LangGraph orchestrator ready

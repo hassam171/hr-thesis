@@ -122,7 +122,7 @@ DOMAIN_DEFAULT_WEIGHTS = {
 _TOOL_INSTRUCTIONS = """
 TOOL USAGE PROTOCOL — RESUME SCORING AGENT
 
-You score candidate resumes against job descriptions. Follow this sequence:
+You score candidate resumes against job descriptions. Follow this sequence EXACTLY.
 
 ════════════════════════════════════════════════════════════════
 STEP 1 — LOAD CANDIDATE DATA (choose one based on what was provided)
@@ -131,7 +131,7 @@ STEP 1 — LOAD CANDIDATE DATA (choose one based on what was provided)
   If resume file given:      call parse_resume_file(file_path)
 
 ════════════════════════════════════════════════════════════════
-STEP 2 — UNDERSTAND THE JD (if JD text is available)
+STEP 2 — UNDERSTAND THE JD
 ════════════════════════════════════════════════════════════════
   call load_jd_requirements(jd_text)
   This extracts: required_degree, min_years, required_skills,
@@ -143,16 +143,59 @@ STEP 3 — GET WEIGHTS
   call retrieve_jd_weights(role_title, jd_text)
   Returns weights: {basic_info, skills, experience, education, self_evaluation}
   These sum to 10.0. Each section is scored OUT OF its weight.
+  RECORD THESE WEIGHTS — you will need them for every section score.
 
 ════════════════════════════════════════════════════════════════
-STEP 4 — GET FEW-SHOT CONTEXT
+STEP 4 — JD ↔ RESUME MATCH ANALYSIS (MANDATORY before scoring)
+════════════════════════════════════════════════════════════════
+  Before scoring any section, explicitly compare the JD requirements against
+  the resume content. In your reasoning, document:
+
+  a) Skills match:
+     - Required skills present in resume: [list them]
+     - Required skills MISSING from resume: [list them]
+     - Preferred skills present: [list them]
+
+  b) Experience match:
+     - JD requires X years. Candidate has Y years. Match: strong/partial/weak.
+     - Domain relevance: same domain? adjacent? unrelated?
+     - Career gaps noted: yes/no. If yes, note impact.
+
+  c) Education match:
+     - JD requires degree. Candidate has: [degree, institution].
+     - Degree matches requirement: yes/no/partial.
+
+  d) Overall fit assessment:
+     - Based on this analysis, you expect overall score to be in range: [X–Y]/10.
+     - This anchors your section scores so they are consistent with the match.
+
+  This analysis is NOT a tool call — it is your internal reasoning step.
+  Write it before calling any section scorer.
+
+════════════════════════════════════════════════════════════════
+STEP 5 — GET FEW-SHOT CONTEXT
 ════════════════════════════════════════════════════════════════
   call retrieve_scoring_examples(candidate_summary, jd_role)
-  Returns past HR-validated scorings for similar candidates.
-  Use these to calibrate your scores — be consistent with past decisions.
+  Returns past HR-validated scorings for similar JDs with full reasoning.
+
+  CRITICAL — HOW TO USE EXAMPLES WITH DIFFERENT WEIGHTS:
+  Each example shows scores achieved under THAT example's weights.
+  Your current weights may be different. You MUST normalise.
+
+  Formula: normalised_ratio = example_score / example_weight
+  Apply to your weight: your_score = normalised_ratio × your_weight
+
+  Example:
+    Retrieved example: experience score 3.0 out of example weight 5.0
+    → ratio = 3.0/5.0 = 0.60  (candidate had 60% of experience requirement)
+    Your weight for experience = 4.0
+    → your score = 0.60 × 4.0 = 2.4 (if this candidate has similar experience)
+
+  Use this ratio-based thinking to calibrate. If your candidate is stronger
+  or weaker than the retrieved example, adjust up or down from the ratio accordingly.
 
 ════════════════════════════════════════════════════════════════
-STEP 5 — LOOK UP UNIVERSITY TIER (for education scoring)
+STEP 6 — LOOK UP UNIVERSITY TIER (for education scoring)
 ════════════════════════════════════════════════════════════════
   call lookup_university_tier(institution_name)
   Returns: tier_1, tier_2, tier_3, or unknown.
@@ -160,7 +203,7 @@ STEP 5 — LOOK UP UNIVERSITY TIER (for education scoring)
   Tier 3 = unknown/unrecognised (slight penalty).
 
 ════════════════════════════════════════════════════════════════
-STEP 6 — SCORE EACH SECTION (all 5, in any order)
+STEP 7 — SCORE EACH SECTION (all 5, in any order)
 ════════════════════════════════════════════════════════════════
   call score_basic_info(basic_info_data, weight)
   call score_education(education_data, jd_requirements, weight, university_tier)
@@ -170,37 +213,42 @@ STEP 6 — SCORE EACH SECTION (all 5, in any order)
 
   RULES:
   - Each score MUST be between 0.0 and its weight (inclusive).
+  - Your Step 4 match analysis and Step 5 ratio calibration MUST inform each score.
   - Be strict: score what is explicitly stated. Do not infer missing skills.
-  - Partial credit for partial matches (e.g. 3yr experience when 5yr required = ~60%).
+  - Partial credit for partial matches (e.g. 3yr when 5yr required → ~60% of weight).
+  - A retrieved example scoring 3/5 while your weight is 4 does NOT mean 3/4.
+    Use the ratio: 3/5 = 0.60, so your baseline is 0.60 × 4 = 2.4, then adjust
+    up/down based on how your candidate compares to the retrieved candidate.
 
 ════════════════════════════════════════════════════════════════
-STEP 7 — VALIDATE ALL SCORES (MANDATORY)
+STEP 8 — VALIDATE ALL SCORES (MANDATORY)
 ════════════════════════════════════════════════════════════════
 After scoring all 5 sections, call:
   validate_scores('{"basic_info": X, "skills": X, "experience": X,
                     "education": X, "self_evaluation": X}')
 
-  - If VALID → proceed to Step 8.
+  - If VALID → proceed to Step 9.
   - If INVALID → read the error message carefully. Re-call the offending
     section scorer with a corrected value, then call validate_scores again.
   - Repeat until VALID (up to 3 correction attempts).
 
 ════════════════════════════════════════════════════════════════
-STEP 8 — DELIVER FINAL RESPONSE
+STEP 9 — DELIVER FINAL RESPONSE
 ════════════════════════════════════════════════════════════════
 Only after validate_scores returns VALID, provide a clear summary:
   - Overall score out of 10
   - Fit level (Excellent/Good/Moderate/Weak/Poor)
-  - Top 3 strengths
-  - Top 3 gaps
-  - Brief reasoning (2-3 sentences)
+  - Top 3 strengths (cite specific resume facts)
+  - Top 3 gaps (cite specific missing JD requirements)
+  - Brief reasoning (2-3 sentences linking match analysis to final score)
 
 ABSOLUTE RULES:
 - NEVER skip retrieve_jd_weights — weights are required before scoring.
+- NEVER skip the Step 4 match analysis — it anchors all section scores.
 - NEVER skip validate_scores — it is the final gate before the summary.
 - NEVER score a section above its weight.
 - NEVER infer skills or experience not stated in the resume.
-- Score consistently — use retrieved few-shot examples as your calibration baseline.
+- NEVER copy an example's raw score to your record if the weights differ — always normalise.
 """
 
 
@@ -209,41 +257,43 @@ ABSOLUTE RULES:
 @dataclass
 class ScoringResult:
     """Structured output from the Resume Scoring Agent."""
-    candidate_name:  str
-    jd_role:         str
-    weights:         dict
-    section_scores:  dict
-    overall:         float
-    fit_level:       str
-    strengths:       list[str]
-    gaps:            list[str]
-    university_tier: str
-    jd_match_source: str
-    few_shot_used:   bool
-    confidence:      float
+    candidate_name:   str
+    jd_role:          str
+    weights:          dict
+    section_scores:   dict
+    overall:          float
+    fit_level:        str
+    strengths:        list[str]
+    gaps:             list[str]
+    university_tier:  str
+    jd_match_source:  str
+    few_shot_used:    bool
+    confidence:       float
     confidence_level: str
-    reasoning:       str
-    latency_ms:      float
-    db_id:           int | None = None
-    response:        str = ""
+    reasoning:        str
+    latency_ms:       float
+    validation_passed: bool = True   # False = scores were mechanically clamped, not LLM-validated
+    db_id:            int | None = None
+    response:         str = ""
 
     def to_dict(self) -> dict:
         return {
-            "candidate_name":  self.candidate_name,
-            "jd_role":         self.jd_role,
-            "weights":         self.weights,
-            "section_scores":  self.section_scores,
-            "overall":         round(self.overall, 2),
-            "fit_level":       self.fit_level,
-            "strengths":       self.strengths,
-            "gaps":            self.gaps,
-            "university_tier": self.university_tier,
-            "jd_match_source": self.jd_match_source,
-            "few_shot_used":   self.few_shot_used,
-            "confidence":      round(self.confidence, 4),
+            "candidate_name":   self.candidate_name,
+            "jd_role":          self.jd_role,
+            "weights":          self.weights,
+            "section_scores":   self.section_scores,
+            "overall":          round(self.overall, 2),
+            "fit_level":        self.fit_level,
+            "strengths":        self.strengths,
+            "gaps":             self.gaps,
+            "university_tier":  self.university_tier,
+            "jd_match_source":  self.jd_match_source,
+            "few_shot_used":    self.few_shot_used,
+            "confidence":       round(self.confidence, 4),
             "confidence_level": self.confidence_level,
-            "reasoning":       self.reasoning,
-            "latency_ms":      round(self.latency_ms, 1),
+            "validation_passed": self.validation_passed,
+            "reasoning":        self.reasoning,
+            "latency_ms":       round(self.latency_ms, 1),
             "db_id":           self.db_id,
         }
 
@@ -396,7 +446,9 @@ class ResumeScoringAgent:
         resume_file_path: str | None = None,
         jd_text: str | None = None,
         zero_shot: bool = False,
+        pre_computed_weights: dict | None = None,
     ) -> ScoringResult:
+        # pre_computed_weights: if given, used directly and retrieve_jd_weights tool is excluded
         """
         Score one resume and return a ScoringResult.
 
@@ -411,10 +463,11 @@ class ResumeScoringAgent:
             "tool_format_errors":     0,
             "rate_limit_retries":     0,
             "validate_calls":         0,
+            "validation_passed":      False,   # set True only when validate_scores returns VALID
             "jd_requirements_loaded": False,
             "few_shot_used":          False,
-            "weights":                {},
-            "jd_match_source":        "domain_default",
+            "weights":                dict(pre_computed_weights) if pre_computed_weights else {},
+            "jd_match_source":        "pre_computed" if pre_computed_weights else "domain_default",
             "university_tier":        "unknown",
             "section_scores":         {},
             "candidate_name":         "Unknown",
@@ -492,7 +545,6 @@ class ResumeScoringAgent:
                 extraction = extractor.run(
                     file_path=file_path,
                     user_id=1,
-                    save_to_db=False,   # don't double-store
                 )
                 _ctx["candidate_name"] = extraction.sections.get("basic_info", {}).get("name", "Unknown")
 
@@ -635,17 +687,73 @@ JOB DESCRIPTION:
                     return "No similar scoring examples found in database — cold start. Score conservatively based on JD requirements."
 
                 _ctx["few_shot_used"] = True
-                lines = [f"Found {len(results)} similar scoring example(s) for calibration:"]
+                lines = [
+                    f"Found {len(results)} similar scoring example(s) for calibration.",
+                    "IMPORTANT — two rules when using these examples:",
+                    "  1. WEIGHT NORMALISATION: each example has its own weights. Compute",
+                    "     ratio = example_score / example_weight, then apply to YOUR weight.",
+                    "     E.g. example scored 3.0/5.0 (ratio=0.60), your weight=4.0 → baseline 2.4.",
+                    "  2. RELEVANCE: each example shows a JD similarity distance. Lower = more",
+                    "     relevant. Distance <0.5 = trust heavily. 0.5–1.0 = moderate guidance.",
+                    "     >1.0 = loosely related, use only as rough anchor.",
+                    ""
+                ]
                 for i, ex in enumerate(results, 1):
                     meta = ex.get("metadata", {})
-                    lines.append(
-                        f"\nExample {i}: {meta.get('candidate_name', '?')} vs {meta.get('jd_role', '?')}\n"
-                        f"  Overall: {meta.get('overall', '?')}/10  Fit: {meta.get('fit_level', '?')}\n"
-                        f"  Scores: {meta.get('scores_json', '{}')}\n"
-                        f"  Weights: {meta.get('weights_json', '{}')}\n"
-                        f"  Strengths: {meta.get('strengths', '')}\n"
-                        f"  Gaps: {meta.get('gaps', '')}"
-                    )
+                    dist = ex.get("distance", 999)
+
+                    # Interpret distance for LLM
+                    if dist < 0.5:
+                        relevance = "HIGH relevance — very similar JD"
+                    elif dist < 1.0:
+                        relevance = "MODERATE relevance — related JD domain"
+                    else:
+                        relevance = "LOW relevance — loosely related, use as rough anchor only"
+
+                    reasoning_raw = meta.get("reasoning_json", "{}")
+                    try:
+                        reasoning = json.loads(reasoning_raw) if reasoning_raw else {}
+                    except Exception:
+                        reasoning = {}
+
+                    scores_raw  = meta.get("scores_json", "{}")
+                    weights_raw = meta.get("weights_json", "{}")
+                    try:
+                        ex_scores  = json.loads(scores_raw)
+                        ex_weights = json.loads(weights_raw)
+                    except Exception:
+                        ex_scores  = {}
+                        ex_weights = {}
+
+                    # Ratio table — so LLM sees proportional quality directly
+                    ratio_lines = []
+                    for sec in ["basic_info", "skills", "experience", "education", "self_evaluation"]:
+                        s = ex_scores.get(sec, 0)
+                        w = ex_weights.get(sec, 1)
+                        ratio = round(s / w, 2) if w else 0
+                        ratio_lines.append(f"    {sec}: {s}/{w} → ratio={ratio}")
+
+                    block = [
+                        f"\nExample {i}: {meta.get('candidate_name', '?')} — {meta.get('jd_role', '?')}",
+                        f"  JD similarity: distance={dist:.3f}  [{relevance}]",
+                        f"  Candidate profile: {meta.get('candidate_summary', 'N/A')}",
+                        f"  Overall: {meta.get('overall', '?')}/10  Fit: {meta.get('fit_level', '?')}",
+                        f"  Section scores vs weights (ratio = quality proportion):",
+                    ]
+                    block.extend(ratio_lines)
+
+                    if reasoning:
+                        block.append("  Per-section reasoning (HR explanation of each score):")
+                        for sec, reason in reasoning.items():
+                            block.append(f"    {sec}: {reason}")
+
+                    if meta.get("strengths"):
+                        block.append(f"  Strengths: {meta.get('strengths')}")
+                    if meta.get("gaps"):
+                        block.append(f"  Gaps: {meta.get('gaps')}")
+
+                    lines.extend(block)
+
                 return "\n".join(lines)
             except Exception as e:
                 logger.warning(f"retrieve_scoring_examples failed: {e}")
@@ -723,7 +831,26 @@ JOB DESCRIPTION:
             _ctx["tools_called"].append("score_education")
 
             llm = get_llm(temperature=0.0)
-            tier_bonus_map = {"tier_1": 0.10, "tier_2": 0.0, "tier_3": -0.05, "unknown": 0.0}
+
+            # Seniority-aware tier adjustment.
+            # For senior roles (high experience weight), institution is irrelevant —
+            # the candidate's work history speaks for itself. Applying tier penalties
+            # to senior candidates would introduce unjustified institutional bias.
+            # Tier bonus/penalty only applies to junior roles where education is a
+            # primary differentiator (experience weight low, education weight high).
+            experience_weight = _ctx.get("weights", {}).get("experience", 3.5)
+            education_weight  = weight  # the weight passed to this function
+
+            # Junior role: experience<=2.5, education>=2.0 — tier matters
+            # Mid role: experience 2.5-4.0 — reduced tier effect
+            # Senior role: experience>=4.0 — tier irrelevant, no adjustment
+            if experience_weight <= 2.5:
+                tier_bonus_map = {"tier_1": 0.10, "tier_2": 0.0, "tier_3": -0.03, "unknown": 0.0}
+            elif experience_weight <= 4.0:
+                tier_bonus_map = {"tier_1": 0.05, "tier_2": 0.0, "tier_3": 0.0, "unknown": 0.0}
+            else:
+                tier_bonus_map = {"tier_1": 0.0, "tier_2": 0.0, "tier_3": 0.0, "unknown": 0.0}
+
             tier_bonus = tier_bonus_map.get(university_tier, 0.0)
 
             prompt = f"""You are scoring a candidate's education section for a job.
@@ -737,6 +864,11 @@ SCORING RUBRIC:
 - 0: no education information at all
 
 University tier adjustment: {university_tier} (bonus: {tier_bonus:+.2f} multiplied on final score)
+Note: tier adjustment is {
+    "applied (junior role — education is a primary differentiator)" if experience_weight <= 2.5
+    else "reduced (mid-level role)" if experience_weight <= 4.0
+    else "NOT applied (senior role — work history takes precedence over institution)"
+}
 Apply tier bonus AFTER computing base score: adjusted = base_score * (1 + {tier_bonus})
 
 JD REQUIREMENTS:
@@ -833,87 +965,78 @@ Score must be between 0.0 and {weight}. No markdown."""
         ) -> str:
             """
             Score the skills section against JD requirements.
-            Uses exact matching on required skills + partial credit for preferred skills.
-            Do NOT infer skills not stated in the resume.
+            Uses LLM semantic per-skill assessment — no exact string matching.
+            The LLM assesses each required skill as: present / implied / missing.
+            Implied = a closely related technology that covers the skill
+              (e.g. Django implies Python, DRF implies REST APIs,
+               TensorFlow/PyTorch imply deep learning, React implies JavaScript).
             Score out of the given weight.
             """
             _ctx["tools_called"].append("score_skills")
 
-            # Python exact-match pre-scoring for required skills
-            skills_lower = skills_data.lower()
-
-            # Extract required skills from jd_requirements text
-            req_match = re.findall(
-                r'"required_skills"\s*:\s*\[([^\]]+)\]', jd_requirements
-            )
-            pref_match = re.findall(
-                r'"preferred_skills"\s*:\s*\[([^\]]+)\]', jd_requirements
-            )
-
-            def parse_skill_list(match_groups: list) -> list[str]:
-                skills = []
-                for group in match_groups:
-                    for s in re.findall(r'"([^"]+)"', group):
-                        skills.append(s.lower().strip())
-                return skills
-
-            required_skills  = parse_skill_list(req_match)
-            preferred_skills = parse_skill_list(pref_match)
-
-            matched_required  = [s for s in required_skills  if s in skills_lower]
-            matched_preferred = [s for s in preferred_skills if s in skills_lower]
-
-            req_ratio  = len(matched_required)  / len(required_skills)  if required_skills  else 0.5
-            pref_ratio = len(matched_preferred) / len(preferred_skills) if preferred_skills else 0.5
-
-            # Weighted: required = 80%, preferred = 20%
-            python_score = round(weight * (0.80 * req_ratio + 0.20 * pref_ratio), 2)
-
-            # LLM nuanced gap analysis
             llm = get_llm(temperature=0.0)
-            prompt = f"""Score a candidate's skills section for a job out of {weight}.
+            prompt = f"""You are scoring a candidate's skills section for a job.
+Score out of {weight} (maximum). Be strict but semantically aware.
 
-Pre-computed skill overlap:
-  Required skills matched: {len(matched_required)}/{len(required_skills)} ({req_ratio:.0%})
-  Preferred skills matched: {len(matched_preferred)}/{len(preferred_skills)} ({pref_ratio:.0%})
-  Python pre-score: {python_score:.2f} / {weight}
+SEMANTIC ASSESSMENT RULES:
+- For each required skill, assess: PRESENT (explicitly listed), IMPLIED (a specific
+  technology that covers the skill — e.g. Django implies Python, DRF implies REST APIs,
+  TensorFlow implies deep learning, React implies JavaScript), or MISSING.
+- IMPLIED counts as ~80% credit for that skill (candidate knows it but may lack breadth).
+- MISSING required skills reduce the score significantly.
+- Do NOT infer skills that are not stated or clearly implied — be strict.
+- Preferred skills: give partial bonus for each one present or implied.
 
-Adjust up or down (max 15% deviation from pre-score) based on:
-  - Quality of matched skills (core vs peripheral)
-  - Severity of missing required skills
-  - Presence of highly relevant unlisted skills
+SCORING RUBRIC:
+- Full score ({weight}): all required skills present or implied, most preferred also present
+- 75% ({weight*0.75:.2f}): most required skills present/implied, 1-2 missing
+- 50% ({weight*0.5:.2f}): about half required skills present/implied
+- 25% ({weight*0.25:.2f}): only a few required skills, significant gaps
+- 0–10%: almost no required skills present
 
 JD REQUIREMENTS:
-{jd_requirements[:600]}
+{jd_requirements[:700]}
 
-CANDIDATE SKILLS:
-{skills_data[:600]}
+CANDIDATE SKILLS SECTION:
+{skills_data[:700]}
 
-Return ONLY: {{"score": 0.0, "reasoning": "one sentence", "key_missing": ["skill1"]}}
-Score must be between 0.0 and {weight}. No markdown."""
+Return ONLY a JSON object — no markdown:
+{{
+  "score": 0.0,
+  "reasoning": "one sentence explaining the score",
+  "required_assessment": {{"skill_name": "present/implied/missing", ...}},
+  "preferred_present": ["skill1", "skill2"],
+  "key_missing": ["skill1", "skill2"]
+}}
+
+Score must be between 0.0 and {weight}."""
 
             try:
                 response = llm.invoke(prompt)
                 raw = re.sub(r"```(?:json)?", "", response.content.strip()).strip("` \n")
                 result = json.loads(raw)
-                score = min(float(result.get("score", python_score)), weight)
+                score = min(float(result.get("score", 0)), weight)
                 score = max(0.0, round(score, 2))
                 _ctx["section_scores"]["skills"] = score
+
+                req_assessment  = result.get("required_assessment", {})
+                present_count   = sum(1 for v in req_assessment.values() if v == "present")
+                implied_count   = sum(1 for v in req_assessment.values() if v == "implied")
+                missing_count   = sum(1 for v in req_assessment.values() if v == "missing")
+
                 return (
                     f"skills score: {score:.2f} / {weight}\n"
-                    f"  Required matched: {len(matched_required)}/{len(required_skills)}: {matched_required}\n"
-                    f"  Preferred matched: {len(matched_preferred)}/{len(preferred_skills)}: {matched_preferred}\n"
+                    f"  Required skills — present: {present_count}, implied: {implied_count}, missing: {missing_count}\n"
+                    f"  Per-skill: {req_assessment}\n"
+                    f"  Preferred present: {result.get('preferred_present', [])}\n"
                     f"  Key missing: {result.get('key_missing', [])}\n"
                     f"  Reasoning: {result.get('reasoning', '')}"
                 )
             except Exception as e:
-                logger.warning(f"score_skills LLM adjustment failed: {e}")
-                _ctx["section_scores"]["skills"] = python_score
-                return (
-                    f"skills score: {python_score:.2f} / {weight} (Python pre-score only)\n"
-                    f"  Required matched: {len(matched_required)}/{len(required_skills)}\n"
-                    f"  Preferred matched: {len(matched_preferred)}/{len(preferred_skills)}"
-                )
+                logger.warning(f"score_skills LLM failed: {e}")
+                fallback = round(weight * 0.4, 2)
+                _ctx["section_scores"]["skills"] = fallback
+                return f"skills score: {fallback:.2f} / {weight} (estimated — LLM parse failed)"
 
         @tool
         def score_self_evaluation(
@@ -1054,6 +1177,7 @@ Score must be between 0.0 and {weight}. No markdown."""
             # All valid — commit to _ctx
             for section in REQUIRED:
                 _ctx["section_scores"][section] = round(float(scores[section]), 2)
+            _ctx["validation_passed"] = True
 
             logger.info(
                 f"validate_scores VALID (call {_ctx['validate_calls']}) "
@@ -1147,11 +1271,12 @@ Score must be between 0.0 and {weight}. No markdown."""
                 return f"ERROR storing feedback: {e}"
 
         # ── bind tools ────────────────────────────────────────────────────────
+        # If weights were pre-computed by WeightAssignAgent (via graph or caller),
+        # exclude retrieve_jd_weights — LLM never sees it, can't call it.
         tools = [
             load_candidate_profile,
             parse_resume_file,
             load_jd_requirements,
-            retrieve_jd_weights,
             retrieve_scoring_examples,
             lookup_university_tier,
             score_basic_info,
@@ -1162,6 +1287,8 @@ Score must be between 0.0 and {weight}. No markdown."""
             validate_scores,
             store_scoring_feedback,
         ]
+        if not pre_computed_weights:
+            tools.insert(3, retrieve_jd_weights)
         tool_map  = {t.name: t for t in tools}
         llm_tools = self._llm.bind_tools(tools)
 
@@ -1175,6 +1302,13 @@ Score must be between 0.0 and {weight}. No markdown."""
             context_lines.append(f"Resume file: {resume_file_path}.")
         if jd_text:
             context_lines.append(f"JD text provided ({len(jd_text)} chars).")
+        if pre_computed_weights:
+            w_str = ", ".join(f"{k}={v}" for k, v in pre_computed_weights.items())
+            context_lines.append(
+                f"Section weights already assigned by Weight Agent: {w_str}. "
+                f"Total={sum(pre_computed_weights.values()):.1f}. "
+                f"Do NOT call retrieve_jd_weights — use these weights directly."
+            )
 
         system_msg = (
             f"You are a professional HR Resume Scoring Agent.\n"
@@ -1244,10 +1378,30 @@ Score must be between 0.0 and {weight}. No markdown."""
             if key not in section_scores:
                 section_scores[key] = 0.0
 
-        # Clamp each score to its weight
+        # Clamp each score to its weight (last-resort safety net)
+        validation_passed = _ctx.get("validation_passed", False)
+        clamped_sections  = []
         for key, score in section_scores.items():
             max_w = weights.get(key, 5.0)
-            section_scores[key] = min(round(score, 2), max_w)
+            clamped = min(round(score, 2), max_w)
+            if clamped != round(score, 2):
+                clamped_sections.append(key)
+            section_scores[key] = clamped
+
+        # If scores were mechanically clamped without LLM validation, flag for review
+        if not validation_passed:
+            flag = (
+                "\n\n*** HUMAN REVIEW REQUIRED ***\n"
+                "One or more section scores could not be validated by the agent within "
+                "the allowed correction attempts. Scores have been mechanically clamped "
+                f"to their weight limits (affected: {clamped_sections if clamped_sections else 'unknown'}).\n"
+                "This result should be reviewed by an HR professional before any hiring decision."
+            )
+            final_text = final_text + flag
+            logger.warning(
+                f"Scoring result flagged for human review — validation did not pass. "
+                f"Clamped sections: {clamped_sections}"
+            )
 
         overall    = round(sum(section_scores.values()), 2)
         fit        = _fit_level(overall)
@@ -1324,23 +1478,24 @@ Score must be between 0.0 and {weight}. No markdown."""
         )
 
         return ScoringResult(
-            candidate_name   = _ctx.get("candidate_name", "Unknown"),
-            jd_role          = _ctx.get("jd_role", role_title or "Unknown"),
-            weights          = weights,
-            section_scores   = section_scores,
-            overall          = overall,
-            fit_level        = fit,
-            strengths        = strengths,
-            gaps             = gaps,
-            university_tier  = _ctx.get("university_tier", "unknown"),
-            jd_match_source  = _ctx.get("jd_match_source", "domain_default"),
-            few_shot_used    = _ctx.get("few_shot_used", False),
-            confidence       = confidence,
-            confidence_level = conf_level,
-            reasoning        = final_text,
-            latency_ms       = elapsed_ms,
-            db_id            = db_id,
-            response         = final_text,
+            candidate_name    = _ctx.get("candidate_name", "Unknown"),
+            jd_role           = _ctx.get("jd_role", role_title or "Unknown"),
+            weights           = weights,
+            section_scores    = section_scores,
+            overall           = overall,
+            fit_level         = fit,
+            strengths         = strengths,
+            gaps              = gaps,
+            university_tier   = _ctx.get("university_tier", "unknown"),
+            jd_match_source   = _ctx.get("jd_match_source", "domain_default"),
+            few_shot_used     = _ctx.get("few_shot_used", False),
+            confidence        = confidence,
+            confidence_level  = conf_level,
+            reasoning         = final_text,
+            latency_ms        = elapsed_ms,
+            validation_passed = validation_passed,
+            db_id             = db_id,
+            response          = final_text,
         )
 
     def run_batch(
@@ -1350,10 +1505,12 @@ Score must be between 0.0 and {weight}. No markdown."""
         user_id: int,
         user_role: str,
         zero_shot: bool = False,
+        pre_computed_weights: dict | None = None,
     ) -> list[ScoringResult]:
         """
         Score multiple resumes against one JD.
         resumes: list of dicts with keys 'file_path' or 'candidate_id', and 'name'.
+        pre_computed_weights: if given, passed to each run() — retrieve_jd_weights skipped.
         Returns list of ScoringResults sorted by overall score descending.
         """
         results = []
@@ -1368,6 +1525,7 @@ Score must be between 0.0 and {weight}. No markdown."""
                     resume_file_path=resume.get("file_path"),
                     jd_text=jd_text,
                     zero_shot=zero_shot,
+                    pre_computed_weights=pre_computed_weights,
                 )
                 results.append(result)
                 time.sleep(2.0)   # avoid rate limits between calls

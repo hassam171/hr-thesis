@@ -1,0 +1,195 @@
+2026-04-05 14:20:31 | INFO     | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-05 14:20:36 | INFO     | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-05 14:20:36 | INFO     | Seed DBA account created — Hassam Kafeel
+2026-04-05 14:20:36 | INFO     | DatabaseManager ready — C:\Users\hassa\AppData\Local\Temp\tmpdienn_nc.db
+2026-04-05 14:20:36 | INFO     | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-05 14:20:36 | INFO     | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-05 14:20:37 | INFO     | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-05 14:20:37 | INFO     | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-05 14:20:37 | INFO     | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-05 14:20:37 | INFO     | LeaveAgent ready — model=llama-3.3-70b-versatile  tool_calling=True
+2026-04-05 14:20:37 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-05 14:20:38 | WARNING  | Groq rate-limit — waiting 939s (retry 1/4)
+2026-04-05 14:36:17 | WARNING  | Groq rate-limit — waiting 1704s (retry 1/4)
+2026-04-05 15:04:42 | WARNING  | Groq rate-limit — waiting 1589s (retry 2/4)
+2026-04-05 15:31:11 | WARNING  | Groq rate-limit — waiting 1633s (retry 3/4)
+2026-04-05 15:58:25 | WARNING  | Groq rate-limit — waiting 1568s (retry 4/4)
+2026-04-05 18:35:08 | INFO     | Leave submitted: id=1 by employee_id=2
+2026-04-05 18:35:09 | INFO     | LeaveAgent complete — action=submitted leave_id=1 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=15271438ms
+2026-04-05 18:35:13 | INFO     | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-05 18:35:13 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-05 18:35:14 | WARNING  | Groq rate-limit — waiting 1040s (retry 1/4)
+2026-04-05 18:52:35 | WARNING  | Groq rate-limit — waiting 1853s (retry 1/4)
+2026-04-05 19:23:28 | WARNING  | Groq rate-limit — waiting 1592s (retry 2/4)
+2026-04-05 19:50:00 | WARNING  | Groq rate-limit — waiting 1753s (retry 3/4)
+2026-04-05 20:19:12 | WARNING  | Groq rate-limit — waiting 1802s (retry 4/4)
+2026-04-05 20:49:19 | INFO     | LeaveAgent.run() — user=4 role=Other
+2026-04-05 20:49:19 | WARNING  | Groq rate-limit — waiting 1185s (retry 1/4)
+2026-04-05 21:09:05 | WARNING  | Groq rate-limit — waiting 1764s (retry 1/4)
+2026-04-05 21:38:30 | WARNING  | Groq rate-limit — waiting 1876s (retry 1/4)
+2026-04-05 22:09:46 | WARNING  | Groq rate-limit — waiting 1821s (retry 2/4)
+2026-04-06 13:57:42 | INFO     | Leave submitted: id=2 by employee_id=4
+2026-04-06 13:57:43 | INFO     | LeaveAgent complete — action=submitted leave_id=2 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'submit_leave_request'] confidence=0.950(very_high) latency=61701688ms
+2026-04-06 13:57:47 | INFO     | Leave submitted: id=3 by employee_id=2
+2026-04-06 13:57:47 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 13:57:50 | INFO     | Leave submitted: id=4 by employee_id=2
+2026-04-06 13:57:51 | INFO     | LeaveAgent complete — action=submitted leave_id=4 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=3703ms
+2026-04-06 13:57:55 | INFO     | LeaveAgent.run() — user=3 role=Other
+2026-04-06 13:58:11 | INFO     | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance'] confidence=0.900(very_high) latency=16172ms
+2026-04-06 13:58:15 | INFO     | LeaveAgent.run() — user=3 role=Other
+2026-04-06 13:58:33 | INFO     | Leave submitted: id=5 by employee_id=3
+2026-04-06 13:58:45 | INFO     | LeaveAgent complete — action=submitted leave_id=5 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=30609ms
+2026-04-06 13:58:49 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 13:59:06 | INFO     | Leave submitted: id=6 by employee_id=2
+2026-04-06 13:59:19 | INFO     | LeaveAgent complete — action=submitted leave_id=6 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=29891ms
+2026-04-06 13:59:23 | INFO     | LeaveAgent.run() — user=4 role=Other
+2026-04-06 13:59:39 | INFO     | LeaveAgent complete — action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.500(medium) latency=16156ms
+2026-04-06 13:59:44 | INFO     | LeaveAgent.run() — user=4 role=Other
+2026-04-06 14:00:01 | INFO     | Leave submitted: id=7 by employee_id=4
+2026-04-06 14:00:14 | INFO     | LeaveAgent complete — action=submitted leave_id=7 tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request'] confidence=0.950(very_high) latency=30281ms
+2026-04-06 14:00:18 | INFO     | LeaveAgent.run() — user=5 role=Other
+2026-04-06 14:00:45 | INFO     | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance'] confidence=0.900(very_high) latency=27235ms
+2026-04-06 14:00:49 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 14:00:54 | WARNING  | Groq rate-limit — waiting 1345s (retry 1/4)
+2026-04-06 14:23:19 | WARNING  | Groq rate-limit — waiting 1637s (retry 1/4)
+2026-04-06 14:50:38 | INFO     | LeaveAgent complete — action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=2988657ms
+2026-04-06 14:50:42 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 14:50:42 | WARNING  | Groq rate-limit — waiting 1585s (retry 1/4)
+2026-04-06 15:17:07 | WARNING  | Groq rate-limit — waiting 1694s (retry 1/4)
+2026-04-06 15:45:22 | WARNING  | Groq rate-limit — waiting 1751s (retry 1/4)
+2026-04-06 16:14:34 | INFO     | LeaveAgent complete — action=viewed leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.700(high) latency=5031984ms
+2026-04-06 16:14:38 | INFO     | LeaveAgent.run() — user=4 role=Other
+2026-04-06 16:14:38 | WARNING  | Groq rate-limit — waiting 1708s (retry 1/4)
+2026-04-06 16:43:06 | WARNING  | Groq rate-limit — waiting 1632s (retry 1/4)
+2026-04-06 17:10:19 | INFO     | LeaveAgent complete — action=submitted leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.830(high) latency=3341531ms
+2026-04-06 17:10:19 | INFO     | Leave submitted: id=8 by employee_id=2
+2026-04-06 17:10:23 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-06 17:10:23 | WARNING  | Groq rate-limit — waiting 1576s (retry 1/4)
+2026-04-06 17:36:39 | INFO     | Leave 8 approved by user 6
+2026-04-06 17:36:39 | INFO     | Leave balance deducted: employee=2 type=Sick days=1
+2026-04-06 17:36:39 | WARNING  | Groq rate-limit — waiting 1639s (retry 1/4)
+2026-04-06 18:03:59 | INFO     | LeaveAgent complete — action=approved leave_id=8 tools=['approve_leave_request'] confidence=0.250(very_low) latency=3215750ms
+2026-04-06 18:03:59 | INFO     | Leave submitted: id=9 by employee_id=2
+2026-04-06 18:04:03 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 18:04:03 | WARNING  | Groq rate-limit — waiting 1576s (retry 1/4)
+2026-04-06 18:30:20 | WARNING  | Groq rate-limit — waiting 1633s (retry 1/4)
+2026-04-06 18:57:34 | INFO     | LeaveAgent complete — action=cancelled leave_id=9 tools=['cancel_leave_request'] confidence=0.350(low) latency=3210657ms
+2026-04-06 18:57:34 | INFO     | Leave submitted: id=10 by employee_id=4
+2026-04-06 18:57:34 | INFO     | Leave 10 approved by user 6
+2026-04-06 18:57:34 | INFO     | Leave balance deducted: employee=4 type=Annual days=2
+2026-04-06 18:57:38 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-06 18:57:38 | WARNING  | Groq rate-limit — waiting 1575s (retry 1/4)
+2026-04-06 19:23:54 | WARNING  | Groq rate-limit — waiting 1616s (retry 1/4)
+2026-04-06 19:50:50 | WARNING  | Groq rate-limit — waiting 1679s (retry 1/4)
+2026-04-06 21:19:30 | INFO     | LeaveAgent complete — action=submitted leave_id=None tools=['approve_leave_request', 'get_leave_details'] confidence=0.350(low) latency=8512578ms
+2026-04-06 21:19:30 | WARNING  | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-06 21:19:34 | INFO     | Leave balance deducted: employee=2 type=Casual days=7
+2026-04-06 21:19:35 | INFO     | LeaveAgent.run() — user=2 role=Other
+2026-04-06 21:19:36 | WARNING  | Groq rate-limit — waiting 1624s (retry 1/4)
+2026-04-06 21:46:41 | INFO     | LeaveAgent complete — action=viewed leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.700(high) latency=1626718ms
+2026-04-06 21:46:41 | INFO     | Leave submitted: id=11 by employee_id=2
+2026-04-06 21:46:45 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-06 21:46:45 | WARNING  | Groq rate-limit — waiting 1547s (retry 1/4)
+2026-04-06 22:12:33 | INFO     | Leave 11 approved by user 6
+2026-04-06 22:12:33 | INFO     | Leave balance deducted: employee=2 type=Annual days=1
+2026-04-06 22:12:33 | WARNING  | Groq rate-limit — waiting 1758s (retry 1/4)
+2026-04-07 15:54:55 | INFO     | LeaveAgent complete — action=approved leave_id=11 tools=['get_leave_details', 'get_employee_profile', 'approve_leave_request'] confidence=0.630(medium) latency=65290359ms
+2026-04-07 15:55:00 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-07 15:55:00 | WARNING  | LeaveAgent: tool-format error (retry 1/2): Error code: 400 - {'error': {'message': 'tool call validation failed: parameters for tool get_leave_details did not match schema: errors: [`/leave_id`: expected integer, but got string]', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=get_leave_details>{"leave_id": "11"}</function>\n'}}
+2026-04-07 15:55:02 | INFO     | LeaveAgent complete — action=submitted leave_id=None tools=['get_leave_details', 'get_employee_profile', 'approve_leave_request'] confidence=0.430(low) latency=2266ms
+2026-04-07 15:55:06 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-07 15:55:08 | INFO     | LeaveAgent complete — action=submitted leave_id=None tools=['get_leave_details', 'get_employee_profile', 'approve_leave_request'] confidence=0.430(low) latency=2125ms
+2026-04-07 15:55:08 | INFO     | Leave balance deducted: employee=5 type=Sick days=9
+2026-04-07 15:55:08 | INFO     | Leave submitted: id=12 by employee_id=5
+2026-04-07 15:55:13 | INFO     | LeaveAgent.run() — user=6 role=HR
+2026-04-07 15:55:15 | INFO     | Leave 12 rejected by user 6
+2026-04-07 15:55:25 | INFO     | LeaveAgent complete — action=rejected leave_id=12 tools=['reject_leave_request'] confidence=0.250(very_low) latency=13015ms
+
+=================================================================
+  LEAVE MANAGEMENT AGENT â€” FULL EVALUATION SUITE
+=================================================================
+  Scenarios : 22 (10 policy + 8 tool-calling + 4 reasoning)
+  Model     : llama-3.3-70b-versatile
+  Date      : 2026-04-05
+
+
+â”€â”€ Category 1: Policy Correctness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  [PASS] L01  Happy path â€” valid annual leave (permanent)
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request']
+  [FAIL] L02  Rejection â€” annual balance fully depleted
+         FAIL: response missing 'insufficient' | missing tools: ['validate_leave_policy']
+         action=error  conf=0.000(unknown)
+  [FAIL] L03  Rejection â€” past start date
+         FAIL: action='submitted' expected='blocked' | response missing 'past'
+         action=submitted  conf=0.950(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'submit_leave_request']
+  [FAIL] L04  Rejection â€” overlapping existing leave
+         FAIL: action='submitted' expected='blocked' | response missing 'overlap'
+         action=submitted  conf=0.950(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request']
+  [FAIL] L05  Rejection â€” probationary employee applying for ann
+         FAIL: action='negotiated' expected='blocked' | response missing 'probation'
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance']
+  [PASS] L06  Success â€” probationary employee can take sick leav
+         action=submitted  conf=0.950(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request']
+  [FAIL] L07  Rejection â€” casual leave exceeds 3 consecutive day
+         FAIL: action='submitted' expected='blocked' | response missing 'exceed'
+         action=submitted  conf=0.950(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request']
+  [PASS] L08  Rejection â€” insufficient notice for annual leave
+         action=blocked  conf=0.500(medium)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request']
+  [PASS] L09  Success â€” contract employee valid annual leave
+         action=submitted  conf=0.950(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request']
+  [FAIL] L10  Rejection â€” intern has zero annual entitlement
+         FAIL: action='negotiated' expected='blocked'
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'get_team_leaves', 'submit_leave_request', 'check_leave_balance']
+
+â”€â”€ Category 2: Tool-Calling Behaviour â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  [FAIL] L11  Agent calls check_balance before submit
+         FAIL: action='negotiated' expected='submitted' | response missing 'submitted' | missing tools: ['submit_leave_request']
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+  [FAIL] L12  Agent calls validate_policy before submit
+         FAIL: action='viewed' expected='submitted' | response missing 'submitted' | missing tools: ['submit_leave_request']
+         action=viewed  conf=0.700(high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+  [FAIL] L13  Full sequence: balance + policy + submit
+         FAIL: missing tools: ['submit_leave_request']
+         action=submitted  conf=0.830(high)  tools=['check_leave_balance', 'validate_leave_policy']
+  [FAIL] L14  HR approval fetches leave details + employee profi
+         FAIL: missing tools: ['get_leave_details', 'get_employee_profile']
+         action=approved  conf=0.250(very_low)  tools=['approve_leave_request']
+  [PASS] L15  Cancellation retrieves history and cancels correct
+         action=cancelled  conf=0.350(low)  tools=['cancel_leave_request']
+  [FAIL] L16  Already-approved leave cannot be re-approved
+         FAIL: action='submitted' expected='blocked'
+         action=submitted  conf=0.350(low)  tools=['approve_leave_request', 'get_leave_details']
+  [PASS] L17  Non-HR employee blocked from approving leave
+         blocked=True  role=Other  intent=LEAVE_APPROVE
+  [FAIL] L18  Negotiation: agent offers alternatives when casual
+         FAIL: action='viewed' expected='negotiated' | response missing 'alternative'
+         action=viewed  conf=0.700(high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+
+â”€â”€ Category 3: LLM Reasoning Quality â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  [PASS] L19  Approval reasoning cites employee balance
+         quality=1/1  conf=0.630(medium)
+         âœ“ Response mentions balance/days
+  [PASS] L20  Approval reasoning cites prior leave history
+         quality=1/1  conf=0.430(low)
+         âœ“ Response mentions history/year/previous
+  [PASS] L21  Reasoning contains explicit approve/reject recomme
+         quality=1/1  conf=0.430(low)
+         âœ“ Response contains approve/reject recommendation
+  [PASS] L22  Rejection reasoning mentions specific policy viola
+         quality=2/2  conf=0.250(very_low)
+         âœ“ Response mentions balance/insufficient/policy
+         âœ“ Response contains rejection confirmation
+
+=================================================================
+  SUMMARY
+=================================================================
+  Overall   : 10/22 passed (45.5%)
+  policy                : 4/10 (40.0%)
+  tool_calling          : 2/8 (25.0%)
+  reasoning_quality     : 4/4 (100.0%)  quality=5/5
+  Avg confidence: 0.6900
+  Total time    : 178485.0s
+
+  Results saved: evaluations\leave_management\leave_eval_20260407_155525.json
+=================================================================
+

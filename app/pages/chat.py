@@ -17,6 +17,79 @@ def _count_user_turns(history: list[dict]) -> int:
     return sum(1 for m in history if m["role"] == "user")
 
 
+def _update_last_hr_action(final_state: dict) -> None:
+    """
+    After each graph run, inspect agent_output and update st.session_state.last_hr_action
+    so correction intents have context on the next turn.
+
+    - HR_CORRECT_WEIGHTS / HR_CORRECT_SCORES: correction_node writes updated last_hr_action
+      back into final_state — we just mirror it to session_state.
+    - HR_JD_WEIGHT_ASSIGN: build last_hr_action from agent_output.
+    - HR_SCORE_WITH_JD / HR_SCORE_WITHOUT_JD: build last_hr_action from scored_resumes / agent_output.
+    """
+    intent       = final_state.get("intent", "")
+    agent_output = final_state.get("agent_output") or {}
+
+    # Correction node updates last_hr_action in state directly — mirror it
+    if intent in ("HR_CORRECT_WEIGHTS", "HR_CORRECT_SCORES"):
+        updated = final_state.get("last_hr_action")
+        if updated:
+            st.session_state.last_hr_action = updated
+        return
+
+    # Weight assignment — store weights for potential correction next turn
+    if intent == "HR_JD_WEIGHT_ASSIGN" and agent_output.get("action") == "weight_assigned":
+        st.session_state.last_hr_action = {
+            "type":    "weight_only",
+            "weights": agent_output.get("weights", {}),
+            "jd_role": agent_output.get("jd_role", "Unknown"),
+            "domain":  agent_output.get("domain", ""),
+        }
+        return
+
+    # Scoring — store per-candidate scores + weights for potential correction
+    if intent in ("HR_SCORE_WITH_JD", "HR_SCORE_WITHOUT_JD"):
+        action_type = "scoring_with_jd" if intent == "HR_SCORE_WITH_JD" else "scoring_without_jd"
+
+        # Batch scored
+        if agent_output.get("action") == "batch_scored":
+            results = agent_output.get("results", [])
+            candidates = [
+                {
+                    "name":             r.get("candidate_name", "Unknown"),
+                    "scoring_result_id": r.get("db_id"),
+                    "section_scores":   r.get("section_scores", {}),
+                }
+                for r in results
+            ]
+            weights = results[0].get("weights", {}) if results else {}
+            jd_role = results[0].get("jd_role", "Unknown") if results else "Unknown"
+            st.session_state.last_hr_action = {
+                "type":       action_type,
+                "candidates": candidates,
+                "weights":    weights,
+                "jd_role":   jd_role,
+                "domain":    "",
+            }
+            return
+
+        # Single scored
+        if agent_output.get("action") == "scored":
+            result  = agent_output.get("result", {})
+            st.session_state.last_hr_action = {
+                "type":     action_type,
+                "candidates": [{
+                    "name":              result.get("candidate_name", "Unknown"),
+                    "scoring_result_id": agent_output.get("db_id"),
+                    "section_scores":    result.get("section_scores", {}),
+                }],
+                "weights":  result.get("weights", {}),
+                "jd_role":  result.get("jd_role", "Unknown"),
+                "domain":   "",
+            }
+            return
+
+
 def show() -> None:
     user = st.session_state.user
     role = user["role"]
@@ -88,6 +161,8 @@ def show() -> None:
         st.session_state.attached_files = []
     if "chat_loaded" not in st.session_state:
         st.session_state.chat_loaded = False
+    if "last_hr_action" not in st.session_state:
+        st.session_state.last_hr_action = None
 
     # ── load persisted history from DB on first render after login ────────────
     if not st.session_state.chat_loaded:
@@ -180,7 +255,11 @@ def show() -> None:
                     history=st.session_state.chat_history[-10:],
                     uploaded_files=files,
                     pending_intent=st.session_state.get("pending_intent"),
+                    last_hr_action=st.session_state.get("last_hr_action"),
                 )
+
+        # ── update last_hr_action for correction intents ──────────────────────
+        _update_last_hr_action(final_state)
 
         # accumulate slots for multi-turn filling
         # If the user switched intent mid-slot-filling, discard stale slots

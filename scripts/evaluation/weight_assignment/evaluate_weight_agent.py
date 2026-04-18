@@ -49,8 +49,8 @@ GROQ_DELAY = Config.GROQ_REQUEST_DELAY   # between agent calls, prevents rate-li
 logger = get_logger(__name__)
 
 SECTIONS       = ["basic_info", "skills", "experience", "education", "self_evaluation"]
-TEST_FILE      = Config.GROUND_TRUTH_DIR / "test_weights.jsonl"
-FEW_SHOT_FILE  = Config.GROUND_TRUTH_DIR / "few_shot_weights.jsonl"
+TEST_FILE      = Config.GT_WEIGHT_DIR / "test.jsonl"
+FEW_SHOT_FILE  = Config.GT_WEIGHT_DIR / "few_shots.jsonl"
 EVAL_OUT_DIR   = Config.WEIGHT_EVAL_DIR
 
 

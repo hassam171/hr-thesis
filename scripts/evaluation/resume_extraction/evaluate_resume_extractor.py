@@ -13,8 +13,8 @@ Metric categories:
   7. Completeness Pearson r — ranking consistency of completeness scores
 
 Input:
-    data/ground_truth/resume_extraction/annotated/*.json   (GT, from Excel conversion)
-    data/extracted_resumes/**/*.json                       (agent output)
+    data/ground_truth/resume_extraction/extraction_ground_truth.jsonl  (29 annotated GT records)
+    data/extracted_resumes/**/*.json                                    (agent output)
 
     If an extracted JSON does not exist for a resume, the agent is run live.
 
@@ -46,9 +46,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(BASE_DIR))
 
-GT_DIR        = BASE_DIR / "data" / "ground_truth" / "resume_extraction" / "annotated"
+GT_JSONL      = BASE_DIR / "data" / "ground_truth" / "resume_extraction" / "ground_truth.jsonl"
+RESUMES_ROOT  = BASE_DIR / "data" / "datasets" / "resumes"
 EXTRACTED_DIR = BASE_DIR / "data" / "extracted_resumes"
-OUT_DIR       = BASE_DIR / "evaluations" / "resume_extraction"
+OUT_DIR       = BASE_DIR / "evaluations" / "resume_extraction" / "results"
 GROQ_DELAY    = 4.0   # seconds between agent calls
 
 # ── text normalisation for list token F1 ──────────────────────────────────────
@@ -162,19 +163,61 @@ def anomaly_f1(gt_flags: list[str], pred_flags: list[str]) -> dict:
 
 # ── load ground truth ─────────────────────────────────────────────────────────
 
+def _find_resume_path(file_name: str) -> str:
+    """Search resumes dataset folder for a file matching file_name."""
+    matches = list(RESUMES_ROOT.rglob(file_name))
+    if matches:
+        return str(matches[0])
+    # Fallback: partial stem match
+    stem = Path(file_name).stem.lower()
+    for p in RESUMES_ROOT.rglob("*.pdf"):
+        if stem[:20] in p.stem.lower():
+            return str(p)
+    return str(RESUMES_ROOT / file_name)   # best-effort (may not exist)
+
+
+def _adapt_gt_record(rec: dict) -> dict:
+    """
+    Convert flat JSONL record to the nested sections/metadata structure
+    expected by the scoring functions.
+    """
+    file_path = _find_resume_path(rec["file_name"])
+    return {
+        "metadata": {
+            "resume_id":      rec["id"],
+            "file_path":      file_path,
+            "domain":         rec.get("domain", ""),
+            "role":           rec.get("role", ""),
+            "expected_flags": rec.get("anomalies", []) or [],
+            "completeness":   rec.get("completeness", 0),
+        },
+        "sections": {
+            "basic_info":     rec.get("basic_info", {}) or {},
+            "education":      rec.get("education", {}) or {},
+            "experience":     rec.get("experience", {}) or {},
+            "skills":         rec.get("skills", {}) or {},
+            "self_evaluation":rec.get("self_evaluation", {}) or {},
+        },
+    }
+
+
 def load_ground_truth() -> list[dict]:
-    """Load all annotated GT JSONs."""
-    files = sorted(GT_DIR.glob("*.json"))
-    if not files:
-        print(f"ERROR: No ground truth files found in {GT_DIR}")
-        print("Annotate resumes first and run the Excel→JSON conversion script.")
+    """Load ground truth from extraction_ground_truth.jsonl."""
+    if not GT_JSONL.exists():
+        print(f"ERROR: Ground truth file not found: {GT_JSONL}")
         sys.exit(1)
     gts = []
-    for f in files:
+    for line in GT_JSONL.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
         try:
-            gts.append(json.loads(f.read_text(encoding="utf-8")))
+            gts.append(_adapt_gt_record(json.loads(line)))
         except Exception as e:
-            print(f"WARNING: Could not load {f.name}: {e}")
+            print(f"WARNING: Could not load GT record: {e}")
+    if not gts:
+        print(f"ERROR: No records loaded from {GT_JSONL}")
+        sys.exit(1)
     return gts
 
 

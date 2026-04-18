@@ -66,8 +66,19 @@ class AgentState(TypedDict, total=False):
     # Finance — populated by finance node
     finance_result:   dict | None
 
+    # Parallel pre-computation — populated by parallel_weight_node and parallel_extract_node
+    # before scoring_node runs. scoring_node reads these instead of re-doing the work.
+    jd_weights:        dict | None   # {"skills": 3.5, "experience": 4.0, ...}
+    extracted_resumes: list | None   # [{"name": str, "text": str, "file_path": str}, ...]
+    parallel_meta:     dict | None   # timing + source info for thesis evaluation
+
     # ── error handling ────────────────────────────────────────────────────────
     error:      str | None
+
+    # ── HR correction context (set by chat.py after scoring/weight runs) ────────
+    # Persisted in st.session_state between turns; injected here each run.
+    # Enables HR_CORRECT_WEIGHTS and HR_CORRECT_SCORES intents.
+    last_hr_action: dict | None
 
     # ── file uploads (set by UI, consumed by HR pipeline nodes) ──────────────
     # Each entry: {"name": str, "bytes": bytes, "type": str}

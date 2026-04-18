@@ -1,7 +1,7 @@
 """
 Create ChromaDB Embeddings for Few-Shot Weight Examples
 
-Reads few_shot_weights.jsonl (15 JDs) and embeds them into ChromaDB.
+Reads few_shots.jsonl (15 JDs) and embeds them into ChromaDB.
 Collection name: jd_few_shot_weights
 
 Author: Hassam Kafeel
@@ -20,7 +20,7 @@ from src.utils.logger import get_logger
 
 GROUND_TRUTH_DIR = Path("data/ground_truth/weight_assignment")
 VECTOR_DB_DIR    = Path("data/vector_db")
-INPUT_FILE       = GROUND_TRUTH_DIR / "few_shot_weights.jsonl"
+INPUT_FILE       = GROUND_TRUTH_DIR / "few_shots.jsonl"
 COLLECTION_NAME  = "jd_few_shot_weights"
 
 

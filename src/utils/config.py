@@ -59,12 +59,25 @@ class Config:
 
     # ========== DATA SUBDIRECTORIES ==========
     VECTOR_DB_DIR         = DATA_DIR / "vector_db"
-    GROUND_TRUTH_DIR      = DATA_DIR / "ground_truth" / "weight_assignment"
     UPLOADS_DIR           = DATA_DIR / "uploads"
 
-    # ========== EVALUATIONS ==========
+    # ========== GROUND TRUTH (one dir per agent) ==========
+    GT_DIR                     = DATA_DIR / "ground_truth"
+    GROUND_TRUTH_DIR           = GT_DIR / "weight_assignment"   # legacy alias
+    GT_WEIGHT_DIR              = GT_DIR / "weight_assignment"
+    GT_SCORING_DIR             = GT_DIR / "scoring"
+    GT_EXTRACTION_DIR          = GT_DIR / "resume_extraction"
+    GT_BIAS_DIR                = GT_DIR / "bias"
+
+    # ========== EVALUATIONS (results land in results/ subdir) ==========
     EVALUATIONS_DIR            = BASE_DIR / "evaluations"
-    WEIGHT_EVAL_DIR            = EVALUATIONS_DIR / "weight_assignment"
+    WEIGHT_EVAL_DIR            = EVALUATIONS_DIR / "weight_assignment" / "results"
+    SCORING_EVAL_DIR           = EVALUATIONS_DIR / "scoring" / "results"
+    EXTRACTION_EVAL_DIR        = EVALUATIONS_DIR / "resume_extraction" / "results"
+    BIAS_EVAL_DIR              = EVALUATIONS_DIR / "bias" / "results"
+    LEAVE_EVAL_DIR             = EVALUATIONS_DIR / "leave_management" / "results"
+    FINANCE_EVAL_DIR           = EVALUATIONS_DIR / "finance" / "results"
+    SYSTEM_EVAL_DIR            = EVALUATIONS_DIR / "system" / "results"
 
     # ========== VECTOR DB ==========
     WEIGHT_COLLECTION_NAME = "jd_few_shot_weights"

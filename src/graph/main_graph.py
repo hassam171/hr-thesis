@@ -47,22 +47,26 @@ from functools import lru_cache
 from langgraph.graph import END, START, StateGraph
 
 from src.graph.permissions import (
-    MODULE_FINANCE, MODULE_HR, MODULE_LEAVE,
+    MODULE_FINANCE, MODULE_HR, MODULE_LEAVE, MODULE_PROJECT,
     Intent,
 )
 from src.graph.state import AgentState
 from src.graph.nodes import (
     auth_node,
     bias_node,
+    correction_node,
     explain_node,
     finance_node,
     general_node,
     hr_pipeline_node,
     intent_node,
     leave_node,
+    project_node,
     resume_node,
     scoring_node,
     slot_check_node,
+    parallel_weight_node,
+    parallel_extract_node,
 )
 from src.utils.logger import get_logger
 
@@ -107,9 +111,9 @@ def _route_by_intent(state: AgentState) -> str:
     if intent == Intent.HR_EXTRACT_RESUME:
         return "resume"
 
-    # Scoring intents go to dedicated scoring node
+    # Scoring intents go to parallel fan-out (weight + extract run simultaneously)
     if intent in (Intent.HR_SCORE_WITH_JD, Intent.HR_SCORE_WITHOUT_JD):
-        return "scoring"
+        return "scoring_fanout"
 
     # Standalone bias audit
     if intent == Intent.HR_BIAS_CHECK:
@@ -119,12 +123,20 @@ def _route_by_intent(state: AgentState) -> str:
     if intent == Intent.HR_EXPLAIN_SCORE:
         return "explain"
 
+    # Correction intents
+    if intent in (Intent.HR_CORRECT_WEIGHTS, Intent.HR_CORRECT_SCORES):
+        return "correction"
+
     # Remaining HR pipeline intents (weight assign, rank)
     if intent in MODULE_HR:
         return "hr_pipeline"
 
     if intent in MODULE_FINANCE:
         return "finance"
+
+    # Project management intents
+    if intent in MODULE_PROJECT:
+        return "project"
 
     # GENERAL_QUERY, UNKNOWN, ADMIN intents (admin is UI-driven, chat explains)
     return "general"
@@ -136,17 +148,28 @@ def build_graph() -> StateGraph:
     graph = StateGraph(AgentState)
 
     # ── nodes ──────────────────────────────────────────────────────────────────
-    graph.add_node("intent",       intent_node.run)
-    graph.add_node("auth",         auth_node.run)
-    graph.add_node("slot_check",   slot_check_node.run)
-    graph.add_node("leave",        leave_node.run)
-    graph.add_node("resume",       resume_node.run)        # HR_EXTRACT_RESUME
-    graph.add_node("scoring",      scoring_node.scoring_node)  # HR_SCORE_WITH_JD / WITHOUT_JD (+ auto-bias)
-    graph.add_node("bias",         bias_node.run)           # HR_BIAS_CHECK standalone
-    graph.add_node("explain",      explain_node.run)         # HR_EXPLAIN_SCORE
-    graph.add_node("hr_pipeline",  hr_pipeline_node.run)    # weight assign, rank
-    graph.add_node("finance",      finance_node.run)
-    graph.add_node("general",      general_node.run)
+    graph.add_node("intent",           intent_node.run)
+    graph.add_node("auth",             auth_node.run)
+    graph.add_node("slot_check",       slot_check_node.run)
+    graph.add_node("leave",            leave_node.run)
+    graph.add_node("resume",           resume_node.run)
+    graph.add_node("bias",             bias_node.run)
+    graph.add_node("explain",          explain_node.run)
+    graph.add_node("correction",       correction_node.run)
+    graph.add_node("hr_pipeline",      hr_pipeline_node.run)
+    graph.add_node("finance",          finance_node.run)
+    graph.add_node("project",          project_node.run)
+    graph.add_node("general",          general_node.run)
+
+    # ── parallel scoring fan-out ───────────────────────────────────────────────
+    # scoring_fanout is a pass-through that triggers two parallel branches:
+    #   1. parallel_weight_node  → WeightAssignAgent (LLM, 3-8s)
+    #   2. parallel_extract_node → PDF text extraction (CPU, 1-3s)
+    # LangGraph runs both simultaneously, merges state, then runs scoring_node.
+    graph.add_node("scoring_fanout",      lambda s: s)           # pass-through
+    graph.add_node("parallel_weight",     parallel_weight_node.run)
+    graph.add_node("parallel_extract",    parallel_extract_node.run)
+    graph.add_node("scoring",             scoring_node.scoring_node)
 
     # ── edges ───────────────────────────────────────────────────────────────────
     graph.add_edge(START, "intent")
@@ -170,25 +193,37 @@ def build_graph() -> StateGraph:
         "route_intent",
         _route_by_intent,
         {
-            "leave":       "leave",
-            "resume":      "resume",
-            "scoring":     "scoring",
-            "bias":        "bias",
-            "explain":     "explain",
-            "hr_pipeline": "hr_pipeline",
-            "finance":     "finance",
-            "general":     "general",
+            "leave":          "leave",
+            "resume":         "resume",
+            "scoring_fanout": "scoring_fanout",
+            "bias":           "bias",
+            "explain":        "explain",
+            "correction":     "correction",
+            "hr_pipeline":    "hr_pipeline",
+            "finance":        "finance",
+            "project":        "project",
+            "general":        "general",
         },
     )
 
     graph.add_edge("leave",       END)
     graph.add_edge("resume",      END)
-    graph.add_edge("scoring",     END)
     graph.add_edge("bias",        END)
     graph.add_edge("explain",     END)
+    graph.add_edge("correction",  END)
     graph.add_edge("hr_pipeline", END)
     graph.add_edge("finance",     END)
+    graph.add_edge("project",     END)
     graph.add_edge("general",     END)
+
+    # ── parallel fan-out wiring ────────────────────────────────────────────────
+    # scoring_fanout → two nodes run simultaneously
+    graph.add_edge("scoring_fanout", "parallel_weight")
+    graph.add_edge("scoring_fanout", "parallel_extract")
+    # both feed into scoring — LangGraph waits for both before running scoring
+    graph.add_edge("parallel_weight",  "scoring")
+    graph.add_edge("parallel_extract", "scoring")
+    graph.add_edge("scoring", END)
 
     return graph
 
@@ -214,17 +249,19 @@ def run_graph(
     history: list[dict] | None = None,
     uploaded_files: list[dict] | None = None,
     pending_intent: str | None = None,
+    last_hr_action: dict | None = None,
 ) -> str:
     """
     Process one user message through the full agent graph.
 
     Args:
-        message:   Raw user text.
-        user_id:   DB user id.
-        user_name: Full name (for greetings).
-        user_role: Role string (DBA / HR / Finance / IT / Other).
-        slots:     Accumulated slots from previous turn (for multi-turn filling).
-        history:   Chat history list for context in general_node.
+        message:        Raw user text.
+        user_id:        DB user id.
+        user_name:      Full name (for greetings).
+        user_role:      Role string (DBA / HR / Finance / IT / Other).
+        slots:          Accumulated slots from previous turn (for multi-turn filling).
+        history:        Chat history list for context in general_node.
+        last_hr_action: Structured output from last scoring/weight run (for correction intents).
 
     Returns:
         Response string to display in the chat UI.
@@ -248,6 +285,7 @@ def run_graph(
         "error":             None,
         "next_node":         None,
         "uploaded_files":    uploaded_files or [],
+        "last_hr_action":    last_hr_action,
     }
 
     try:

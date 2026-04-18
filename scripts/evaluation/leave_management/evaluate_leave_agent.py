@@ -71,7 +71,7 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-OUT_DIR = Path("evaluations/leave_management")
+OUT_DIR = Config.LEAVE_EVAL_DIR
 TODAY   = date.today()
 GROQ_DELAY = 4.0   # seconds between LLM calls
 

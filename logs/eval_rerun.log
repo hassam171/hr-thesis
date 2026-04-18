@@ -1,0 +1,157 @@
+2026-03-31 16:56:41 | INFO     | WeightAssignAgent ready � model=llama3:8b temp=0.0
+
+════════════════════════════════════════════════════════════
+  WEIGHT ASSIGNMENT AGENT — EVALUATION
+════════════════════════════════════════════════════════════
+
+  Test set       : 20 JDs
+  Few-shot pool  : 15 examples
+  Model          : llama3:8b
+  Threshold      : 1.1
+
+  [01/20] jd_003  Mid-Level Full-Stack Engineer (MERN)2026-03-31 16:56:41 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 16:56:42 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 16:56:42 | INFO     | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_001', 'jd_005'])
+2026-03-31 17:03:38 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=417016ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  417016ms
+  [02/20] jd_004  Full-Stack JavaScript Developer2026-03-31 17:03:38 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:03:39 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:03:39 | INFO     | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-31 17:06:26 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=168297ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  168297ms
+  [03/20] jd_006  Senior Full-Stack Engineer (MERN)2026-03-31 17:06:26 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:06:26 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:06:26 | INFO     | Few-shots retrieved: 3 (ids: ['jd_002', 'jd_005', 'jd_001'])
+2026-03-31 17:09:37 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=190469ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  190469ms
+  [04/20] jd_007  Principal MERN Stack Engineer2026-03-31 17:09:37 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:09:37 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:09:37 | INFO     | Few-shots retrieved: 3 (ids: ['jd_001', 'jd_002', 'jd_005'])
+2026-03-31 17:12:02 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=145547ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  145547ms
+  [05/20] jd_009  Entry-Level Python Developer2026-03-31 17:12:02 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:12:03 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:12:03 | INFO     | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-31 17:14:40 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-31 17:15:50 | INFO     | Weights assigned on attempt 2 � skills=3.2 exp=2.8 edu=1.5 latency=227984ms
+  ok  attempts=2  few_shots=3  domain_match=3/3  227984ms
+  [06/20] jd_010  Python Backend Engineer2026-03-31 17:15:50 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:15:51 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:15:51 | INFO     | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-31 17:18:23 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=152344ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  152344ms
+  [07/20] jd_012  Python Engineer2026-03-31 17:18:23 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:18:23 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:18:23 | INFO     | Few-shots retrieved: 3 (ids: ['jd_008', 'jd_011', 'jd_013'])
+2026-03-31 17:21:06 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=163063ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  163063ms
+  [08/20] jd_014  Staff Python Developer2026-03-31 17:21:06 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:21:06 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:21:06 | INFO     | Few-shots retrieved: 3 (ids: ['jd_011', 'jd_008', 'jd_013'])
+2026-03-31 17:23:28 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=142016ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  142016ms
+  [09/20] jd_016  ML Engineer – Computer Vision2026-03-31 17:23:28 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:23:28 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:23:28 | INFO     | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:26:02 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=154594ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  154594ms
+  [10/20] jd_018  Computer Vision Engineer – Medical Imaging2026-03-31 17:26:02 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:26:03 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:26:03 | INFO     | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:28:12 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=130015ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  130015ms
+  [11/20] jd_019  Senior ML Engineer – Computer Vision2026-03-31 17:28:12 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:28:13 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:28:13 | INFO     | Few-shots retrieved: 3 (ids: ['jd_015', 'jd_021', 'jd_017'])
+2026-03-31 17:31:37 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.500. Current distribution: basic_inf
+2026-03-31 17:32:52 | INFO     | Weights assigned on attempt 2 � skills=2.8 exp=4.0 edu=1.0 latency=280203ms
+  ok  attempts=2  few_shots=3  domain_match=3/3  280203ms
+  [12/20] jd_020  Principal Computer Vision Scientist2026-03-31 17:32:52 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:32:53 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:32:53 | INFO     | Few-shots retrieved: 3 (ids: ['jd_017', 'jd_015', 'jd_021'])
+2026-03-31 17:36:20 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.000. Current distribution: basic_inf
+2026-03-31 17:37:33 | INFO     | Weights assigned on attempt 2 � skills=3.0 exp=4.0 edu=1.5 latency=280782ms
+  ok  attempts=2  few_shots=3  domain_match=3/3  280782ms
+  [13/20] jd_022  Lead AI/ML Engineer – Generative Vision2026-03-31 17:37:33 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:37:34 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:37:34 | INFO     | Few-shots retrieved: 3 (ids: ['jd_021', 'jd_015', 'jd_017'])
+2026-03-31 17:40:52 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 11.500. Current distribution: basic_inf
+2026-03-31 17:42:05 | WARNING  | Attempt 2 validation failed: 1 validation error for WeightSchema
+self_evaluation
+  Input should be greater than or equal to 0.5 [type=greater_than_eq
+2026-03-31 17:43:03 | WARNING  | Attempt 3 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 17:44:14 | WARNING  | Attempt 4 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+2026-03-31 17:44:31 | WARNING  | Attempt 5 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_inf
+  FAILED: WeightAssignAgent failed after 5 attempts. Last error: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 10.400. Current distribution: basic_info=1.0, skills=3.2, experience=4.7, education=1.0, self_evaluation=0.5 [type=value_error, input_value={'basic_info': 1.0, 'skil... 'self_evaluation': 0.5}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error
+  [14/20] jd_024  Junior Talent Acquisition Coordinator2026-03-31 17:44:31 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:44:31 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:44:31 | INFO     | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_028', 'jd_001'])
+2026-03-31 17:47:18 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.000. Current distribution: basic_info
+2026-03-31 17:48:29 | INFO     | Weights assigned on attempt 2 � skills=2.8 exp=3.0 edu=2.0 latency=237984ms
+  ok  attempts=2  few_shots=3  domain_match=2/3  237984ms
+  [15/20] jd_026  Technical Recruiter2026-03-31 17:48:29 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:48:29 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:48:29 | INFO     | Few-shots retrieved: 3 (ids: ['jd_025', 'jd_028', 'jd_023'])
+2026-03-31 17:51:07 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=158453ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  158453ms
+  [16/20] jd_027  HR Generalist2026-03-31 17:51:07 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:51:08 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:51:08 | INFO     | Few-shots retrieved: 3 (ids: ['jd_023', 'jd_025', 'jd_028'])
+2026-03-31 17:53:25 | INFO     | Weights assigned on attempt 1 � skills=3.0 exp=4.0 edu=1.0 latency=137313ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  137313ms
+  [17/20] jd_029  Head of Talent Acquisition2026-03-31 17:53:25 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:53:25 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:53:25 | INFO     | Few-shots retrieved: 3 (ids: ['jd_028', 'jd_025', 'jd_005'])
+2026-03-31 17:56:07 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 9.500. Current distribution: basic_info
+2026-03-31 17:57:17 | INFO     | Weights assigned on attempt 2 � skills=2.8 exp=4.0 edu=1.0 latency=232719ms
+  ok  attempts=2  few_shots=3  domain_match=2/3  232719ms
+  [18/20] jd_031  Staff Accountant2026-03-31 17:57:17 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 17:57:18 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 17:57:18 | INFO     | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 17:59:59 | WARNING  | Attempt 1 validation failed: 1 validation error for WeightSchema
+  Value error, Weights must sum to 10.0, got 8.500. Current distribution: basic_info
+2026-03-31 18:01:10 | INFO     | Weights assigned on attempt 2 � skills=2.8 exp=3.0 edu=2.0 latency=232890ms
+  ok  attempts=2  few_shots=3  domain_match=3/3  232890ms
+  [19/20] jd_033  Accounting Manager2026-03-31 18:01:10 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 18:01:11 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 18:01:11 | INFO     | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 18:03:49 | INFO     | Weights assigned on attempt 1 � skills=3.0 exp=4.0 edu=1.5 latency=158641ms
+  ok  attempts=1  few_shots=3  domain_match=3/3  158641ms
+  [20/20] jd_035  Senior Controller2026-03-31 18:03:49 | INFO     | WeightAssignAgent.run() � starting
+2026-03-31 18:03:49 | INFO     | ChromaDB query: retrieved 3 relevant examples (0 filtered out, threshold=1.1)
+2026-03-31 18:03:49 | INFO     | Few-shots retrieved: 3 (ids: ['jd_032', 'jd_034', 'jd_030'])
+2026-03-31 18:06:33 | INFO     | Weights assigned on attempt 1 � skills=3.5 exp=4.0 edu=1.0 latency=164437ms
+C:\my_thesis_project\scripts\evaluate_weight_agent.py:106: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  r, _   = pearsonr(pred_vals, gt_vals) if len(pred_vals) > 2 else (float("nan"), None)
+  ok  attempts=1  few_shots=3  domain_match=3/3  164437ms
+
+  Completed 19/20 successfully in 4192.4s
+
+── Evaluation Results (19 JDs) ───────────────────────────────
+Section                    MAE       ME  Pearson r
+──────────────────────────────────────────────────
+  basic_info            0.3947  +0.3421        nan  (over)
+  skills                0.3053  +0.2842     0.6565  (over)
+  experience            0.5158  +0.2526     0.8347  (over)
+  education             0.6842  -0.6842     0.7985  (under)
+  self_evaluation       0.2895  -0.1947     0.5051  (under)
+──────────────────────────────────────────────────
+  OVERALL               0.4379  -0.0000     0.8996  
+
+  Interpretation: Good ranking consistency (Pearson r = 0.8996)
+  Average error per section: ±0.4379 weight points
+
+  Results saved: weight_eval_19of20jd_llama3-8b_20260331_180633.json
+════════════════════════════════════════════════════════════
+

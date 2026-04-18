@@ -127,24 +127,48 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
 
     agent = _get_agent()
 
-    # ── batch mode: multiple resumes ──────────────────────────────────────────
-    if len(resume_files) > 1:
-        if not jd_text and not role_title:
-            response = (
-                f"I found {len(resume_files)} resumes. "
-                "To score them, please provide the job description or role title."
-            )
-            return {
-                "messages": messages + [AIMessage(content=response)],
-                "agent_output": {"action": "missing_jd_for_batch"},
-            }
+    # ── use pre-extracted resumes if parallel_extract_node already ran ────────
+    pre_extracted = state.get("extracted_resumes")
+    pre_weights   = state.get("jd_weights")
 
-        resumes = [{"file_path": f, "name": _filename(f)} for f in resume_files]
+    if pre_extracted:
+        logger.info(
+            f"scoring_node: using {len(pre_extracted)} pre-extracted resume(s) "
+            f"from parallel_extract_node"
+        )
+
+    if pre_weights:
+        logger.info(
+            f"scoring_node: using pre-computed weights from parallel_weight_node "
+            f"(skills={pre_weights.get('skills')}, experience={pre_weights.get('experience')})"
+        )
+
+    # ── batch mode: multiple resumes ──────────────────────────────────────────
+    if len(resume_files) > 1 or (pre_extracted and len(pre_extracted) > 1):
+        # Use pre-extracted texts if available, otherwise use file paths
+        if pre_extracted and len(pre_extracted) > 1:
+            resumes = [
+                {"file_path": r["file_path"], "name": r["name"], "text": r["text"]}
+                for r in pre_extracted
+            ]
+        else:
+            if not jd_text and not role_title:
+                response = (
+                    f"I found {len(resume_files)} resumes. "
+                    "To score them, please provide the job description or role title."
+                )
+                return {
+                    "messages": messages + [AIMessage(content=response)],
+                    "agent_output": {"action": "missing_jd_for_batch"},
+                }
+            resumes = [{"file_path": f, "name": _filename(f)} for f in resume_files]
+
         results = agent.run_batch(
             resumes=resumes,
             jd_text=jd_text or f"Role: {role_title}",
             user_id=user_id,
             user_role=user_role,
+            pre_computed_weights=pre_weights,   # pass pre-computed if available
         )
         scored_dicts = [r.to_dict() for r in results]
 
@@ -208,6 +232,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         role_title=role_title or None,
         resume_file_path=file_path,
         jd_text=jd_text or None,
+        pre_computed_weights=pre_weights,
     )
 
     response = _format_single_response(result)

@@ -57,8 +57,17 @@ def run(state: AgentState) -> AgentState:
 
     # ── Weight Assignment — fully operational ─────────────────────────────────
     if intent == Intent.HR_JD_WEIGHT_ASSIGN:
-        response = _run_weight_assign(slots, state)
-        return {**state, "response": response}
+        response, weights_dict = _run_weight_assign(slots, state)
+        return {
+            **state,
+            "response":     response,
+            "agent_output": {
+                "action":  "weight_assigned",
+                "weights": weights_dict,
+                "jd_role": slots.get("jd_text", "")[:60] or "Unknown",
+                "domain":  slots.get("domain", ""),
+            },
+        }
 
     # ── stubs for future agents ───────────────────────────────────────────────
     response = _STUBS.get(intent, "HR pipeline feature not yet available.")
@@ -66,10 +75,10 @@ def run(state: AgentState) -> AgentState:
     return {**state, "response": response}
 
 
-def _run_weight_assign(slots: dict, state: AgentState) -> str:
+def _run_weight_assign(slots: dict, state: AgentState) -> tuple[str, dict]:
     """
     Run the WeightAssignAgent on a JD provided via text or uploaded file.
-    Returns a formatted markdown response for the chat UI.
+    Returns (formatted markdown response, weights dict) for the chat UI and correction tracking.
     """
     jd_input_type = slots.get("jd_input_type", "text")
     jd_text       = slots.get("jd_text", "").strip()
@@ -85,7 +94,8 @@ def _run_weight_assign(slots: dict, state: AgentState) -> str:
             "Please provide the job description. You can:\n"
             "- Paste the JD text directly in the chat, or\n"
             "- Upload a PDF using the 📎 attachment panel above.\n\n"
-            "_Example: 'assign weights for this JD: [paste text here]'_"
+            "_Example: 'assign weights for this JD: [paste text here]'_",
+            {},
         )
 
     # ── run agent ─────────────────────────────────────────────────────────────
@@ -121,19 +131,27 @@ def _run_weight_assign(slots: dict, state: AgentState) -> str:
                 "Consider reviewing manually._"
             )
 
+        weights_dict = {
+            "basic_info":      w.basic_info,
+            "skills":          w.skills,
+            "experience":      w.experience,
+            "education":       w.education,
+            "self_evaluation": w.self_evaluation,
+        }
         logger.info(
             f"hr_pipeline_node: weight assign done "
             f"confidence={result.confidence:.3f} "
             f"few_shots={result.few_shots_used}"
         )
-        return response
+        return response, weights_dict
 
     except Exception as exc:
         logger.error(f"WeightAssignAgent error: {exc}", exc_info=True)
         return (
             f"**Weight assignment failed.**\n\n"
             f"Error: {exc}\n\n"
-            "_Please try again or check the system logs._"
+            "_Please try again or check the system logs._",
+            {},
         )
 
 

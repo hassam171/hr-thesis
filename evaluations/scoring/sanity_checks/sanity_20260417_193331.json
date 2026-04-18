@@ -1,0 +1,51 @@
+{
+  "test": "sanity_check",
+  "timestamp": "20260417_193331",
+  "jd_role": "MERN Stack Developer",
+  "jd_text": "We are hiring a MERN Stack Developer with 4+ years of experience for our\nIslamabad-based product team (hybrid, 3 days onsite).\n\nRequirements:\n- JavaScript (ES6+) and TypeScript — proficiency required\n- React.js with Redux Toolkit or Zustand for state management\n- Node.js and Express.js for backend API development\n- MongoDB with aggregation pipelines and indexing\n- REST API design and implementation\n- Docker (basic containerization)\n- Git with pull request workflow and code reviews\n- Unit testing with Jest\n\nPreferred:\n- AWS basics (S3, EC2)\n- CI/CD pipelines (GitHub Actions or Jenkins)\n- GraphQL experience\n- Redis for caching\n\nCandidate should participate in architecture discussions and mentor junior\ndevelopers. Strong communication skills required.\nBS in Computer Science or Software Engineering required.",
+  "llm": "groq/llama-3.3-70b-versatile",
+  "passed": true,
+  "results": [
+    {
+      "candidate_name": "Zainab Hussain",
+      "jd_role": "MERN Stack Developer",
+      "weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_scores": {
+        "basic_info": 0.5,
+        "education": 1.5,
+        "experience": 3.0,
+        "skills": 2.1,
+        "self_evaluation": 0.6
+      },
+      "overall": 7.7,
+      "fit_level": "Good Fit",
+      "strengths": [
+        "Strong experience in full-stack development with 5 years of experience in MERN stack",
+        "Proficient in required skills such as React.js, Node.js, Express.js, MongoDB, and TypeScript",
+        "Good self-evaluation with a clear and accurate summary of skills and experience",
+        "Top 3 gaps:"
+      ],
+      "gaps": [
+        "Lack of strong communication skills as required by the job description",
+        "No mention of unit testing with Jest in the context of code reviews and pull request workflow",
+        "No explicit mention of Docker experience in the resume"
+      ],
+      "university_tier": "tier_1",
+      "jd_match_source": "chromadb_retrieved",
+      "few_shot_used": true,
+      "confidence": 0.7,
+      "confidence_level": "high",
+      "reasoning": "Overall score: 7.7/10  \nFit level: Good Fit  \nTop 3 strengths: \n1. Strong experience in full-stack development with 5 years of experience in MERN stack \n2. Proficient in required skills such as React.js, Node.js, Express.js, MongoDB, and TypeScript \n3. Good self-evaluation with a clear and accurate summary of skills and experience  \nTop 3 gaps: \n1. Lack of strong communication skills as required by the job description \n2. No mention of unit testing with Jest in the context of code reviews and pull request workflow \n3. No explicit mention of Docker experience in the resume  \nReasoning: The candidate's resume shows a strong fit for the MERN Stack Developer role, with relevant experience and skills. However, there are some gaps in communication skills and specific technologies like Docker and unit testing with Jest. Overall, the candidate is a good fit for the role, but may require some additional training or development in certain areas.",
+      "latency_ms": 129469.0,
+      "db_id": 3,
+      "test_label": "MERN Developer",
+      "jd_text_used": "We are hiring a MERN Stack Developer with 4+ years of experience for our\nIslamabad-based product team (hybrid, 3 days onsite).\n\nRequirements:\n- JavaScript (ES6+) and TypeScript — proficiency required\n- React.js with Redux Toolkit or Zustand for state management\n- Node.js and Express.js for backend API development\n- MongoDB with aggregation pipelines and indexing\n- REST API design and implementation\n- Docker (basic containerization)\n- Git with pull request workflow and code reviews\n- Unit testing with Jest\n\nPreferred:\n- AWS basics (S3, EC2)\n- CI/CD pipelines (GitHub Actions or Jenkins)\n- GraphQL experience\n- Redis for caching\n\nCandidate should participate in architecture discussions and mentor junior\ndevelopers. Strong communication skills required.\nBS in Computer Science or Software Engineering required."
+    }
+  ]
+}

@@ -287,3 +287,89 @@
 2026-04-05 20:16:08 | INFO     | src.db.database:306 | Leave submitted: id=11 by employee_id=2
 2026-04-05 20:42:32 | INFO     | src.db.database:390 | Leave 11 approved by user 6
 2026-04-05 20:42:32 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Annual days=1
+2026-04-06 13:51:53 | INFO     | src.db.database:533 | Leave balance deducted: employee=5 type=Sick days=9
+2026-04-06 13:51:53 | INFO     | src.db.database:306 | Leave submitted: id=12 by employee_id=5
+2026-04-06 13:51:58 | INFO     | src.db.database:406 | Leave 12 rejected by user 6
+2026-04-06 13:57:42 | INFO     | src.db.database:306 | Leave submitted: id=2 by employee_id=4
+2026-04-06 13:57:47 | INFO     | src.db.database:306 | Leave submitted: id=3 by employee_id=2
+2026-04-06 13:57:50 | INFO     | src.db.database:306 | Leave submitted: id=4 by employee_id=2
+2026-04-06 13:58:33 | INFO     | src.db.database:306 | Leave submitted: id=5 by employee_id=3
+2026-04-06 13:59:06 | INFO     | src.db.database:306 | Leave submitted: id=6 by employee_id=2
+2026-04-06 14:00:01 | INFO     | src.db.database:306 | Leave submitted: id=7 by employee_id=4
+2026-04-06 17:10:19 | INFO     | src.db.database:306 | Leave submitted: id=8 by employee_id=2
+2026-04-06 17:36:39 | INFO     | src.db.database:390 | Leave 8 approved by user 6
+2026-04-06 17:36:39 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Sick days=1
+2026-04-06 18:03:59 | INFO     | src.db.database:306 | Leave submitted: id=9 by employee_id=2
+2026-04-06 18:57:34 | INFO     | src.db.database:306 | Leave submitted: id=10 by employee_id=4
+2026-04-06 18:57:34 | INFO     | src.db.database:390 | Leave 10 approved by user 6
+2026-04-06 18:57:34 | INFO     | src.db.database:533 | Leave balance deducted: employee=4 type=Annual days=2
+2026-04-06 21:19:34 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Casual days=7
+2026-04-06 21:46:41 | INFO     | src.db.database:306 | Leave submitted: id=11 by employee_id=2
+2026-04-06 22:12:33 | INFO     | src.db.database:390 | Leave 11 approved by user 6
+2026-04-06 22:12:33 | INFO     | src.db.database:533 | Leave balance deducted: employee=2 type=Annual days=1
+2026-04-07 15:55:08 | INFO     | src.db.database:533 | Leave balance deducted: employee=5 type=Sick days=9
+2026-04-07 15:55:08 | INFO     | src.db.database:306 | Leave submitted: id=12 by employee_id=5
+2026-04-07 15:55:15 | INFO     | src.db.database:406 | Leave 12 rejected by user 6
+2026-04-12 21:51:52 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-12 21:51:52 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-12 22:35:36 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-12 22:35:36 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-13 17:15:46 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-13 17:15:46 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-13 17:16:44 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-13 17:16:44 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-13 22:18:05 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-13 22:18:05 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-16 23:35:05 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-16 23:35:05 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-16 23:36:10 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-16 23:36:10 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 00:54:15 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 00:54:15 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 00:55:18 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 00:55:18 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 13:48:39 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 13:48:39 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 13:48:55 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 13:48:55 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 13:59:47 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 13:59:47 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 14:04:21 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 14:04:21 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 14:04:33 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 14:04:33 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 14:19:28 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 14:19:28 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 18:22:55 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 18:22:55 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 18:42:30 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 18:42:30 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 18:56:02 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 18:56:02 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 19:10:20 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 19:10:20 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 19:16:37 | INFO     | src.db.database:1181 | Scoring result stored: id=1 candidate=Unknown role=MERN Stack Developer overall=6.90 fit=Moderate Fit
+2026-04-17 19:18:50 | INFO     | src.db.database:1181 | Scoring result stored: id=2 candidate=Unknown role=MERN Stack Developer overall=0.50 fit=Poor Fit
+2026-04-17 19:25:51 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 19:25:51 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-17 19:28:02 | INFO     | src.db.database:1181 | Scoring result stored: id=3 candidate=Unknown role=MERN Stack Developer overall=7.70 fit=Good Fit
+2026-04-17 19:43:34 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-17 19:43:34 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:08:57 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:08:57 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:09:38 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:09:38 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:15:27 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:15:27 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:16:12 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:16:12 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:19:13 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:19:13 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:20:50 | INFO     | src.db.database:1181 | Scoring result stored: id=4 candidate=Unknown role=Unknown Role overall=4.20 fit=Weak Fit
+2026-04-18 12:28:08 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:28:08 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:29:18 | INFO     | src.db.database:1181 | Scoring result stored: id=5 candidate=Unknown role=Unknown Role overall=0.20 fit=Poor Fit
+2026-04-18 12:30:04 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:30:04 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-18 12:40:43 | DEBUG    | src.db.database:111 | Schema initialised
+2026-04-18 12:40:43 | INFO     | src.db.database:83 | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db

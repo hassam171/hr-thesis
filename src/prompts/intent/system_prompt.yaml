@@ -73,6 +73,22 @@ intents: |
                           Examples: "check for bias", "is the scoring fair",
                                     "run bias detection on results"
 
+  HR_CORRECT_WEIGHTS    — HR wants to correct/adjust the weights that were just assigned to a JD.
+                          Use ONLY after a weight assignment or scoring-with-JD result was shown.
+                          Slots: none required (corrections extracted from free text)
+                          Examples: "experience should be 4.5 not 3.5",
+                                    "change skills weight to 3.0",
+                                    "the experience weight is wrong, make it 4.0",
+                                    "update weights: skills=3.5, experience=4.0"
+
+  HR_CORRECT_SCORES     — HR wants to correct a candidate's section scores from the last scoring run.
+                          Use ONLY after a scoring result was shown.
+                          Slots: candidate_name (opt — needed when batch was scored)
+                          Examples: "Ali's experience score should be 3.2",
+                                    "change Sara's skills score to 2.8",
+                                    "the education score for Zara is wrong, it should be 1.2",
+                                    "correct scores: experience=3.0, skills=2.5"
+
   FINANCE  (Finance role and DBA only)
   ─────────────────────────────────────
   FINANCE_VIEW_SALARIES — Show all employees' current salaries, basic pay, allowances, net pay.
@@ -152,5 +168,6 @@ constraints: |
   - Never classify HR pipeline intents (HR_*) for non-HR roles — return UNKNOWN instead.
   - Never classify FINANCE_VIEW_SALARIES, FINANCE_RUN_PAYROLL, FINANCE_INCREMENT, or FINANCE_BUDGET_QUERY for non-Finance/DBA roles — return UNKNOWN.
   - Never classify ADMIN_* for non-DBA roles — return UNKNOWN.
+  - Only classify HR_CORRECT_WEIGHTS or HR_CORRECT_SCORES when the message clearly refers to changing a specific numeric weight or score — not a general complaint or question.
   - When unsure between GENERAL_QUERY and UNKNOWN, prefer GENERAL_QUERY.
   - Always return valid JSON. Never include comments inside the JSON.

@@ -85,11 +85,11 @@ from src.utils.logger import get_logger
 logger = get_logger(__name__)
 
 # ── paths ──────────────────────────────────────────────────────────────────────
-GT_DIR           = Config.GROUND_TRUTH_DIR.parent / "scoring"
-PAIRS_MANIFEST   = GT_DIR / "pairs_manifest.jsonl"
-SCORING_GT       = GT_DIR / "scoring_gt.jsonl"
-FEW_SHOT_FILE    = GT_DIR / "scoring_few_shot.jsonl"
-EVAL_OUT_DIR     = Path("evaluations") / "scoring"
+GT_DIR           = Config.GT_SCORING_DIR
+INPUT_FILE       = GT_DIR / "input.jsonl"    # JD text + resume text (50 pairs)
+SCORING_GT       = GT_DIR / "test.jsonl"     # GT scores (35 held-out pairs)
+FEW_SHOT_FILE    = GT_DIR / "few_shots.jsonl"  # 15 ChromaDB seed pairs (excluded)
+EVAL_OUT_DIR     = Config.SCORING_EVAL_DIR
 
 SECTIONS       = ["basic_info", "skills", "experience", "education", "self_evaluation"]
 GROQ_DELAY     = Config.GROQ_REQUEST_DELAY
@@ -106,33 +106,41 @@ FIT_LEVELS_ORDERED = [
 # ── data loading ───────────────────────────────────────────────────────────────
 
 def load_manifest() -> dict[str, dict]:
-    """Returns {pair_id: manifest_record}."""
+    """Returns {id: input_record} from input.jsonl (jd_text + resume_text)."""
     records = {}
-    with open(PAIRS_MANIFEST, encoding="utf-8") as f:
+    with open(INPUT_FILE, encoding="utf-8") as f:
         for line in f:
+            line = line.strip()
+            if not line:
+                continue
             rec = json.loads(line)
-            records[rec["pair_id"]] = rec
+            records[rec["id"]] = rec
     return records
 
 
 def load_ground_truth() -> dict[str, dict]:
-    """Returns {pair_id: gt_record}."""
+    """Returns {id: gt_record} from test.jsonl (35 held-out GT scores)."""
     records = {}
     with open(SCORING_GT, encoding="utf-8") as f:
         for line in f:
+            line = line.strip()
+            if not line:
+                continue
             rec = json.loads(line)
-            records[rec["pair_id"]] = rec
+            records[rec["id"]] = rec
     return records
 
 
 def load_seed_pair_ids() -> set[str]:
-    """Return pair_ids used as few-shot seeds — excluded from evaluation."""
+    """Return IDs used as few-shot seeds in ChromaDB — excluded from eval."""
     if not FEW_SHOT_FILE.exists():
         return set()
     ids = set()
     with open(FEW_SHOT_FILE, encoding="utf-8") as f:
         for line in f:
-            ids.add(json.loads(line)["pair_id"])
+            line = line.strip()
+            if line:
+                ids.add(json.loads(line)["id"])
     return ids
 
 
@@ -257,57 +265,39 @@ def run_pair(
     zero_shot: bool = False,
 ) -> dict:
     """
-    Run the agent on one GT pair and return a result dict with:
-      pair_id, pred_overall, pred_fit_level, pred_section_scores,
-      pred_university_tier, pred_confidence, pred_confidence_level,
-      tools_called, latency_ms, error (if any)
+    Run the agent on one GT pair and return a result dict.
+    manifest record comes from input.jsonl: {id, domain, role_title, weights, jd_text, resume_text}
     """
-    resume_data = manifest.get("resume", {})
+    resume_text = manifest.get("resume_text", "")
     jd_text     = manifest.get("jd_text", "")
-    jd_role     = manifest.get("jd_role", "")
+    jd_role     = manifest.get("role_title", "")
+    pre_weights = manifest.get("weights") or None
 
     try:
-        if use_files:
-            # Use actual file parsing — requires file_path in manifest
-            file_path = resume_data.get("file_path", "")
-            if not file_path or not Path(file_path).exists():
-                raise FileNotFoundError(f"Resume file not found: {file_path}")
+        # Write resume_text to a temp file — agent expects file_path
+        import tempfile, os
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".txt", delete=False, encoding="utf-8"
+        ) as tmp:
+            tmp.write(resume_text)
+            tmp_path = tmp.name
+
+        try:
             result = agent.run(
                 message=f"Score this candidate for the role: {jd_role}",
                 user_id=1,
                 user_role="HR",
-                resume_file_path=file_path,
+                resume_file_path=tmp_path,
                 jd_text=jd_text,
                 role_title=jd_role,
+                pre_computed_weights=pre_weights,
                 zero_shot=zero_shot,
             )
-        else:
-            # Use text sections from manifest (faster, no file I/O)
-            resume_text = _resume_to_text(resume_data)
-
-            # Patch agent via a temp file write (agent expects file_path or candidate_id)
-            import tempfile, os
-            with tempfile.NamedTemporaryFile(
-                mode="w", suffix=".txt", delete=False, encoding="utf-8"
-            ) as tmp:
-                tmp.write(resume_text)
-                tmp_path = tmp.name
-
+        finally:
             try:
-                result = agent.run(
-                    message=f"Score this candidate for the role: {jd_role}",
-                    user_id=1,
-                    user_role="HR",
-                    resume_file_path=tmp_path,
-                    jd_text=jd_text,
-                    role_title=jd_role,
-                    zero_shot=zero_shot,
-                )
-            finally:
-                try:
-                    os.unlink(tmp_path)
-                except Exception:
-                    pass
+                os.unlink(tmp_path)
+            except Exception:
+                pass
 
         return {
             "pair_id":              pair_id,
@@ -529,31 +519,26 @@ def main() -> None:
                         help=f"Delay in seconds between agent calls (default: {GROQ_DELAY})")
     args = parser.parse_args()
 
-    manifest   = load_manifest()
-    gt         = load_ground_truth()
-    seed_ids   = load_seed_pair_ids()
+    manifest   = load_manifest()   # {id: input_record} — 50 pairs with JD+resume text
+    gt         = load_ground_truth()   # {id: gt_record} — 35 held-out test pairs
+    seed_ids   = load_seed_pair_ids()  # 15 ChromaDB seed IDs (cal_021-035)
 
     mode_label = "zero_shot" if args.zero_shot else "few_shot"
     print(f"\n  Evaluation mode : {mode_label.upper()}")
-    print(f"  Seed pairs      : {len(seed_ids)} (excluded from eval — used for ChromaDB seeding)")
+    print(f"  Seed pairs      : {len(seed_ids)} (ChromaDB seeds — excluded from eval)")
 
-    # Build held-out eval set (exclude seed pairs)
-    pairs = [pid for pid in manifest if pid not in seed_ids]
+    # Build eval set: GT test pairs that also have input text
+    pairs = [pid for pid in gt if pid in manifest and pid not in seed_ids]
     if args.domain:
-        pairs = [p for p in pairs if manifest[p].get("jd_domain", "").lower() == args.domain.lower()]
+        pairs = [p for p in pairs if manifest[p].get("domain", "").lower() == args.domain.lower()]
         print(f"  Domain filter   : '{args.domain}' -> {len(pairs)} pairs")
     if args.limit:
         pairs = pairs[: args.limit]
         print(f"  Limit           : {args.limit} pairs")
 
-    missing_gt = [p for p in pairs if p not in gt]
-    if missing_gt:
-        print(f"  WARNING: {len(missing_gt)} pairs have no GT record — skipped")
-        pairs = [p for p in pairs if p in gt]
-
     total = len(pairs)
+    print(f"  GT test pairs   : {len(gt)}  |  input records: {len(manifest)}")
     print(f"  Eval pairs      : {total}")
-    print(f"  Input mode      : {'file-parsing' if args.use_files else 'text-sections (faster)'}")
     print(f"  Delay           : {args.delay}s between calls")
 
     agent = ResumeScoringAgent()
@@ -563,10 +548,8 @@ def main() -> None:
     for i, pair_id in enumerate(pairs, 1):
         manifest_rec = manifest[pair_id]
         print(f"\n  [{i:02d}/{total}] {pair_id}  "
-              f"resume={manifest_rec.get('resume_id')}  "
-              f"jd={manifest_rec.get('jd_id')}  "
-              f"domain={manifest_rec.get('jd_domain')}  "
-              f"type={manifest_rec.get('pair_type')}")
+              f"domain={manifest_rec.get('domain')}  "
+              f"role={manifest_rec.get('role_title','')[:25]}")
 
         result = run_pair(
             agent, pair_id, manifest_rec,
@@ -575,8 +558,8 @@ def main() -> None:
         )
 
         # Attach metadata for aggregation
-        result["_domain"]    = manifest_rec.get("jd_domain", "unknown")
-        result["_pair_type"] = manifest_rec.get("pair_type", "unknown")
+        result["_domain"]    = manifest_rec.get("domain", "unknown")
+        result["_pair_type"] = "matched"  # all our pairs are matched resume+JD
 
         if result["error"]:
             print(f"    ERROR: {result['error']}")
@@ -630,7 +613,7 @@ def main() -> None:
                 "pair_id":    r["pair_id"],
                 "gt_overall": gt.get(r["pair_id"], {}).get("overall"),
                 "gt_fit":     gt.get(r["pair_id"], {}).get("fit_level"),
-                "gt_scores":  gt.get(r["pair_id"], {}).get("scores", {}),
+                "gt_scores":  gt.get(r["pair_id"], {}).get("section_scores", {}),
                 "gt_tier":    gt.get(r["pair_id"], {}).get("university_tier"),
                 **{k: v for k, v in r.items() if not k.startswith("_")},
             }
