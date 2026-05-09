@@ -1,0 +1,242 @@
+[
+  {
+    "pair_id": "gt2_018",
+    "candidate_name": "Asif Masood",
+    "domain": "it",
+    "pred": 2.6,
+    "gt": 7.78,
+    "err": -5.18
+  },
+  {
+    "pair_id": "gt2_025",
+    "candidate_name": "Muhammad Faran",
+    "domain": "it",
+    "pred": 2.78,
+    "gt": 7.91,
+    "err": -5.13
+  },
+  {
+    "pair_id": "gt2_040",
+    "candidate_name": "Asim Mushtaq",
+    "domain": "it",
+    "pred": 1.55,
+    "gt": 6.4,
+    "err": -4.85
+  },
+  {
+    "pair_id": "gt2_005",
+    "candidate_name": "Sana Ameer",
+    "domain": "hr",
+    "pred": 3.04,
+    "gt": 7.57,
+    "err": -4.53
+  },
+  {
+    "pair_id": "gt2_019",
+    "candidate_name": "Asim Mushtaq",
+    "domain": "it",
+    "pred": 3.55,
+    "gt": 7.78,
+    "err": -4.23
+  },
+  {
+    "pair_id": "gt2_034",
+    "candidate_name": "Sana Ameer",
+    "domain": "hr",
+    "pred": 2.18,
+    "gt": 6.4,
+    "err": -4.22
+  },
+  {
+    "pair_id": "gt2_039",
+    "candidate_name": "Asif Masood",
+    "domain": "it",
+    "pred": 2.25,
+    "gt": 6.4,
+    "err": -4.15
+  },
+  {
+    "pair_id": "gt2_027",
+    "candidate_name": "ASIMA HABIB",
+    "domain": "it",
+    "pred": 3.67,
+    "gt": 7.78,
+    "err": -4.11
+  },
+  {
+    "pair_id": "gt2_028",
+    "candidate_name": "Azam Hussain",
+    "domain": "it",
+    "pred": 3.76,
+    "gt": 7.78,
+    "err": -4.02
+  },
+  {
+    "pair_id": "gt2_033",
+    "candidate_name": "SAIRA KAUSAR",
+    "domain": "hr",
+    "pred": 2.8,
+    "gt": 6.72,
+    "err": -3.92
+  },
+  {
+    "pair_id": "gt2_030",
+    "candidate_name": "Arslan Sarwar",
+    "domain": "it",
+    "pred": 4.11,
+    "gt": 7.78,
+    "err": -3.67
+  },
+  {
+    "pair_id": "gt2_014",
+    "candidate_name": "Muhammad Anwar Rasheed",
+    "domain": "hr",
+    "pred": 4.58,
+    "gt": 7.98,
+    "err": -3.4
+  },
+  {
+    "pair_id": "gt2_002",
+    "candidate_name": "Omar Ur Rasool Al Shafiq",
+    "domain": "finance",
+    "pred": 5.7,
+    "gt": 8.98,
+    "err": -3.28
+  },
+  {
+    "pair_id": "gt2_006",
+    "candidate_name": "Shaaban Ali",
+    "domain": "hr",
+    "pred": 4.71,
+    "gt": 7.99,
+    "err": -3.28
+  },
+  {
+    "pair_id": "gt2_007",
+    "candidate_name": "Mukhtar Hussain",
+    "domain": "hr",
+    "pred": 4.98,
+    "gt": 8.13,
+    "err": -3.15
+  },
+  {
+    "pair_id": "gt2_017",
+    "candidate_name": "Asadullah Aziz",
+    "domain": "it",
+    "pred": 4.98,
+    "gt": 8.13,
+    "err": -3.15
+  },
+  {
+    "pair_id": "gt2_009",
+    "candidate_name": "Syed Sohaib Raza",
+    "domain": "hr",
+    "pred": 5.87,
+    "gt": 8.98,
+    "err": -3.11
+  },
+  {
+    "pair_id": "gt2_020",
+    "candidate_name": "Asjad Rehman",
+    "domain": "it",
+    "pred": 4.7,
+    "gt": 7.78,
+    "err": -3.08
+  },
+  {
+    "pair_id": "gt2_004",
+    "candidate_name": "SAIRA KAUSAR",
+    "domain": "hr",
+    "pred": 5.1,
+    "gt": 7.99,
+    "err": -2.89
+  },
+  {
+    "pair_id": "gt2_023",
+    "candidate_name": "Baraka Otmane",
+    "domain": "it",
+    "pred": 5.1,
+    "gt": 7.99,
+    "err": -2.89
+  },
+  {
+    "pair_id": "gt2_022",
+    "candidate_name": "Ali Zain",
+    "domain": "it",
+    "pred": 6.1,
+    "gt": 8.96,
+    "err": -2.86
+  },
+  {
+    "pair_id": "gt2_036",
+    "candidate_name": "Mukhtar Hussain",
+    "domain": "hr",
+    "pred": 3.78,
+    "gt": 6.56,
+    "err": -2.78
+  },
+  {
+    "pair_id": "gt2_021",
+    "candidate_name": "Azeem Zahid",
+    "domain": "it",
+    "pred": 5.53,
+    "gt": 8.13,
+    "err": -2.6
+  },
+  {
+    "pair_id": "gt2_013",
+    "candidate_name": "Syed Muhammad Adnan Haider",
+    "domain": "hr",
+    "pred": 5.6,
+    "gt": 8.13,
+    "err": -2.53
+  },
+  {
+    "pair_id": "gt2_015",
+    "candidate_name": "Rasikh Aziz",
+    "domain": "hr",
+    "pred": 6.42,
+    "gt": 8.9,
+    "err": -2.48
+  },
+  {
+    "pair_id": "gt2_016",
+    "candidate_name": "Shahid Iqbal",
+    "domain": "hr",
+    "pred": 6.45,
+    "gt": 8.8,
+    "err": -2.35
+  },
+  {
+    "pair_id": "gt2_010",
+    "candidate_name": "Arooj Kiran",
+    "domain": "hr",
+    "pred": 5.92,
+    "gt": 8.13,
+    "err": -2.21
+  },
+  {
+    "pair_id": "gt2_012",
+    "candidate_name": "Muhammad Haris Khan",
+    "domain": "hr",
+    "pred": 6.02,
+    "gt": 8.13,
+    "err": -2.11
+  },
+  {
+    "pair_id": "gt2_026",
+    "candidate_name": "Muzammil Ali",
+    "domain": "it",
+    "pred": 6.95,
+    "gt": 9.02,
+    "err": -2.07
+  },
+  {
+    "pair_id": "gt2_029",
+    "candidate_name": "Arslan Ali",
+    "domain": "it",
+    "pred": 6.1,
+    "gt": 8.13,
+    "err": -2.03
+  }
+]

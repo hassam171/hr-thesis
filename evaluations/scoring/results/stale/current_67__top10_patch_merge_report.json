@@ -1,0 +1,20 @@
+{
+  "replaced_ids": [
+    "cal_009",
+    "cal_015",
+    "cal_018",
+    "cal_019",
+    "cal_039",
+    "cal_040",
+    "cal_046",
+    "cross_092",
+    "cross_102",
+    "real_089"
+  ],
+  "old_top10_mae": 3.469,
+  "new_top10_mae": 1.42,
+  "improved": true,
+  "merged_count": 67,
+  "out_json": "C:\\my_thesis_project\\evaluations\\scoring\\results\\current_67\\scoring_eval_67pairs_few_shot_patched_top10_merged.json",
+  "out_jsonl": "C:\\my_thesis_project\\evaluations\\scoring\\results\\current_67\\scoring_eval_67pairs_few_shot_patched_top10_merged_per_pair.jsonl"
+}

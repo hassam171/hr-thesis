@@ -23,6 +23,7 @@ Thesis: Multi-Agent HR Recruitment System — Bahria University
 from __future__ import annotations
 
 from typing import Any
+import io
 
 from src.agents.resume_scoring_agent import ResumeScoringAgent, ScoringResult
 from src.graph.state import AgentState
@@ -65,16 +66,38 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
     uploaded     = state.get("uploaded_files", [])
     intent       = state.get("intent", "HR_SCORE_WITH_JD")
 
-    last_message = messages[-1].content if messages else ""
+    # Chat history can contain either LangChain message objects or plain dicts.
+    # Support both to avoid crashes during mixed UI/graph flows.
+    last_message = ""
+    if messages:
+        last = messages[-1]
+        if hasattr(last, "content"):
+            last_message = getattr(last, "content", "") or ""
+        elif isinstance(last, dict):
+            last_message = str(last.get("content", "") or "")
 
     # ── detect what was uploaded ──────────────────────────────────────────────
+    # uploaded_files can contain:
+    #   1) plain file path strings
+    #   2) dicts from UI upload payloads ({name, bytes, ...})
+    # scoring_node only needs true paths here; dict payloads are handled upstream
+    # by parallel_extract_node and passed as pre_extracted state.
+    uploaded_paths: list[str] = []
+    for f in uploaded:
+        if isinstance(f, str):
+            uploaded_paths.append(f)
+        elif isinstance(f, dict):
+            maybe_path = f.get("path") or f.get("file_path") or f.get("temp_path")
+            if isinstance(maybe_path, str):
+                uploaded_paths.append(maybe_path)
+
     resume_files = [
-        f for f in uploaded
+        f for f in uploaded_paths
         if any(f.lower().endswith(ext) for ext in (".pdf", ".docx", ".txt"))
         and not _looks_like_jd(f)
     ]
     jd_files = [
-        f for f in uploaded
+        f for f in uploaded_paths
         if any(f.lower().endswith(ext) for ext in (".pdf", ".docx", ".txt"))
         and _looks_like_jd(f)
     ]
@@ -91,10 +114,15 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         )
         return {
             "messages": messages + [AIMessage(content=response)],
+            "response": response,
             "agent_output": {"action": "multi_jd_rejected"},
         }
 
-    jd_text     = slots.get("jd_text", "") or _read_jd_file(jd_files[0] if jd_files else "")
+    jd_text     = (
+        slots.get("jd_text", "")
+        or _read_jd_file(jd_files[0] if jd_files else "")
+        or _extract_jd_text_from_upload_dicts(uploaded)
+    )
     role_title  = slots.get("role_title", "") or slots.get("jd_role", "")
     candidate_id = slots.get("candidate_id")
 
@@ -109,6 +137,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         )
         return {
             "messages": messages + [AIMessage(content=response)],
+            "response": response,
             "agent_output": {"action": "redirect_to_weight_agent", "jd_text": jd_text},
         }
 
@@ -122,6 +151,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         )
         return {
             "messages": messages + [AIMessage(content=response)],
+            "response": response,
             "agent_output": {"action": "missing_role"},
         }
 
@@ -145,10 +175,17 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
 
     # ── batch mode: multiple resumes ──────────────────────────────────────────
     if len(resume_files) > 1 or (pre_extracted and len(pre_extracted) > 1):
-        # Use pre-extracted texts if available, otherwise use file paths
+        # Build resume list with pre-extracted text/sections when available.
+        # sections_json (structured 5-section JSON from ResumeExtractorAgent) is
+        # preferred over raw text — parse_resume_file short-circuits with it so
+        # the extractor never runs inside the scoring tool loop.
         if pre_extracted and len(pre_extracted) > 1:
             resumes = [
-                {"file_path": r["file_path"], "name": r["name"], "text": r["text"]}
+                {
+                    "file_path": r["file_path"],
+                    "name":      r["name"],
+                    "text":      r.get("sections_json") or r.get("text", ""),
+                }
                 for r in pre_extracted
             ]
         else:
@@ -159,6 +196,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
                 )
                 return {
                     "messages": messages + [AIMessage(content=response)],
+                    "response": response,
                     "agent_output": {"action": "missing_jd_for_batch"},
                 }
             resumes = [{"file_path": f, "name": _filename(f)} for f in resume_files]
@@ -168,7 +206,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
             jd_text=jd_text or f"Role: {role_title}",
             user_id=user_id,
             user_role=user_role,
-            pre_computed_weights=pre_weights,   # pass pre-computed if available
+            pre_computed_weights=pre_weights,
         )
         scored_dicts = [r.to_dict() for r in results]
 
@@ -202,6 +240,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         response = _format_batch_response(results, jd_text, role_title) + bias_section
         return {
             "messages": messages + [AIMessage(content=response)],
+            "response": response,
             "scored_resumes": scored_dicts,
             "bias_report":    bias_dict,
             "agent_output": {
@@ -214,13 +253,25 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
     # ── single resume mode ────────────────────────────────────────────────────
     file_path = resume_files[0] if resume_files else None
 
-    if not file_path and not candidate_id:
+    # Always prefer sections_json from parallel_extract_node; fall back to raw text only
+    # if extraction produced nothing (sections_json is None or empty).
+    single_pre_text = None
+    if pre_extracted and len(pre_extracted) == 1:
+        r = pre_extracted[0]
+        single_pre_text = r.get("sections_json") or r.get("text") or None
+        if not file_path:
+            file_path = r.get("file_path") or None
+
+    # Missing-resume guard should pass when we already have extracted text from
+    # parallel_extract_node (single_pre_text), even if no local file path exists.
+    if not file_path and not candidate_id and not single_pre_text:
         response = (
             "Please upload a resume (PDF, DOCX, or TXT) to score, "
             "or tell me the candidate ID."
         )
         return {
             "messages": messages + [AIMessage(content=response)],
+            "response": response,
             "agent_output": {"action": "missing_resume"},
         }
 
@@ -231,6 +282,7 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
         candidate_id=candidate_id,
         role_title=role_title or None,
         resume_file_path=file_path,
+        resume_text=single_pre_text,
         jd_text=jd_text or None,
         pre_computed_weights=pre_weights,
     )
@@ -238,6 +290,8 @@ def scoring_node(state: AgentState) -> dict[str, Any]:
     response = _format_single_response(result)
     return {
         "messages":    messages + [AIMessage(content=response)],
+        "response":    response,
+        "scored_resumes": [result.to_dict()],
         "agent_output": {
             "action":      "scored",
             "result":      result.to_dict(),
@@ -276,6 +330,13 @@ def _format_single_response(result: ScoringResult) -> str:
         lines += ["", "**Gaps:**"]
         for g in result.gaps[:3]:
             lines.append(f"  ✗ {g}")
+
+    # Always include at least one explanation line, even when strengths/gaps are sparse.
+    reasoning = (result.reasoning or "").strip()
+    if reasoning:
+        one_line = reasoning.splitlines()[0].strip()
+        if one_line:
+            lines += ["", f"**Explanation:** {one_line}"]
 
     lines += [
         "",
@@ -344,6 +405,42 @@ def _read_jd_file(file_path: str) -> str:
         return extract_text_from_file(file_path)
     except Exception:
         return ""
+
+
+def _extract_jd_text_from_upload_dicts(uploaded_files: list[Any]) -> str:
+    """Extract JD text from in-memory uploaded files (dict payloads)."""
+    jd_keywords = ["jd", "job", "description", "requirement", "vacancy", "position"]
+    texts: list[str] = []
+
+    for f in uploaded_files or []:
+        if not isinstance(f, dict):
+            continue
+        name = str(f.get("name", "")).lower()
+        data = f.get("bytes", b"")
+        if not data or not any(k in name for k in jd_keywords):
+            continue
+        try:
+            if name.endswith(".pdf"):
+                import pdfplumber
+                with pdfplumber.open(io.BytesIO(data)) as pdf:
+                    pages = [p.extract_text() or "" for p in pdf.pages]
+                    txt = "\n".join(pages).strip()
+                    if txt:
+                        texts.append(txt)
+            elif name.endswith(".docx") or name.endswith(".doc"):
+                from docx import Document
+                doc = Document(io.BytesIO(data))
+                txt = "\n".join(p.text for p in doc.paragraphs).strip()
+                if txt:
+                    texts.append(txt)
+            elif name.endswith(".txt"):
+                txt = data.decode("utf-8", errors="ignore").strip()
+                if txt:
+                    texts.append(txt)
+        except Exception as exc:
+            logger.warning(f"Could not parse uploaded JD '{name}': {exc}")
+
+    return "\n\n".join(texts).strip()
 
 
 def _filename(path: str) -> str:

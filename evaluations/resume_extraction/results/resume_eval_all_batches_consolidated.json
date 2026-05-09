@@ -1,0 +1,1538 @@
+{
+  "summary": {
+    "total_files": 22,
+    "active_files": 4,
+    "stale_files": 18,
+    "distinct_resume_set_groups": 6
+  },
+  "files": [
+    {
+      "file": "evaluations/resume_extraction/results/resume_eval_20260419_192116.json",
+      "location": "active",
+      "timestamp": "20260419_192116",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.9333,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.96
+        },
+        "field_em": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.9333,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.96
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0524,
+            "tools": 0.2809,
+            "soft": 0.464,
+            "languages": 0.0
+          },
+          "overall": 0.4795
+        },
+        "entity_recall": {
+          "degrees": 0.9333,
+          "jobs": 0.9333,
+          "certifications": 0.9583
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.8781
+      },
+      "resume_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/resume_eval_20260419_192223.json",
+      "location": "active",
+      "timestamp": "20260419_192223",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 0.9333,
+            "github": 1.0
+          },
+          "overall": 0.9867
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 0.9333,
+            "github": 1.0
+          },
+          "overall": 0.9867
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.1457,
+            "soft": 0.2494,
+            "languages": 0.5067
+          },
+          "overall": 0.4388
+        },
+        "entity_recall": {
+          "degrees": 0.8667,
+          "jobs": 0.9833,
+          "certifications": 0.6667
+        },
+        "routing_score": 0.9556,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.8731
+      },
+      "resume_ids": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/resume_eval_20260419_192324.json",
+      "location": "active",
+      "timestamp": "20260419_192324",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 0.8,
+            "github": 1.0
+          },
+          "overall": 0.96
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 0.8,
+            "github": 1.0
+          },
+          "overall": 0.96
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.3088,
+            "tools": 0.334,
+            "soft": 0.2877,
+            "languages": 0.1333
+          },
+          "overall": 0.6087
+        },
+        "entity_recall": {
+          "degrees": 1.0,
+          "jobs": 1.0,
+          "certifications": 0.8542
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.9202
+      },
+      "resume_ids": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/resume_eval_20260419_192346.json",
+      "location": "active",
+      "timestamp": "20260419_192346",
+      "date": "2026-04-19",
+      "n_evaluated": 5,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 5,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 1.0
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 1.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 1.0
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.1333,
+            "tools": 0.4655,
+            "soft": 0.4662,
+            "languages": 0.2
+          },
+          "overall": 0.7821
+        },
+        "entity_recall": {
+          "degrees": 1.0,
+          "jobs": 0.9,
+          "certifications": 1.0
+        },
+        "routing_score": 1.0,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.9491
+      },
+      "resume_ids": [
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_180056.json",
+      "location": "stale",
+      "timestamp": "20260419_180056",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.0
+        },
+        "entity_recall": {
+          "degrees": 0.0,
+          "jobs": 0.0,
+          "certifications": 0.0
+        },
+        "routing_score": 0.6667,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 20.0,
+          "pearson_r": null
+        },
+        "overall_score": 0.37
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_180743.json",
+      "location": "stale",
+      "timestamp": "20260419_180743",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.3333,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.1
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 45.0,
+          "pearson_r": null
+        },
+        "overall_score": 0.4825
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_181035.json",
+      "location": "stale",
+      "timestamp": "20260419_181035",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.0
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 45.0,
+          "pearson_r": null,
+          "annotated": 2
+        },
+        "overall_score": 0.4575
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_181345.json",
+      "location": "stale",
+      "timestamp": "20260419_181345",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.0
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 45.0,
+          "pearson_r": null,
+          "annotated": 2
+        },
+        "overall_score": 0.4575
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_181525.json",
+      "location": "stale",
+      "timestamp": "20260419_181525",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.0
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.4474
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_182512.json",
+      "location": "stale",
+      "timestamp": "20260419_182512",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.8533
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0524,
+            "tools": 0.2809,
+            "soft": 0.464,
+            "languages": 0.0
+          },
+          "overall": 0.1748
+        },
+        "entity_recall": {
+          "degrees": 0.9333,
+          "jobs": 0.9333,
+          "certifications": 0.9583
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.6986
+      },
+      "resume_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_182708.json",
+      "location": "stale",
+      "timestamp": "20260419_182708",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.1666
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.4957
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_182845.json",
+      "location": "stale",
+      "timestamp": "20260419_182845",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.8533
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0524,
+            "tools": 0.2809,
+            "soft": 0.464,
+            "languages": 0.0
+          },
+          "overall": 0.4488
+        },
+        "entity_recall": {
+          "degrees": 0.9333,
+          "jobs": 0.9333,
+          "certifications": 0.9583
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.7781
+      },
+      "resume_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_183010.json",
+      "location": "stale",
+      "timestamp": "20260419_183010",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.25
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.5586
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_183134.json",
+      "location": "stale",
+      "timestamp": "20260419_183134",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.8533
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0524,
+            "tools": 0.2809,
+            "soft": 0.464,
+            "languages": 0.0
+          },
+          "overall": 0.4795
+        },
+        "entity_recall": {
+          "degrees": 0.9333,
+          "jobs": 0.9333,
+          "certifications": 0.9583
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.844
+      },
+      "resume_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_184225.json",
+      "location": "stale",
+      "timestamp": "20260419_184225",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.5333,
+            "linkedin": 0.9333,
+            "github": 1.0
+          },
+          "overall": 0.8933
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.1457,
+            "soft": 0.2494,
+            "languages": 0.5067
+          },
+          "overall": 0.4388
+        },
+        "entity_recall": {
+          "degrees": 0.8667,
+          "jobs": 0.9833,
+          "certifications": 0.6667
+        },
+        "routing_score": 0.9556,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.8432
+      },
+      "resume_ids": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_184743.json",
+      "location": "stale",
+      "timestamp": "20260419_184743",
+      "date": "2026-04-19",
+      "n_evaluated": 8,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 8,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.875,
+            "linkedin": 0.625,
+            "github": 1.0
+          },
+          "overall": 0.9
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.579,
+            "tools": 0.2651,
+            "soft": 0.0833,
+            "languages": 0.25
+          },
+          "overall": 0.6706
+        },
+        "entity_recall": {
+          "degrees": 1.0,
+          "jobs": 1.0,
+          "certifications": 1.0
+        },
+        "routing_score": 1.0,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.9153
+      },
+      "resume_ids": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_185855.json",
+      "location": "stale",
+      "timestamp": "20260419_185855",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "field_em": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.0,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.6
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.25
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.5586
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_190052.json",
+      "location": "stale",
+      "timestamp": "20260419_190052",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.8533
+        },
+        "field_em": {
+          "per_field": {
+            "name": 0.9333,
+            "email": 0.9333,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.8533
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0524,
+            "tools": 0.2809,
+            "soft": 0.464,
+            "languages": 0.0
+          },
+          "overall": 0.4795
+        },
+        "entity_recall": {
+          "degrees": 0.9333,
+          "jobs": 0.9333,
+          "certifications": 0.9583
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 9
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.844
+      },
+      "resume_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_190855.json",
+      "location": "stale",
+      "timestamp": "20260419_190855",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.5333,
+            "linkedin": 0.9333,
+            "github": 1.0
+          },
+          "overall": 0.8933
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.6667,
+            "linkedin": 0.9333,
+            "github": 1.0
+          },
+          "overall": 0.92
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.1457,
+            "soft": 0.2494,
+            "languages": 0.5067
+          },
+          "overall": 0.4388
+        },
+        "entity_recall": {
+          "degrees": 0.8667,
+          "jobs": 0.9833,
+          "certifications": 0.6667
+        },
+        "routing_score": 0.9556,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.8432
+      },
+      "resume_ids": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_191402.json",
+      "location": "stale",
+      "timestamp": "20260419_191402",
+      "date": "2026-04-19",
+      "n_evaluated": 15,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 15,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.6667,
+            "linkedin": 0.8,
+            "github": 1.0
+          },
+          "overall": 0.8933
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.7333,
+            "linkedin": 0.8,
+            "github": 1.0
+          },
+          "overall": 0.9067
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.3088,
+            "tools": 0.334,
+            "soft": 0.2877,
+            "languages": 0.1333
+          },
+          "overall": 0.6087
+        },
+        "entity_recall": {
+          "degrees": 1.0,
+          "jobs": 1.0,
+          "certifications": 0.8542
+        },
+        "routing_score": 0.9778,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.8988
+      },
+      "resume_ids": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_191646.json",
+      "location": "stale",
+      "timestamp": "20260419_191646",
+      "date": "2026-04-19",
+      "n_evaluated": 5,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 5,
+        "scalar": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.88
+        },
+        "field_em": {
+          "per_field": {
+            "name": 1.0,
+            "email": 1.0,
+            "phone": 0.4,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.88
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.1333,
+            "tools": 0.4655,
+            "soft": 0.4662,
+            "languages": 0.2
+          },
+          "overall": 0.7821
+        },
+        "entity_recall": {
+          "degrees": 1.0,
+          "jobs": 0.9,
+          "certifications": 1.0
+        },
+        "routing_score": 1.0,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.9107
+      },
+      "resume_ids": [
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "file": "evaluations/resume_extraction/results/stale/resume_eval_20260419_192003.json",
+      "location": "stale",
+      "timestamp": "20260419_192003",
+      "date": "2026-04-19",
+      "n_evaluated": 2,
+      "n_skipped": 0,
+      "run_agent": true,
+      "aggregate": {
+        "n_evaluated": 2,
+        "scalar": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.5,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.7
+        },
+        "field_em": {
+          "per_field": {
+            "name": 0.5,
+            "email": 0.5,
+            "phone": 0.5,
+            "linkedin": 1.0,
+            "github": 1.0
+          },
+          "overall": 0.7
+        },
+        "skills": {
+          "per_type": {
+            "technical": 0.0,
+            "tools": 0.0,
+            "soft": 0.0,
+            "languages": 0.0
+          },
+          "overall": 0.25
+        },
+        "entity_recall": {
+          "degrees": 0.5,
+          "jobs": 0.5,
+          "certifications": 1.0
+        },
+        "routing_score": 0.8334,
+        "anomaly_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "completeness": {
+          "mae": 0.0,
+          "pearson_r": null,
+          "annotated": 0
+        },
+        "overall_score": 0.5907
+      },
+      "resume_ids": [
+        1,
+        2
+      ]
+    }
+  ],
+  "identical_resume_set_groups": [
+    {
+      "set_size": 2,
+      "file_count": 9,
+      "files": [
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_180056.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_180743.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_181035.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_181345.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_181525.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_182708.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_183010.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_185855.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_192003.json"
+      ]
+    },
+    {
+      "set_size": 15,
+      "file_count": 5,
+      "files": [
+        "evaluations/resume_extraction/results/resume_eval_20260419_192116.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_182512.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_182845.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_183134.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_190052.json"
+      ]
+    },
+    {
+      "set_size": 15,
+      "file_count": 3,
+      "files": [
+        "evaluations/resume_extraction/results/resume_eval_20260419_192223.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_184225.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_190855.json"
+      ]
+    },
+    {
+      "set_size": 15,
+      "file_count": 2,
+      "files": [
+        "evaluations/resume_extraction/results/resume_eval_20260419_192324.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_191402.json"
+      ]
+    },
+    {
+      "set_size": 5,
+      "file_count": 2,
+      "files": [
+        "evaluations/resume_extraction/results/resume_eval_20260419_192346.json",
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_191646.json"
+      ]
+    },
+    {
+      "set_size": 8,
+      "file_count": 1,
+      "files": [
+        "evaluations/resume_extraction/results/stale/resume_eval_20260419_184743.json"
+      ]
+    }
+  ],
+  "merged_latest_per_resume_metrics": {
+    "unique_resume_ids": 50,
+    "scalar_overall": 0.972,
+    "skills_overall": 0.5363,
+    "degree_recall": 0.94,
+    "job_recall": 0.965,
+    "cert_recall_nonempty": 0.837,
+    "routing_score": 0.9733,
+    "overall_score": 0.8963,
+    "anomaly_f1": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 14
+    }
+  }
+}

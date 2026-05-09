@@ -60,6 +60,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from difflib import SequenceMatcher
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -118,6 +119,21 @@ DOMAIN_DEFAULT_WEIGHTS = {
     "data_science":     {"basic_info": 0.5, "skills": 3.5, "experience": 3.5, "education": 2.0, "self_evaluation": 0.5},
     "general":          {"basic_info": 1.0, "skills": 3.0, "experience": 3.5, "education": 2.0, "self_evaluation": 0.5},
 }
+
+
+def _infer_role_from_jd_text(jd_text: str) -> str:
+    """Best-effort role title extraction from raw JD text."""
+    if not jd_text:
+        return "Unknown Role"
+    lines = [ln.strip() for ln in str(jd_text).splitlines() if ln.strip()]
+    # Prefer short title-like lines from top of JD.
+    for ln in lines[:12]:
+        low = ln.lower()
+        if len(ln) > 80:
+            continue
+        if any(k in low for k in ("analyst", "engineer", "developer", "manager", "specialist", "associate", "lead", "officer")):
+            return ln
+    return lines[0][:80] if lines else "Unknown Role"
 
 _TOOL_INSTRUCTIONS = """
 TOOL USAGE PROTOCOL — RESUME SCORING AGENT
@@ -220,13 +236,22 @@ STEP 7 — SCORE EACH SECTION (all 5, in any order)
     Use the ratio: 3/5 = 0.60, so your baseline is 0.60 × 4 = 2.4, then adjust
     up/down based on how your candidate compares to the retrieved candidate.
 
+  SKILLS AUGMENTATION (IMPORTANT):
+  When calling score_skills, if the dedicated skills section is sparse (< 5 skills listed),
+  you MUST supplement it with skills and tools evidenced in the experience bullets.
+  Pass as skills_data: the skills section + "Additional skills from experience: [tools/systems/
+  methods mentioned in work experience bullets]".
+  Also include professional qualifications from education as demonstrated skills
+  (e.g. ACCA/ICAP → financial accounting, auditing, IFRS; CFA → investment analysis).
+
 ════════════════════════════════════════════════════════════════
 STEP 8 — VALIDATE ALL SCORES (MANDATORY)
 ════════════════════════════════════════════════════════════════
 After scoring all 5 sections, call:
-  validate_scores('{"basic_info": X, "skills": X, "experience": X,
-                    "education": X, "self_evaluation": X}')
+  validate_scores(basic_info=X, skills=X, experience=X,
+                  education=X, self_evaluation=X)
 
+  Pass each section score as a separate float argument.
   - If VALID → proceed to Step 9.
   - If INVALID → read the error message carefully. Re-call the offending
     section scorer with a corrected value, then call validate_scores again.
@@ -268,6 +293,7 @@ class ScoringResult:
     university_tier:  str
     jd_match_source:  str
     few_shot_used:    bool
+    retrieved_examples_count: int
     confidence:       float
     confidence_level: str
     reasoning:        str
@@ -289,6 +315,7 @@ class ScoringResult:
             "university_tier":  self.university_tier,
             "jd_match_source":  self.jd_match_source,
             "few_shot_used":    self.few_shot_used,
+            "retrieved_examples_count": self.retrieved_examples_count,
             "confidence":       round(self.confidence, 4),
             "confidence_level": self.confidence_level,
             "validation_passed": self.validation_passed,
@@ -305,6 +332,56 @@ def _fit_level(overall: float) -> str:
         if overall >= threshold:
             return label
     return "Poor Fit"
+
+
+def _infer_domain_group_from_text(text: str) -> str:
+    """Infer broad domain group from free text."""
+    t = str(text or "").lower()
+    tech_hits = sum(
+        1
+        for k in (
+            "python", "javascript", "react", "node", "django", "flask", "sql",
+            "docker", "kubernetes", "devops", "machine learning", "deep learning",
+            "data scientist", "software", "developer", "engineer", "api",
+        )
+        if k in t
+    )
+    finance_hits = sum(
+        1
+        for k in (
+            "finance", "financial", "account", "accounting", "audit", "ifrs",
+            "gaap", "tax", "ledger", "erp", "sap", "quickbooks", "cfa", "acca",
+            "icap", "payable", "receivable",
+        )
+        if k in t
+    )
+    hr_hits = sum(
+        1
+        for k in (
+            "human resource", "hr ", "recruit", "talent", "employee", "payroll",
+            "hris", "ats", "compensation", "onboarding", "workforce", "l&d",
+        )
+        if k in t
+    )
+    best = max(tech_hits, finance_hits, hr_hits)
+    if best <= 0:
+        return "general"
+    if best == tech_hits:
+        return "tech"
+    if best == finance_hits:
+        return "finance"
+    return "hr"
+
+
+def _domain_group_from_jd_domain(jd_domain: str) -> str:
+    d = (jd_domain or "").lower().strip()
+    if d in {"python", "mern_stack", "computer_vision", "data_science", "nlp", "java", "devops", "data_engineering"}:
+        return "tech"
+    if d == "finance":
+        return "finance"
+    if d == "hr":
+        return "hr"
+    return "general"
 
 
 def _extract_groq_wait_time(error_str: str) -> float:
@@ -397,6 +474,46 @@ def _compute_confidence(ctx: dict) -> tuple[float, str]:
     return score, level
 
 
+# ── tool arg coercion helpers ─────────────────────────────────────────────────
+
+def _coerce_weight(w) -> float:
+    """Normalise weight regardless of how the LLM serialised it."""
+    if isinstance(w, (int, float)):
+        return float(w)
+    if isinstance(w, dict):
+        for k in ("value", "weight", "val"):
+            if k in w:
+                try:
+                    return float(w[k])
+                except (TypeError, ValueError):
+                    pass
+        try:
+            return float(next(iter(w.values())))
+        except (StopIteration, TypeError, ValueError):
+            pass
+    try:
+        return float(str(w).replace(",", "."))
+    except (TypeError, ValueError):
+        return 1.0
+
+
+def _unpack_bundled(data, jd_req, weight, data_key: str):
+    """
+    Handle the case where the LLM bundles all args into the first parameter as a dict.
+    e.g. score_experience(experience_data={'experience_data': {...}, 'jd_requirements': ..., 'weight': 4.0})
+    """
+    if isinstance(data, dict) and data_key in data:
+        inner = data
+        data    = inner.get(data_key, inner)
+        jd_req  = inner.get("jd_requirements", jd_req)
+        weight  = inner.get("weight", weight)
+    if isinstance(data, (dict, list)):
+        data = json.dumps(data)
+    if isinstance(jd_req, (dict, list)):
+        jd_req = json.dumps(jd_req)
+    return data, jd_req, weight
+
+
 # ── agent ─────────────────────────────────────────────────────────────────────
 
 class ResumeScoringAgent:
@@ -444,6 +561,7 @@ class ResumeScoringAgent:
         candidate_id: int | None = None,
         role_title: str | None = None,
         resume_file_path: str | None = None,
+        resume_text: str | None = None,
         jd_text: str | None = None,
         zero_shot: bool = False,
         pre_computed_weights: dict | None = None,
@@ -466,11 +584,15 @@ class ResumeScoringAgent:
             "validation_passed":      False,   # set True only when validate_scores returns VALID
             "jd_requirements_loaded": False,
             "few_shot_used":          False,
+            "retrieved_examples_count": 0,
             "weights":                dict(pre_computed_weights) if pre_computed_weights else {},
             "jd_match_source":        "pre_computed" if pre_computed_weights else "domain_default",
+            "pre_parsed_text":        resume_text or "",
             "university_tier":        "unknown",
             "section_scores":         {},
             "candidate_name":         "Unknown",
+            "resume_loaded":          False,
+            "examples_loaded":        False,
             "jd_role":                role_title or "Unknown Role",
             "jd_text":                jd_text or "",
             "zero_shot":              zero_shot,
@@ -532,6 +654,35 @@ class ResumeScoringAgent:
             """
             _ctx["tools_called"].append("parse_resume_file")
 
+            # Short-circuit: if resume text was pre-supplied, skip extraction entirely.
+            # If it's structured sections JSON from parallel_extract_node, format as SECTIONS:.
+            if _ctx.get("pre_parsed_text"):
+                text = _ctx["pre_parsed_text"]
+                try:
+                    sections = json.loads(text)
+                    if isinstance(sections, dict) and any(
+                        k in sections for k in ["basic_info", "education", "experience", "skills", "self_evaluation"]
+                    ):
+                        name = ((sections.get("basic_info") or {}).get("name")
+                                or text.strip().split("\n")[0][:50])
+                        _ctx["candidate_name"] = name
+                        _ctx["resume_loaded"] = True
+                        return (
+                            f"Resume parsed successfully.\n"
+                            f"Candidate: {name}\n\n"
+                            f"SECTIONS:\n{text[:3000]}"
+                        )
+                except (ValueError, TypeError, AttributeError):
+                    pass
+                name_line = text.strip().split("\n")[0]
+                _ctx["candidate_name"] = name_line[:50]
+                _ctx["resume_loaded"] = True
+                return (
+                    f"Resume text loaded directly (pre-parsed).\n"
+                    f"Candidate: {_ctx['candidate_name']}\n\n"
+                    f"RESUME TEXT:\n{text[:3000]}"
+                )
+
             try:
                 from src.utils.document_parser import extract_text_from_file
                 from src.agents.resume_extractor_agent import ResumeExtractorAgent
@@ -546,13 +697,14 @@ class ResumeScoringAgent:
                     file_path=file_path,
                     user_id=1,
                 )
-                _ctx["candidate_name"] = extraction.sections.get("basic_info", {}).get("name", "Unknown")
+                _ctx["candidate_name"] = extraction.sections.get("basic_info", {}).get("name") or "Unknown"
+                _ctx["resume_loaded"] = True
 
                 sections_text = json.dumps(extraction.sections, indent=2, ensure_ascii=False)
                 return (
                     f"Resume parsed successfully.\n"
                     f"Candidate: {_ctx['candidate_name']}\n"
-                    f"Completeness: {extraction.completeness_score:.0f}/100\n\n"
+                    f"Completeness: {extraction.completeness:.0f}/100\n\n"
                     f"SECTIONS:\n{sections_text[:3000]}"
                 )
             except Exception as e:
@@ -600,12 +752,23 @@ JOB DESCRIPTION:
                 # Strip markdown fences if present
                 raw = re.sub(r"```(?:json)?", "", raw).strip("` \n")
                 requirements = json.loads(raw)
+                _ctx["jd_requirements"] = requirements
                 # Store domain for default weight fallback
                 _ctx["jd_domain"] = requirements.get("domain", "general")
-                _ctx["jd_role"] = _ctx.get("jd_role") or requirements.get("domain", "Unknown Role")
+                # Prefer explicit role/title-like signal when possible.
+                inferred_role = (
+                    requirements.get("role_title")
+                    or requirements.get("job_title")
+                    or requirements.get("domain")
+                    or _infer_role_from_jd_text(jd_text)
+                    or "Unknown Role"
+                )
+                _ctx["jd_role"] = _ctx.get("jd_role") or inferred_role
                 return f"JD Requirements extracted:\n{json.dumps(requirements, indent=2)}"
             except Exception as e:
                 logger.warning(f"load_jd_requirements LLM parse failed: {e}")
+                _ctx["jd_requirements"] = {}
+                _ctx["jd_role"] = _ctx.get("jd_role") or _infer_role_from_jd_text(jd_text) or "Unknown Role"
                 return f"JD text received ({len(jd_text)} chars). Requirements extraction failed — proceed with raw text context."
 
         @tool
@@ -668,7 +831,9 @@ JOB DESCRIPTION:
             # Zero-shot ablation mode — skip retrieval entirely
             if _ctx.get("zero_shot"):
                 _ctx["few_shot_used"] = False
-                return "Zero-shot mode — scoring examples retrieval disabled. Score based on JD requirements alone."
+                _ctx["examples_loaded"] = True
+                _ctx["retrieved_examples_count"] = 0
+                return "Zero-shot mode — scoring examples retrieval disabled. Score based on JD requirements alone. >>> Now call all 5 section scorers. <<<"
 
             try:
                 # Query by JD text (stored as the document) for semantic similarity
@@ -684,9 +849,13 @@ JOB DESCRIPTION:
                 )
                 if not results:
                     _ctx["few_shot_used"] = False
-                    return "No similar scoring examples found in database — cold start. Score conservatively based on JD requirements."
+                    _ctx["examples_loaded"] = True
+                    _ctx["retrieved_examples_count"] = 0
+                    return "No similar scoring examples found in database — cold start. Score conservatively based on JD requirements. >>> Now call all 5 section scorers. <<<"
 
                 _ctx["few_shot_used"] = True
+                _ctx["examples_loaded"] = True
+                _ctx["retrieved_examples_count"] = len(results)
                 lines = [
                     f"Found {len(results)} similar scoring example(s) for calibration.",
                     "IMPORTANT — two rules when using these examples:",
@@ -754,11 +923,22 @@ JOB DESCRIPTION:
 
                     lines.extend(block)
 
+                lines.append(
+                    "\n>>> SETUP COMPLETE. You MUST now call all 5 section scorers: "
+                    "score_basic_info, score_education, score_experience, score_skills, score_self_evaluation. "
+                    "Then call validate_scores. Do NOT skip any scorer. <<<"
+                )
                 return "\n".join(lines)
             except Exception as e:
                 logger.warning(f"retrieve_scoring_examples failed: {e}")
                 _ctx["few_shot_used"] = False
-                return "Scoring examples collection not yet available — cold start."
+                _ctx["retrieved_examples_count"] = 0
+                return (
+                    "Scoring examples collection not yet available — cold start. "
+                    ">>> You MUST now call all 5 section scorers: "
+                    "score_basic_info, score_education, score_experience, score_skills, score_self_evaluation. "
+                    "Then call validate_scores. <<<"
+                )
 
         @tool
         def lookup_university_tier(institution_name: str) -> str:
@@ -782,29 +962,82 @@ JOB DESCRIPTION:
             )
 
         @tool
-        def score_basic_info(basic_info_data: str, weight: float) -> str:
+        def score_basic_info(basic_info_data: "str | dict | list", weight: "float | dict | str" = 1.0) -> str:
             """
-            Score the basic_info section: contact completeness and professionalism.
-            Factors: name, email, phone present (essential), LinkedIn/GitHub (bonus).
+            Score the basic_info section: contact completeness AND domain/profile relevance.
+            Factors: name, email, phone present (essential), LinkedIn/GitHub (bonus),
+            and whether the candidate's professional profile domain matches the JD domain.
+            A complete mismatch (e.g. HR profile for a MERN role) should score near 0.
             Score out of the given weight. Return a float.
             """
             _ctx["tools_called"].append("score_basic_info")
 
-            # Python-level completeness check
-            info = basic_info_data.lower()
-            has_name    = any(w in info for w in ["name:", "candidate:"])
-            has_email   = "@" in info
-            has_phone   = any(c.isdigit() for c in info)
+            if not _ctx.get("resume_loaded"):
+                return "ERROR: Call parse_resume_file first to load the resume, then call this scorer."
+            if not _ctx.get("examples_loaded"):
+                return "ERROR: Call retrieve_scoring_examples first, then call this scorer."
+            if isinstance(basic_info_data, dict):
+                basic_info_data = json.dumps(basic_info_data)
+            canonical_weight = float((_ctx.get("weights", {}) or {}).get("basic_info", 0.0))
+            weight = canonical_weight if canonical_weight > 0 else _coerce_weight(weight)
+
+            # Python-level completeness check — use full resume text for reliability
+            # (LLM may pass only a subset of basic_info, missing email/phone)
+            full_text = _ctx.get("pre_parsed_text", "") or basic_info_data
+            info = full_text.lower()
+            first_line = full_text.strip().split("\n")[0].strip()
+            has_name     = (any(w in info for w in ["name:", "candidate:"])
+                            or (len(first_line) > 2 and any(c.isalpha() for c in first_line)))
+            has_email    = "@" in info
+            has_phone    = bool(re.search(r'\b\d{7,}\b', info))  # 7+ digit sequence = phone
             has_linkedin = "linkedin" in info
             has_github   = "github" in info
 
-            # Base score: name+email+phone = 70%, linkedin = 15%, github = 15%
+            # Completeness ratio: name+email+phone = 70%, linkedin = 15%, github = 15%
             base = (0.70 if (has_name and has_email and has_phone) else
                     0.40 if (has_email or has_phone) else 0.20)
             bonus = (0.15 if has_linkedin else 0) + (0.15 if has_github else 0)
-            ratio = min(1.0, base + bonus)
-            score = round(ratio * weight, 2)
-            score = min(score, weight)
+            completeness_ratio = min(1.0, base + bonus)
+
+            # Domain mismatch penalty — only for CLEAR cross-domain mismatches
+            # Uses broad domain groups; within-group is never penalised.
+            jd_domain = _ctx.get("jd_domain", "general")
+            resume_text_snippet = (_ctx.get("pre_parsed_text", "") or basic_info_data)[:800].lower()
+
+            DOMAIN_GROUPS = {
+                "tech":    {"python","mern_stack","computer_vision","data_science","nlp","java","devops","data_engineering"},
+                "finance": {"finance"},
+                "hr":      {"hr"},
+                "general": {"general","project_management"},
+            }
+            def _get_group(d):
+                for g, members in DOMAIN_GROUPS.items():
+                    if d in members: return g
+                return "general"
+
+            jd_group = _get_group(jd_domain)
+
+            # Keyword signals per group — if NONE of these appear in resume, it's a mismatch
+            GROUP_KEYWORDS = {
+                "tech":    ["python","javascript","react","node","django","sql","mongodb","docker",
+                            "machine learning","deep learning","tensorflow","pytorch","aws","cloud",
+                            "software","developer","engineer","programming","algorithm","data science"],
+                "finance": ["finance","accounting","audit","financial","acca","cpa","cfa","icap",
+                            "budget","tax","accounts","payable","receivable","ifrs","gaap","erp"],
+                "hr":      ["hr","human resource","recruitment","talent","payroll","hris","workday",
+                            "employee","training","l&d","performance","compensation","workforce"],
+            }
+            keywords = GROUP_KEYWORDS.get(jd_group, [])
+            has_domain_signal = any(kw in resume_text_snippet for kw in keywords) if keywords else True
+
+            # Only penalise if zero domain signals AND jd_group is specific (not general)
+            if not has_domain_signal and jd_group != "general":
+                domain_multiplier = 0.15   # clear cross-domain: HR resume for MERN JD
+            else:
+                domain_multiplier = 1.0    # same/adjacent domain — no penalty
+
+            ratio = completeness_ratio * domain_multiplier
+            score = round(min(ratio * weight, weight), 2)
 
             _ctx["section_scores"]["basic_info"] = score
             return (
@@ -812,16 +1045,17 @@ JOB DESCRIPTION:
                 f"  Name: {'yes' if has_name else 'no'} | "
                 f"Email: {'yes' if has_email else 'no'} | "
                 f"Phone: {'yes' if has_phone else 'no'} | "
-                f"LinkedIn: {'yes' if has_linkedin else 'no'} | "
-                f"GitHub: {'yes' if has_github else 'no'}"
+                f"LinkedIn: {'yes' if has_linkedin else 'no'}\n"
+                f"  Domain group: {jd_group} | domain signal found: {has_domain_signal} | "
+                f"multiplier: {domain_multiplier}"
             )
 
         @tool
         def score_education(
-            education_data: str,
-            jd_requirements: str,
-            weight: float,
-            university_tier: str = "unknown",
+            education_data: "str | dict | list",
+            jd_requirements: "str | dict | list" = "",
+            weight: "float | dict | str" = 2.0,
+            university_tier: "str | dict" = "unknown",
         ) -> str:
             """
             Score the education section against JD requirements.
@@ -829,6 +1063,65 @@ JOB DESCRIPTION:
             Score out of the given weight. Be strict — only credit what is stated.
             """
             _ctx["tools_called"].append("score_education")
+            if isinstance(university_tier, dict):
+                university_tier = university_tier.get("tier", university_tier.get("value", "unknown"))
+            if not _ctx.get("resume_loaded"):
+                return "ERROR: Call parse_resume_file first to load the resume, then call this scorer."
+            if not _ctx.get("examples_loaded"):
+                return "ERROR: Call retrieve_scoring_examples first, then call this scorer."
+            education_data, jd_requirements, weight = _unpack_bundled(education_data, jd_requirements, weight, "education_data")
+            canonical_weight = float((_ctx.get("weights", {}) or {}).get("education", 0.0))
+            weight = canonical_weight if canonical_weight > 0 else _coerce_weight(weight)
+
+            # Deterministic rule: if JD explicitly says no specific degree is required,
+            # education should still receive non-zero credit for any real academic profile.
+            jd_text_l = str(jd_requirements).lower()
+            no_degree_required = any(
+                s in jd_text_l for s in (
+                    '"required_degree": "none"',
+                    "'required_degree': 'none'",
+                    "required degree: none",
+                    "no specific degree",
+                    "does not require a specific degree",
+                )
+            )
+            # If JD text does not include any education requirement markers,
+            # treat education as non-strict rather than forcing a hard match.
+            edu_markers = (
+                "degree", "bachelor", "master", "phd", "bsc", "bs ", "bba",
+                "mba", "msc", "ms ", "education", "qualification", "required_degree",
+            )
+            if not any(m in jd_text_l for m in edu_markers):
+                no_degree_required = True
+            # If JD parser misses required_degree entirely, treat it as non-strict
+            # and avoid unfair zeroing for candidates with real education.
+            if not no_degree_required and isinstance(jd_requirements, dict):
+                if not str(jd_requirements.get("required_degree", "")).strip():
+                    no_degree_required = True
+            if no_degree_required:
+                edu_text_l = str(education_data).lower()
+                has_advanced = any(k in edu_text_l for k in ("m.sc", "msc", "ms ", "m.s", "master", "phd", "doctorate", "mba"))
+                has_any_degree = has_advanced or any(
+                    k in edu_text_l for k in ("b.sc", "bsc", "bs ", "b.s", "b.e", "be ", "ba ", "b.a", "bba", "degree", "university")
+                )
+                if has_advanced:
+                    score = round(weight * 0.85, 2)
+                    reason = "JD has no strict degree requirement; candidate has advanced degree(s)."
+                elif has_any_degree:
+                    score = round(weight * 0.70, 2)
+                    reason = "JD has no strict degree requirement; candidate has formal degree education."
+                else:
+                    score = round(weight * 0.25, 2)
+                    reason = "JD has no strict degree requirement; limited explicit education evidence."
+                score = min(max(score, 0.0), weight)
+                _ctx["section_scores"]["education"] = score
+                return (
+                    f"education score: {score:.2f} / {weight}\n"
+                    f"  Reasoning: {reason}\n"
+                    f"  Degree match: not_required\n"
+                    f"  Certifications found: []\n"
+                    f"  University tier: {university_tier} (bonus: +0.00)"
+                )
 
             llm = get_llm(temperature=0.0)
 
@@ -858,10 +1151,18 @@ Score out of {weight} (maximum). Be strict — only credit what is explicitly st
 
 SCORING RUBRIC:
 - Full score ({weight}): degree level exactly matches JD, relevant field, certifications listed in JD present
-- 75% ({weight*0.75:.2f}): degree matches but field slightly different, OR degree one level below required
-- 50% ({weight*0.5:.2f}): lower degree than required OR unrelated field but compensated by certifications
-- 25% ({weight*0.25:.2f}): no relevant degree, only short courses or certifications
-- 0: no education information at all
+- 80-90% ({weight*0.85:.2f}): degree matches level but field slightly different, OR one level below required with relevant certifications
+- 65-75% ({weight*0.70:.2f}): lower degree than required but field is relevant, OR unrelated field compensated by professional certifications (ACCA, CPA, CFA, ICAP)
+- 40-50% ({weight*0.45:.2f}): only short courses or partial certifications, no formal degree
+- 15%: no relevant education information at all
+
+DOMAIN DEGREE EQUIVALENCES (treat as relevant field):
+- Finance/Accounting roles: Any degree titled Finance, Accounting, Commerce, B.Com, BBA, MBA, M.Com,
+  ACCA, ICAP (Institute of Chartered Accountants of Pakistan), PIPFA, CPA, CFA, CA → all count
+  as a FULL MATCH for finance roles. Even "Commerce" alone (Pakistani intermediate/degree level) = partial credit.
+- HR roles: BBA(HRM), BS HRM, MBA(HRM), BS Psychology, BS Business Administration, MPA → full match.
+- IT/Tech roles: BS Computer Science, BS Software Engineering, BS IT, BS CE → full match.
+- Professional qualifications (ACCA, ICAP, CFA, CPA) are DEGREE-LEVEL credentials — treat as Master's equivalent.
 
 University tier adjustment: {university_tier} (bonus: {tier_bonus:+.2f} multiplied on final score)
 Note: tier adjustment is {
@@ -888,6 +1189,40 @@ Score must be between 0.0 and {weight}. No markdown."""
                 result = json.loads(raw)
                 score = min(float(result.get("score", 0)), weight)
                 score = max(0.0, round(score, 2))
+
+                # Deterministic guardrail: avoid pathological zero when clear degree evidence exists.
+                edu_text_l = str(education_data).lower()
+                jd_text_l = str(jd_requirements).lower()
+                has_any_degree = any(
+                    k in edu_text_l for k in (
+                        "phd", "doctorate", "master", "mba", "msc", "ms ", "m.s",
+                        "bs ", "b.s", "bsc", "b.sc", "bba", "b.com", "degree", "university",
+                        "acca", "cfa", "ca ", "icap", "cpa"
+                    )
+                )
+                finance_signal = any(k in jd_text_l for k in ("account", "finance", "audit", "ifrs", "gaap", "erp"))
+                hr_signal = any(k in jd_text_l for k in ("hr", "recruit", "talent", "payroll", "employee"))
+                tech_signal = any(k in jd_text_l for k in ("python", "developer", "software", "engineer", "computer science", "it"))
+                if score <= 0.01 and has_any_degree:
+                    if finance_signal:
+                        score = round(weight * 0.55, 2)
+                    elif hr_signal or tech_signal:
+                        score = round(weight * 0.45, 2)
+                    else:
+                        score = round(weight * 0.40, 2)
+                    score = min(max(score, 0.0), weight)
+
+                # Guardrail: for strict-JD roles, cap education when degree appears cross-domain.
+                req_degree_txt = ""
+                if isinstance(jd_requirements, dict):
+                    req_degree_txt = str(jd_requirements.get("required_degree", ""))
+                strict_degree = bool(req_degree_txt and req_degree_txt.strip().lower() not in {"none", "n/a", "na"})
+                if strict_degree:
+                    jd_group = _domain_group_from_jd_domain(_ctx.get("jd_domain", "general"))
+                    edu_group = _infer_domain_group_from_text(str(education_data))
+                    if jd_group != "general" and edu_group != "general" and jd_group != edu_group:
+                        score = min(score, round(weight * 0.45, 2))
+
                 _ctx["section_scores"]["education"] = score
                 return (
                     f"education score: {score:.2f} / {weight}\n"
@@ -904,9 +1239,9 @@ Score must be between 0.0 and {weight}. No markdown."""
 
         @tool
         def score_experience(
-            experience_data: str,
-            jd_requirements: str,
-            weight: float,
+            experience_data: "str | dict | list",
+            jd_requirements: "str | dict | list" = "",
+            weight: "float | dict | str" = 3.5,
         ) -> str:
             """
             Score the experience section against JD requirements.
@@ -915,17 +1250,40 @@ Score must be between 0.0 and {weight}. No markdown."""
             Score out of the given weight.
             """
             _ctx["tools_called"].append("score_experience")
+            if not _ctx.get("resume_loaded"):
+                return "ERROR: Call parse_resume_file first to load the resume, then call this scorer."
+            if not _ctx.get("examples_loaded"):
+                return "ERROR: Call retrieve_scoring_examples first, then call this scorer."
+            experience_data, jd_requirements, weight = _unpack_bundled(experience_data, jd_requirements, weight, "experience_data")
+            canonical_weight = float((_ctx.get("weights", {}) or {}).get("experience", 0.0))
+            weight = canonical_weight if canonical_weight > 0 else _coerce_weight(weight)
 
             llm = get_llm(temperature=0.0)
             prompt = f"""You are scoring a candidate's experience section for a job.
-Score out of {weight} (maximum). Be strict — internships count as 0.3x full-time weight.
+Score out of {weight} (maximum).
 
 SCORING RUBRIC:
 - Full score ({weight}): years meet/exceed requirement, domain matches exactly, seniority aligns
-- 75% ({weight*0.75:.2f}): 1-2 years short of requirement OR adjacent domain with transferable skills
-- 50% ({weight*0.5:.2f}): half the required years OR different but related domain
-- 25% ({weight*0.25:.2f}): only internships/projects, no full-time relevant experience
-- 0: no relevant experience whatsoever
+- 85-95% ({weight*0.90:.2f}): meets years, slightly adjacent sub-domain (e.g. accounts payable → accounting manager)
+- 70-80% ({weight*0.75:.2f}): 1-2 years short OR adjacent domain with clear transferable skills
+- 55-65% ({weight*0.60:.2f}): roughly half the required years OR related but different domain
+- 35-45% ({weight*0.40:.2f}): only internships/projects, no full-time relevant experience
+- 10-20% ({weight*0.15:.2f}): minimal relevance — 1 short internship or very tangential role
+- 0: absolutely no relevant experience, completely different field
+
+IMPORTANT — Adjacent domain guidance:
+- Finance sub-roles (accounts payable, payroll, audit, tax, treasury, FP&A, financial reporting, ERP coordination) are ALL adjacent to each other → 80-90% credit if years match.
+- HR sub-roles (recruitment, L&D, generalist, HRBP, payroll, compensation) are ALL adjacent to each other → 80-90% credit if years match.
+- Internships count as 0.3x full-time weight for that period only.
+
+MISSING DATES — when experience dates/durations are absent from the resume:
+- Do NOT default to 0 years. Infer from role count and seniority signals:
+  - 4+ distinct full-time relevant roles listed → infer 8-12 years total → treat as meeting/exceeding mid-level requirement
+  - 3 distinct roles → infer 5-8 years → treat as meeting mid-level requirement
+  - 2 distinct roles → infer 3-5 years → treat as partially meeting requirement
+  - 1 role → infer 1-3 years → entry/junior level
+- Senior titles (Manager, Deputy Manager, Director, Head of, Lead, Principal) = strong seniority signal — add 2-3 years to estimate.
+- Professional qualifications like ACCA, ICAP, CFA alongside roles = strong tenure signal.
 
 JD REQUIREMENTS:
 {jd_requirements[:800]}
@@ -944,6 +1302,49 @@ Score must be between 0.0 and {weight}. No markdown."""
                 result = json.loads(raw)
                 score = min(float(result.get("score", 0)), weight)
                 score = max(0.0, round(score, 2))
+
+                # Deterministic calibration: prevent severe underscoring when clear
+                # tenure evidence exists in resume even if LLM is conservative.
+                exp_text_l = str(experience_data).lower()
+                jd_text_l = str(jd_requirements).lower()
+                role_lines = [
+                    ln for ln in str(experience_data).splitlines()
+                    if ("—" in ln or "-" in ln) and len(ln.strip()) > 8
+                ]
+                role_count = len(role_lines)
+                req_years = 0
+                m = re.search(r'"min_years"\s*:\s*(\d+)', str(jd_requirements))
+                if m:
+                    req_years = int(m.group(1))
+                elif "min_years" in jd_text_l:
+                    m2 = re.search(r"min_years[^0-9]*(\d+)", jd_text_l)
+                    req_years = int(m2.group(1)) if m2 else 0
+
+                jd_tokens = [t for t in re.findall(r"[a-z]{3,}", jd_text_l) if t not in {"and", "with", "for", "the"}]
+                overlap = sum(1 for t in set(jd_tokens[:25]) if t in exp_text_l)
+                overlap_ratio = min(1.0, overlap / 8.0)
+
+                # Base tenure floor from number of roles listed.
+                tenure_ratio = 0.20 if role_count == 0 else 0.45 if role_count == 1 else 0.62 if role_count == 2 else 0.78 if role_count == 3 else 0.88
+                # If JD is junior and at least one role exists, be less punitive.
+                if req_years <= 1 and role_count >= 1:
+                    tenure_ratio = max(tenure_ratio, 0.55)
+                elif req_years <= 2 and role_count >= 1:
+                    tenure_ratio = max(tenure_ratio, 0.50)
+                # Add domain overlap bonus.
+                tenure_ratio = min(0.95, tenure_ratio + (0.15 * overlap_ratio))
+                floor_score = round(weight * tenure_ratio, 2)
+
+                if score < floor_score:
+                    score = min(weight, floor_score)
+
+                # Cross-domain cap: when JD and resume domain groups are clearly different,
+                # keep experience conservative even if role-count floor is high.
+                jd_group = _domain_group_from_jd_domain(_ctx.get("jd_domain", "general"))
+                resume_group = _infer_domain_group_from_text(str(experience_data))
+                if jd_group != "general" and resume_group != "general" and jd_group != resume_group:
+                    score = min(score, round(weight * 0.45, 2))
+
                 _ctx["section_scores"]["experience"] = score
                 return (
                     f"experience score: {score:.2f} / {weight}\n"
@@ -959,9 +1360,9 @@ Score must be between 0.0 and {weight}. No markdown."""
 
         @tool
         def score_skills(
-            skills_data: str,
-            jd_requirements: str,
-            weight: float,
+            skills_data: "str | dict | list",
+            jd_requirements: "str | dict | list" = "",
+            weight: "float | dict | str" = 2.5,
         ) -> str:
             """
             Score the skills section against JD requirements.
@@ -973,6 +1374,173 @@ Score must be between 0.0 and {weight}. No markdown."""
             Score out of the given weight.
             """
             _ctx["tools_called"].append("score_skills")
+            if not _ctx.get("resume_loaded"):
+                return "ERROR: Call parse_resume_file first to load the resume, then call this scorer."
+            if not _ctx.get("examples_loaded"):
+                return "ERROR: Call retrieve_scoring_examples first, then call this scorer."
+            skills_data, jd_requirements, weight = _unpack_bundled(skills_data, jd_requirements, weight, "skills_data")
+            canonical_weight = float((_ctx.get("weights", {}) or {}).get("skills", 0.0))
+            weight = canonical_weight if canonical_weight > 0 else _coerce_weight(weight)
+
+            def _extract_required_skills(jd_req: Any) -> list[str]:
+                if isinstance(jd_req, dict):
+                    rs = jd_req.get("required_skills", []) or []
+                    if isinstance(rs, str):
+                        return [s.strip() for s in rs.split(",") if s.strip()]
+                    return [str(s).strip() for s in rs if str(s).strip()]
+                text = str(jd_req or "")
+                m = re.search(r'"required_skills"\s*:\s*\[(.*?)\]', text, flags=re.IGNORECASE | re.DOTALL)
+                if not m:
+                    return []
+                body = m.group(1)
+                skills = re.findall(r'"([^"]+)"', body)
+                if skills:
+                    return [s.strip() for s in skills if s.strip()]
+                return [s.strip(" '\"") for s in body.split(",") if s.strip(" '\"")]
+
+            def _candidate_skill_chunks(sk_text: str) -> list[str]:
+                chunks = re.split(r"[\n,;|/]+", sk_text.lower())
+                return [c.strip() for c in chunks if c and len(c.strip()) >= 2]
+
+            def _infer_core_skills_from_jd_text(jd_text: str) -> list[str]:
+                """
+                Infer core skills when JD parser does not provide required_skills.
+                Generic across domains (no hardcoded domain maps).
+                """
+                jd_text = str(jd_text or "").strip()
+                if not jd_text:
+                    return []
+                llm_local = get_llm(temperature=0.0)
+                prompt = f"""Extract the 5 to 8 most essential skills explicitly or implicitly required by this job description.
+Return ONLY JSON:
+{{"skills": ["skill1", "skill2", "skill3"]}}
+
+Job description:
+{jd_text[:1800]}"""
+                try:
+                    resp = llm_local.invoke(prompt)
+                    raw = re.sub(r"```(?:json)?", "", str(resp.content).strip()).strip("` \n")
+                    data = json.loads(raw)
+                    vals = data.get("skills", []) if isinstance(data, dict) else []
+                    if isinstance(vals, str):
+                        vals = [s.strip() for s in vals.split(",") if s.strip()]
+                    return [str(v).strip() for v in vals if str(v).strip()][:8]
+                except Exception:
+                    return []
+
+            def _batch_cosine_sim(req_skills: list[str], cand_chunks: list[str]) -> dict[str, float]:
+                """
+                Compute cosine similarity between required skills and candidate
+                skill chunks using dense sentence embeddings (ChromaDB default
+                embedding function: all-MiniLM-L6-v2).
+
+                All strings are embedded in a single batch call.  For each
+                required skill the maximum cosine similarity across all candidate
+                chunks is returned.
+
+                Falls back to Jaccard token overlap (min token length 4) if the
+                embedding call fails, which avoids the false-positive matches
+                that shorter tokens cause (e.g. 'java' matching 'javascript').
+                """
+                import math as _math
+
+                if not req_skills or not cand_chunks:
+                    return {rs: 0.0 for rs in req_skills}
+
+                def _jaccard_fallback(a: str, b: str) -> float:
+                    ta = set(re.findall(r"[a-z0-9]{4,}", a.lower()))
+                    tb = set(re.findall(r"[a-z0-9]{4,}", b.lower()))
+                    return len(ta & tb) / len(ta | tb) if (ta or tb) else 0.0
+
+                try:
+                    from chromadb.utils import embedding_functions
+                    ef = embedding_functions.DefaultEmbeddingFunction()
+                    all_texts = [s.lower().strip() for s in req_skills] + \
+                                [s.lower().strip() for s in cand_chunks]
+                    embeddings = ef(all_texts)
+                    req_embs  = embeddings[:len(req_skills)]
+                    cand_embs = embeddings[len(req_skills):]
+
+                    def _cosine(a: list, b: list) -> float:
+                        dot = sum(x * y for x, y in zip(a, b))
+                        ma  = _math.sqrt(sum(x * x for x in a))
+                        mb  = _math.sqrt(sum(x * x for x in b))
+                        return dot / (ma * mb) if ma * mb > 0.0 else 0.0
+
+                    result: dict[str, float] = {}
+                    for i, rs in enumerate(req_skills):
+                        result[rs] = max(
+                            (_cosine(req_embs[i], cand_embs[j])
+                             for j in range(len(cand_embs))),
+                            default=0.0,
+                        )
+                    return result
+
+                except Exception:
+                    return {
+                        rs: max((_jaccard_fallback(rs, c) for c in cand_chunks), default=0.0)
+                        for rs in req_skills
+                    }
+
+            # Thin wrapper kept for backward compatibility with inferred-skill path
+            def _sim(a: str, b: str) -> float:
+                scores = _batch_cosine_sim([a], [b])
+                return scores.get(a, 0.0)
+
+            req_skills_all = _extract_required_skills(jd_requirements)
+
+            # Deterministic path: if JD has no explicit required skills, avoid
+            # penalizing to zero. Score based on candidate skill richness.
+            if not req_skills_all:
+                # Ask model to infer core JD skills, then match these against resume skills.
+                inferred = _infer_core_skills_from_jd_text(str(jd_requirements))
+                if inferred:
+                    chunks = _candidate_skill_chunks(str(skills_data))
+                    present_count = implied_count = missing_count = 0
+                    req_assessment: dict[str, str] = {}
+                    # Batch cosine similarity: embed all skills at once
+                    sim_scores = _batch_cosine_sim(inferred, chunks)
+                    for rs in inferred:
+                        best = sim_scores.get(rs, 0.0)
+                        if best >= 0.85:
+                            req_assessment[rs] = "present"
+                            present_count += 1
+                        elif best >= 0.60:
+                            req_assessment[rs] = "implied"
+                            implied_count += 1
+                        else:
+                            req_assessment[rs] = "missing"
+                            missing_count += 1
+                    coverage = (present_count + (0.8 * implied_count)) / max(1, len(inferred))
+                    score = round(min(weight, max(0.0, weight * coverage)), 2)
+                    _ctx["section_scores"]["skills"] = score
+                    return (
+                        f"skills score: {score:.2f} / {weight}\n"
+                        f"  Required skills — present: {present_count}, implied: {implied_count}, missing: {missing_count}\n"
+                        f"  Per-skill: {req_assessment}\n"
+                        f"  Preferred present: []\n"
+                        f"  Key missing: {[k for k,v in req_assessment.items() if v=='missing']}\n"
+                        f"  Reasoning: JD had no explicit required_skills; inferred core JD skills and matched semantically against resume skills."
+                    )
+                text_l = str(skills_data).lower()
+                # Domain-agnostic skill richness fallback (no hardcoded domain map).
+                signals = [
+                    "python", "java", "sql", "excel", "power bi", "tableau", "sap",
+                    "oracle", "django", "flask", "react", "node", "audit", "ifrs",
+                    "recruit", "payroll", "hris", "ats", "git", "api",
+                ]
+                hit = sum(1 for s in signals if s in text_l)
+                ratio = 0.20 if hit == 0 else 0.45 if hit <= 3 else 0.65 if hit <= 7 else 0.80
+                score = round(weight * ratio, 2)
+                _ctx["section_scores"]["skills"] = score
+                return (
+                    f"skills score: {score:.2f} / {weight}\n"
+                    f"  Required skills — present: 0, implied: 0, missing: 0\n"
+                    f"  Per-skill: {{}}\n"
+                    f"  Preferred present: []\n"
+                    f"  Key missing: []\n"
+                    f"  Reasoning: JD has no explicit required skills; scored by candidate skill breadth."
+                )
 
             llm = get_llm(temperature=0.0)
             prompt = f"""You are scoring a candidate's skills section for a job.
@@ -980,19 +1548,30 @@ Score out of {weight} (maximum). Be strict but semantically aware.
 
 SEMANTIC ASSESSMENT RULES:
 - For each required skill, assess: PRESENT (explicitly listed), IMPLIED (a specific
-  technology that covers the skill — e.g. Django implies Python, DRF implies REST APIs,
-  TensorFlow implies deep learning, React implies JavaScript), or MISSING.
+  technology or credential that covers the skill), or MISSING.
 - IMPLIED counts as ~80% credit for that skill (candidate knows it but may lack breadth).
 - MISSING required skills reduce the score significantly.
 - Do NOT infer skills that are not stated or clearly implied — be strict.
 - Preferred skills: give partial bonus for each one present or implied.
 
+DOMAIN-SPECIFIC SEMANTIC EQUIVALENCES (apply same implied-skill logic):
+  Finance/Accounting: ACCA→financial accounting/auditing, CPA→accounting/tax,
+    SAP/Oracle→ERP/financial systems, QuickBooks→bookkeeping, IFRS/GAAP→accounting standards,
+    Excel/pivot tables→financial modelling, "accounts payable/receivable"→accounting operations,
+    "financial reporting"→financial analysis, CFA→investment/portfolio management.
+  HR: HRIS/Workday/SAP HR→HR systems/HR operations, ATS→recruitment systems,
+    "talent acquisition"→recruitment/hiring, "performance management"→HR management,
+    "L&D" or "learning and development"→training/development, "payroll"→compensation/benefits,
+    "employee relations"→HR generalist, MBA(HR)→HR strategy.
+  Tech (for reference): Django→Python, DRF→REST APIs, TensorFlow/PyTorch→deep learning,
+    React/Vue→JavaScript frontend, Docker/K8s→DevOps/containerisation.
+
 SCORING RUBRIC:
 - Full score ({weight}): all required skills present or implied, most preferred also present
-- 75% ({weight*0.75:.2f}): most required skills present/implied, 1-2 missing
-- 50% ({weight*0.5:.2f}): about half required skills present/implied
-- 25% ({weight*0.25:.2f}): only a few required skills, significant gaps
-- 0–10%: almost no required skills present
+- 80% ({weight*0.80:.2f}): most required skills present/implied, 1-2 missing
+- 60% ({weight*0.60:.2f}): about half required skills present/implied
+- 40% ({weight*0.40:.2f}): few required skills explicitly listed BUT candidate has domain-relevant professional experience (domain professionals implicitly hold core domain skills)
+- 15-20%: almost no required skills, clearly wrong domain
 
 JD REQUIREMENTS:
 {jd_requirements[:700]}
@@ -1017,12 +1596,76 @@ Score must be between 0.0 and {weight}."""
                 result = json.loads(raw)
                 score = min(float(result.get("score", 0)), weight)
                 score = max(0.0, round(score, 2))
+
+                # Deterministic guardrail: prevent unrealistic near-zero for same-domain resumes.
+                skills_text_l = str(skills_data).lower()
+                jd_text_l = str(jd_requirements).lower()
+                finance_jd = any(k in jd_text_l for k in ("account", "finance", "audit", "ifrs", "gaap", "erp"))
+                hr_jd = any(k in jd_text_l for k in ("hr", "recruit", "talent", "employee", "payroll", "hris", "ats"))
+                tech_jd = any(k in jd_text_l for k in ("python", "developer", "software", "api", "sql", "django", "flask"))
+
+                finance_hits = sum(1 for k in ("account", "finance", "excel", "audit", "ifrs", "sap", "erp", "bookkeep", "tax") if k in skills_text_l)
+                hr_hits = sum(1 for k in ("hr", "recruit", "talent", "employee", "payroll", "hris", "ats", "onboard") if k in skills_text_l)
+                tech_hits = sum(1 for k in ("python", "sql", "api", "django", "flask", "git", "javascript", "react", "node") if k in skills_text_l)
+
+                if score < round(weight * 0.25, 2):
+                    if finance_jd and finance_hits >= 2:
+                        score = max(score, round(weight * 0.45, 2))
+                    elif hr_jd and hr_hits >= 2:
+                        score = max(score, round(weight * 0.42, 2))
+                    elif tech_jd and tech_hits >= 2:
+                        score = max(score, round(weight * 0.38, 2))
+                    score = min(score, weight)
+
                 _ctx["section_scores"]["skills"] = score
 
                 req_assessment  = result.get("required_assessment", {})
                 present_count   = sum(1 for v in req_assessment.values() if v == "present")
                 implied_count   = sum(1 for v in req_assessment.values() if v == "implied")
                 missing_count   = sum(1 for v in req_assessment.values() if v == "missing")
+
+                # If LLM returns empty assessment despite required skills existing,
+                # backstop with generic lexical-semantic similarity.
+                if (present_count + implied_count + missing_count) == 0 and req_skills_all:
+                    chunks = _candidate_skill_chunks(str(skills_data))
+                    req_assessment = {}
+                    present_count = implied_count = missing_count = 0
+                    for rs in req_skills_all:
+                        best = max((_sim(rs, c) for c in chunks), default=0.0)
+                        if best >= 0.85:
+                            req_assessment[rs] = "present"
+                            present_count += 1
+                        elif best >= 0.60:
+                            req_assessment[rs] = "implied"
+                            implied_count += 1
+                        else:
+                            req_assessment[rs] = "missing"
+                            missing_count += 1
+                    coverage = (present_count + (0.8 * implied_count)) / max(1, len(req_skills_all))
+                    score = round(min(weight, max(score, weight * coverage)), 2)
+                    _ctx["section_scores"]["skills"] = score
+
+                # Calibration using top-K required skills by lexical-semantic closeness.
+                # This avoids denominator inflation when JD lists many skills.
+                if req_skills_all:
+                    chunks = _candidate_skill_chunks(str(skills_data))
+                    best_sims = sorted((max((_sim(rs, c) for c in chunks), default=0.0) for rs in req_skills_all), reverse=True)
+                    k = min(5, len(best_sims))
+                    topk = best_sims[:k] if k else []
+                    if topk:
+                        topk_cov = sum((1.0 if s >= 0.85 else 0.80 if s >= 0.60 else 0.35 if s >= 0.45 else 0.0) for s in topk) / k
+                        floor_from_topk = round(weight * topk_cov, 2)
+                        if score < floor_from_topk:
+                            score = min(weight, floor_from_topk)
+                            _ctx["section_scores"]["skills"] = score
+
+                # Cross-domain cap: prevent skills inflation when resume domain does not
+                # align with JD domain but generic terms still overlap.
+                jd_group = _domain_group_from_jd_domain(_ctx.get("jd_domain", "general"))
+                resume_group = _infer_domain_group_from_text(str(skills_data))
+                if jd_group != "general" and resume_group != "general" and jd_group != resume_group:
+                    score = min(score, round(weight * 0.40, 2))
+                    _ctx["section_scores"]["skills"] = score
 
                 return (
                     f"skills score: {score:.2f} / {weight}\n"
@@ -1040,9 +1683,9 @@ Score must be between 0.0 and {weight}."""
 
         @tool
         def score_self_evaluation(
-            self_eval_data: str,
-            jd_requirements: str,
-            weight: float,
+            self_eval_data: "str | dict | list",
+            jd_requirements: "str | dict | list" = "",
+            weight: "float | dict | str" = 1.0,
         ) -> str:
             """
             Score the self_evaluation section (objective, summary, profile statement).
@@ -1050,6 +1693,13 @@ Score must be between 0.0 and {weight}."""
             Score out of the given weight.
             """
             _ctx["tools_called"].append("score_self_evaluation")
+            if not _ctx.get("resume_loaded"):
+                return "ERROR: Call parse_resume_file first to load the resume, then call this scorer."
+            if not _ctx.get("examples_loaded"):
+                return "ERROR: Call retrieve_scoring_examples first, then call this scorer."
+            self_eval_data, jd_requirements, weight = _unpack_bundled(self_eval_data, jd_requirements, weight, "self_eval_data")
+            canonical_weight = float((_ctx.get("weights", {}) or {}).get("self_evaluation", 0.0))
+            weight = canonical_weight if canonical_weight > 0 else _coerce_weight(weight)
 
             if not self_eval_data or len(self_eval_data.strip()) < 20:
                 score = 0.0
@@ -1094,26 +1744,31 @@ Score must be between 0.0 and {weight}. No markdown."""
                 return f"self_evaluation score: {score:.2f} / {weight} (estimated)"
 
         @tool
-        def validate_scores(scores_json: str) -> str:
+        def validate_scores(
+            basic_info: object,
+            skills: object,
+            experience: object,
+            education: object,
+            self_evaluation: object,
+        ) -> str:
             """
             Validate all five section scores before delivering the final result.
 
             Constraints checked:
-              1. All five sections present: basic_info, skills, experience,
-                 education, self_evaluation
-              2. Each score is between 0.0 and its assigned weight (inclusive)
-              3. Sum of all scores is between 0.0 and 10.0 (inclusive)
+              1. Each score is between 0.0 and its assigned weight (inclusive)
+              2. Sum of all scores is between 0.0 and 10.0 (inclusive)
 
             Args:
-                scores_json: JSON string with all five scores, e.g.
-                    '{"basic_info": 0.8, "skills": 2.1, "experience": 3.0,
-                      "education": 1.5, "self_evaluation": 0.6}'
+                basic_info:      score for basic_info section
+                skills:          score for skills section
+                experience:      score for experience section
+                education:       score for education section
+                self_evaluation: score for self_evaluation section
 
             Returns:
                 "VALID: ..." if all constraints satisfied — you may now deliver
                 the final scoring summary.
-                "INVALID: <reason>" — re-call the offending section scorer with
-                corrected values, then call validate_scores again.
+                "INVALID: <reason>" — fix the offending score and call again.
 
             Always call this after scoring all five sections and before giving
             the final answer.
@@ -1124,18 +1779,23 @@ Score must be between 0.0 and {weight}. No markdown."""
             REQUIRED = ["basic_info", "skills", "experience", "education", "self_evaluation"]
             weights  = _ctx.get("weights", {})
 
-            try:
-                scores = json.loads(scores_json)
-            except json.JSONDecodeError as exc:
-                return f"INVALID: JSON parse error — {exc}. Pass a valid JSON object."
-
-            # 1 — all sections present
-            missing = [k for k in REQUIRED if k not in scores]
-            if missing:
+            # Reject if section scorers were never called
+            scored_sections = set(_ctx.get("section_scores", {}).keys())
+            required_sections = {"basic_info", "education", "experience", "skills", "self_evaluation"}
+            missing_scorers = required_sections - scored_sections
+            tool_sum = sum(_ctx.get("section_scores", {}).values())
+            if missing_scorers or tool_sum == 0.0:
+                missing_list = ", ".join(f"score_{s}" for s in sorted(missing_scorers)) or "all scorers (all returned 0)"
                 return (
-                    f"INVALID: Missing sections: {missing}. "
-                    f"Call the missing section scorer(s) first, then validate again."
+                    f"BLOCKED: You must call these section scorers FIRST: {missing_list}. "
+                    f"DO NOT call validate_scores again until all 5 section scores are non-zero. "
+                    f"Call NOW: score_basic_info → score_education → score_experience → "
+                    f"score_skills → score_self_evaluation. Even weak candidates score > 0."
                 )
+
+            # IMPORTANT: always use tool-computed scores — LLM-provided args are ignored
+            # to prevent the LLM from overwriting Python-computed values with guesses.
+            scores = {k: _ctx["section_scores"].get(k, 0.0) for k in REQUIRED}
 
             errors = []
 
@@ -1174,9 +1834,7 @@ Score must be between 0.0 and {weight}. No markdown."""
                     + "\n\nFix the errors above and call validate_scores again."
                 )
 
-            # All valid — commit to _ctx
-            for section in REQUIRED:
-                _ctx["section_scores"][section] = round(float(scores[section]), 2)
+            # Tool-computed scores already in _ctx["section_scores"] — just mark valid
             _ctx["validation_passed"] = True
 
             logger.info(
@@ -1300,14 +1958,20 @@ Score must be between 0.0 and {weight}. No markdown."""
             context_lines.append(f"Target role: {role_title}.")
         if resume_file_path:
             context_lines.append(f"Resume file: {resume_file_path}.")
+        if resume_text:
+            context_lines.append(
+                f"Resume text pre-loaded ({len(resume_text)} chars). "
+                f"Call parse_resume_file with any file_path argument to access it."
+            )
         if jd_text:
             context_lines.append(f"JD text provided ({len(jd_text)} chars).")
         if pre_computed_weights:
             w_str = ", ".join(f"{k}={v}" for k, v in pre_computed_weights.items())
             context_lines.append(
-                f"Section weights already assigned by Weight Agent: {w_str}. "
+                f"Section weights already assigned: {w_str}. "
                 f"Total={sum(pre_computed_weights.values()):.1f}. "
-                f"Do NOT call retrieve_jd_weights — use these weights directly."
+                f"STEP 3 IS COMPLETE — do NOT call retrieve_jd_weights. "
+                f"After loading resume+JD+examples, go DIRECTLY to step 7: call all 5 section scorers."
             )
 
         system_msg = (
@@ -1316,6 +1980,47 @@ Score must be between 0.0 and {weight}. No markdown."""
             f"Current user ID: {user_id}. User role: {user_role}.\n"
             + _TOOL_INSTRUCTIONS
         )
+
+        # ── pre-call setup tools (Python-level, not injected into LLM history) ──
+        # Run the three setup tools directly so _ctx is fully populated before
+        # the tool loop starts.  Results are embedded in the system message so
+        # the LLM sees full context without any fake tool-call history.
+        _pre_resume_result = parse_resume_file.invoke(
+            {"file_path": resume_file_path or "pre_parsed"}
+        )
+        logger.info(f"[PRE-CALL] parse_resume_file -> {str(_pre_resume_result)[:120]}")
+
+        _pre_jd_result = load_jd_requirements.invoke(
+            {"jd_text": jd_text or f"Role: {role_title or 'General'}"}
+        )
+        logger.info(f"[PRE-CALL] load_jd_requirements -> {str(_pre_jd_result)[:120]}")
+
+        _candidate_name_for_retrieval = _ctx.get("candidate_name") or "candidate"
+        _pre_examples_result = retrieve_scoring_examples.invoke(
+            {"candidate_summary": _candidate_name_for_retrieval, "jd_role": role_title or "General"}
+        )
+        logger.info(f"[PRE-CALL] retrieve_scoring_examples -> {str(_pre_examples_result)[:120]}")
+
+        # Embed pre-call results into system message so LLM has full context
+        setup_context = (
+            "\n\n=== PRE-LOADED CONTEXT (setup already complete) ===\n"
+            "The following setup steps have already been executed for you.\n"
+            "DO NOT call parse_resume_file, load_jd_requirements, or retrieve_scoring_examples again.\n"
+            "Go DIRECTLY to STEP 4 (match analysis) then STEP 7 (call all 5 section scorers).\n\n"
+            f"[RESUME LOADED]\n{_pre_resume_result}\n\n"
+            f"[JD REQUIREMENTS]\n{_pre_jd_result}\n\n"
+            f"[FEW-SHOT EXAMPLES]\n{_pre_examples_result}\n"
+            "=== END PRE-LOADED CONTEXT ===\n"
+            "\nYOUR ONLY REMAINING TASKS — follow this ORDER exactly:\n"
+            "1. Perform the JD↔Resume match analysis in your reasoning (no tool call needed).\n"
+            "2. Call ALL 5 section scorers (ANY order, but ALL must be called):\n"
+            "   score_basic_info  →  score_education  →  score_experience  →  score_skills  →  score_self_evaluation\n"
+            "   *** Do NOT call validate_scores before completing all 5 scorers. ***\n"
+            "   *** Even a weak or mismatched candidate scores > 0 on each section. ***\n"
+            "3. ONLY AFTER all 5 scorers: call validate_scores with the 5 float scores.\n"
+            "4. Deliver final summary.\n"
+        )
+        system_msg = system_msg + setup_context
 
         messages: list = [
             SystemMessage(content=system_msg),
@@ -1360,9 +2065,58 @@ Score must be between 0.0 and {weight}. No markdown."""
                 name   = tc["name"]
                 args   = tc["args"]
                 fn     = tool_map.get(name)
-                result = fn.invoke(args) if fn else f"Unknown tool: {name}"
-                logger.debug(f"Tool {name} -> {str(result)[:100]}")
+                if fn:
+                    try:
+                        result = fn.invoke(args)
+                    except Exception as tool_exc:
+                        result = (
+                            f"ERROR calling {name}: {tool_exc}. "
+                            f"Check the required arguments and retry with correct values."
+                        )
+                        logger.warning(f"Tool {name} raised: {tool_exc}")
+                else:
+                    result = f"Unknown tool: {name}"
+                logger.info(f"[TOOL CALLED] {name}(args={list(args.keys())}) -> {str(result)[:80]}")
                 messages.append(ToolMessage(content=str(result), tool_call_id=tc["id"]))
+
+        # Safety fallback: if the LLM exits tool loop early (e.g., only parse call),
+        # run the five section scorers deterministically so we don't persist all-zero
+        # scores with contradictory strengths/gaps text.
+        if not _ctx.get("validation_passed", False):
+            scored = _ctx.get("section_scores", {}) or {}
+            if len(scored) < 5 or sum(float(v or 0.0) for v in scored.values()) == 0.0:
+                logger.warning(
+                    "Tool loop exited before complete scoring; running Python fallback "
+                    "for all section scorers."
+                )
+                parsed_sections = {}
+                pre_text = _ctx.get("pre_parsed_text", "") or ""
+                if isinstance(pre_text, str):
+                    try:
+                        maybe_sections = json.loads(pre_text)
+                        if isinstance(maybe_sections, dict):
+                            parsed_sections = maybe_sections
+                    except Exception:
+                        parsed_sections = {}
+
+                jd_req = _ctx.get("jd_requirements", {})
+                # Use parsed sections when available, otherwise fall back to pre_text.
+                basic_payload = parsed_sections.get("basic_info", pre_text)
+                edu_payload = parsed_sections.get("education", pre_text)
+                exp_payload = parsed_sections.get("experience", pre_text)
+                skills_payload = parsed_sections.get("skills", pre_text)
+                self_payload = parsed_sections.get("self_evaluation", pre_text)
+
+                fallback_weights = _ctx.get("weights", DOMAIN_DEFAULT_WEIGHTS["general"])
+                try:
+                    score_basic_info.invoke({"basic_info_data": basic_payload, "weight": fallback_weights.get("basic_info", 0.0)})
+                    score_education.invoke({"education_data": edu_payload, "jd_requirements": jd_req, "weight": fallback_weights.get("education", 0.0)})
+                    score_experience.invoke({"experience_data": exp_payload, "jd_requirements": jd_req, "weight": fallback_weights.get("experience", 0.0)})
+                    score_skills.invoke({"skills_data": skills_payload, "jd_requirements": jd_req, "weight": fallback_weights.get("skills", 0.0)})
+                    score_self_evaluation.invoke({"self_eval_data": self_payload, "jd_requirements": jd_req, "weight": fallback_weights.get("self_evaluation", 0.0)})
+                    validate_scores.invoke({"basic_info": 0.0, "skills": 0.0, "experience": 0.0, "education": 0.0, "self_evaluation": 0.0})
+                except Exception as fallback_exc:
+                    logger.warning(f"Fallback section scoring failed: {fallback_exc}")
 
         # ── build final result ────────────────────────────────────────────────
         final_text = (
@@ -1489,6 +2243,7 @@ Score must be between 0.0 and {weight}. No markdown."""
             university_tier   = _ctx.get("university_tier", "unknown"),
             jd_match_source   = _ctx.get("jd_match_source", "domain_default"),
             few_shot_used     = _ctx.get("few_shot_used", False),
+            retrieved_examples_count = int(_ctx.get("retrieved_examples_count", 0)),
             confidence        = confidence,
             confidence_level  = conf_level,
             reasoning         = final_text,
@@ -1523,6 +2278,7 @@ Score must be between 0.0 and {weight}. No markdown."""
                     user_role=user_role,
                     candidate_id=resume.get("candidate_id"),
                     resume_file_path=resume.get("file_path"),
+                    resume_text=resume.get("text") or None,   # raw text — scoring tools expect natural language
                     jd_text=jd_text,
                     zero_shot=zero_shot,
                     pre_computed_weights=pre_computed_weights,

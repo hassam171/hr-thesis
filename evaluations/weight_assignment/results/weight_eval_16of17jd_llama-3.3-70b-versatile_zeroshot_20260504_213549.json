@@ -1,0 +1,891 @@
+{
+  "metadata": {
+    "timestamp": "20260504_213549",
+    "model": "llama-3.3-70b-versatile",
+    "threshold": 1.1,
+    "test_set_size": 17,
+    "successful": 16,
+    "failed": 1,
+    "avg_confidence": 0.2125,
+    "normalized_count": 1,
+    "total_elapsed_s": 269.8
+  },
+  "metrics": {
+    "basic_info": {
+      "mae": 0.3469,
+      "me": 0.3469,
+      "pearson_r": -0.2067
+    },
+    "skills": {
+      "mae": 0.1619,
+      "me": 0.0369,
+      "pearson_r": 0.8391
+    },
+    "experience": {
+      "mae": 0.5169,
+      "me": 0.3294,
+      "pearson_r": 0.807
+    },
+    "education": {
+      "mae": 0.5256,
+      "me": -0.5256,
+      "pearson_r": 0.9118
+    },
+    "self_evaluation": {
+      "mae": 0.3125,
+      "me": -0.1875,
+      "pearson_r": 0.5348
+    },
+    "overall": {
+      "mae": 0.3728,
+      "me": -0.0,
+      "pearson_r": 0.9072
+    }
+  },
+  "domain_metrics": {
+    "finance": {
+      "n": 5,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.2,
+          "me": 0.2,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.2,
+          "me": 0.0,
+          "pearson_r": -0.25
+        },
+        "experience": {
+          "mae": 0.7,
+          "me": 0.7,
+          "pearson_r": 0.7455
+        },
+        "education": {
+          "mae": 0.9,
+          "me": -0.9,
+          "pearson_r": 0.8729
+        },
+        "self_evaluation": {
+          "mae": 0.2,
+          "me": 0.0,
+          "pearson_r": 0.7638
+        },
+        "overall": {
+          "mae": 0.44,
+          "me": 0.0,
+          "pearson_r": 0.7982
+        }
+      }
+    },
+    "mern_stack": {
+      "n": 5,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.3,
+          "me": 0.3,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.2,
+          "me": 0.0,
+          "pearson_r": 0.1667
+        },
+        "experience": {
+          "mae": 0.4,
+          "me": 0.2,
+          "pearson_r": 0.8964
+        },
+        "education": {
+          "mae": 0.2,
+          "me": -0.2,
+          "pearson_r": 0.9855
+        },
+        "self_evaluation": {
+          "mae": 0.5,
+          "me": -0.3,
+          "pearson_r": -0.3273
+        },
+        "overall": {
+          "mae": 0.32,
+          "me": 0.0,
+          "pearson_r": 0.9445
+        }
+      }
+    },
+    "python": {
+      "n": 6,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5083,
+          "me": 0.5083,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0983,
+          "me": 0.0983,
+          "pearson_r": 0.6325
+        },
+        "experience": {
+          "mae": 0.4617,
+          "me": 0.1283,
+          "pearson_r": 0.9142
+        },
+        "education": {
+          "mae": 0.485,
+          "me": -0.485,
+          "pearson_r": 0.9694
+        },
+        "self_evaluation": {
+          "mae": 0.25,
+          "me": -0.25,
+          "pearson_r": 0.8018
+        },
+        "overall": {
+          "mae": 0.3607,
+          "me": -0.0,
+          "pearson_r": 0.9398
+        }
+      }
+    }
+  },
+  "seniority_metrics": {
+    "entry": {
+      "n": 7,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.2214,
+          "me": 0.2214,
+          "pearson_r": -0.5601
+        },
+        "skills": {
+          "mae": 0.2271,
+          "me": 0.0843,
+          "pearson_r": 0.8945
+        },
+        "experience": {
+          "mae": 0.7529,
+          "me": 0.7529,
+          "pearson_r": 0.1247
+        },
+        "education": {
+          "mae": 0.7014,
+          "me": -0.7014,
+          "pearson_r": 0.309
+        },
+        "self_evaluation": {
+          "mae": 0.3571,
+          "me": -0.3571,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.452,
+          "me": -0.0,
+          "pearson_r": 0.7382
+        }
+      }
+    },
+    "mid": {
+      "n": 5,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.4,
+          "me": 0.4,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0,
+          "me": 0.0,
+          "pearson_r": 1.0
+        },
+        "experience": {
+          "mae": 0.3,
+          "me": 0.3,
+          "pearson_r": 0.25
+        },
+        "education": {
+          "mae": 0.5,
+          "me": -0.5,
+          "pearson_r": 0.9705
+        },
+        "self_evaluation": {
+          "mae": 0.4,
+          "me": -0.2,
+          "pearson_r": -0.6124
+        },
+        "overall": {
+          "mae": 0.32,
+          "me": 0.0,
+          "pearson_r": 0.9522
+        }
+      }
+    },
+    "senior": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.5,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.25,
+          "me": 0.0,
+          "pearson_r": 0.8704
+        },
+        "experience": {
+          "mae": 0.375,
+          "me": -0.375,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 0.25,
+          "me": -0.25,
+          "pearson_r": 1.0
+        },
+        "self_evaluation": {
+          "mae": 0.125,
+          "me": 0.125,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.3,
+          "me": 0.0,
+          "pearson_r": 0.9733
+        }
+      }
+    }
+  },
+  "fewshot_quality": {
+    "full_match": {
+      "n": 0,
+      "description": "All retrieved few-shots are from the same domain as the test JD",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    },
+    "partial_match": {
+      "n": 0,
+      "description": "At least one retrieved few-shot is from a different domain (cross-domain)",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    }
+  },
+  "confidence_mae_table": {
+    "very_low": {
+      "n": 16,
+      "avg_mae": 0.3728,
+      "avg_confidence": 0.2125
+    }
+  },
+  "run_log": [
+    {
+      "jd_id": "jd_031",
+      "role_title": "Staff Accountant",
+      "domain": "finance",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": -0.5,
+        "experience": 2.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 5,
+      "confidence": 0.05,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14203.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_033",
+      "role_title": "Accounting Manager",
+      "domain": "finance",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -1.0,
+        "self_evaluation": 0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6141.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_035",
+      "role_title": "Senior Controller",
+      "domain": "finance",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.5,
+        "experience": 0.0,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6328.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_m01",
+      "role_title": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.25,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 13390.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_m02",
+      "role_title": "Associate Full-Stack Developer (React/Node)",
+      "domain": "mern_stack",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": 0.5,
+        "experience": 0.5,
+        "education": -0.25,
+        "self_evaluation": -1.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 9469.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_m03",
+      "role_title": "Full-Stack Engineer (MERN) – E-commerce Platform",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -0.25,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14032.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_m04",
+      "role_title": "MERN Developer – SaaS Product",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.25,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10750.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_m05",
+      "status": "failed",
+      "error": "WeightAssignAgent tool loop failed after 8 iterations. validate_calls=0"
+    },
+    {
+      "jd_id": "jd_m06",
+      "role_title": "Principal Software Engineer – Full Stack",
+      "domain": "mern_stack",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": -0.5,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 11157.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p01",
+      "role_title": "Junior Python Developer",
+      "domain": "python",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.05,
+        "skills": 3.09,
+        "experience": 2.27,
+        "education": 2.09,
+        "self_evaluation": 1.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.55,
+        "skills": 0.09,
+        "experience": 0.27,
+        "education": -0.91,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 8,
+      "confidence": 0.05,
+      "confidence_level": "very_low",
+      "normalized": true,
+      "latency_ms": 18109.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p02",
+      "role_title": "Python Backend Developer – Fintech Startup",
+      "domain": "python",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 2.5,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.5,
+        "experience": 0.5,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10094.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p03",
+      "role_title": "Python Engineer – Data Pipelines & APIs",
+      "domain": "python",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10250.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p04",
+      "role_title": "Python Backend Engineer – Microservices",
+      "domain": "python",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 16156.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p05",
+      "role_title": "Senior Python Engineer – Distributed Systems",
+      "domain": "python",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14531.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_p06",
+      "role_title": "Staff Python Engineer / Tech Lead",
+      "domain": "python",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 12843.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_f01",
+      "role_title": "Junior Financial Analyst",
+      "domain": "finance",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.5
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 5,
+      "confidence": 0.05,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 16453.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_f02",
+      "role_title": "Graduate Accountant",
+      "domain": "finance",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.5,
+        "education": 2.5,
+        "self_evaluation": 1.5
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 12063.0,
+      "status": "ok"
+    }
+  ]
+}

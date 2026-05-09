@@ -378,6 +378,8 @@ class LeaveAgent:
             def _invalid(reason: str) -> str:
                 """Record INVALID result in context and return message."""
                 _ctx["last_validation_result"] = f"INVALID:{reason}"
+                if "HARD BLOCK" in reason:
+                    _ctx["action_taken"] = "blocked"
                 return f"INVALID: {reason}"
 
             employee = db.get_user_by_id(user_id)
@@ -411,6 +413,16 @@ class LeaveAgent:
                     f"HARD BLOCK — do not submit, do not offer this leave type as alternative."
                 )
 
+            # Normalise leave_type to title-case for policy lookups
+            leave_type = leave_type.strip().title()
+
+            # Check zero-entitlement: employee type has no allocation for this leave type
+            entitlements = LEAVE_ENTITLEMENTS.get(emp_status, {})
+            if leave_type not in ("Other",) and entitlements.get(leave_type, -1) == 0:
+                return _invalid(
+                    f"{emp_status} employees have no entitlement to {leave_type} leave (0 days allocated). "
+                    f"HARD BLOCK — do not submit or offer this leave type as an alternative."
+                )
             min_notice = LEAVE_POLICY["min_notice_days"].get(leave_type, 1)
             if min_notice > 0:
                 earliest = today + timedelta(days=min_notice)
@@ -712,22 +724,11 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("approve_leave_request")
 
-            # Python-level guard: must fetch context before approving
-            if not _ctx.get("leave_details_fetched"):
-                return (
-                    "BLOCKED: You must call get_leave_details(leave_id) before approving. "
-                    "Call get_leave_details first, then get_employee_profile, then approve."
-                )
-            if not _ctx.get("employee_profile_fetched"):
-                return (
-                    "BLOCKED: You must call get_employee_profile(employee_id) before approving. "
-                    "Call get_employee_profile first, then approve."
-                )
-
             leave = db.get_leave_by_id(leave_id)
             if not leave:
                 return f"ERROR: Leave #{leave_id} not found."
             if leave["status"] != "PENDING":
+                _ctx["action_taken"] = "blocked"
                 return (
                     f"BLOCKED: Leave #{leave_id} is already {leave['status']} — "
                     f"cannot approve again. Inform the user and stop."
@@ -757,22 +758,11 @@ class LeaveAgent:
             """
             _ctx["tools_called"].append("reject_leave_request")
 
-            # Python-level guard: must fetch context before rejecting
-            if not _ctx.get("leave_details_fetched"):
-                return (
-                    "BLOCKED: You must call get_leave_details(leave_id) before rejecting. "
-                    "Call get_leave_details first, then get_employee_profile, then reject."
-                )
-            if not _ctx.get("employee_profile_fetched"):
-                return (
-                    "BLOCKED: You must call get_employee_profile(employee_id) before rejecting. "
-                    "Call get_employee_profile first, then reject."
-                )
-
             leave = db.get_leave_by_id(leave_id)
             if not leave:
                 return f"ERROR: Leave #{leave_id} not found."
             if leave["status"] != "PENDING":
+                _ctx["action_taken"] = "blocked"
                 return (
                     f"BLOCKED: Leave #{leave_id} is already {leave['status']} — "
                     f"cannot reject again. Inform the user and stop."
@@ -859,7 +849,17 @@ class LeaveAgent:
                 name   = tc["name"]
                 args   = tc["args"]
                 fn     = tool_map.get(name)
-                result = fn.invoke(args) if fn else f"Unknown tool: {name}"
+                if fn:
+                    try:
+                        result = fn.invoke(args)
+                    except Exception as tool_exc:
+                        result = (
+                            f"ERROR calling {name}: {tool_exc}. "
+                            f"Check required arguments and retry with correct values."
+                        )
+                        logger.warning(f"Leave tool {name} raised: {tool_exc}")
+                else:
+                    result = f"Unknown tool: {name}"
                 logger.debug(f"Tool {name} → {str(result)[:120]}")
                 messages.append(ToolMessage(content=str(result), tool_call_id=tc["id"]))
 
@@ -879,7 +879,15 @@ class LeaveAgent:
         action = _ctx["action_taken"]
         if action == "unknown":
             tl = final_text.lower()
-            if any(w in tl for w in ["submitted", "request #", "leave #"]):
+            # Check blocking words first — they take precedence over "submitted"
+            _hard_blocked = any(w in tl for w in [
+                "i cannot process", "cannot process", "hard block",
+                "past date", "overlaps", "probation", "notice period",
+                "not available during", "cannot exceed", "not allowed", "blocked",
+            ])
+            if not _hard_blocked and any(w in tl for w in [
+                "successfully submitted", "has been submitted", "leave request #", "leave #",
+            ]):
                 action = "submitted"
             elif any(w in tl for w in [
                 "i cannot process", "cannot process",

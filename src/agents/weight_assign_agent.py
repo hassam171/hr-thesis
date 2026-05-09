@@ -99,7 +99,8 @@ You have two tools available. Use them in order:
 1. FIRST — call `retrieve_similar_jds` with the full job description text.
    This fetches annotated examples from the knowledge base for calibration.
 
-2. THEN — call `validate_weights` with your proposed weights as a JSON string.
+2. THEN — call `validate_weights` with your proposed weights as five separate float arguments:
+     basic_info, skills, experience, education, self_evaluation
    The tool will tell you if the weights are valid or return the specific error.
    If invalid, read the error carefully, fix the values, and call validate_weights again.
    You may call validate_weights multiple times until it returns VALID.
@@ -161,18 +162,18 @@ class WeightAssignResult:
         w = self.weights
         norm_tag = "  [NORMALIZED FALLBACK]" if self.normalized else ""
         lines = [
-            "┌─ Weight Assignment Result " + "─" * 38,
-            f"│  basic_info      : {w.basic_info}",
-            f"│  skills          : {w.skills}",
-            f"│  experience      : {w.experience}",
-            f"│  education       : {w.education}",
-            f"│  self_evaluation : {w.self_evaluation}",
-            f"│  ── total ──────── {sum(w.to_dict().values()):.1f}",
-            f"│  confidence      : {self.confidence:.3f}  ({self.confidence_level}){norm_tag}",
-            f"│  few-shots used  : {self.few_shots_used}  {self.few_shot_ids}",
-            f"│  attempts        : {self.attempts}",
-            f"│  latency         : {self.latency_ms:.0f} ms",
-            "└" + "─" * 64,
+            "+- Weight Assignment Result " + "-" * 38,
+            f"|  basic_info      : {w.basic_info}",
+            f"|  skills          : {w.skills}",
+            f"|  experience      : {w.experience}",
+            f"|  education       : {w.education}",
+            f"|  self_evaluation : {w.self_evaluation}",
+            f"|  -- total ------- {sum(w.to_dict().values()):.1f}",
+            f"|  confidence      : {self.confidence:.3f}  ({self.confidence_level}){norm_tag}",
+            f"|  few-shots used  : {self.few_shots_used}  {self.few_shot_ids}",
+            f"|  attempts        : {self.attempts}",
+            f"|  latency         : {self.latency_ms:.0f} ms",
+            "+" + "-" * 64,
         ]
         return "\n".join(lines)
 
@@ -283,16 +284,24 @@ class WeightAssignAgent:
             return "\n".join(lines)
 
         @tool
-        def validate_weights(weights_json: str) -> str:
+        def validate_weights(
+            basic_info: float,
+            skills: float,
+            experience: float,
+            education: float,
+            self_evaluation: float,
+        ) -> str:
             """
             Validate proposed weights against all constraints:
               - Each value must be within its allowed range
               - All five values must sum to exactly 10.0
 
             Args:
-                weights_json: JSON string, e.g.
-                    '{"basic_info": 1.0, "skills": 3.5, "experience": 3.5,
-                      "education": 1.5, "self_evaluation": 0.5}'
+                basic_info:      weight for basic_info section      (allowed: 0.5–1.5)
+                skills:          weight for skills section           (allowed: 2.0–4.0)
+                experience:      weight for experience section       (allowed: 2.0–5.0)
+                education:       weight for education section        (allowed: 1.0–3.0)
+                self_evaluation: weight for self_evaluation section  (allowed: 0.5–1.5)
 
             Returns:
                 "VALID: ..." if constraints are satisfied.
@@ -300,7 +309,13 @@ class WeightAssignAgent:
             """
             _ctx["validate_calls"] += 1
             try:
-                raw = json.loads(weights_json)
+                raw = {
+                    "basic_info":      float(basic_info),
+                    "skills":          float(skills),
+                    "experience":      float(experience),
+                    "education":       float(education),
+                    "self_evaluation": float(self_evaluation),
+                }
                 _ctx["last_raw"] = raw
                 weights = WeightSchema(**raw)
                 _ctx["valid_weights"] = weights
@@ -313,10 +328,7 @@ class WeightAssignAgent:
                     f"VALID: weights are correct. "
                     f"Sum={actual_sum:.2f}. You are done."
                 )
-            except json.JSONDecodeError as exc:
-                logger.warning(f"Tool: validate_weights — JSON error: {exc}")
-                return f"INVALID: JSON parse error — {exc}. Return a valid JSON object."
-            except (ValidationError, ValueError) as exc:
+            except (ValidationError, ValueError, TypeError) as exc:
                 actual_sum = sum(_ctx["last_raw"].values()) if _ctx["last_raw"] else "?"
                 logger.warning(f"Tool: validate_weights — validation error call {_ctx['validate_calls']}")
                 return (

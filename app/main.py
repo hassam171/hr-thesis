@@ -29,6 +29,15 @@ st.set_page_config(
 from app.style import inject_global_css
 from app.pages import login
 
+
+def _is_valid_user_session(user: object) -> bool:
+    """Guard against stale/corrupt session objects that bypass login."""
+    if not isinstance(user, dict):
+        return False
+    required = ("id", "role", "full_name")
+    return all(k in user and user[k] is not None for k in required)
+
+
 # inject global CSS
 inject_global_css()
 
@@ -39,6 +48,12 @@ if "page"         not in st.session_state:
     st.session_state.page         = "chat"
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
+
+# Normalize stale session data so login screen reliably appears.
+if not _is_valid_user_session(st.session_state.get("user")):
+    st.session_state.user = None
+    if st.session_state.get("page") not in (None, "chat"):
+        st.session_state.page = "chat"
 
 # ── LLM health check (once per browser session) ───────────────────────────────
 if "_llm_ready" not in st.session_state:

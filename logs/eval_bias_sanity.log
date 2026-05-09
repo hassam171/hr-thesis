@@ -1,0 +1,42 @@
+2026-04-20 02:12:06 | INFO     | BiasAgent ready — model=meta-llama/Llama-3.3-70B-Instruct-Turbo
+
+=================================================================
+  BIAS DETECTION AGENT â€” EVALUATION
+  MODE: SANITY (2 batches)
+=================================================================
+
+  Batches loaded   : 2
+  Total candidates : 20
+  Model            : llama-3.3-70b-versatile
+
+  [01/2] gender_strong                n=10  gt_gender=YES  gt_prestige=no   2026-04-20 02:13:13 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=+1.74 fairness=70 flagged=0 latency=67047ms
+pred_g=YES  pred_p=no   fs=70/100  [PASS]
+  [02/2] clean_gender                 n=10  gt_gender=no   gt_prestige=no   2026-04-20 02:14:24 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=-0.03 fairness=100 flagged=0 latency=68250ms
+pred_g=no   pred_p=no   fs=100/100  [PASS]
+
+=================================================================
+  RESULTS  (2/2 batches evaluated in 138.3s)
+=================================================================
+
+  Overall both-correct accuracy : 100.0%
+
+  Gender bias detection:
+    TP=1  TN=1  FP=0  FN=0
+    Precision=1.000  Recall=1.000  F1=1.000  Acc=1.000
+
+  Prestige bias detection:
+    TP=0  TN=2  FP=0  FN=0
+    Precision=0.000  Recall=0.000  F1=0.000  Acc=1.000
+
+  Fairness score correlation (gap vs unfairness): r=1.000
+  Avg latency per batch : 67648ms
+
+  Per-batch results:
+  Batch                        Type         Gender  Prestige    FS Status
+  ---------------------------------------------------------------------------
+  gender_strong                gender            âœ“         âœ“    70 PASS
+  clean_gender                 clean             âœ“         âœ“   100 PASS
+
+  Results saved: C:\my_thesis_project\evaluations\bias\results\bias_eval_sanity_20260420_021424.json
+=================================================================
+

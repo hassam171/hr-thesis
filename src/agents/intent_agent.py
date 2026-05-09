@@ -107,6 +107,23 @@ class IntentAgent:
             IntentResult with intent, confidence, slots, missing_slots, follow_up.
             Never raises — falls back to GENERAL_QUERY on persistent failure.
         """
+        # Fast-path heuristic: explicit extraction requests should not be misrouted
+        # into HR_SCORE_WITHOUT_JD when user asks for structured sections only.
+        if role in ("HR", "DBA"):
+            msg_l = message.lower()
+            extract_signals = (
+                "section wise", "section-wise", "structured resume", "structured text",
+                "extract resume", "extract cv", "parse resume", "resume sections",
+            )
+            if any(s in msg_l for s in extract_signals):
+                return IntentResult(
+                    intent=Intent.HR_EXTRACT_RESUME.value,
+                    confidence=0.95,
+                    slots={"resume_input_type": "pdf_single"},
+                    missing_slots=[],
+                    follow_up=None,
+                )
+
         today   = date.today().isoformat()
         user_msg = self._build_user_message(message, role, today)
         system   = self._system_text.replace("{today}", today)

@@ -1,0 +1,886 @@
+{
+  "metadata": {
+    "timestamp": "20260504_214553",
+    "model": "llama-3.3-70b-versatile",
+    "threshold": 1.1,
+    "test_set_size": 16,
+    "successful": 16,
+    "failed": 0,
+    "avg_confidence": 0.2469,
+    "normalized_count": 0,
+    "total_elapsed_s": 262.1
+  },
+  "metrics": {
+    "basic_info": {
+      "mae": 0.4062,
+      "me": 0.2812,
+      "pearson_r": NaN
+    },
+    "skills": {
+      "mae": 0.2812,
+      "me": 0.0725,
+      "pearson_r": 0.6296
+    },
+    "experience": {
+      "mae": 0.5525,
+      "me": 0.365,
+      "pearson_r": 0.753
+    },
+    "education": {
+      "mae": 0.6875,
+      "me": -0.5625,
+      "pearson_r": 0.241
+    },
+    "self_evaluation": {
+      "mae": 0.2812,
+      "me": -0.1562,
+      "pearson_r": 0.6772
+    },
+    "overall": {
+      "mae": 0.4418,
+      "me": 0.0,
+      "pearson_r": 0.8707
+    }
+  },
+  "domain_metrics": {
+    "computer_vision": {
+      "n": 6,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.5,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.25,
+          "me": -0.14,
+          "pearson_r": 0.4564
+        },
+        "experience": {
+          "mae": 0.64,
+          "me": 0.64,
+          "pearson_r": 0.8365
+        },
+        "education": {
+          "mae": 0.8333,
+          "me": -0.8333,
+          "pearson_r": 0.433
+        },
+        "self_evaluation": {
+          "mae": 0.3333,
+          "me": -0.1667,
+          "pearson_r": 0.5883
+        },
+        "overall": {
+          "mae": 0.5113,
+          "me": 0.0,
+          "pearson_r": 0.8478
+        }
+      }
+    },
+    "finance": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.5,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.25,
+          "me": 0.25,
+          "pearson_r": NaN
+        },
+        "experience": {
+          "mae": 0.125,
+          "me": -0.125,
+          "pearson_r": 0.5774
+        },
+        "education": {
+          "mae": 0.75,
+          "me": -0.75,
+          "pearson_r": NaN
+        },
+        "self_evaluation": {
+          "mae": 0.125,
+          "me": 0.125,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.35,
+          "me": 0.0,
+          "pearson_r": 0.9438
+        }
+      }
+    },
+    "hr": {
+      "n": 6,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.25,
+          "me": -0.0833,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.3333,
+          "me": 0.1667,
+          "pearson_r": -0.1581
+        },
+        "experience": {
+          "mae": 0.75,
+          "me": 0.4167,
+          "pearson_r": 0.6048
+        },
+        "education": {
+          "mae": 0.5,
+          "me": -0.1667,
+          "pearson_r": 0.5
+        },
+        "self_evaluation": {
+          "mae": 0.3333,
+          "me": -0.3333,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.4333,
+          "me": 0.0,
+          "pearson_r": 0.8306
+        }
+      }
+    }
+  },
+  "seniority_metrics": {
+    "entry": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.25,
+          "me": 0.25,
+          "pearson_r": 0.5774
+        },
+        "experience": {
+          "mae": 1.375,
+          "me": 1.375,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 1.125,
+          "me": -1.125,
+          "pearson_r": NaN
+        },
+        "self_evaluation": {
+          "mae": 0.5,
+          "me": -0.5,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.75,
+          "me": 0.0,
+          "pearson_r": 0.4903
+        }
+      }
+    },
+    "mid": {
+      "n": 6,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.4167,
+          "me": 0.4167,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0833,
+          "me": -0.0833,
+          "pearson_r": 0.9487
+        },
+        "experience": {
+          "mae": 0.25,
+          "me": 0.25,
+          "pearson_r": 0.5976
+        },
+        "education": {
+          "mae": 0.5,
+          "me": -0.3333,
+          "pearson_r": 0.2739
+        },
+        "self_evaluation": {
+          "mae": 0.25,
+          "me": -0.25,
+          "pearson_r": 0.9707
+        },
+        "overall": {
+          "mae": 0.3,
+          "me": 0.0,
+          "pearson_r": 0.9475
+        }
+      }
+    },
+    "senior": {
+      "n": 6,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.3333,
+          "me": 0.3333,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.5,
+          "me": 0.11,
+          "pearson_r": 0.3536
+        },
+        "experience": {
+          "mae": 0.3067,
+          "me": -0.1933,
+          "pearson_r": 0.3162
+        },
+        "education": {
+          "mae": 0.5833,
+          "me": -0.4167,
+          "pearson_r": -0.297
+        },
+        "self_evaluation": {
+          "mae": 0.1667,
+          "me": 0.1667,
+          "pearson_r": 0.5
+        },
+        "overall": {
+          "mae": 0.378,
+          "me": 0.0,
+          "pearson_r": 0.9306
+        }
+      }
+    }
+  },
+  "fewshot_quality": {
+    "full_match": {
+      "n": 0,
+      "description": "All retrieved few-shots are from the same domain as the test JD",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    },
+    "partial_match": {
+      "n": 0,
+      "description": "At least one retrieved few-shot is from a different domain (cross-domain)",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    }
+  },
+  "confidence_mae_table": {
+    "very_low": {
+      "n": 16,
+      "avg_mae": 0.4418,
+      "avg_confidence": 0.2469
+    }
+  },
+  "run_log": [
+    {
+      "jd_id": "jd_f03",
+      "role_title": "Finance Manager – Corporate Reporting",
+      "domain": "finance",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 13860.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_f04",
+      "role_title": "Senior Accountant / Internal Auditor",
+      "domain": "finance",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14375.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_f05",
+      "role_title": "Finance Director – FP&A",
+      "domain": "finance",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.5,
+        "experience": -0.5,
+        "education": -1.0,
+        "self_evaluation": 0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 9891.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_f06",
+      "role_title": "Head of Finance & Controlling",
+      "domain": "finance",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.5,
+        "experience": 0.0,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 16625.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h01",
+      "role_title": "HR Assistant / Recruitment Coordinator",
+      "domain": "hr",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": -0.5,
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 11969.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h02",
+      "role_title": "Junior HR Generalist",
+      "domain": "hr",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": -0.5,
+        "skills": 0.0,
+        "experience": 2.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 2,
+      "confidence": 0.2,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10734.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h03",
+      "role_title": "HR Business Partner",
+      "domain": "hr",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 2.5,
+        "experience": 3.75,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": 0.0,
+        "experience": 0.25,
+        "education": 0.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 9391.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h04",
+      "role_title": "Talent Acquisition Specialist",
+      "domain": "hr",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.75,
+        "skills": 2.5,
+        "experience": 3.75,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.25,
+        "skills": -0.5,
+        "experience": 0.25,
+        "education": 0.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14875.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h05",
+      "role_title": "HR Manager – Compensation & Benefits",
+      "domain": "hr",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 9641.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_h06",
+      "role_title": "Head of Human Resources",
+      "domain": "hr",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.5,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10968.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c01",
+      "role_title": "Junior Computer Vision Engineer",
+      "domain": "computer_vision",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 13484.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c02",
+      "role_title": "ML Engineer – Image Processing",
+      "domain": "computer_vision",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 1.5,
+        "education": -1.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10937.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c03",
+      "role_title": "Computer Vision Engineer – Autonomous Systems",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.25,
+        "education": -0.5,
+        "self_evaluation": -0.25
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 16375.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c04",
+      "role_title": "Deep Learning Engineer – Video Analytics",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.75,
+        "education": -1.0,
+        "self_evaluation": -0.25
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 17484.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c05",
+      "role_title": "Senior Computer Vision Scientist",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.17,
+        "experience": 3.83,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": -1.17,
+        "experience": 0.17,
+        "education": 0.0,
+        "self_evaluation": 0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 10313.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_c06",
+      "role_title": "Lead AI Engineer – Computer Vision Platform",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.17,
+        "experience": 3.83,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.33,
+        "experience": 0.17,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 11078.0,
+      "status": "ok"
+    }
+  ]
+}

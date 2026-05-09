@@ -1,0 +1,1242 @@
+{
+  "metadata": {
+    "timestamp": "20260420_160247",
+    "model": "llama-3.3-70b-versatile",
+    "threshold": 1.1,
+    "mode": "fewshot",
+    "n_jds": 20,
+    "n_runs": 3,
+    "successful": 20,
+    "consistency_threshold": 0.1,
+    "total_elapsed_s": 786.1
+  },
+  "aggregate": {
+    "consistent_count": 12,
+    "consistent_pct": 60.0,
+    "avg_max_spread": 0.1275,
+    "overall_pairwise_mae": 0.0787,
+    "per_section_avg_std": {
+      "basic_info": 0.0,
+      "skills": 0.0754,
+      "experience": 0.0568,
+      "education": 0.0589,
+      "self_evaluation": 0.0825
+    },
+    "per_section_max_std": {
+      "basic_info": 0.0,
+      "skills": 0.33,
+      "experience": 0.665,
+      "education": 0.4714,
+      "self_evaluation": 0.2357
+    },
+    "per_section_avg_pairwise_mae": {
+      "basic_info": 0.0,
+      "skills": 0.11,
+      "experience": 0.0833,
+      "education": 0.0833,
+      "self_evaluation": 0.1167
+    }
+  },
+  "results": [
+    {
+      "jd_id": "jd_003",
+      "role_title": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.3333,
+        "self_evaluation": 0.6667
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.2357,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.3333,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.1768,
+        "self_evaluation": 0.3535
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_004",
+      "role_title": "Full-Stack JavaScript Developer",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_006",
+      "role_title": "Senior Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.3333,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.6667
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.2357,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.3333,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0707,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3535
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_007",
+      "role_title": "Principal MERN Stack Engineer",
+      "domain": "mern_stack",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.1667,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.8333
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.2357,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.3333,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0744,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2829
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_009",
+      "role_title": "Entry-Level Python Developer",
+      "domain": "python",
+      "seniority": "entry",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.0,
+        "self_evaluation": 1.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_010",
+      "role_title": "Python Backend Engineer",
+      "domain": "python",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_012",
+      "role_title": "Python Engineer",
+      "domain": "python",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_014",
+      "role_title": "Staff Python Developer",
+      "domain": "python",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_016",
+      "role_title": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_018",
+      "role_title": "Computer Vision Engineer – Medical Imaging",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_019",
+      "role_title": "Senior ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.3333,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.6667
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.2357,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.3333,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0707,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3535
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_020",
+      "role_title": "Principal Computer Vision Scientist",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.1667,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.8333
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.2357,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.3333,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0744,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.2829
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_022",
+      "role_title": "Lead AI/ML Engineer – Generative Vision",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_024",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "seniority": "entry",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.8,
+          "experience": 2.7,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.4333,
+        "experience": 3.0667,
+        "education": 2.3333,
+        "self_evaluation": 1.1667
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.33,
+        "experience": 0.665,
+        "education": 0.4714,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.5333,
+        "experience": 1.0,
+        "education": 0.6667,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.1356,
+        "experience": 0.2168,
+        "education": 0.202,
+        "self_evaluation": 0.202
+      },
+      "max_spread": 0.665,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_026",
+      "role_title": "Technical Recruiter",
+      "domain": "hr",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 1.5,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 1.5,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 1.5,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_027",
+      "role_title": "HR Generalist",
+      "domain": "hr",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_029",
+      "role_title": "Head of Talent Acquisition",
+      "domain": "hr",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.5,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.1667,
+        "experience": 4.1667,
+        "education": 1.6667,
+        "self_evaluation": 1.0
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.2357,
+        "experience": 0.2357,
+        "education": 0.4714,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.3333,
+        "experience": 0.3333,
+        "education": 0.6667,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.1088,
+        "experience": 0.0566,
+        "education": 0.2828,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.4714,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_031",
+      "role_title": "Staff Accountant",
+      "domain": "finance",
+      "seniority": "entry",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.5,
+        "education": 3.0,
+        "self_evaluation": 1.0
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    },
+    {
+      "jd_id": "jd_033",
+      "role_title": "Accounting Manager",
+      "domain": "finance",
+      "seniority": "mid",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.6667,
+        "education": 2.0,
+        "self_evaluation": 0.8333
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.2357,
+        "education": 0.0,
+        "self_evaluation": 0.2357
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.3333,
+        "education": 0.0,
+        "self_evaluation": 0.3333
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0643,
+        "education": 0.0,
+        "self_evaluation": 0.2829
+      },
+      "max_spread": 0.2357,
+      "is_consistent": false
+    },
+    {
+      "jd_id": "jd_035",
+      "role_title": "Senior Controller",
+      "domain": "finance",
+      "seniority": "senior",
+      "status": "ok",
+      "runs": [
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 5.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 5.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 5.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        }
+      ],
+      "mean_per_section": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 5.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "std_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "mae_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "cv_per_section": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "max_spread": 0.0,
+      "is_consistent": true
+    }
+  ]
+}

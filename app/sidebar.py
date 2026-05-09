@@ -10,6 +10,15 @@ import streamlit as st
 from app.style import ASSETS_DIR, BU_GOLD
 from src.db.database import db
 
+
+def _render_html(html: str) -> None:
+    """Render HTML with broad Streamlit version compatibility."""
+    if hasattr(st, "html"):
+        st.html(html)
+    else:
+        st.markdown(html, unsafe_allow_html=True)
+
+
 _PAGES_ALL = [
     ("chat",            "💬  Chat"),
     ("my_leaves",       "📅  My Leaves"),
@@ -59,7 +68,7 @@ def render() -> None:
             with c2:
                 st.image(str(logo_path), width=70)
         else:
-            st.html(
+            _render_html(
                 '<div style="text-align:center;padding:8px 0;">'
                 '<div style="width:60px;height:60px;border-radius:50%;'
                 'background:#C9A84C;display:flex;align-items:center;'
@@ -68,7 +77,7 @@ def render() -> None:
                 '</div></div>'
             )
 
-        st.html(
+        _render_html(
             '<div style="text-align:center;color:#C9A84C;font-size:0.7rem;'
             'font-weight:700;letter-spacing:1.5px;text-transform:uppercase;'
             'margin-bottom:4px;">Bahria University<br>AI Center</div>'
@@ -80,7 +89,7 @@ def render() -> None:
         role_color = _ROLE_COLORS.get(user["role"], "#d1d5db")
         bell       = f"🔔 {unread} new" if unread > 0 else ""
 
-        st.html(f"""
+        _render_html(f"""
         <div style="padding:6px 0 10px 0;">
             <div style="font-weight:700;font-size:0.95rem;color:white;">
                 {user['full_name']}
@@ -100,7 +109,7 @@ def render() -> None:
         st.divider()
 
         # ── navigation ────────────────────────────────────────────────────────
-        st.html(
+        _render_html(
             '<div style="font-size:0.68rem;color:rgba(255,255,255,0.4);'
             'letter-spacing:1.5px;text-transform:uppercase;'
             'margin-bottom:6px;">Navigation</div>'
@@ -128,7 +137,7 @@ def render() -> None:
                 del st.session_state[k]
             st.rerun()
 
-        st.html(
+        _render_html(
             '<div style="font-size:0.65rem;color:rgba(255,255,255,0.25);'
             'text-align:center;margin-top:12px;">v0.1.0 · MS Thesis</div>'
         )

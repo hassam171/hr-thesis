@@ -1,5 +1,5 @@
 """
-Thesis Figure Generator — Full Weight Assignment Evaluation (20 JDs)
+Thesis Figure Generator — Full Weight Assignment Evaluation
 
 Reads the latest results_{timestamp}.json from evaluations/weight_assignment/
 and produces six publication-quality figures saved as PNG (300 dpi) + PDF:
@@ -161,7 +161,7 @@ def fig1_metrics_table(data: dict) -> plt.Figure:
                 elif val < -0.05:
                     cell.set_text_props(color="#2563EB")
 
-    fig.suptitle("Table: Weight Assignment Agent — Evaluation Metrics (20 JDs)",
+    fig.suptitle(f"Table: Weight Assignment Agent — Evaluation Metrics ({data['metadata']['test_set_size']} JDs)",
                  fontsize=13, fontweight="bold", color=C["dark"], y=1.01)
 
     caption = (
@@ -303,7 +303,7 @@ def fig4_pearson(data: dict) -> plt.Figure:
 
     fig.text(0.5, 0.01,
              "Pearson r measures ranking consistency between agent-assigned weights "
-             "and human ground-truth weights across all 20 test JDs. "
+             f"and human ground-truth weights across all {data['metadata']['test_set_size']} test JDs. "
              "Green = excellent (≥0.90), Orange = good (≥0.75), Red = needs improvement.",
              ha="center", va="bottom", fontsize=8.5, color=C["gray"], style="italic")
     fig.tight_layout(rect=[0, 0.07, 1, 1])
@@ -344,7 +344,7 @@ def fig5_scatter(data: dict) -> plt.Figure:
                 va="top", bbox=dict(facecolor="white", alpha=0.7, edgecolor="none"))
         style_ax(ax)
 
-    fig.suptitle("Figure 5: Predicted vs Ground-Truth Weights — Scatter Plots (20 JDs)",
+    fig.suptitle(f"Figure 5: Predicted vs Ground-Truth Weights — Scatter Plots ({data['metadata']['test_set_size']} JDs)",
                  fontsize=13, fontweight="bold", color=C["dark"], y=1.02)
     fig.text(0.5, 0.01,
              "Each point represents one test JD. Points on the dashed diagonal = "
@@ -426,7 +426,7 @@ def fig6_diagnostics(data: dict) -> plt.Figure:
     ax3.legend(fontsize=9)
     style_ax(ax3, title="(c) Inference Latency per JD")
 
-    fig.suptitle("Figure 6: Run Diagnostics — Retrieval, Retries, and Latency (20 JDs)",
+    fig.suptitle(f"Figure 6: Run Diagnostics — Retrieval, Retries, and Latency ({data['metadata']['test_set_size']} JDs)",
                  fontsize=13, fontweight="bold", color=C["dark"], y=1.03)
     fig.text(0.5, 0.01,
              "(a) Number of few-shot examples retrieved per JD (0 = zero-shot, relies on rubric only). "

@@ -100,6 +100,14 @@ def run(state: AgentState) -> dict:
 
     role_title = slots.get("role_title", "") or slots.get("jd_role", "")
 
+    # ── skip if weights already pre-computed (e.g. cached per-role in eval) ──
+    if state.get("jd_weights"):
+        elapsed_ms = (time.monotonic() - t0) * 1000
+        logger.info("parallel_weight_node: reusing pre-computed jd_weights (skipped LLM call)")
+        existing_meta = state.get("parallel_meta") or {}
+        existing_meta.update({"weight_source": "pre_computed", "weight_ms": round(elapsed_ms, 1)})
+        return {"parallel_meta": existing_meta}
+
     # ── compute weights ───────────────────────────────────────────────────────
     if jd_text:
         try:

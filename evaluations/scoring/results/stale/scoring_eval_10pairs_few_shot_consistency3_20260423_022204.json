@@ -1,0 +1,633 @@
+{
+  "run_info": {
+    "timestamp": "20260423_022204",
+    "model": "llama-3.3-70b-versatile",
+    "eval_mode": "few_shot_consistency3",
+    "n_pairs": 10,
+    "n_gt_total": 10,
+    "n_seed_excluded": 15,
+    "domain_filter": null,
+    "input_mode": "text_sections",
+    "input_contract": "structured_sectioned_resume_text",
+    "duration_min": 37.8
+  },
+  "metrics": {
+    "overall": {
+      "n_total": 10,
+      "n_scored": 10,
+      "n_failed": 0,
+      "failure_rate": 0.0,
+      "mae": 0.663,
+      "me": 0.529,
+      "rmse": 0.9405,
+      "pearson_r": 0.8692,
+      "exact_fit_pct": 50.0,
+      "within1_fit_pct": 100.0,
+      "tier_match_pct": 0.0,
+      "avg_confidence": 0.9583,
+      "avg_latency_ms": 53070.4
+    },
+    "per_section": {
+      "basic_info": {
+        "mae": 0.258,
+        "me": 0.084,
+        "pearson_r": 0.3551
+      },
+      "skills": {
+        "mae": 0.355,
+        "me": 0.067,
+        "pearson_r": 0.5168
+      },
+      "experience": {
+        "mae": 0.735,
+        "me": 0.645,
+        "pearson_r": 0.6951
+      },
+      "education": {
+        "mae": 0.428,
+        "me": -0.036,
+        "pearson_r": 0.7617
+      },
+      "self_evaluation": {
+        "mae": 0.231,
+        "me": -0.231,
+        "pearson_r": 0.4998
+      }
+    },
+    "per_domain": {
+      "hr": {
+        "n": 3,
+        "mae": 0.8467,
+        "pearson_r": -0.8109,
+        "exact_fit_pct": 0.0
+      },
+      "mern_stack": {
+        "n": 4,
+        "mae": 0.645,
+        "pearson_r": -0.4302,
+        "exact_fit_pct": 75.0
+      },
+      "computer_vision": {
+        "n": 1,
+        "mae": 0.66,
+        "pearson_r": NaN,
+        "exact_fit_pct": 100.0
+      },
+      "finance": {
+        "n": 2,
+        "mae": 0.425,
+        "pearson_r": 1.0,
+        "exact_fit_pct": 50.0
+      }
+    },
+    "per_pair_type": {
+      "matched": {
+        "n": 10,
+        "mae": 0.663,
+        "pearson_r": 0.8692
+      }
+    },
+    "tool_behaviour": {
+      "few_shot_used_pct": 100.0,
+      "chromadb_weights_pct": 0.0,
+      "avg_retrieved_examples": 3.0,
+      "retrieval_hit_pct": 100.0,
+      "avg_confidence": 0.9583,
+      "high_confidence_pct": 100.0
+    }
+  },
+  "consistency": {
+    "real_089": {
+      "runs": [
+        3.23,
+        6.33,
+        6.33
+      ],
+      "std": 1.4614,
+      "range": 3.1,
+      "mean": 5.2967
+    },
+    "real_082": {
+      "runs": [
+        5.71,
+        5.71,
+        5.63
+      ],
+      "std": 0.0377,
+      "range": 0.08,
+      "mean": 5.6833
+    },
+    "real_090": {
+      "runs": [
+        5.26,
+        5.26,
+        5.11
+      ],
+      "std": 0.0707,
+      "range": 0.15,
+      "mean": 5.21
+    },
+    "cross_098": {
+      "runs": [
+        2.39,
+        2.27,
+        2.39
+      ],
+      "std": 0.0566,
+      "range": 0.12,
+      "mean": 2.35
+    },
+    "cross_091": {
+      "runs": [
+        2.43,
+        2.26,
+        1.79
+      ],
+      "std": 0.2707,
+      "range": 0.64,
+      "mean": 2.16
+    },
+    "cross_100": {
+      "runs": [
+        1.34,
+        1.66,
+        1.66
+      ],
+      "std": 0.1508,
+      "range": 0.32,
+      "mean": 1.5533
+    },
+    "cross_099": {
+      "runs": [
+        2.17,
+        2.26,
+        1.54
+      ],
+      "std": 0.3203,
+      "range": 0.72,
+      "mean": 1.99
+    },
+    "real_079": {
+      "runs": [
+        5.58,
+        5.53,
+        5.58
+      ],
+      "std": 0.0236,
+      "range": 0.05,
+      "mean": 5.5633
+    },
+    "real_075": {
+      "runs": [
+        4.08,
+        3.36,
+        5.25
+      ],
+      "std": 0.7788,
+      "range": 1.89,
+      "mean": 4.23
+    },
+    "cross_093": {
+      "runs": [
+        2.24,
+        2.53,
+        2.9
+      ],
+      "std": 0.2701,
+      "range": 0.66,
+      "mean": 2.5567
+    }
+  },
+  "per_pair": [
+    {
+      "pair_id": "real_089",
+      "gt_overall": 4.5,
+      "gt_fit": "Moderate Fit",
+      "candidate_name": "Khizra Aziz",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Khizra Aziz.pdf",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "education": 2.5,
+        "experience": 1.0,
+        "skills": 0.5,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 4.55,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 1.05,
+        "education": 2.67,
+        "experience": 0.55,
+        "skills": 0.28,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Khizra Aziz, has a total score of 4.55/10 for the Junior Talent Acquisition Coordinator role. \n\nThe breakdown of the scores is as follows:\n- Basic Info: 1.05/1.5\n-",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 80407.0,
+      "error": null
+    },
+    {
+      "pair_id": "real_082",
+      "gt_overall": 4.5,
+      "gt_fit": "Weak Fit",
+      "candidate_name": "HUMAIRA HAMEED",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Humaira_Hameed_638439691200604652.pdf",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "education": 1.0,
+        "experience": 2.0,
+        "skills": 0.5,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 5.25,
+      "pred_fit_level": "Moderate Fit",
+      "pred_section_scores": {
+        "basic_info": 0.52,
+        "education": 1.05,
+        "experience": 3.3,
+        "skills": 0.0,
+        "self_evaluation": 0.38
+      },
+      "pred_university_tier": "tier_2",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 2.5,
+        "experience": 3.75,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate's overall score is 5.25/10. The candidate has some relevant HR experience, but the years are uncertain and likely short of the requirement, with a domain match that",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 54344.0,
+      "error": null
+    },
+    {
+      "pair_id": "real_090",
+      "gt_overall": 4.0,
+      "gt_fit": "Weak Fit",
+      "candidate_name": "Rana Sarfraz Tufail",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Rana Sarfraz Tufail.pdf",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "education": 1.5,
+        "experience": 0.5,
+        "skills": 1.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 5.74,
+      "pred_fit_level": "Moderate Fit",
+      "pred_section_scores": {
+        "basic_info": 0.16,
+        "education": 2.1,
+        "experience": 1.9,
+        "skills": 1.58,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "To score this candidate for the role of Junior Talent Acquisition Coordinator, we need to call all 5 section scorers: score_basic_info, score_education, score_experience, score_skills, score_self_eval",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 69375.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_098",
+      "gt_overall": 2.25,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Muhammad Rehan Qureshi",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Finance officer\\Muhammad Rehan Qureshi.pdf",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 1.0,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 2.39,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.52,
+        "education": 0.34,
+        "experience": 1.38,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Muhammad Rehan Qureshi, has a total score of 2.39/10 for the Junior MERN Stack Developer role. \n\nThe breakdown of the scores is as follows:\n- Basic Info: 0.52/0.75",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 56719.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_091",
+      "gt_overall": 1.5,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Abeela Samreen",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Abeela Samreen.pdf",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.5,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 1.71,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.52,
+        "education": 0.19,
+        "experience": 0.83,
+        "skills": 0.17,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is: $\\boxed{1.71}$",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 36984.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_100",
+      "gt_overall": 1.0,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "BILAL WAJID",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Bilal_Wajid_638439575447746154.pdf",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.5,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.25
+      },
+      "gt_tier": null,
+      "pred_overall": 1.66,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.06,
+        "education": 0.3,
+        "experience": 0.77,
+        "skills": 0.53,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is: \nOverall score: 1.66/10\nFit level: Poor Fit\nTop 3 strengths: \n1. The candidate has more than 7 years of experience in Human Resource Management.\n2. The candidate has a degree in H",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 37672.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_099",
+      "gt_overall": 2.0,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Sabahat Zahra",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Finance officer\\Sabahat Zahra.pdf",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.75,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 2.17,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.08,
+        "education": 1.01,
+        "experience": 0.55,
+        "skills": 0.15,
+        "self_evaluation": 0.38
+      },
+      "pred_university_tier": "tier_2",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is $\\boxed{2.17}$",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 48922.0,
+      "error": null
+    },
+    {
+      "pair_id": "real_079",
+      "gt_overall": 5.5,
+      "gt_fit": "Moderate Fit",
+      "candidate_name": "Sabahat Zahra",
+      "jd_role": "Staff Accountant",
+      "domain": "finance",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Finance officer\\Sabahat Zahra.pdf",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "education": 2.5,
+        "experience": 1.0,
+        "skills": 1.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 4.83,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 0.7,
+        "education": 1.35,
+        "experience": 2.0,
+        "skills": 0.4,
+        "self_evaluation": 0.38
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Sabahat Zahra, has a total score of 4.83/10 for the role of Staff Accountant.\n\nThe breakdown of the scores is as follows:\n- Basic Info: 0.70/1.0\n- Education: 1.35/",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 53562.0,
+      "error": null
+    },
+    {
+      "pair_id": "real_075",
+      "gt_overall": 3.9,
+      "gt_fit": "Weak Fit",
+      "candidate_name": "Amna Nasar",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Amna Nasar.pdf",
+      "gt_scores": {
+        "basic_info": 0.2,
+        "education": 1.5,
+        "experience": 1.5,
+        "skills": 0.5,
+        "self_evaluation": 0.2
+      },
+      "gt_tier": null,
+      "pred_overall": 4.08,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 0.35,
+        "education": 1.75,
+        "experience": 1.6,
+        "skills": 0.38,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\nOverall score: 4.08/10\nFit level: Weak Fit\nTop 3 strengths: \n1. The candidate has a strong educational background in management.\n2. The candidate has 2 years of experience in the ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 46750.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_093",
+      "gt_overall": 1.0,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Ahmed Ayaz",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ahmed Ayaz.pdf",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.25,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 3.06,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 0.08,
+        "education": 0.88,
+        "experience": 1.57,
+        "skills": 0.53,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate's overall score is 3.06/10. The candidate's strengths include having some experience in the finance domain and having a degree in accounting. However, the candidate",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 45969.0,
+      "error": null
+    }
+  ]
+}

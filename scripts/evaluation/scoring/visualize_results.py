@@ -33,6 +33,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+from matplotlib.lines import Line2D
 import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parents[3]
@@ -65,7 +66,13 @@ def _load_latest(file_path: str | None = None) -> dict:
 def _save(fig, name: str) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(FIG_DIR / f"{name}.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(
+            FIG_DIR / f"{name}.{ext}",
+            dpi=300,
+            bbox_inches="tight",
+            pad_inches=0.35,
+            facecolor="white",
+        )
     plt.close(fig)
     print(f"  Saved {name}.{{png,pdf}}")
 
@@ -93,18 +100,21 @@ def fig1_overview(data: dict) -> None:
                 f"{val:.3f}", ha="center", va="bottom", fontsize=10, fontweight="bold")
 
     ax.set_ylim(0, max(values) * 1.3)
-    ax.set_title("Resume Scoring Agent — Aggregate Evaluation Metrics", fontsize=13, fontweight="bold", color=BU_NAVY)
+    ri = data.get("run_info", {})
+    subtitle = (
+        f"N={ri.get('n_pairs', '?')} pairs  |  Model: {ri.get('model', '?')}  |  "
+        f"Mode: {ri.get('eval_mode', ri.get('mode', '?'))}"
+    )
+    ax.set_title(
+        "Resume Scoring Agent — Aggregate Evaluation Metrics\n" + subtitle,
+        fontsize=12,
+        fontweight="bold",
+        color=BU_NAVY,
+    )
     ax.set_ylabel("Score / Ratio", fontsize=11)
     ax.axhline(1.0, color=NEUTRAL, linewidth=0.8, linestyle="--")
     ax.set_facecolor(BU_LIGHT)
     ax.grid(axis="y", alpha=0.3)
-
-    ri = data.get("run_info", {})
-    subtitle = (
-        f"N={ri.get('n_pairs', '?')} pairs  |  Model: {ri.get('model', '?')}  |  "
-        f"Mode: {ri.get('mode', '?')}"
-    )
-    ax.set_title(subtitle, fontsize=9, color="gray", loc="right")
 
     _save(fig, "fig1_scoring_overview")
 
@@ -136,7 +146,7 @@ def fig2_section_mae(data: dict) -> None:
     ax.set_ylabel("Score Error", fontsize=11)
     ax.set_title("Per-Section Scoring Error (MAE vs Mean Error)", fontsize=13, fontweight="bold", color=BU_NAVY)
     ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
-    ax.legend(fontsize=10)
+    ax.legend(fontsize=10, loc="upper right", bbox_to_anchor=(1.0, 1.0), framealpha=0.95)
     ax.set_facecolor(BU_LIGHT)
     ax.grid(axis="y", alpha=0.3)
 
@@ -248,11 +258,12 @@ def fig5_scatter(data: dict) -> None:
     lim = [0, 10]
     ax.plot(lim, lim, "--", color="black", linewidth=1.0, alpha=0.5, label="Perfect prediction")
 
-    # Regression line
+    reg_label = "OLS regression"
     if len(gt_vals) >= 2:
         m, b = np.polyfit(gt_vals, pred_vals, 1)
         xfit = np.linspace(min(gt_vals), max(gt_vals), 100)
-        ax.plot(xfit, m * xfit + b, "-", color=FAIL_CLR, linewidth=1.5, label=f"Regression (slope={m:.2f})")
+        ax.plot(xfit, m * xfit + b, "-", color=FAIL_CLR, linewidth=1.5)
+        reg_label = f"OLS regression (slope={m:.2f})"
 
     r = data["metrics"]["overall"].get("pearson_r", 0)
     ax.set_xlim(0, 10.5)
@@ -264,10 +275,18 @@ def fig5_scatter(data: dict) -> None:
     ax.set_facecolor(BU_LIGHT)
     ax.grid(alpha=0.3)
 
-    # Legend patches for domains
-    patches = [mpatches.Patch(color=c, label=d.upper()) for d, c in domain_colors.items() if d != "unknown"]
-    ax.legend(handles=patches, fontsize=9, loc="upper left")
-    ax.legend(fontsize=9)
+    patch_handles = [mpatches.Patch(color=c, label=d.upper()) for d, c in domain_colors.items() if d != "unknown"]
+    line_handles = [
+        Line2D([0], [0], color="black", linestyle="--", linewidth=1.0, label="Perfect prediction"),
+        Line2D([0], [0], color=FAIL_CLR, linestyle="-", linewidth=1.5, label=reg_label),
+    ]
+    ax.legend(
+        handles=patch_handles + line_handles,
+        fontsize=9,
+        loc="upper left",
+        bbox_to_anchor=(0.02, 0.98),
+        framealpha=0.95,
+    )
 
     _save(fig, "fig5_scatter_overall")
 
@@ -291,13 +310,27 @@ def fig6_confidence(data: dict) -> None:
 
     # Pie chart
     non_zero = [(l, c, col) for l, c, col in zip(level_order, level_counts, level_colors) if c > 0]
-    ax1.pie(
+    wedges, _t, autotexts = ax1.pie(
         [x[1] for x in non_zero],
-        labels=[f"{x[0].replace('_', ' ').title()}\n({x[1]})" for x in non_zero],
+        labels=None,
         colors=[x[2] for x in non_zero],
         autopct="%1.0f%%",
+        pctdistance=0.72,
         startangle=90,
-        textprops={"fontsize": 10},
+        textprops={"fontsize": 9},
+        wedgeprops={"linewidth": 1, "edgecolor": "white"},
+    )
+    for t in autotexts:
+        t.set_fontsize(9)
+    leg_lbl = [f"{x[0].replace('_', ' ').title()} (n={x[1]})" for x in non_zero]
+    ax1.legend(
+        wedges,
+        leg_lbl,
+        title="Band",
+        loc="center left",
+        bbox_to_anchor=(1.02, 0.5),
+        fontsize=9,
+        borderaxespad=0,
     )
     ax1.set_title("Confidence Level Distribution", fontsize=12, fontweight="bold", color=BU_NAVY)
 

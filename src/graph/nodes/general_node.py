@@ -12,6 +12,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from src.graph.permissions import INTENT_LABELS, Intent
 from src.graph.state import AgentState
 from src.llm.groq_client import get_llm
+from src.db.database import db
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -100,6 +101,15 @@ def run(state: AgentState) -> AgentState:
                 f"Just type naturally — for example:\n"
                 f'_"I need sick leave from 10 to 12 April"_'
             ),
+        }
+
+    # Deterministic operational question (avoid fuzzy LLM answer).
+    if "how many employees" in msg_lower or "number of employees" in msg_lower or "total employees" in msg_lower:
+        users = db.get_all_users()
+        active = sum(1 for u in users if int(u.get("is_active", 0)) == 1)
+        return {
+            **state,
+            "response": f"There are **{len(users)}** total employees in the system, with **{active}** currently active.",
         }
 
     # LLM for everything else

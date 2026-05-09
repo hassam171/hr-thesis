@@ -69,13 +69,23 @@ def load_fewshot_domain_map() -> dict[str, str]:
     return mapping
 
 
-def load_test_set(limit: int | None = None) -> list[dict]:
+def load_test_set(
+    limit: int | None = None,
+    offset: int = 0,
+    ids: list[str] | None = None,
+) -> list[dict]:
     records = []
     with open(TEST_FILE, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
                 records.append(json.loads(line))
+    if ids:
+        id_set  = set(ids)
+        records = [r for r in records if r["jd_id"] in id_set]
+        return records
+    if offset:
+        records = records[offset:]
     if limit:
         records = records[:limit]
     return records
@@ -381,6 +391,13 @@ def run_consistency_test(
             s: round(float(np.std([r[s] for r in runs])), 4)
             for s in SECTIONS
         }
+        # Pairwise MAE between runs (measures reproducibility without using GT)
+        mae_per = {}
+        for s in SECTIONS:
+            vals   = [r[s] for r in runs]
+            pairs  = [(vals[i], vals[j]) for i in range(len(vals)) for j in range(i+1, len(vals))]
+            mae_per[s] = round(float(np.mean([abs(a - b) for a, b in pairs])), 4) if pairs else 0.0
+
         max_spread = round(max(std_per.values()), 4)
         is_ok      = max_spread < 0.10
 
@@ -390,6 +407,7 @@ def run_consistency_test(
             "role_title":      rec["role_title"][:45],
             "runs":            runs,
             "std_per_section": std_per,
+            "mae_per_section": mae_per,   # pairwise MAE between repeated runs
             "max_spread":      max_spread,
             "is_consistent":   is_ok,
         })
@@ -424,7 +442,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate WeightAssignAgent")
     parser.add_argument(
         "--limit", type=int, default=None,
-        help="Evaluate only first N JDs (default: all 20)",
+        help="Evaluate only first N JDs after offset (default: all)",
+    )
+    parser.add_argument(
+        "--offset", type=int, default=0,
+        help="Skip first N JDs (for batched runs, e.g. --offset 20 to skip original 20)",
+    )
+    parser.add_argument(
+        "--ids", type=str, default=None,
+        help="Comma-separated JD IDs to evaluate (e.g. jd_003,jd_004). Overrides --limit/--offset.",
     )
     parser.add_argument(
         "--zero-shot", action="store_true",
@@ -449,7 +475,8 @@ def main() -> None:
     print("═" * 60)
 
     # Load test set + few-shot domain map (for quality analysis)
-    records            = load_test_set(limit=args.limit)
+    id_filter = [x.strip() for x in args.ids.split(",")] if args.ids else None
+    records   = load_test_set(limit=args.limit, offset=args.offset, ids=id_filter)
     fewshot_domain_map = load_fewshot_domain_map()
     zero_shot          = args.zero_shot
 

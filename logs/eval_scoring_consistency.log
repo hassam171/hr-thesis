@@ -1,0 +1,1168 @@
+2026-04-20 01:20:15 | INFO     | DatabaseManager ready — C:\my_thesis_project\data\hr_system.db
+2026-04-20 01:20:24 | INFO     | ResumeScoringAgent ready — model=meta-llama/Llama-3.3-70B-Instruct-Turbo
+2026-04-20 01:20:24 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Abeela Samreen
+
+RESUME TEXT:
+Abeela Samreen
+Abeela557@gmail.com | 3
+2026-04-20 01:20:27 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:20:28 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:20:28 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:20:31 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:20:38 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:20:42 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:20:46 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 2, missing: 3
+
+2026-04-20 01:20:50 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:20:52 | INFO     | validate_scores VALID (call 1) total=2.75/10
+2026-04-20 01:20:52 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.75/10. You may now deliver the fin
+2026-04-20 01:20:53 | INFO     | Scoring result stored: id=521 candidate=Abeela Samreen role=Accounting Manager overall=2.75 fit=Poor Fit
+2026-04-20 01:20:53 | INFO     | ResumeScoringAgent complete — candidate=Abeela Samreen overall=2.75/10 fit=Poor Fit confidence=0.958(very_high) latency=28390ms
+2026-04-20 01:20:56 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Afzaal Hassan
+
+RESUME TEXT:
+Afzaal Hassan
+Afzaalhassan05@gmail.com 
+2026-04-20 01:21:00 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:21:00 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:21:00 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:21:02 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:21:09 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree level 
+2026-04-20 01:21:13 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 2.40 / 4.0
+  Reasoning: The candidate has roughly half the req
+2026-04-20 01:21:17 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.15 / 2.5
+  Required skills — present: 0, implied: 0, missing: 6
+
+2026-04-20 01:21:21 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:21:23 | INFO     | validate_scores VALID (call 1) total=4.30/10
+2026-04-20 01:21:23 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.30/10. You may now deliver the fin
+2026-04-20 01:21:24 | INFO     | Scoring result stored: id=522 candidate=Afzaal Hassan role=Accounting Manager overall=4.30 fit=Weak Fit
+2026-04-20 01:21:24 | INFO     | ResumeScoringAgent complete — candidate=Afzaal Hassan overall=4.30/10 fit=Weak Fit confidence=0.958(very_high) latency=27610ms
+2026-04-20 01:21:27 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ahmed Ayaz
+
+RESUME TEXT:
+Ahmed Ayaz
+ehmadayaz123@gmail.com | 331768
+2026-04-20 01:21:28 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:21:29 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:21:29 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:21:30 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:21:31 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Institute of Chartered Accountants of Pakistan'
+Tier: tier_1 — Tie
+2026-04-20 01:21:37 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:21:42 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate has relevant experience 
+2026-04-20 01:21:46 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:21:48 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:21:49 | INFO     | validate_scores VALID (call 1) total=5.40/10
+2026-04-20 01:21:49 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.40/10. You may now deliver the fin
+2026-04-20 01:21:50 | INFO     | Scoring result stored: id=523 candidate=Ahmed Ayaz role=Accounting Manager overall=5.40 fit=Moderate Fit
+2026-04-20 01:21:50 | INFO     | ResumeScoringAgent complete — candidate=Ahmed Ayaz overall=5.40/10 fit=Moderate Fit confidence=0.958(very_high) latency=22735ms
+2026-04-20 01:21:53 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ali Raza
+
+RESUME TEXT:
+Ali Raza
+aliraza@numl.edu.pk | 3364700216
+
+E
+2026-04-20 01:21:55 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:21:56 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:21:56 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:21:58 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:22:02 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:22:03 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of Gujrat'
+Tier: tier_3 — Tier 3 — Average
+Bonus: -0.05
+2026-04-20 01:22:09 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 1.60 / 4.0
+  Reasoning: The candidate has some related experie
+2026-04-20 01:22:14 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.15 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:22:17 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:22:19 | INFO     | validate_scores VALID (call 1) total=4.25/10
+2026-04-20 01:22:19 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.25/10. You may now deliver the fin
+2026-04-20 01:22:20 | INFO     | Scoring result stored: id=524 candidate=Ali Raza role=Accounting Manager overall=4.25 fit=Weak Fit
+2026-04-20 01:22:21 | INFO     | ResumeScoringAgent complete — candidate=Ali Raza overall=4.25/10 fit=Weak Fit confidence=0.958(very_high) latency=27453ms
+2026-04-20 01:22:25 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Amna Nasar
+
+RESUME TEXT:
+Amna Nasar
+nasaramna18@gmail.com | 3090350
+2026-04-20 01:22:27 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:22:28 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:22:28 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:22:30 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:22:35 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate's degree level matches bu
+2026-04-20 01:22:41 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 1.60 / 4.0
+  Reasoning: The candidate has a senior title but l
+2026-04-20 01:22:46 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.15 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:22:49 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:22:50 | INFO     | validate_scores VALID (call 1) total=3.50/10
+2026-04-20 01:22:50 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.50/10. You may now deliver the fin
+2026-04-20 01:22:51 | INFO     | Scoring result stored: id=525 candidate=Amna Nasar role=Accounting Manager overall=3.50 fit=Weak Fit
+2026-04-20 01:22:52 | INFO     | ResumeScoringAgent complete — candidate=Amna Nasar overall=3.50/10 fit=Weak Fit confidence=0.958(very_high) latency=26766ms
+2026-04-20 01:22:55 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Asif Hussain
+
+RESUME TEXT:
+Asif Hussain
+asifsheikhgt@gmail.com | 31
+2026-04-20 01:22:57 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:22:57 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:22:57 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:22:59 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:23:05 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Accounting ex
+2026-04-20 01:23:13 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:23:17 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:23:22 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.25 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:23:23 | INFO     | validate_scores VALID (call 1) total=3.75/10
+2026-04-20 01:23:23 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.75/10. You may now deliver the fin
+2026-04-20 01:23:25 | INFO     | Scoring result stored: id=526 candidate=Asif Hussain role=Accounting Manager overall=3.75 fit=Weak Fit
+2026-04-20 01:23:26 | INFO     | ResumeScoringAgent complete — candidate=Asif Hussain overall=3.75/10 fit=Weak Fit confidence=0.958(very_high) latency=29875ms
+2026-04-20 01:23:29 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Awais Nazir
+
+RESUME TEXT:
+Awais Nazir
+awaisnaziracca@gmail.com | 30
+2026-04-20 01:23:31 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:23:32 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:23:32 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:23:33 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:23:37 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:23:44 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate's experience meets the r
+2026-04-20 01:23:48 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.60 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:23:50 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:23:52 | INFO     | validate_scores VALID (call 1) total=5.95/10
+2026-04-20 01:23:52 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.95/10. You may now deliver the fin
+2026-04-20 01:23:53 | INFO     | Scoring result stored: id=527 candidate=Awais Nazir role=Accounting Manager overall=5.95 fit=Moderate Fit
+2026-04-20 01:23:54 | INFO     | ResumeScoringAgent complete — candidate=Awais Nazir overall=5.95/10 fit=Moderate Fit confidence=0.958(very_high) latency=24406ms
+2026-04-20 01:23:57 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Muhammad Rehan Qureshi
+
+RESUME TEXT:
+Muhammad Rehan Qureshi
+mrehanq
+2026-04-20 01:23:59 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 0,
+  "required_skills": [
+    "GAAP",
+    "accoun
+2026-04-20 01:23:59 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:23:59 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:24:01 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.70 / 1.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:24:05 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 3.00 / 3.0
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:24:06 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of Management & Technology, Lahore'
+Tier: unknown — Unk
+2026-04-20 01:24:10 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.80 / 2.0
+  Reasoning: The candidate has only internships and
+2026-04-20 01:24:13 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.20 / 2.5
+  Required skills — present: 1, implied: 0, missing: 2
+
+2026-04-20 01:24:16 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 1.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:24:18 | INFO     | validate_scores VALID (call 1) total=5.70/10
+2026-04-20 01:24:18 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.70/10. You may now deliver the fin
+2026-04-20 01:24:19 | INFO     | Scoring result stored: id=528 candidate=Muhammad Rehan Qureshi role=Staff Accountant overall=5.70 fit=Moderate Fit
+2026-04-20 01:24:20 | INFO     | ResumeScoringAgent complete — candidate=Muhammad Rehan Qureshi overall=5.70/10 fit=Moderate Fit confidence=0.958(very_high) latency=21828ms
+2026-04-20 01:24:20 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Abeela Samreen
+
+RESUME TEXT:
+Abeela Samreen
+Abeela557@gmail.com | 3
+2026-04-20 01:24:21 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:24:22 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:24:22 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:24:25 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:24:27 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Lahore College for Women University'
+Tier: tier_3 — Tier 3 — Avera
+2026-04-20 01:24:32 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate's degree level is lower t
+2026-04-20 01:24:37 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:24:43 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:24:59 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:25:00 | INFO     | validate_scores VALID (call 1) total=2.40/10
+2026-04-20 01:25:00 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.40/10. You may now deliver the fin
+2026-04-20 01:25:02 | INFO     | Scoring result stored: id=529 candidate=Abeela Samreen role=Accounting Manager overall=2.40 fit=Poor Fit
+2026-04-20 01:25:03 | INFO     | ResumeScoringAgent complete — candidate=Abeela Samreen overall=2.40/10 fit=Poor Fit confidence=0.958(very_high) latency=42625ms
+2026-04-20 01:25:06 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Abeela Samreen
+
+RESUME TEXT:
+Abeela Samreen
+Abeela557@gmail.com | 3
+2026-04-20 01:25:08 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:25:09 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:25:09 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:25:11 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:25:17 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:25:26 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:25:30 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 1, missing: 5
+
+2026-04-20 01:25:35 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:25:36 | INFO     | validate_scores VALID (call 1) total=2.40/10
+2026-04-20 01:25:36 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.40/10. You may now deliver the fin
+2026-04-20 01:25:38 | INFO     | Scoring result stored: id=530 candidate=Abeela Samreen role=Accounting Manager overall=2.40 fit=Poor Fit
+2026-04-20 01:25:39 | INFO     | ResumeScoringAgent complete — candidate=Abeela Samreen overall=2.40/10 fit=Poor Fit confidence=0.958(very_high) latency=31828ms
+2026-04-20 01:25:42 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Abeela Samreen
+
+RESUME TEXT:
+Abeela Samreen
+Abeela557@gmail.com | 3
+2026-04-20 01:25:43 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:25:44 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:25:44 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:25:45 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:25:49 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.70 / 2.0
+  Reasoning: The candidate's degree level matches th
+2026-04-20 01:25:53 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:25:56 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:25:59 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:26:01 | INFO     | validate_scores VALID (call 1) total=2.70/10
+2026-04-20 01:26:01 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.70/10. You may now deliver the fin
+2026-04-20 01:26:01 | INFO     | Scoring result stored: id=531 candidate=Abeela Samreen role=Accounting Manager overall=2.70 fit=Poor Fit
+2026-04-20 01:26:02 | INFO     | ResumeScoringAgent complete — candidate=Abeela Samreen overall=2.70/10 fit=Poor Fit confidence=0.958(very_high) latency=19406ms
+2026-04-20 01:26:02 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Afzaal Hassan
+
+RESUME TEXT:
+Afzaal Hassan
+Afzaalhassan05@gmail.com 
+2026-04-20 01:26:03 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:26:03 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:26:03 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:26:04 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:26:09 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree level 
+2026-04-20 01:26:13 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 2.40 / 4.0
+  Reasoning: The candidate has roughly half the req
+2026-04-20 01:26:18 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:26:22 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:26:23 | INFO     | validate_scores VALID (call 1) total=4.55/10
+2026-04-20 01:26:23 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.55/10. You may now deliver the fin
+2026-04-20 01:26:23 | INFO     | Scoring result stored: id=532 candidate=Afzaal Hassan role=Accounting Manager overall=4.55 fit=Weak Fit
+2026-04-20 01:26:24 | INFO     | ResumeScoringAgent complete — candidate=Afzaal Hassan overall=4.55/10 fit=Weak Fit confidence=0.958(very_high) latency=21813ms
+2026-04-20 01:26:27 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Afzaal Hassan
+
+RESUME TEXT:
+Afzaal Hassan
+Afzaalhassan05@gmail.com 
+2026-04-20 01:26:29 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:26:29 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:26:29 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:26:30 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:26:34 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a lower degree level 
+2026-04-20 01:26:38 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 2.40 / 4.0
+  Reasoning: The candidate has roughly half the req
+2026-04-20 01:26:42 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.00 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:26:44 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:26:45 | INFO     | validate_scores VALID (call 1) total=3.80/10
+2026-04-20 01:26:45 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.80/10. You may now deliver the fin
+2026-04-20 01:26:47 | INFO     | Scoring result stored: id=533 candidate=Afzaal Hassan role=Accounting Manager overall=3.80 fit=Weak Fit
+2026-04-20 01:26:47 | INFO     | ResumeScoringAgent complete — candidate=Afzaal Hassan overall=3.80/10 fit=Weak Fit confidence=0.958(very_high) latency=19922ms
+2026-04-20 01:26:50 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Afzaal Hassan
+
+RESUME TEXT:
+Afzaal Hassan
+Afzaalhassan05@gmail.com 
+2026-04-20 01:26:52 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:26:52 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:26:52 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:26:54 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:26:56 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of the Punjab, Lahore'
+Tier: unknown — Unknown / Not Sp
+2026-04-20 01:26:59 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Finance exact
+2026-04-20 01:27:04 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 2.40 / 4.0
+  Reasoning: The candidate has roughly half the req
+2026-04-20 01:27:09 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.00 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:27:12 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.12 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:27:14 | INFO     | validate_scores VALID (call 1) total=5.02/10
+2026-04-20 01:27:14 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.02/10. You may now deliver the fin
+2026-04-20 01:27:15 | INFO     | Scoring result stored: id=534 candidate=Afzaal Hassan role=Accounting Manager overall=5.02 fit=Moderate Fit
+2026-04-20 01:27:15 | INFO     | ResumeScoringAgent complete — candidate=Afzaal Hassan overall=5.02/10 fit=Moderate Fit confidence=0.958(very_high) latency=24750ms
+2026-04-20 01:27:15 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ahmed Ayaz
+
+RESUME TEXT:
+Ahmed Ayaz
+ehmadayaz123@gmail.com | 331768
+2026-04-20 01:27:17 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:27:17 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:27:17 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:27:18 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:27:19 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Institute of Chartered Accountants of Pakistan'
+Tier: tier_1 — Tie
+2026-04-20 01:27:23 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a professional certif
+2026-04-20 01:27:27 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate has relevant experience 
+2026-04-20 01:27:29 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:27:31 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:27:33 | INFO     | validate_scores VALID (call 1) total=5.40/10
+2026-04-20 01:27:33 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.40/10. You may now deliver the fin
+2026-04-20 01:27:35 | INFO     | Scoring result stored: id=535 candidate=Ahmed Ayaz role=Accounting Manager overall=5.40 fit=Moderate Fit
+2026-04-20 01:27:35 | INFO     | ResumeScoringAgent complete — candidate=Ahmed Ayaz overall=5.40/10 fit=Moderate Fit confidence=0.958(very_high) latency=19891ms
+2026-04-20 01:27:38 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ahmed Ayaz
+
+RESUME TEXT:
+Ahmed Ayaz
+ehmadayaz123@gmail.com | 331768
+2026-04-20 01:27:40 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:27:40 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:27:40 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:27:42 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:27:43 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Institute of Chartered Accountants of Pakistan'
+Tier: tier_1 — Tie
+2026-04-20 01:27:48 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:27:52 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate has relevant experience 
+2026-04-20 01:27:55 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.00 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:27:56 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:27:57 | INFO     | validate_scores VALID (call 1) total=5.00/10
+2026-04-20 01:27:57 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.00/10. You may now deliver the fin
+2026-04-20 01:27:58 | INFO     | Scoring result stored: id=536 candidate=Ahmed Ayaz role=Accounting Manager overall=5.00 fit=Moderate Fit
+2026-04-20 01:27:58 | INFO     | ResumeScoringAgent complete — candidate=Ahmed Ayaz overall=5.00/10 fit=Moderate Fit confidence=0.958(very_high) latency=19719ms
+2026-04-20 01:28:01 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ahmed Ayaz
+
+RESUME TEXT:
+Ahmed Ayaz
+ehmadayaz123@gmail.com | 331768
+2026-04-20 01:28:03 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:28:03 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:28:03 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:28:04 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:28:05 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Institute of Chartered Accountants of Pakistan'
+Tier: tier_1 — Tie
+2026-04-20 01:28:09 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate has a professional certif
+2026-04-20 01:28:13 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate has relevant experience 
+2026-04-20 01:28:16 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:28:18 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:28:19 | INFO     | validate_scores VALID (call 1) total=5.40/10
+2026-04-20 01:28:19 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.40/10. You may now deliver the fin
+2026-04-20 01:28:20 | INFO     | Scoring result stored: id=537 candidate=Ahmed Ayaz role=Accounting Manager overall=5.40 fit=Moderate Fit
+2026-04-20 01:28:21 | INFO     | ResumeScoringAgent complete — candidate=Ahmed Ayaz overall=5.40/10 fit=Moderate Fit confidence=0.958(very_high) latency=19172ms
+2026-04-20 01:28:21 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ali Raza
+
+RESUME TEXT:
+Ali Raza
+aliraza@numl.edu.pk | 3364700216
+
+E
+2026-04-20 01:28:23 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:28:23 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:28:23 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:28:24 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:28:28 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:28:31 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 1.60 / 4.0
+  Reasoning: The candidate has some related experie
+2026-04-20 01:28:35 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 5
+
+2026-04-20 01:28:39 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.12 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:28:40 | INFO     | validate_scores VALID (call 1) total=4.62/10
+2026-04-20 01:28:40 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.62/10. You may now deliver the fin
+2026-04-20 01:28:41 | INFO     | Scoring result stored: id=538 candidate=Ali Raza role=Accounting Manager overall=4.62 fit=Weak Fit
+2026-04-20 01:28:42 | INFO     | ResumeScoringAgent complete — candidate=Ali Raza overall=4.62/10 fit=Weak Fit confidence=0.958(very_high) latency=20672ms
+2026-04-20 01:28:45 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ali Raza
+
+RESUME TEXT:
+Ali Raza
+aliraza@numl.edu.pk | 3364700216
+
+E
+2026-04-20 01:28:47 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:28:48 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:28:48 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:28:49 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:28:52 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.70 / 2.0
+  Reasoning: The candidate's degree level matches th
+2026-04-20 01:28:55 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 1.60 / 4.0
+  Reasoning: The candidate has a relevant role but 
+2026-04-20 01:28:58 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:29:00 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:29:01 | INFO     | validate_scores VALID (call 1) total=3.70/10
+2026-04-20 01:29:01 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.70/10. You may now deliver the fin
+2026-04-20 01:29:02 | INFO     | Scoring result stored: id=539 candidate=Ali Raza role=Accounting Manager overall=3.70 fit=Weak Fit
+2026-04-20 01:29:03 | INFO     | ResumeScoringAgent complete — candidate=Ali Raza overall=3.70/10 fit=Weak Fit confidence=0.958(very_high) latency=17110ms
+2026-04-20 01:29:06 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Ali Raza
+
+RESUME TEXT:
+Ali Raza
+aliraza@numl.edu.pk | 3364700216
+
+E
+2026-04-20 01:29:09 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:29:09 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:29:09 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:29:11 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:29:14 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:29:16 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of Gujrat'
+Tier: tier_3 — Tier 3 — Average
+Bonus: -0.05
+2026-04-20 01:29:22 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 1.60 / 4.0
+  Reasoning: The candidate has some related experie
+2026-04-20 01:29:26 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.00 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:29:29 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:29:31 | INFO     | validate_scores VALID (call 1) total=4.10/10
+2026-04-20 01:29:31 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.10/10. You may now deliver the fin
+2026-04-20 01:29:32 | INFO     | Scoring result stored: id=540 candidate=Ali Raza role=Accounting Manager overall=4.10 fit=Weak Fit
+2026-04-20 01:29:33 | INFO     | ResumeScoringAgent complete — candidate=Ali Raza overall=4.10/10 fit=Weak Fit confidence=0.958(very_high) latency=25656ms
+2026-04-20 01:29:33 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Amna Nasar
+
+RESUME TEXT:
+Amna Nasar
+nasaramna18@gmail.com | 3090350
+2026-04-20 01:29:34 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:29:35 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:29:35 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:29:37 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:29:40 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate's degree in Economics and
+2026-04-20 01:29:41 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Minhaj University, Lahore'
+Tier: unknown — Unknown / Not Specified
+2026-04-20 01:29:44 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:29:49 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.38 / 2.5
+  Required skills — present: 0, implied: 0, missing: 5
+
+2026-04-20 01:29:52 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:29:53 | INFO     | validate_scores VALID (call 1) total=2.38/10
+2026-04-20 01:29:53 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.38/10. You may now deliver the fin
+2026-04-20 01:29:55 | INFO     | Scoring result stored: id=541 candidate=Amna Nasar role=Accounting Manager overall=2.38 fit=Poor Fit
+2026-04-20 01:29:56 | INFO     | ResumeScoringAgent complete — candidate=Amna Nasar overall=2.38/10 fit=Poor Fit confidence=0.958(very_high) latency=22687ms
+2026-04-20 01:29:59 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Amna Nasar
+
+RESUME TEXT:
+Amna Nasar
+nasaramna18@gmail.com | 3090350
+2026-04-20 01:30:00 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:30:01 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:30:01 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:30:02 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.35 / 0.5
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:30:03 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Minhaj University, Lahore'
+Tier: unknown — Unknown / Not Specified
+2026-04-20 01:30:07 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate's degree in Economics and
+2026-04-20 01:30:10 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:30:14 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.15 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:30:18 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:30:19 | INFO     | validate_scores VALID (call 1) total=2.85/10
+2026-04-20 01:30:19 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.85/10. You may now deliver the fin
+2026-04-20 01:30:21 | INFO     | Scoring result stored: id=542 candidate=Amna Nasar role=Accounting Manager overall=2.85 fit=Poor Fit
+2026-04-20 01:30:21 | INFO     | ResumeScoringAgent complete — candidate=Amna Nasar overall=2.85/10 fit=Poor Fit confidence=0.958(very_high) latency=21484ms
+2026-04-20 01:30:24 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Amna Nasar
+
+RESUME TEXT:
+Amna Nasar
+nasaramna18@gmail.com | 3090350
+2026-04-20 01:30:26 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:30:26 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:30:26 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:30:28 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:30:33 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.40 / 2.0
+  Reasoning: The candidate's education is a lower de
+2026-04-20 01:30:34 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'Minhaj University, Lahore'
+Tier: unknown — Unknown / Not Specified
+2026-04-20 01:30:36 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has banking experience w
+2026-04-20 01:30:39 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.00 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:30:43 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:30:45 | INFO     | validate_scores VALID (call 1) total=2.00/10
+2026-04-20 01:30:45 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 2.00/10. You may now deliver the fin
+2026-04-20 01:30:45 | INFO     | Scoring result stored: id=543 candidate=Amna Nasar role=Accounting Manager overall=2.00 fit=Poor Fit
+2026-04-20 01:30:46 | INFO     | ResumeScoringAgent complete — candidate=Amna Nasar overall=2.00/10 fit=Poor Fit confidence=0.958(very_high) latency=21515ms
+2026-04-20 01:30:46 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Asif Hussain
+
+RESUME TEXT:
+Asif Hussain
+asifsheikhgt@gmail.com | 31
+2026-04-20 01:30:48 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:30:48 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:30:48 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:30:51 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:30:55 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.00 / 2.0
+  Reasoning: The candidate's degree in Accounting ex
+2026-04-20 01:30:59 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:31:03 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:31:06 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.25 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:31:07 | INFO     | validate_scores VALID (call 1) total=3.25/10
+2026-04-20 01:31:07 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.25/10. You may now deliver the fin
+2026-04-20 01:31:08 | INFO     | Scoring result stored: id=544 candidate=Asif Hussain role=Accounting Manager overall=3.25 fit=Weak Fit
+2026-04-20 01:31:08 | INFO     | ResumeScoringAgent complete — candidate=Asif Hussain overall=3.25/10 fit=Weak Fit confidence=0.958(very_high) latency=22468ms
+2026-04-20 01:31:12 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Asif Hussain
+
+RESUME TEXT:
+Asif Hussain
+asifsheikhgt@gmail.com | 31
+2026-04-20 01:31:13 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:31:13 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:31:13 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:31:15 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.35 / 0.5
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:31:18 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate's degree in Accounting ex
+2026-04-20 01:31:23 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:31:26 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 5
+
+2026-04-20 01:31:29 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.25 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:31:30 | INFO     | validate_scores VALID (call 1) total=4.10/10
+2026-04-20 01:31:30 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 4.10/10. You may now deliver the fin
+2026-04-20 01:31:31 | INFO     | Scoring result stored: id=545 candidate=Asif Hussain role=Accounting Manager overall=4.10 fit=Weak Fit
+2026-04-20 01:31:31 | INFO     | ResumeScoringAgent complete — candidate=Asif Hussain overall=4.10/10 fit=Weak Fit confidence=0.958(very_high) latency=19500ms
+2026-04-20 01:31:34 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Asif Hussain
+
+RESUME TEXT:
+Asif Hussain
+asifsheikhgt@gmail.com | 31
+2026-04-20 01:31:37 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:31:37 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:31:37 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:31:38 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:31:42 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 2.00 / 2.0
+  Reasoning: The candidate's degree in Accounting ex
+2026-04-20 01:31:45 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.60 / 4.0
+  Reasoning: The candidate has minimal relevance wi
+2026-04-20 01:31:49 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 0.40 / 2.5
+  Required skills — present: 0, implied: 0, missing: 4
+
+2026-04-20 01:31:52 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.25 / 0.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:31:55 | INFO     | validate_scores VALID (call 1) total=3.25/10
+2026-04-20 01:31:55 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 3.25/10. You may now deliver the fin
+2026-04-20 01:31:57 | INFO     | Scoring result stored: id=546 candidate=Asif Hussain role=Accounting Manager overall=3.25 fit=Weak Fit
+2026-04-20 01:31:57 | INFO     | ResumeScoringAgent complete — candidate=Asif Hussain overall=3.25/10 fit=Weak Fit confidence=0.958(very_high) latency=22734ms
+2026-04-20 01:31:57 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Awais Nazir
+
+RESUME TEXT:
+Awais Nazir
+awaisnaziracca@gmail.com | 30
+2026-04-20 01:31:59 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:31:59 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:31:59 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:32:00 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:32:05 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:32:11 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate's experience meets the r
+2026-04-20 01:32:16 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.00 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:32:18 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:32:19 | INFO     | validate_scores VALID (call 1) total=6.35/10
+2026-04-20 01:32:19 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 6.35/10. You may now deliver the fin
+2026-04-20 01:32:20 | INFO     | Scoring result stored: id=547 candidate=Awais Nazir role=Accounting Manager overall=6.35 fit=Moderate Fit
+2026-04-20 01:32:20 | INFO     | ResumeScoringAgent complete — candidate=Awais Nazir overall=6.35/10 fit=Moderate Fit confidence=0.958(very_high) latency=22797ms
+2026-04-20 01:32:23 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Awais Nazir
+
+RESUME TEXT:
+Awais Nazir
+awaisnaziracca@gmail.com | 30
+2026-04-20 01:32:26 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:32:26 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:32:26 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:32:27 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:32:32 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight']) -> education score: 2.50 / 2.5
+  Reasoning: The candidate has a degree level that e
+2026-04-20 01:32:39 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate's experience meets the r
+2026-04-20 01:32:44 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.00 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:32:46 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:32:47 | INFO     | validate_scores VALID (call 1) total=7.10/10
+2026-04-20 01:32:47 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 7.10/10. You may now deliver the fin
+2026-04-20 01:32:48 | INFO     | Scoring result stored: id=548 candidate=Awais Nazir role=Accounting Manager overall=7.10 fit=Good Fit
+2026-04-20 01:32:48 | INFO     | ResumeScoringAgent complete — candidate=Awais Nazir overall=7.10/10 fit=Good Fit confidence=0.958(very_high) latency=24469ms
+2026-04-20 01:32:51 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Awais Nazir
+
+RESUME TEXT:
+Awais Nazir
+awaisnaziracca@gmail.com | 30
+2026-04-20 01:32:52 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 3,
+  "required_skills": [
+    "NetSuite",
+    "SA
+2026-04-20 01:32:53 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:32:53 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:32:54 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.00 / 0.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:32:59 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 1.75 / 2.5
+  Reasoning: The candidate has a lower degree than r
+2026-04-20 01:33:06 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 3.60 / 4.0
+  Reasoning: The candidate's experience meets the r
+2026-04-20 01:33:11 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.00 / 2.5
+  Required skills — present: 0, implied: 1, missing: 3
+
+2026-04-20 01:33:13 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 0.5 — No self-evaluation section found.
+2026-04-20 01:33:14 | INFO     | validate_scores VALID (call 1) total=6.35/10
+2026-04-20 01:33:14 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 6.35/10. You may now deliver the fin
+2026-04-20 01:33:15 | INFO     | Scoring result stored: id=549 candidate=Awais Nazir role=Accounting Manager overall=6.35 fit=Moderate Fit
+2026-04-20 01:33:15 | INFO     | ResumeScoringAgent complete — candidate=Awais Nazir overall=6.35/10 fit=Moderate Fit confidence=0.958(very_high) latency=23843ms
+2026-04-20 01:33:15 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Muhammad Rehan Qureshi
+
+RESUME TEXT:
+Muhammad Rehan Qureshi
+mrehanq
+2026-04-20 01:33:17 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 0,
+  "required_skills": [
+    "GAAP",
+    "accoun
+2026-04-20 01:33:17 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:33:17 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:33:18 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.70 / 1.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:33:22 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 3.00 / 3.0
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:33:23 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of Management & Technology, Lahore'
+Tier: unknown — Unk
+2026-04-20 01:33:27 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.30 / 2.0
+  Reasoning: The candidate has only internships wit
+2026-04-20 01:33:30 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.00 / 2.5
+  Required skills — present: 1, implied: 0, missing: 2
+
+2026-04-20 01:33:33 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 1.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:33:35 | INFO     | validate_scores VALID (call 1) total=5.00/10
+2026-04-20 01:33:35 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.00/10. You may now deliver the fin
+2026-04-20 01:33:35 | INFO     | Scoring result stored: id=550 candidate=Muhammad Rehan Qureshi role=Staff Accountant overall=5.00 fit=Moderate Fit
+2026-04-20 01:33:36 | INFO     | ResumeScoringAgent complete — candidate=Muhammad Rehan Qureshi overall=5.00/10 fit=Moderate Fit confidence=0.958(very_high) latency=20078ms
+2026-04-20 01:33:39 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Muhammad Rehan Qureshi
+
+RESUME TEXT:
+Muhammad Rehan Qureshi
+mrehanq
+2026-04-20 01:33:40 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 0,
+  "required_skills": [
+    "GAAP",
+    "accoun
+2026-04-20 01:33:40 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:33:40 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:33:42 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.70 / 1.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:33:45 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 3.00 / 3.0
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:33:53 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.30 / 2.0
+  Reasoning: The candidate has only internships wit
+2026-04-20 01:33:56 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.20 / 2.5
+  Required skills — present: 1, implied: 0, missing: 2
+
+2026-04-20 01:33:58 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 1.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:33:59 | INFO     | validate_scores VALID (call 1) total=5.20/10
+2026-04-20 01:33:59 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.20/10. You may now deliver the fin
+2026-04-20 01:34:00 | INFO     | Scoring result stored: id=551 candidate=Muhammad Rehan Qureshi role=Staff Accountant overall=5.20 fit=Moderate Fit
+2026-04-20 01:34:01 | INFO     | ResumeScoringAgent complete — candidate=Muhammad Rehan Qureshi overall=5.20/10 fit=Moderate Fit confidence=0.958(very_high) latency=21266ms
+2026-04-20 01:34:04 | INFO     | [PRE-CALL] parse_resume_file -> Resume text loaded directly (pre-parsed).
+Candidate: Muhammad Rehan Qureshi
+
+RESUME TEXT:
+Muhammad Rehan Qureshi
+mrehanq
+2026-04-20 01:34:06 | INFO     | [PRE-CALL] load_jd_requirements -> JD Requirements extracted:
+{
+  "required_degree": "BS",
+  "min_years": 0,
+  "required_skills": [
+    "GAAP",
+    "accoun
+2026-04-20 01:34:07 | INFO     | [PRE-CALL] retrieve_scoring_examples -> Found 3 similar scoring example(s) for calibration.
+IMPORTANT — two rules when using these examples:
+  1. WEIGHT NORMALI
+2026-04-20 01:34:07 | INFO     | ResumeScoringAgent.run() — user=1 role=HR candidate_id=None file=False
+2026-04-20 01:34:08 | INFO     | [TOOL CALLED] score_basic_info(args=['basic_info_data', 'weight']) -> basic_info score: 0.70 / 1.0
+  Name: yes | Email: yes | Phone: yes | LinkedIn: n
+2026-04-20 01:34:09 | INFO     | [TOOL CALLED] lookup_university_tier(args=['institution_name']) -> Institution: 'University of Management & Technology, Lahore'
+Tier: unknown — Unk
+2026-04-20 01:34:12 | INFO     | [TOOL CALLED] score_education(args=['education_data', 'jd_requirements', 'weight', 'university_tier']) -> education score: 3.00 / 3.0
+  Reasoning: The candidate's degree in Accounting & 
+2026-04-20 01:34:15 | INFO     | [TOOL CALLED] score_experience(args=['experience_data', 'jd_requirements', 'weight']) -> experience score: 0.30 / 2.0
+  Reasoning: The candidate has only internships wit
+2026-04-20 01:34:20 | INFO     | [TOOL CALLED] score_skills(args=['skills_data', 'jd_requirements', 'weight']) -> skills score: 1.20 / 2.5
+  Required skills — present: 1, implied: 0, missing: 2
+
+2026-04-20 01:34:23 | INFO     | [TOOL CALLED] score_self_evaluation(args=['self_eval_data', 'jd_requirements', 'weight']) -> self_evaluation score: 0.00 / 1.5
+  Tailored: False
+  Reasoning: The candidate's
+2026-04-20 01:34:24 | INFO     | validate_scores VALID (call 1) total=5.20/10
+2026-04-20 01:34:24 | INFO     | [TOOL CALLED] validate_scores(args=['basic_info', 'skills', 'experience', 'education', 'self_evaluation']) -> VALID: all scores pass constraints. Total = 5.20/10. You may now deliver the fin
+2026-04-20 01:34:26 | INFO     | Scoring result stored: id=552 candidate=Muhammad Rehan Qureshi role=Staff Accountant overall=5.20 fit=Moderate Fit
+2026-04-20 01:34:26 | INFO     | ResumeScoringAgent complete — candidate=Muhammad Rehan Qureshi overall=5.20/10 fit=Moderate Fit confidence=0.958(very_high) latency=21844ms
+
+  Evaluation mode : FEW_SHOT_CONSISTENCY3_REAL
+  Seed pairs      : 15 (ChromaDB seeds â€” excluded from eval)
+  IDs prefix      : 'real_' -> 20 pairs
+  Limit           : 8 pairs
+  GT test pairs   : 67  |  input records: 82
+  Eval pairs      : 8
+  Delay           : 3.0s between calls
+
+  [01/8] real_071  domain=finance  role=Accounting Manager
+    Pred: 2.75 / GT: 3.20  err=-0.45  fit: Poor Fit / Poor Fit  exact=True  conf=0.958  few_shot=True
+
+  [02/8] real_072  domain=finance  role=Accounting Manager
+    Pred: 4.30 / GT: 5.60  err=-1.30  fit: Weak Fit / Weak Fit  exact=True  conf=0.958  few_shot=True
+
+  [03/8] real_073  domain=finance  role=Accounting Manager
+    Pred: 5.40 / GT: 6.30  err=-0.90  fit: Moderate Fit / Moderate Fit  exact=True  conf=0.958  few_shot=True
+
+  [04/8] real_074  domain=finance  role=Accounting Manager
+    Pred: 4.25 / GT: 6.30  err=-2.05  fit: Weak Fit / Moderate Fit  exact=False  conf=0.958  few_shot=True
+
+  [05/8] real_075  domain=finance  role=Accounting Manager
+    Pred: 3.50 / GT: 3.90  err=-0.40  fit: Weak Fit / Weak Fit  exact=True  conf=0.958  few_shot=True
+
+  [06/8] real_076  domain=finance  role=Accounting Manager
+    Pred: 3.75 / GT: 4.00  err=-0.25  fit: Weak Fit / Poor Fit  exact=False  conf=0.958  few_shot=True
+
+  [07/8] real_077  domain=finance  role=Accounting Manager
+    Pred: 5.95 / GT: 7.70  err=-1.75  fit: Moderate Fit / Moderate Fit  exact=True  conf=0.958  few_shot=True
+
+  [08/8] real_078  domain=finance  role=Staff Accountant
+    Pred: 5.70 / GT: 6.50  err=-0.80  fit: Moderate Fit / Moderate Fit  exact=True  conf=0.958  few_shot=True
+
+  === CONSISTENCY PASS (3 runs per pair) ===
+  real_071: runs=[2.4, 2.4, 2.7]  std=0.1414  range=0.30
+  real_072: runs=[4.55, 3.8, 5.02]  std=0.5024  range=1.22
+  real_073: runs=[5.4, 5.0, 5.4]  std=0.1886  range=0.40
+  real_074: runs=[4.62, 3.7, 4.1]  std=0.3767  range=0.92
+  real_075: runs=[2.38, 2.85, 2.0]  std=0.3477  range=0.85
+  real_076: runs=[3.25, 4.1, 3.25]  std=0.4007  range=0.85
+  real_077: runs=[6.35, 7.1, 6.35]  std=0.3536  range=0.75
+  real_078: runs=[5.0, 5.2, 5.2]  std=0.0943  range=0.20
+
+  Avg std across 8 pairs: 0.3007
+  Max std                       : 0.5024
+
+=================================================================
+  RESUME SCORING AGENT â€” EVALUATION RESULTS
+  Model : llama-3.3-70b-versatile
+=================================================================
+
+  Pairs scored    : 8 / 8
+  Failures        : 0  (0.0%)
+
+  --- OVERALL ACCURACY ---
+  MAE (overall)   : 0.9875
+  ME  (bias)      : -0.9875  (+ = overscore, - = underscore)
+  RMSE            : 1.1635
+  Pearson r       : 0.9305
+  Fit exact       : 75.0%
+  Fit within-1    : 100.0%
+  Tier match      : 0.0%
+
+  --- PER SECTION ---
+  Section                  MAE       ME  Pearson r
+  -----------------------------------------------
+  basic_info            0.1750  -0.0500     0.4880
+  skills                0.5687  -0.5687     0.4276
+  experience            0.5125  -0.3625     0.8757
+  education             0.3875  +0.1625     0.6269
+  self_evaluation       0.2062  -0.1688    -0.1576
+
+  --- PER DOMAIN ---
+  Domain             N     MAE  Pearson r  Exact Fit
+  --------------------------------------------------
+  finance            8  0.9875     0.9305      75.0%
+
+  --- BY PAIR TYPE ---
+  matched        : N=8  MAE=0.9875  r=0.9305
+
+  --- TOOL BEHAVIOUR ---
+  Few-shot used   : 100.0%
+  ChromaDB weights: 0.0%
+  Avg confidence  : 0.9583
+  High confidence : 100.0%
+
+  Results saved to: C:\my_thesis_project\evaluations\scoring\results\scoring_eval_8pairs_few_shot_consistency3_real_20260420_013429.json
+

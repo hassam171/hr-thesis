@@ -1,0 +1,218 @@
+{
+  "metadata": {
+    "timestamp": "20260419_181525",
+    "date": "2026-04-19",
+    "n_evaluated": 2,
+    "n_skipped": 0,
+    "total_elapsed_s": 4.0,
+    "run_agent": true
+  },
+  "aggregate": {
+    "n_evaluated": 2,
+    "scalar": {
+      "per_field": {
+        "name": 0.5,
+        "email": 0.5,
+        "phone": 0.0,
+        "linkedin": 1.0,
+        "github": 1.0
+      },
+      "overall": 0.6
+    },
+    "skills": {
+      "per_type": {
+        "technical": 0.0,
+        "tools": 0.0,
+        "soft": 0.0,
+        "languages": 0.0
+      },
+      "overall": 0.0
+    },
+    "entity_recall": {
+      "degrees": 0.5,
+      "jobs": 0.5,
+      "certifications": 1.0
+    },
+    "routing_score": 0.8334,
+    "anomaly_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    "completeness": {
+      "mae": 0.0,
+      "pearson_r": null,
+      "annotated": 0
+    },
+    "overall_score": 0.4474
+  },
+  "results": [
+    {
+      "resume_id": 1,
+      "file_name": "Abeela Samreen.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_overall": 0.0,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.652
+    },
+    {
+      "resume_id": 2,
+      "file_name": "Ahtasham Zafar.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 0,
+        "email": 0,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.4,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "skill_f1_overall": 0.0,
+      "degree_recall": {
+        "recall": 0.0,
+        "matched": 0,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 0.0,
+        "matched": 0,
+        "total_gt": 1
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 0
+      },
+      "routing_score": 0.6667,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 0.0,
+      "completeness_ae": null,
+      "overall_score": 0.2427
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "dataset": {
+    "n_pairs": 72,
+    "input_manifest": "c:\\my_thesis_project\\evaluations\\system\\inputs\\pipeline_input_72_pdf_pairs.json"
+  },
+  "sources": [
+    {
+      "path": "c:\\my_thesis_project\\evaluations\\system\\results\\stale\\phased_runs_20260429\\20260428_102010_pairs_18_34_system_eval_72pairs_vs_standalone.json",
+      "sha256": "f328d524fe75923f4ca640931b8afd0ce8b28f24eea5af35e3d6cc17ad0cb823"
+    },
+    {
+      "path": "c:\\my_thesis_project\\evaluations\\system\\results\\stale\\phased_runs_20260429\\20260428_175736_pairs_35_51_system_eval_72pairs_vs_standalone.json",
+      "sha256": "a8a7a318eb3ee43795e21b859a80f6f0eb690ebbb55929b0d2a6f3c3fb610ced"
+    },
+    {
+      "path": "c:\\my_thesis_project\\evaluations\\system\\results\\stale\\phased_runs_20260429\\20260428_185705_pairs_52_68_system_eval_72pairs_vs_standalone.json",
+      "sha256": "3779aef5fc149a114e70d925a8c79e562a96c823b58ee04c1cedefb4c80e1f6d"
+    },
+    {
+      "path": "c:\\my_thesis_project\\evaluations\\system\\results\\stale\\phased_runs_20260429\\20260428_221312_pairs_69_72_system_eval_72pairs_vs_standalone.json",
+      "sha256": "37e60df0412554cc44d3ca6e03a0fe835c0a7906f8cf5cda0c9ea017b0cfde84"
+    },
+    {
+      "path": "c:\\my_thesis_project\\evaluations\\system\\results\\stale\\phased_runs_20260429\\20260428_222853_pairs_01_17_system_eval_72pairs_vs_standalone.json",
+      "sha256": "5dfc1e2da764e9681fe6f594a6bf44614e2311cad6cb264f8531ded7c0d5638d"
+    }
+  ],
+  "merged_outputs": {
+    "merged_json": "c:\\my_thesis_project\\evaluations\\system\\results\\system_eval_72pairs_merged.json",
+    "analysis_json": "c:\\my_thesis_project\\evaluations\\system\\results\\system_eval_72pairs_merged_with_section_mae.json"
+  },
+  "key_metrics": {
+    "scoring_pipeline_mae": 1.264722,
+    "scoring_standalone_mae_same72": 0.702083,
+    "fit_accuracy_pipeline": 0.5,
+    "explain_append_rate_pipeline": 0.986111,
+    "extraction_pipeline_overall_avg": 0.878708,
+    "weight_pipeline_section_abs_err_avg": {
+      "basic_info": 0.326389,
+      "skills": 0.222222,
+      "experience": 0.444444,
+      "education": 0.402778,
+      "self_evaluation": 0.354167
+    }
+  },
+  "standalone_refs": {
+    "resume_extraction": "c:\\my_thesis_project\\evaluations\\resume_extraction\\results\\resume_eval_all_batches_consolidated.json",
+    "weight_assignment": "c:\\my_thesis_project\\evaluations\\weight_assignment\\results\\weight_eval_50of50jd_combined_20260420_161509.json",
+    "explain": "c:\\my_thesis_project\\evaluations\\explain\\results\\explain_eval_54of55_20260420_033206.json"
+  }
+}

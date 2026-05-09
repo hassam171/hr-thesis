@@ -41,6 +41,11 @@ intents: |
 
   HR RECRUITMENT PIPELINE
   ────────────────────────
+  HR_EXTRACT_RESUME     — Extract structured sections from resume(s) only (no scoring).
+                          Slots: resume_input_type (req: pdf_single|pdf_bulk|text)
+                          Examples: "extract this resume", "give section-wise structured resume text",
+                                    "parse CV into sections", "I attached a resume, extract it"
+
   HR_SCORE_WITH_JD      — Score one or more resumes against a job description.
                           Slots: jd_input_type (req: text|pdf_single|pdf_bulk),
                                  resume_input_type (req: pdf_single|pdf_bulk)

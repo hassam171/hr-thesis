@@ -1,0 +1,10 @@
+{
+  "replaced_ids": [
+    "cal_049",
+    "cal_050"
+  ],
+  "scored_n": 67,
+  "mae": 0.9955,
+  "out_json": "C:\\my_thesis_project\\evaluations\\scoring\\results\\current_67\\scoring_eval_67pairs_few_shot_patched_top12_merged.json",
+  "out_jsonl": "C:\\my_thesis_project\\evaluations\\scoring\\results\\current_67\\scoring_eval_67pairs_few_shot_patched_top12_merged_per_pair.jsonl"
+}

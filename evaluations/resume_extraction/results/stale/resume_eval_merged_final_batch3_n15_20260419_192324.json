@@ -1,0 +1,1534 @@
+{
+  "metadata": {
+    "timestamp": "20260419_192324",
+    "date": "2026-04-19",
+    "n_evaluated": 15,
+    "n_skipped": 0,
+    "total_elapsed_s": 56.1,
+    "run_agent": true
+  },
+  "aggregate": {
+    "n_evaluated": 15,
+    "scalar": {
+      "per_field": {
+        "name": 1.0,
+        "email": 1.0,
+        "phone": 1.0,
+        "linkedin": 0.8,
+        "github": 1.0
+      },
+      "overall": 0.96
+    },
+    "field_em": {
+      "per_field": {
+        "name": 1.0,
+        "email": 1.0,
+        "phone": 1.0,
+        "linkedin": 0.8,
+        "github": 1.0
+      },
+      "overall": 0.96
+    },
+    "skills": {
+      "per_type": {
+        "technical": 0.3088,
+        "tools": 0.334,
+        "soft": 0.2877,
+        "languages": 0.1333
+      },
+      "overall": 0.6087
+    },
+    "entity_recall": {
+      "degrees": 1.0,
+      "jobs": 1.0,
+      "certifications": 0.8542
+    },
+    "routing_score": 0.9778,
+    "anomaly_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    "completeness": {
+      "mae": 0.0,
+      "pearson_r": null,
+      "annotated": 0
+    },
+    "overall_score": 0.9202
+  },
+  "results": [
+    {
+      "resume_id": 43,
+      "file_name": "Asim Mushtaq.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.4167,
+        "f1": 0.5882,
+        "tp": 5,
+        "fp": 0,
+        "fn": 7
+      },
+      "skill_f1_overall": 0.5882,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 70.0,
+      "completeness_ae": null,
+      "overall_score": 0.9341
+    },
+    {
+      "resume_id": 44,
+      "file_name": "Asjad Rehman.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.7143,
+        "recall": 0.8333,
+        "f1": 0.7692,
+        "tp": 5,
+        "fp": 2,
+        "fn": 1
+      },
+      "skill_f1_overall": 0.7692,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9631
+    },
+    {
+      "resume_id": 45,
+      "file_name": "Azeem Zahid.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.6923,
+          "recall": 1.0,
+          "f1": 0.8182,
+          "tp": 9,
+          "fp": 4,
+          "fn": 0
+        },
+        "tools": {
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "tp": 1,
+          "fp": 2,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6316,
+        "recall": 0.6667,
+        "f1": 0.6486,
+        "tp": 12,
+        "fp": 7,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.6486,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9438
+    },
+    {
+      "resume_id": 46,
+      "file_name": "Ali zain resume 200k plus benefits.pdf",
+      "domain": "it",
+      "role": "python it",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.5556,
+          "recall": 0.7143,
+          "f1": 0.625,
+          "tp": 5,
+          "fp": 4,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 4
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6316,
+        "recall": 0.6316,
+        "f1": 0.6316,
+        "tp": 12,
+        "fp": 7,
+        "fn": 7
+      },
+      "skill_f1_overall": 0.6316,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 100.0,
+      "completeness_ae": null,
+      "overall_score": 0.9411
+    },
+    {
+      "resume_id": 47,
+      "file_name": "Astek-Otmane-Frontend Developer.pdf",
+      "domain": "it",
+      "role": "python it",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.625,
+          "recall": 0.9091,
+          "f1": 0.7407,
+          "tp": 10,
+          "fp": 6,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.375,
+          "recall": 0.3333,
+          "f1": 0.3529,
+          "tp": 3,
+          "fp": 5,
+          "fn": 6
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.7667,
+        "recall": 0.6216,
+        "f1": 0.6866,
+        "tp": 23,
+        "fp": 7,
+        "fn": 14
+      },
+      "skill_f1_overall": 0.6866,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 6,
+        "total_gt": 6
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 65.0,
+      "completeness_ae": null,
+      "overall_score": 0.9499
+    },
+    {
+      "resume_id": 48,
+      "file_name": "Mudassar Hanif-Python Developer.pdf",
+      "domain": "it",
+      "role": "python it",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.6429,
+          "recall": 0.75,
+          "f1": 0.6923,
+          "tp": 9,
+          "fp": 5,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.1667,
+          "recall": 0.3333,
+          "f1": 0.2222,
+          "tp": 1,
+          "fp": 5,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.64,
+        "recall": 0.8421,
+        "f1": 0.7273,
+        "tp": 16,
+        "fp": 9,
+        "fn": 3
+      },
+      "skill_f1_overall": 0.7273,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 100.0,
+      "completeness_ae": null,
+      "overall_score": 0.8924
+    },
+    {
+      "resume_id": 49,
+      "file_name": "Muhammad's Resume.pdf",
+      "domain": "it",
+      "role": "python it",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.2222,
+          "recall": 0.25,
+          "f1": 0.2353,
+          "tp": 2,
+          "fp": 7,
+          "fn": 6
+        },
+        "tools": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5455,
+          "tp": 3,
+          "fp": 2,
+          "fn": 3
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.7333,
+        "recall": 0.4074,
+        "f1": 0.5238,
+        "tp": 11,
+        "fp": 4,
+        "fn": 16
+      },
+      "skill_f1_overall": 0.5238,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 5,
+        "total_gt": 5
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 100.0,
+      "completeness_ae": null,
+      "overall_score": 0.8598
+    },
+    {
+      "resume_id": 50,
+      "file_name": "Muzammil-Python Developer.pdf",
+      "domain": "it",
+      "role": "python it",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 0,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.4783,
+          "recall": 0.8462,
+          "f1": 0.6111,
+          "tp": 11,
+          "fp": 12,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tp": 6,
+          "fp": 2,
+          "fn": 4
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3
+        },
+        "languages": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.75,
+        "recall": 0.8333,
+        "f1": 0.7895,
+        "tp": 30,
+        "fp": 10,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.7895,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 7,
+        "total_gt": 7
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9023
+    },
+    {
+      "resume_id": 51,
+      "file_name": "Afzaal Hassan.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "tp": 4,
+        "fp": 2,
+        "fn": 2
+      },
+      "skill_f1_overall": 0.6667,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 5,
+        "total_gt": 5
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.9467
+    },
+    {
+      "resume_id": 52,
+      "file_name": "Ahmed Ayaz.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6,
+        "recall": 0.375,
+        "f1": 0.4615,
+        "tp": 3,
+        "fp": 2,
+        "fn": 5
+      },
+      "skill_f1_overall": 0.4615,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 0.0,
+        "matched": 0,
+        "total_gt": 2
+      },
+      "routing_checks": {
+        "certs_in_education": 0,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 0.6667,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.8472
+    },
+    {
+      "resume_id": 53,
+      "file_name": "Ali Raza.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6667,
+        "recall": 0.5714,
+        "f1": 0.6154,
+        "tp": 4,
+        "fp": 2,
+        "fn": 3
+      },
+      "skill_f1_overall": 0.6154,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.9385
+    },
+    {
+      "resume_id": 54,
+      "file_name": "Amna Nasar.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 0.6,
+          "recall": 0.2143,
+          "f1": 0.3158,
+          "tp": 3,
+          "fp": 2,
+          "fn": 11
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.75,
+        "recall": 0.24,
+        "f1": 0.3636,
+        "tp": 6,
+        "fp": 2,
+        "fn": 19
+      },
+      "skill_f1_overall": 0.3636,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.8982
+    },
+    {
+      "resume_id": 55,
+      "file_name": "Faizan_Anjum_638439755417548887.pdf",
+      "domain": "HR CVs",
+      "role": "Assistant Manager HR",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "tp": 2,
+          "fp": 1,
+          "fn": 1
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6364,
+        "recall": 0.5833,
+        "f1": 0.6087,
+        "tp": 7,
+        "fp": 4,
+        "fn": 5
+      },
+      "skill_f1_overall": 0.6087,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 7,
+        "total_gt": 7
+      },
+      "cert_recall": {
+        "recall": 0.8333,
+        "matched": 5,
+        "total_gt": 6
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9374
+    },
+    {
+      "resume_id": 56,
+      "file_name": "Humza_Abbassi_638615138310747492.pdf",
+      "domain": "HR CVs",
+      "role": "Assistant Manager HR",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.5,
+        "recall": 0.1429,
+        "f1": 0.2222,
+        "tp": 2,
+        "fp": 2,
+        "fn": 12
+      },
+      "skill_f1_overall": 0.2222,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 9,
+        "total_gt": 9
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.8756
+    },
+    {
+      "resume_id": 57,
+      "file_name": "Jannat_Ribbah_638605132695238419.pdf",
+      "domain": "HR CVs",
+      "role": "Assistant Manager HR",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.5,
+          "recall": 0.1429,
+          "f1": 0.2222,
+          "tp": 1,
+          "fp": 1,
+          "fn": 6
+        },
+        "soft": {
+          "precision": 0.5714,
+          "recall": 0.8,
+          "f1": 0.6667,
+          "tp": 4,
+          "fp": 3,
+          "fn": 1
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.8571,
+        "recall": 0.8,
+        "f1": 0.8276,
+        "tp": 24,
+        "fp": 4,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.8276,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9724
+    }
+  ]
+}

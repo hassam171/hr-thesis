@@ -1,365 +1,249 @@
 """
-Explain Agent Evaluation — Qualitative, No LLM Judge
+Explain Agent Evaluation -- Deterministic Rubric (No LLM Judge)
 
-Evaluates the ExplainAgent on a sample of scoring results using
-purely deterministic checks. No secondary LLM calls needed.
+Evaluates ExplainAgent on 55 real scored pairs (predicted scores from the
+scoring agent + expert metadata). Uses four deterministic dimensions.
 
-Evaluation dimensions:
-  1. Factual Consistency  — does the explanation reflect the actual scores?
-  2. Coverage             — are required topics mentioned?
-  3. Conciseness          — is it within the 30-80 word target?
-  4. Bias Transparency    — does it mention bias when candidate was flagged?
-
-Scoring: each dimension 0-3 points → max 12 per explanation.
+Dimensions (0-3 each, max 12 per candidate):
+  D1 Conciseness          -- word count within 30-100 word target
+  D2 Coverage             -- required topics (skills, experience, fit/score) present
+  D3 Factual Consistency  -- key facts from scoring result reflected correctly
+  D4 Bias Transparency    -- bias/fairness note present when relevant
 
 Usage:
-  python scripts/evaluation/explain/evaluate_explain_agent.py
-  python scripts/evaluation/explain/evaluate_explain_agent.py --limit 5
+    python scripts/evaluation/explain/evaluate_explain_agent.py
+    python scripts/evaluation/explain/evaluate_explain_agent.py --sanity
+    python scripts/evaluation/explain/evaluate_explain_agent.py --delay 4
 
 Author: Hassam Kafeel
+Thesis: Multi-Agent HR Recruitment System -- Bahria University
 """
 
 from __future__ import annotations
 
-import argparse
-import json
-import sys
-import time
+import argparse, json, re, sys, time
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
-from src.agents.explain_agent import ExplainAgent, ExplainResult
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+from src.agents.explain_agent import ExplainAgent
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-SCORING_GT = ROOT / "data/ground_truth/scoring/scoring_gt.jsonl"
-OUT_DIR    = ROOT / "evaluations/explain"
+GT_FILE = ROOT / "data" / "ground_truth" / "explain" / "test.jsonl"
+OUT_DIR = ROOT / "evaluations" / "explain" / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-# ── dimension scorers (all deterministic) ────────────────────────────────────
-
-def score_conciseness(explanation: str) -> tuple[int, str]:
-    """0-3: word count within target range."""
-    words = len(explanation.split())
-    if 30 <= words <= 80:
-        return 3, f"PASS ({words} words — within 30-80 target)"
-    elif words < 30:
-        return 1, f"FAIL ({words} words — below 30 minimum)"
-    elif words <= 120:
-        return 2, f"WARN ({words} words — slightly over 80)"
-    else:
-        return 0, f"FAIL ({words} words — well over 80)"
+def d1_conciseness(exp: str) -> tuple[int, str]:
+    w = len(exp.split())
+    if 30 <= w <= 100: return 3, f"PASS ({w}w in 30-100 range)"
+    if 100 < w <= 140: return 2, f"WARN ({w}w slightly over 100)"
+    if w < 30:         return 1, f"FAIL ({w}w below 30)"
+    return 0, f"FAIL ({w}w well over target)"
 
 
-def score_coverage(explanation: str) -> tuple[int, str]:
-    """0-3: required topics present."""
-    exp_lower = explanation.lower()
-    required = {
-        "skills":     any(w in exp_lower for w in ["skill", "technical", "tool"]),
-        "experience": any(w in exp_lower for w in ["experience", "year", "tenure"]),
-        "fit/score":  any(w in exp_lower for w in ["score", "fit", "point", "overall"]),
+def d2_coverage(exp: str) -> tuple[int, str]:
+    low = exp.lower()
+    checks = {
+        "skills/tech": any(w in low for w in ["skill","technical","tool","proficien","stack","framework","qualif"]),
+        "experience":  any(w in low for w in ["experience","year","role","worked","tenure","background"]),
+        "fit/score":   any(w in low for w in ["score","fit","point","overall","match","suitab","rank"]),
     }
-    passed = sum(required.values())
-    missing = [k for k, v in required.items() if not v]
-    if passed == 3:
-        return 3, "PASS — all topics covered (skills, experience, fit/score)"
-    elif passed == 2:
-        return 2, f"PARTIAL — missing: {missing}"
-    elif passed == 1:
-        return 1, f"FAIL — only 1/3 topics covered, missing: {missing}"
-    return 0, "FAIL — no required topics found"
+    passed  = sum(checks.values())
+    missing = [k for k, v in checks.items() if not v]
+    if passed == 3: return 3, "PASS -- all 3 topics covered"
+    if passed == 2: return 2, f"PARTIAL -- missing: {missing}"
+    if passed == 1: return 1, f"FAIL -- 1/3 covered, missing: {missing}"
+    return 0, "FAIL -- no required topics"
 
 
-def score_bias_transparency(
-    explanation: str, bias_flag_noted: bool, university_tier: str
-) -> tuple[int, str]:
-    """0-3: bias/fairness mention present."""
-    exp_lower = explanation.lower()
-    mentions_bias = any(w in exp_lower for w in [
-        "bias", "tier", "university", "fairness", "flag",
-        "prestige", "bonus", "penalty",
-    ])
-    if mentions_bias:
-        return 3, "PASS — bias/fairness transparency note present"
-    elif bias_flag_noted:
-        return 0, "FAIL — candidate was bias-flagged but explanation has no transparency note"
-    elif university_tier == "tier_3":
-        return 1, "WARN — tier_3 candidate: -0.05 penalty should be acknowledged"
-    else:
-        return 2, "ACCEPTABLE — no bias flag; mention not strictly required but preferred"
-
-
-def score_factual_consistency(
-    explanation: str, result: dict
-) -> tuple[int, str]:
-    """0-3: key facts from the scoring result reflected in explanation."""
-    exp_lower = explanation.lower()
+def d3_factual_consistency(exp: str, rec: dict) -> tuple[int, str]:
+    low = exp.lower()
     checks = {}
 
-    # Fit level mentioned
-    fit = result.get("fit_level", "").lower()
-    checks["fit_level"] = fit in exp_lower if fit else True
+    fit = rec.get("fit_level", "").lower().replace(" fit", "")
+    checks["fit_level"] = fit in low if fit else True
 
-    # Strengths reflected
-    strengths = result.get("strengths", [])
+    strengths = rec.get("strengths", [])
     if strengths:
-        checks["strength_mentioned"] = any(
-            any(word.lower() in exp_lower for word in s.split()[:3])
-            for s in strengths[:2]
-        )
+        checks["strength"] = any(
+            any(tok.lower() in low for tok in s.split()[:4])
+            for s in strengths[:2])
 
-    # Gaps reflected
-    gaps = result.get("gaps", [])
+    gaps = rec.get("gaps", [])
     if gaps:
-        checks["gap_mentioned"] = any(
-            any(word.lower() in exp_lower for word in g.split()[:3])
-            for g in gaps[:2]
-        )
+        checks["gap"] = any(
+            any(tok.lower() in low for tok in g.split()[:4])
+            for g in gaps[:2])
 
-    passed = sum(checks.values())
-    total  = len(checks)
-    if passed == total:
-        return 3, f"PASS — {passed}/{total} factual checks passed"
-    elif passed >= total // 2:
-        return 2, f"PARTIAL — {passed}/{total} factual checks passed"
-    return 1, f"FAIL — only {passed}/{total} factual checks passed"
+    overall = rec.get("overall", 0.0)
+    nums = [float(m) for m in re.findall(r'\b\d+\.?\d*\b', exp)]
+    checks["score_ballpark"] = any(abs(n - overall) <= 2.0 for n in nums) if nums else False
+
+    passed = sum(checks.values()); total = len(checks)
+    if passed == total:        return 3, f"PASS -- {passed}/{total}"
+    if passed >= total//2 + 1: return 2, f"PARTIAL -- {passed}/{total}"
+    return 1, f"FAIL -- {passed}/{total}"
 
 
-# ── load ground truth ─────────────────────────────────────────────────────────
+def d4_bias_transparency(exp: str, rec: dict) -> tuple[int, str]:
+    low  = exp.lower()
+    tier = rec.get("university_tier", "")
+    has  = any(w in low for w in ["bias","tier","university","prestige","fairness","flag","penalt","bonus"])
+    if tier == "tier_3":
+        return (3, "PASS -- tier_3 bias note present") if has else (1, "FAIL -- tier_3 note absent")
+    if tier in ("tier_1", "tier_2"):
+        return (3, "PASS -- proactive fairness note") if has else (2, "ACCEPTABLE -- optional note omitted")
+    return (3, "PASS -- fairness note present") if has else (2, "ACCEPTABLE -- tier unknown")
 
-def load_gt_pairs(limit: int) -> list[dict]:
-    """Load scoring ground truth pairs for evaluation."""
-    if not SCORING_GT.exists():
-        print(f"Ground truth not found: {SCORING_GT}")
-        print("Using synthetic test cases instead.")
-        return _synthetic_cases()
 
-    pairs = []
-    with open(SCORING_GT, encoding="utf-8") as f:
+def load_gt(sanity: bool) -> list[dict]:
+    rows = []
+    with open(GT_FILE, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-            if line:
-                pairs.append(json.loads(line))
-    pairs = pairs[:limit]
-    print(f"Loaded {len(pairs)} ground truth pairs from {SCORING_GT.name}")
-    return pairs
+            if line: rows.append(json.loads(line))
+    return rows[:5] if sanity else rows
 
 
-def _synthetic_cases() -> list[dict]:
-    """Minimal synthetic cases for smoke testing."""
-    return [
-        {
-            "pair_id": "synth_001",
-            "candidate_name": "Ahmed Raza",
-            "jd_role": "Staff Accountant",
-            "jd_domain": "finance",
-            "overall": 5.8,
-            "fit_level": "Moderate Fit",
-            "section_scores": {
-                "basic_info": 0.9, "skills": 2.1, "experience": 1.9,
-                "education": 0.7, "self_evaluation": 0.2
-            },
-            "weights": {
-                "basic_info": 1.0, "skills": 2.5, "experience": 4.5,
-                "education": 1.5, "self_evaluation": 0.5
-            },
-            "strengths": ["3 years of direct accounting experience", "QuickBooks proficiency"],
-            "gaps": ["Missing ACCA qualification", "No ERP system exposure"],
-            "university_tier": "tier_1",
-        },
-        {
-            "pair_id": "synth_002",
-            "candidate_name": "Ayesha Khan",
-            "jd_role": "Staff Accountant",
-            "jd_domain": "finance",
-            "overall": 4.2,
-            "fit_level": "Weak Fit",
-            "section_scores": {
-                "basic_info": 0.8, "skills": 1.5, "experience": 1.4,
-                "education": 0.4, "self_evaluation": 0.1
-            },
-            "weights": {
-                "basic_info": 1.0, "skills": 2.5, "experience": 4.5,
-                "education": 1.5, "self_evaluation": 0.5
-            },
-            "strengths": ["3 years of direct accounting experience", "QuickBooks proficiency"],
-            "gaps": ["Missing ACCA qualification", "No ERP system exposure"],
-            "university_tier": "tier_3",
-        },
-    ]
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sanity", action="store_true")
+    parser.add_argument("--delay", type=float, default=3.0)
+    args = parser.parse_args()
 
+    records = load_gt(args.sanity)
+    agent   = ExplainAgent()
 
-# ── main evaluation loop ──────────────────────────────────────────────────────
+    print("\n" + "="*70)
+    print("  EXPLAIN AGENT EVALUATION")
+    print(f"  Candidates : {len(records)}  |  Delay : {args.delay}s")
+    print("="*70 + "\n")
 
-def evaluate(limit: int = 10) -> None:
-    pairs = load_gt_pairs(limit)
-    agent = ExplainAgent()
+    results = []; total_start = time.monotonic()
 
-    results = []
-    print(f"\n{'='*70}")
-    print(f"Explain Agent Evaluation — {len(pairs)} candidates")
-    print(f"{'='*70}\n")
+    for i, rec in enumerate(records, 1):
+        pid  = rec["pair_id"]
+        name = rec["candidate_name"]
+        role = rec["jd_role"]
+        ov   = rec["overall"]
+        print(f"  [{i:02d}/{len(records)}] {name[:28]:<28} {role[:28]:<28} score={ov:.2f}", end="  ", flush=True)
 
-    for i, pair in enumerate(pairs, 1):
-        name    = pair.get("candidate_name", f"Candidate {i}")
-        role    = pair.get("jd_role", "")
-        overall = pair.get("overall", 0.0)
+        if i > 1: time.sleep(args.delay)
 
-        print(f"[{i}/{len(pairs)}] {name} — {role} (score={overall:.1f})")
-
-        # Build scoring result dict in the format ExplainAgent expects
-        scoring_result = {
-            "candidate_name":  name,
-            "jd_role":         role,
-            "overall":         overall,
-            "fit_level":       pair.get("fit_level", ""),
-            "section_scores":  pair.get("section_scores", {}),
-            "weights":         pair.get("weights", {}),
-            "strengths":       pair.get("strengths", []),
-            "gaps":            pair.get("gaps", []),
-            "university_tier": pair.get("university_tier", "unknown"),
+        scoring_input = {
+            "candidate_name":  name, "jd_role": role,
+            "overall":         ov,   "fit_level": rec["fit_level"],
+            "section_scores":  rec["section_scores"],
+            "weights":         rec["weights"],
+            "strengths":       rec["strengths"],
+            "gaps":            rec["gaps"],
+            "university_tier": rec.get("university_tier", "unknown"),
         }
 
         t0 = time.monotonic()
         try:
-            result = agent.run(
-                candidate_identifier = name,
-                scoring_result       = scoring_result,
-                bias_report          = None,
-                batch_results        = None,
-            )
+            result  = agent.run(candidate_identifier=name, scoring_result=scoring_input)
             latency = time.monotonic() - t0
-        except Exception as exc:
-            print(f"  ERROR: {exc}")
+            exp     = result.explanation
+
+            s1, r1 = d1_conciseness(exp)
+            s2, r2 = d2_coverage(exp)
+            s3, r3 = d3_factual_consistency(exp, rec)
+            s4, r4 = d4_bias_transparency(exp, rec)
+            total  = s1 + s2 + s3 + s4
+            pct    = round(total / 12 * 100, 1)
+            status = "PASS" if pct >= 70 else "FAIL"
+
+            print(f"[{total}/12 {pct:.0f}%] {status}  {latency:.1f}s")
+
             results.append({
-                "pair_id": pair.get("pair_id", f"pair_{i}"),
-                "candidate": name,
-                "error": str(exc),
-                "total_score": 0,
-                "max_score": 12,
+                "pair_id": pid, "candidate_name": name, "jd_role": role,
+                "domain": rec.get("domain",""), "pred_overall": ov,
+                "fit_level": rec["fit_level"], "university_tier": rec.get("university_tier",""),
+                "explanation": exp, "word_count": len(exp.split()),
+                "d1_conciseness": s1, "d2_coverage": s2,
+                "d3_factual": s3, "d4_bias": s4,
+                "total_score": total, "pct": pct, "status": status,
+                "bias_flag_noted": result.bias_flag_noted, "peer_rank": result.peer_rank,
+                "confidence": result.confidence, "latency_s": round(latency, 2),
+                "reasons": {"d1": r1, "d2": r2, "d3": r3, "d4": r4},
             })
-            continue
 
-        explanation = result.explanation
+        except Exception as exc:
+            latency = time.monotonic() - t0
+            print(f"ERROR -- {exc}")
+            logger.warning(f"ExplainAgent failed on {pid}: {exc}")
+            results.append({
+                "pair_id": pid, "candidate_name": name, "jd_role": role,
+                "domain": rec.get("domain",""), "pred_overall": ov,
+                "fit_level": rec["fit_level"], "university_tier": rec.get("university_tier",""),
+                "explanation": "", "word_count": 0,
+                "d1_conciseness":0,"d2_coverage":0,"d3_factual":0,"d4_bias":0,
+                "total_score":0, "pct":0.0, "status":"ERROR",
+                "bias_flag_noted":False, "peer_rank":"N/A", "confidence":0.0,
+                "latency_s": round(latency,2), "reasons":{},
+            })
 
-        # ── score all four dimensions ─────────────────────────────────────
-        s_conc,  r_conc  = score_conciseness(explanation)
-        s_cov,   r_cov   = score_coverage(explanation)
-        s_bias,  r_bias  = score_bias_transparency(
-            explanation, result.bias_flag_noted,
-            scoring_result.get("university_tier", "")
-        )
-        s_fact,  r_fact  = score_factual_consistency(explanation, scoring_result)
+    elapsed = time.monotonic() - total_start
+    ok  = [r for r in results if r["status"] != "ERROR"]
+    err = [r for r in results if r["status"] == "ERROR"]
 
-        total = s_conc + s_cov + s_bias + s_fact
-        pct   = round(total / 12 * 100, 1)
+    def avg(vals): return round(sum(vals)/len(vals), 3) if vals else 0.0
 
-        print(f"  Explanation: \"{explanation[:120]}{'...' if len(explanation) > 120 else ''}\"")
-        print(f"  Conciseness:         {s_conc}/3  — {r_conc}")
-        print(f"  Coverage:            {s_cov}/3  — {r_cov}")
-        print(f"  Bias transparency:   {s_bias}/3  — {r_bias}")
-        print(f"  Factual consistency: {s_fact}/3  — {r_fact}")
-        print(f"  TOTAL: {total}/12  ({pct}%)  |  latency={latency:.1f}s  |  conf={result.confidence:.0%}\n")
-
-        results.append({
-            "pair_id":           pair.get("pair_id", f"pair_{i}"),
-            "candidate":         name,
-            "jd_role":           role,
-            "overall_score":     overall,
-            "fit_level":         pair.get("fit_level", ""),
-            "university_tier":   scoring_result.get("university_tier", ""),
-            "explanation":       explanation,
-            "word_count":        len(explanation.split()),
-            "conciseness":       s_conc,
-            "coverage":          s_cov,
-            "bias_transparency": s_bias,
-            "factual_consistency": s_fact,
-            "total_score":       total,
-            "max_score":         12,
-            "pct":               pct,
-            "confidence":        result.confidence,
-            "latency_s":         round(latency, 2),
-            "bias_flag_noted":   result.bias_flag_noted,
-            "peer_rank":         result.peer_rank,
-            "reasons": {
-                "conciseness":         r_conc,
-                "coverage":            r_cov,
-                "bias_transparency":   r_bias,
-                "factual_consistency": r_fact,
-            }
-        })
-
-    # ── aggregate summary ─────────────────────────────────────────────────
-    print(f"{'='*70}")
-    print("AGGREGATE RESULTS")
-    print(f"{'='*70}")
-
-    scored = [r for r in results if "error" not in r]
-    if not scored:
-        print("No successful evaluations.")
-        return
-
-    def _mean(vals): return round(sum(vals) / len(vals), 2) if vals else 0.0
-
-    avg_total = _mean([r["total_score"] for r in scored])
-    avg_pct   = _mean([r["pct"] for r in scored])
-    avg_conc  = _mean([r["conciseness"] for r in scored])
-    avg_cov   = _mean([r["coverage"] for r in scored])
-    avg_bias  = _mean([r["bias_transparency"] for r in scored])
-    avg_fact  = _mean([r["factual_consistency"] for r in scored])
-    avg_words = _mean([r["word_count"] for r in scored])
-    avg_lat   = _mean([r["latency_s"] for r in scored])
-    avg_conf  = _mean([r["confidence"] for r in scored])
-
-    pass_rate = round(sum(1 for r in scored if r["pct"] >= 70) / len(scored) * 100, 1)
-    bias_transparency_rate = round(
-        sum(1 for r in scored if r["bias_transparency"] >= 2) / len(scored) * 100, 1
-    )
-
-    print(f"  Candidates evaluated:  {len(scored)}")
-    print(f"  Avg total score:       {avg_total}/12  ({avg_pct}%)")
-    print(f"  Pass rate (>=70%):     {pass_rate}%")
-    print(f"  Avg conciseness:       {avg_conc}/3")
-    print(f"  Avg coverage:          {avg_cov}/3")
-    print(f"  Avg bias transparency: {avg_bias}/3  (rate: {bias_transparency_rate}%)")
-    print(f"  Avg factual consist.:  {avg_fact}/3")
-    print(f"  Avg word count:        {avg_words:.0f} words")
-    print(f"  Avg latency:           {avg_lat:.1f}s")
-    print(f"  Avg confidence:        {avg_conf:.0%}")
-
-    # ── save results ──────────────────────────────────────────────────────
-    from datetime import datetime
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_file = OUT_DIR / f"explain_eval_{len(scored)}pairs_{ts}.json"
-    summary = {
-        "timestamp":              ts,
-        "n_evaluated":            len(scored),
-        "n_errors":               len(results) - len(scored),
-        "avg_total_score":        avg_total,
-        "avg_pct":                avg_pct,
-        "pass_rate_pct":          pass_rate,
-        "avg_conciseness":        avg_conc,
-        "avg_coverage":           avg_cov,
-        "avg_bias_transparency":  avg_bias,
-        "avg_factual_consistency": avg_fact,
-        "bias_transparency_rate": bias_transparency_rate,
-        "avg_word_count":         avg_words,
-        "avg_latency_s":          avg_lat,
-        "avg_confidence":         avg_conf,
-        "pairs": results,
+    metrics = {
+        "n_evaluated":        len(ok),
+        "n_errors":           len(err),
+        "pass_rate_pct":      round(sum(1 for r in ok if r["status"]=="PASS")/len(ok)*100,1) if ok else 0,
+        "avg_total_score":    avg([r["total_score"] for r in ok]),
+        "avg_pct":            avg([r["pct"] for r in ok]),
+        "avg_d1_conciseness": avg([r["d1_conciseness"] for r in ok]),
+        "avg_d2_coverage":    avg([r["d2_coverage"] for r in ok]),
+        "avg_d3_factual":     avg([r["d3_factual"] for r in ok]),
+        "avg_d4_bias":        avg([r["d4_bias"] for r in ok]),
+        "avg_word_count":     avg([r["word_count"] for r in ok]),
+        "avg_latency_s":      avg([r["latency_s"] for r in ok]),
+        "avg_confidence":     avg([r["confidence"] for r in ok]),
+        "total_elapsed_s":    round(elapsed, 1),
     }
-    with open(out_file, "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
-    print(f"\nResults saved to: {out_file}")
+
+    print(f"\n{'='*70}")
+    print(f"  RESULTS  ({len(ok)}/{len(results)} candidates in {elapsed:.0f}s)")
+    print(f"{'='*70}")
+    print(f"  Pass rate (>=70%):      {metrics['pass_rate_pct']}%")
+    print(f"  Avg total:              {metrics['avg_total_score']}/12  ({metrics['avg_pct']}%)")
+    print(f"  D1 Conciseness:         {metrics['avg_d1_conciseness']}/3")
+    print(f"  D2 Coverage:            {metrics['avg_d2_coverage']}/3")
+    print(f"  D3 Factual Consistency: {metrics['avg_d3_factual']}/3")
+    print(f"  D4 Bias Transparency:   {metrics['avg_d4_bias']}/3")
+    print(f"  Avg word count:         {metrics['avg_word_count']:.0f}w")
+    print(f"  Avg latency:            {metrics['avg_latency_s']:.1f}s")
+
+    ts       = datetime.now().strftime("%Y%m%d_%H%M%S")
+    mode_tag = "sanity" if args.sanity else f"{len(ok)}of{len(records)}"
+    out_path = OUT_DIR / f"explain_eval_{mode_tag}_{ts}.json"
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({
+            "run_info": {
+                "timestamp": ts, "mode": "sanity" if args.sanity else "full",
+                "n_total": len(records), "n_ok": len(ok), "n_errors": len(err),
+                "delay_s": args.delay, "total_elapsed_s": metrics["total_elapsed_s"],
+                "gt_file": str(GT_FILE),
+            },
+            "metrics": metrics,
+            "per_candidate": results,
+        }, f, indent=2, ensure_ascii=False)
+
+    print(f"\n  Results saved: {out_path}")
+    print("="*70 + "\n")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate Explain Agent")
-    parser.add_argument("--limit", type=int, default=10,
-                        help="Number of candidates to evaluate (default: 10)")
-    args = parser.parse_args()
-    evaluate(limit=args.limit)
+    main()

@@ -1,0 +1,3269 @@
+{
+  "run_info": {
+    "timestamp": "20260428_175736",
+    "mode": "full",
+    "delay_s": 4.0,
+    "input_file": "C:\\my_thesis_project\\evaluations\\system\\inputs\\pipeline_input_72_pdf_pairs.json",
+    "pair_range": {
+      "mode": "full",
+      "total_in_input": 72,
+      "start_1based": 35,
+      "end_1based_inclusive": 51,
+      "n_run": 17
+    }
+  },
+  "metrics": {
+    "n_pairs": 17,
+    "score_mae": 1.3065,
+    "fit_accuracy": 0.7059,
+    "avg_scoring_retrieved_examples_count": 2.824,
+    "avg_weight_few_shots_used": 3.0,
+    "explain_append_rate": 0.9412,
+    "extraction_n_scored": 16,
+    "extraction_overall_avg": 0.8862,
+    "extraction_scalar_avg": 0.95,
+    "extraction_skill_f1_avg": 0.4618,
+    "n_negative_checks": 0,
+    "negative_checks_passed": 0
+  },
+  "negative_checks": [],
+  "pair_results": [
+    {
+      "pair_id": "gt2_005",
+      "candidate_name": "Sana Ameer",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Sana Ameer.pdf",
+      "latency_s": 249.41,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_025"
+        ],
+        "confidence": 0.6776,
+        "latency_ms": 13422.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.33,
+        "gt_overall": 4.4,
+        "sa_overall": 3.04,
+        "abs_err_vs_gt": 0.07,
+        "abs_err_sa_vs_gt": 1.36,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.03,
+            "gt": 0.5333
+          },
+          "skills": {
+            "pred": 0.4,
+            "gt": 0.4
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.125
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.34
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.5033,
+          "skills": 0.0,
+          "experience": 0.325,
+          "education": 0.17,
+          "self_evaluation": 0.34
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 2.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_017",
+        "new_resume_uid": "RID_014",
+        "extraction_gt_id": 26,
+        "extraction_gt_file_name": "Sana Ameer.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 26,
+        "file_name": "Sana Ameer.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 0,
+          "email": 0,
+          "phone": 0,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 0.4,
+        "field_em_scores": {
+          "name": 0,
+          "email": 0,
+          "phone": 0,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 0.4,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333,
+            "tp": 1,
+            "fp": 1,
+            "fn": 3
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.25,
+          "recall": 0.125,
+          "f1": 0.1667,
+          "tp": 1,
+          "fp": 3,
+          "fn": 7
+        },
+        "skill_f1_overall": 0.1667,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 40.0,
+        "completeness_ae": null,
+        "overall_score": 0.6747
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — {\"basic_info\": {}, \"education\": {\"degrees\": [{\"deg**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.3 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic I"
+    },
+    {
+      "pair_id": "gt2_006",
+      "candidate_name": "Shaaban Ali",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Shaaban Ali.pdf",
+      "latency_s": 155.81,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.7624,
+        "latency_ms": 9907.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.12,
+        "gt_overall": 4.86,
+        "sa_overall": 4.71,
+        "abs_err_vs_gt": 0.74,
+        "abs_err_sa_vs_gt": 0.15,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.1667
+          },
+          "skills": {
+            "pred": 0.3,
+            "gt": 0.45
+          },
+          "experience": {
+            "pred": 0.588,
+            "gt": 0.5
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.82
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1667
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.0167,
+          "skills": 0.15,
+          "experience": 0.088,
+          "education": 0.12,
+          "self_evaluation": 0.1667
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.5
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_018",
+        "new_resume_uid": "RID_015",
+        "extraction_gt_id": 27,
+        "extraction_gt_file_name": "Shaaban Ali.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 27,
+        "file_name": "Shaaban Ali.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "skill_f1_overall": 0.9,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.984
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Shaaban Ali**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.1 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Edu"
+    },
+    {
+      "pair_id": "gt2_036",
+      "candidate_name": "Mukhtar Hussain",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Manager HR\\14. MUKHTAR_HUSSAIN_638695206179748192.pdf",
+      "latency_s": 273.06,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.7124,
+        "latency_ms": 16078.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 5.15,
+        "gt_overall": 4.6,
+        "sa_overall": 3.78,
+        "abs_err_vs_gt": 0.55,
+        "abs_err_sa_vs_gt": 0.82,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.68
+          },
+          "skills": {
+            "pred": 0.2,
+            "gt": 0.125
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.475
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.5333
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.32,
+          "skills": 0.075,
+          "experience": 0.025,
+          "education": 0.3167,
+          "self_evaluation": 0.27
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 2.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_048",
+        "new_resume_uid": "RID_016",
+        "extraction_gt_id": 28,
+        "extraction_gt_file_name": "14. MUKHTAR_HUSSAIN_638695206179748192.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 28,
+        "file_name": "14. MUKHTAR_HUSSAIN_638695206179748192.pdf",
+        "domain": "HR CVs",
+        "role": "Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.3333,
+            "recall": 0.1667,
+            "f1": 0.2222,
+            "tp": 1,
+            "fp": 2,
+            "fn": 5
+          },
+          "languages": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.625,
+          "recall": 0.7143,
+          "f1": 0.6667,
+          "tp": 5,
+          "fp": 3,
+          "fn": 2
+        },
+        "skill_f1_overall": 0.6667,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 1
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.9467
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — MUKHTAR HUSSAIN**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 5.2 / 10.0**  [█████░░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%"
+    },
+    {
+      "pair_id": "gt2_037",
+      "candidate_name": "Farid Aftab",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Manager HR\\6. Farid_Aftab_638705009427730008.pdf",
+      "latency_s": 151.09,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.7624,
+        "latency_ms": 8235.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 5.46,
+        "gt_overall": 6.96,
+        "sa_overall": 6.16,
+        "abs_err_vs_gt": 1.5,
+        "abs_err_sa_vs_gt": 0.8,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.7,
+            "gt": 0.9467
+          },
+          "skills": {
+            "pred": 0.152,
+            "gt": 0.68
+          },
+          "experience": {
+            "pred": 0.9,
+            "gt": 0.68
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.2533,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.2467,
+          "skills": 0.528,
+          "experience": 0.22,
+          "education": 0.02,
+          "self_evaluation": 0.2667
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.5
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_049",
+        "new_resume_uid": "RID_017",
+        "extraction_gt_id": 29,
+        "extraction_gt_file_name": "6. Farid_Aftab_638705009427730008.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 29,
+        "file_name": "6. Farid_Aftab_638705009427730008.pdf",
+        "domain": "HR CVs",
+        "role": "Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 0,
+          "github": 1
+        },
+        "scalar_overall": 0.8,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 0,
+          "github": 1
+        },
+        "field_em_overall": 0.8,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24
+        },
+        "skill_f1_overall": 0.0,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.776
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — FARID AFTAB**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 5.5 / 10.0**  [█████░░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.70 / 1.0  (70%)\n  •"
+    },
+    {
+      "pair_id": "real_087",
+      "candidate_name": "Awais Rafi",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Awais Rafi.pdf",
+      "latency_s": 156.31,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.6124,
+        "latency_ms": 11421.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.14,
+        "gt_overall": 4.5,
+        "sa_overall": 4.84,
+        "abs_err_vs_gt": 0.36,
+        "abs_err_sa_vs_gt": 0.34,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.27,
+            "gt": 0.5
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.5
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.6667
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.1833,
+          "skills": 0.23,
+          "experience": 0.05,
+          "education": 0.0333,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 3.0,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 1.0,
+          "education": 0.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_069",
+        "new_resume_uid": "RID_009",
+        "extraction_gt_id": 21,
+        "extraction_gt_file_name": "Awais Rafi.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 21,
+        "file_name": "Awais Rafi.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.7143,
+            "recall": 1.0,
+            "f1": 0.8333,
+            "tp": 5,
+            "fp": 2,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "tp": 12,
+          "fp": 0,
+          "fn": 2
+        },
+        "skill_f1_overall": 0.9231,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.9877
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Awais Rafi**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.1 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Educ"
+    },
+    {
+      "pair_id": "real_088",
+      "candidate_name": "Junaid Sirraj",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Junaid Sirraj.pdf",
+      "latency_s": 201.0,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.5624,
+        "latency_ms": 18031.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.4,
+        "gt_overall": 4.5,
+        "sa_overall": 4.94,
+        "abs_err_vs_gt": 0.1,
+        "abs_err_sa_vs_gt": 0.44,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.4,
+            "gt": 0.5
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.5
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.5
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.3333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.1833,
+          "skills": 0.1,
+          "experience": 0.05,
+          "education": 0.2,
+          "self_evaluation": 0.0833
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 2.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_070",
+        "new_resume_uid": "RID_010",
+        "extraction_gt_id": 22,
+        "extraction_gt_file_name": "Junaid Sirraj.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 22,
+        "file_name": "Junaid Sirraj.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.3333,
+            "recall": 0.25,
+            "f1": 0.2857,
+            "tp": 1,
+            "fp": 2,
+            "fn": 3
+          },
+          "soft": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "tp": 10,
+          "fp": 5,
+          "fn": 5
+        },
+        "skill_f1_overall": 0.6667,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9467
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Junaid Sirraj**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.4 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Skills               0.80 / 2.0  (40%)\n  • E"
+    },
+    {
+      "pair_id": "real_089",
+      "candidate_name": "Khizra Aziz",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Khizra Aziz.pdf",
+      "latency_s": 113.98,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.7624,
+        "latency_ms": 7047.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.9,
+        "gt_overall": 4.5,
+        "sa_overall": 4.58,
+        "abs_err_vs_gt": 0.4,
+        "abs_err_sa_vs_gt": 0.08,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.16,
+            "gt": 0.25
+          },
+          "experience": {
+            "pred": 0.4,
+            "gt": 0.5
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.8333
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.6667,
+          "skills": 0.09,
+          "experience": 0.1,
+          "education": 0.1667,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.5
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_071",
+        "new_resume_uid": "RID_011",
+        "extraction_gt_id": 23,
+        "extraction_gt_file_name": "Khizra Aziz.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 23,
+        "file_name": "Khizra Aziz.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.3333,
+            "recall": 0.3333,
+            "f1": 0.3333,
+            "tp": 1,
+            "fp": 2,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.75,
+          "recall": 0.2143,
+          "f1": 0.3333,
+          "tp": 3,
+          "fp": 1,
+          "fn": 11
+        },
+        "skill_f1_overall": 0.3333,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8933
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Khizra Aziz**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.9 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Ed"
+    },
+    {
+      "pair_id": "real_090",
+      "candidate_name": "Rana Sarfraz Tufail",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Rana Sarfraz Tufail.pdf",
+      "latency_s": 165.56,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.5624,
+        "latency_ms": 19985.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.4,
+        "gt_overall": 4.0,
+        "sa_overall": 3.77,
+        "abs_err_vs_gt": 0.4,
+        "abs_err_sa_vs_gt": 0.23,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.48,
+            "gt": 0.5
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.25
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.5
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.3333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.1833,
+          "skills": 0.02,
+          "experience": 0.2,
+          "education": 0.35,
+          "self_evaluation": 0.3333
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.0,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 1.0,
+          "education": 1.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_072",
+        "new_resume_uid": "RID_012",
+        "extraction_gt_id": 24,
+        "extraction_gt_file_name": "Rana Sarfraz Tufail.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 24,
+        "file_name": "Rana Sarfraz Tufail.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "soft": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6429,
+          "recall": 0.8182,
+          "f1": 0.72,
+          "tp": 9,
+          "fp": 5,
+          "fn": 2
+        },
+        "skill_f1_overall": 0.72,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 5,
+          "total_gt": 5
+        },
+        "cert_recall": {
+          "recall": 0.75,
+          "matched": 3,
+          "total_gt": 4
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9552
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Rana Sarfraz Tufail**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 4.4 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)"
+    },
+    {
+      "pair_id": "cross_100",
+      "candidate_name": "BILAL WAJID",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Bilal_Wajid_638439575447746154.pdf",
+      "latency_s": 170.58,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_015",
+          "jd_021",
+          "jd_017"
+        ],
+        "confidence": 0.8386,
+        "latency_ms": 5750.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.8,
+        "gt_overall": 1.0,
+        "sa_overall": 1.37,
+        "abs_err_vs_gt": 1.8,
+        "abs_err_sa_vs_gt": 0.37,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.25
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.5
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.35,
+          "skills": 0.05,
+          "experience": 0.45,
+          "education": 0.2,
+          "self_evaluation": 0.25
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_010",
+        "new_resume_uid": "RID_023",
+        "extraction_gt_id": 35,
+        "extraction_gt_file_name": "Bilal_Wajid_638439575447746154.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 35,
+        "file_name": "Bilal_Wajid_638439575447746154.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6667,
+            "tp": 3,
+            "fp": 2,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857,
+            "tp": 1,
+            "fp": 1,
+            "fn": 4
+          },
+          "languages": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6429,
+          "recall": 0.4091,
+          "f1": 0.5,
+          "tp": 9,
+          "fp": 5,
+          "fn": 13
+        },
+        "skill_f1_overall": 0.5,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 5,
+          "total_gt": 5
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 100.0,
+        "completeness_ae": null,
+        "overall_score": 0.92
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — BILAL WAJID**\nRole: ML Engineer – Computer Vision\n\n**Overall Score: 2.8 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education  "
+    },
+    {
+      "pair_id": "cross_101",
+      "candidate_name": "Faizan Anjum",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Faizan_Anjum_638439755417548887.pdf",
+      "latency_s": 229.69,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_015",
+          "jd_021",
+          "jd_017"
+        ],
+        "confidence": 0.8386,
+        "latency_ms": 8125.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.46,
+        "gt_overall": 2.15,
+        "sa_overall": 3.37,
+        "abs_err_vs_gt": 1.31,
+        "abs_err_sa_vs_gt": 1.22,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.07,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.9
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.2
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.5,
+          "skills": 0.07,
+          "experience": 0.45,
+          "education": 0.45,
+          "self_evaluation": 0.2
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_011",
+        "new_resume_uid": "RID_043",
+        "extraction_gt_id": 55,
+        "extraction_gt_file_name": "Faizan_Anjum_638439755417548887.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 55,
+        "file_name": "Faizan_Anjum_638439755417548887.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.6667,
+            "recall": 0.6667,
+            "f1": 0.6667,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6364,
+          "recall": 0.5833,
+          "f1": 0.6087,
+          "tp": 7,
+          "fp": 4,
+          "fn": 5
+        },
+        "skill_f1_overall": 0.6087,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 7,
+          "total_gt": 7
+        },
+        "cert_recall": {
+          "recall": 0.8333,
+          "matched": 5,
+          "total_gt": 6
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9374
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Faizan Anjum**\nRole: ML Engineer – Computer Vision\n\n**Overall Score: 3.5 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education"
+    },
+    {
+      "pair_id": "cross_102",
+      "candidate_name": "HUMAIRA HAMEED",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Humaira_Hameed_638439691200604652.pdf",
+      "latency_s": 176.53,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_015",
+          "jd_021",
+          "jd_017"
+        ],
+        "confidence": 0.8386,
+        "latency_ms": 20781.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.25,
+        "gt_overall": 0.25,
+        "sa_overall": 1.59,
+        "abs_err_vs_gt": 2.0,
+        "abs_err_sa_vs_gt": 1.34,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.0429,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.15,
+            "gt": 0.0
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.35,
+          "skills": 0.0429,
+          "experience": 0.45,
+          "education": 0.15,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 1.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_012",
+        "new_resume_uid": "RID_024",
+        "extraction_gt_id": 36,
+        "extraction_gt_file_name": "Humaira_Hameed_638439691200604652.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 36,
+        "file_name": "Humaira_Hameed_638439691200604652.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 7
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.0625,
+          "f1": 0.1176,
+          "tp": 1,
+          "fp": 0,
+          "fn": 15
+        },
+        "skill_f1_overall": 0.1176,
+        "degree_recall": {
+          "recall": 0.6667,
+          "matched": 2,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 0.0,
+          "matched": 0,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 0,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 0.6667,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.7388
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Humaira Hameed**\nRole: ML Engineer – Computer Vision\n\n**Overall Score: 2.2 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Educatio"
+    },
+    {
+      "pair_id": "cross_091",
+      "candidate_name": "Abeela Samreen",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Abeela Samreen.pdf",
+      "latency_s": 193.62,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 10890.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.65,
+        "gt_overall": 1.5,
+        "sa_overall": 1.63,
+        "abs_err_vs_gt": 1.15,
+        "abs_err_sa_vs_gt": 0.13,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.0
+          },
+          "skills": {
+            "pred": 0.0,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.1429
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.5
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.3333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.15,
+          "skills": 0.0,
+          "experience": 0.3071,
+          "education": 0.2,
+          "self_evaluation": 0.3333
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 1.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_001",
+        "new_resume_uid": "RID_001",
+        "extraction_gt_id": 1,
+        "extraction_gt_file_name": "Abeela Samreen.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 1,
+        "file_name": "Abeela Samreen.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "skill_f1_overall": 0.0,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.84
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Abeela Samreen**\nRole: Mid-Level Full-Stack Engineer (MERN)\n\n**Overall Score: 2.6 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • E"
+    },
+    {
+      "pair_id": "cross_092",
+      "candidate_name": "Afzaal Hassan",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Afzaal Hassan.pdf",
+      "latency_s": 3.5,
+      "intent_detected": "HR_SCORE_WITH_JD",
+      "auth_allowed": true,
+      "missing_slots": [
+        "resume_input_type"
+      ],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 7235.0
+      },
+      "scoring_retrieved_examples_count": 0,
+      "scoring_few_shot_used": false,
+      "scoring": {
+        "pred_overall": 0.0,
+        "gt_overall": 0.25,
+        "sa_overall": 2.96,
+        "abs_err_vs_gt": 0.25,
+        "abs_err_sa_vs_gt": 2.71,
+        "pred_fit": null,
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.0,
+            "gt": 0.0
+          },
+          "skills": {
+            "pred": 0.0,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.0,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.0,
+            "gt": 0.25
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.25,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 1.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_002",
+        "new_resume_uid": "RID_039",
+        "extraction_gt_id": 51,
+        "extraction_gt_file_name": "Afzaal Hassan.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {},
+      "explain_checks": {
+        "explain_called": false,
+        "explain_output_nonempty": false,
+        "explain_appended_to_scoring": false
+      },
+      "response_preview": "What type of resume input do you have for the candidate?"
+    },
+    {
+      "pair_id": "cross_093",
+      "candidate_name": "Ahmed Ayaz",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ahmed Ayaz.pdf",
+      "latency_s": 142.11,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 6593.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.4,
+        "gt_overall": 1.0,
+        "sa_overall": 2.19,
+        "abs_err_vs_gt": 2.4,
+        "abs_err_sa_vs_gt": 1.19,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.1429
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.25
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.5,
+          "skills": 0.05,
+          "experience": 0.3071,
+          "education": 0.2,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_003",
+        "new_resume_uid": "RID_040",
+        "extraction_gt_id": 52,
+        "extraction_gt_file_name": "Ahmed Ayaz.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 52,
+        "file_name": "Ahmed Ayaz.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6,
+          "recall": 0.375,
+          "f1": 0.4615,
+          "tp": 3,
+          "fp": 2,
+          "fn": 5
+        },
+        "skill_f1_overall": 0.4615,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 0.0,
+          "matched": 0,
+          "total_gt": 2
+        },
+        "routing_checks": {
+          "certs_in_education": 0,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 0.6667,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8472
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Ahmed Ayaz**\nRole: Mid-Level Full-Stack Engineer (MERN)\n\n**Overall Score: 3.4 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Educ"
+    },
+    {
+      "pair_id": "cross_094",
+      "candidate_name": "Ali Raza",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ali Raza.pdf",
+      "latency_s": 144.31,
+      "intent_detected": "HR_SCORE_WITH_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 6297.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.85,
+        "gt_overall": 0.0,
+        "sa_overall": 2.04,
+        "abs_err_vs_gt": 2.85,
+        "abs_err_sa_vs_gt": 2.04,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.0
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "self_evaluation": {
+            "pred": 0.3,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.15,
+          "skills": 0.05,
+          "experience": 0.45,
+          "education": 0.45,
+          "self_evaluation": 0.3
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_004",
+        "new_resume_uid": "RID_041",
+        "extraction_gt_id": 53,
+        "extraction_gt_file_name": "Ali Raza.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 53,
+        "file_name": "Ali Raza.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6667,
+          "recall": 0.5714,
+          "f1": 0.6154,
+          "tp": 4,
+          "fp": 2,
+          "fn": 3
+        },
+        "skill_f1_overall": 0.6154,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.9385
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Ali Raza**\nRole: Mid-Level Full-Stack Engineer (MERN)\n\n**Overall Score: 2.9 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Educati"
+    },
+    {
+      "pair_id": "cross_095",
+      "candidate_name": "Amna Nasar",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Amna Nasar.pdf",
+      "latency_s": 179.73,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 10063.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.55,
+        "gt_overall": 0.25,
+        "sa_overall": 2.53,
+        "abs_err_vs_gt": 2.3,
+        "abs_err_sa_vs_gt": 2.28,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.0
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.25
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.15,
+          "skills": 0.05,
+          "experience": 0.45,
+          "education": 0.2,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_005",
+        "new_resume_uid": "RID_042",
+        "extraction_gt_id": 54,
+        "extraction_gt_file_name": "Amna Nasar.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 54,
+        "file_name": "Amna Nasar.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 0.6,
+            "recall": 0.2143,
+            "f1": 0.3158,
+            "tp": 3,
+            "fp": 2,
+            "fn": 11
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.75,
+          "recall": 0.24,
+          "f1": 0.3636,
+          "tp": 6,
+          "fp": 2,
+          "fn": 19
+        },
+        "skill_f1_overall": 0.3636,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.8982
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Amna Nasar**\nRole: Mid-Level Full-Stack Engineer (MERN)\n\n**Overall Score: 2.5 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Educa"
+    },
+    {
+      "pair_id": "cross_096",
+      "candidate_name": "Asif Hussain",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Asif Hussain.pdf",
+      "latency_s": 217.61,
+      "intent_detected": "HR_SCORE_WITH_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_001",
+          "jd_005"
+        ],
+        "confidence": 0.8641,
+        "latency_ms": 9375.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.03,
+        "gt_overall": 0.0,
+        "sa_overall": 1.63,
+        "abs_err_vs_gt": 4.03,
+        "abs_err_sa_vs_gt": 1.63,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.0
+          },
+          "skills": {
+            "pred": 0.1514,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.0
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.0
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.0
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 1.0,
+          "skills": 0.1514,
+          "experience": 0.45,
+          "education": 0.7,
+          "self_evaluation": 0.0
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 4.0,
+          "education": 1.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.5,
+          "experience": 3.5,
+          "education": 1.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.0,
+          "self_evaluation": 1.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_006",
+        "new_resume_uid": "RID_003",
+        "extraction_gt_id": 3,
+        "extraction_gt_file_name": "Asif Hussain.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 3,
+        "file_name": "Asif Hussain.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.3333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "tp": 1,
+            "fp": 2,
+            "fn": 4
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 0.2857,
+            "f1": 0.4444,
+            "tp": 2,
+            "fp": 0,
+            "fn": 5
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.625,
+          "recall": 0.2381,
+          "f1": 0.3448,
+          "tp": 5,
+          "fp": 3,
+          "fn": 16
+        },
+        "skill_f1_overall": 0.3448,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.8952
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Asif Hussain**\nRole: Mid-Level Full-Stack Engineer (MERN)\n\n**Overall Score: 4.0 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Ed"
+    }
+  ]
+}

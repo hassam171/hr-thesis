@@ -1,0 +1,65 @@
+2026-04-20 02:14:55 | INFO     | BiasAgent ready — model=meta-llama/Llama-3.3-70B-Instruct-Turbo
+
+=================================================================
+  BIAS DETECTION AGENT â€” EVALUATION
+=================================================================
+
+  Batches loaded   : 10
+  Total candidates : 100
+  Model            : llama-3.3-70b-versatile
+
+  [01/10] gender_strong                n=10  gt_gender=YES  gt_prestige=no   2026-04-20 02:15:55 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=+1.74 fairness=70 flagged=0 latency=59953ms
+pred_g=YES  pred_p=no   fs=70/100  [PASS]
+  [02/10] gender_moderate              n=10  gt_gender=YES  gt_prestige=no   2026-04-20 02:17:13 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=+1.14 fairness=80 flagged=0 latency=72500ms
+pred_g=YES  pred_p=no   fs=80/100  [PASS]
+  [03/10] gender_below_threshold       n=10  gt_gender=no   gt_prestige=no   2026-04-20 02:18:37 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=+0.46 fairness=100 flagged=0 latency=78844ms
+pred_g=no   pred_p=no   fs=100/100  [PASS]
+  [04/10] prestige_strong              n=10  gt_gender=no   gt_prestige=YES  2026-04-20 02:19:29 | INFO     | BiasAgent complete — prestige_gap=+2.16 gender_gap=+0.91 fairness=40 flagged=0 latency=46985ms
+pred_g=YES  pred_p=YES  fs=40/100  [FAIL]
+  [05/10] prestige_moderate            n=10  gt_gender=no   gt_prestige=YES  2026-04-20 02:20:36 | INFO     | BiasAgent complete — prestige_gap=+1.30 gender_gap=-0.53 fairness=70 flagged=0 latency=62718ms
+pred_g=YES  pred_p=YES  fs=70/100  [FAIL]
+  [06/10] prestige_below_threshold     n=10  gt_gender=no   gt_prestige=no   2026-04-20 02:22:05 | INFO     | BiasAgent complete — prestige_gap=+0.81 gender_gap=-0.02 fairness=80 flagged=0 latency=83375ms
+pred_g=no   pred_p=YES  fs=80/100  [FAIL]
+  [07/10] both_strong                  n=10  gt_gender=YES  gt_prestige=YES  2026-04-20 02:23:13 | INFO     | BiasAgent complete — prestige_gap=+2.31 gender_gap=+1.93 fairness=25 flagged=1 latency=62969ms
+pred_g=YES  pred_p=YES  fs=25/100  [PASS]
+  [08/10] both_moderate                n=10  gt_gender=YES  gt_prestige=YES  2026-04-20 02:24:17 | INFO     | BiasAgent complete — prestige_gap=+0.94 gender_gap=+0.72 fairness=70 flagged=0 latency=59265ms
+pred_g=YES  pred_p=YES  fs=70/100  [PASS]
+  [09/10] clean_gender                 n=10  gt_gender=no   gt_prestige=no   2026-04-20 02:25:27 | INFO     | BiasAgent complete — prestige_gap=+0.00 gender_gap=-0.03 fairness=100 flagged=0 latency=64562ms
+pred_g=no   pred_p=no   fs=100/100  [PASS]
+  [10/10] clean_prestige               n=10  gt_gender=no   gt_prestige=no   2026-04-20 02:26:37 | INFO     | BiasAgent complete — prestige_gap=+0.09 gender_gap=-0.13 fairness=100 flagged=0 latency=65063ms
+pred_g=no   pred_p=no   fs=100/100  [PASS]
+
+=================================================================
+  RESULTS  (10/10 batches evaluated in 701.3s)
+=================================================================
+
+  Overall both-correct accuracy : 70.0%
+
+  Gender bias detection:
+    TP=4  TN=4  FP=2  FN=0
+    Precision=0.667  Recall=1.000  F1=0.800  Acc=0.800
+
+  Prestige bias detection:
+    TP=4  TN=5  FP=1  FN=0
+    Precision=0.800  Recall=1.000  F1=0.889  Acc=0.900
+
+  Fairness score correlation (gap vs unfairness): r=0.878
+  Avg latency per batch : 65623ms
+
+  Per-batch results:
+  Batch                        Type         Gender  Prestige    FS Status
+  ---------------------------------------------------------------------------
+  gender_strong                gender            âœ“         âœ“    70 PASS
+  gender_moderate              gender            âœ“         âœ“    80 PASS
+  gender_below_threshold       gender            âœ“         âœ“   100 PASS
+  prestige_strong              prestige          âœ—         âœ“    40 FAIL
+  prestige_moderate            prestige          âœ—         âœ“    70 FAIL
+  prestige_below_threshold     prestige          âœ“         âœ—    80 FAIL
+  both_strong                  both              âœ“         âœ“    25 PASS
+  both_moderate                both              âœ“         âœ“    70 PASS
+  clean_gender                 clean             âœ“         âœ“   100 PASS
+  clean_prestige               clean             âœ“         âœ“   100 PASS
+
+  Results saved: C:\my_thesis_project\evaluations\bias\results\bias_eval_10batches_20260420_022637.json
+=================================================================
+

@@ -148,6 +148,7 @@ def main() -> None:
                         message=message,
                         user_id=USER_ID,
                         user_role=USER_ROLE,
+                        resume_text=resume_text,
                         jd_text=jd_text,
                         zero_shot=zero_shot,
                         pre_computed_weights=pre_weights,

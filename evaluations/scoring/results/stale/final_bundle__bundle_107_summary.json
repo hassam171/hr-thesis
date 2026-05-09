@@ -1,0 +1,8 @@
+{
+  "few_shot_overall_mae": 1.0714,
+  "few_shot_n_scored": 107,
+  "zero_shot_overall_mae": 1.0586,
+  "zero_shot_n_scored": 107,
+  "few_json": "C:\\my_thesis_project\\evaluations\\scoring\\results\\final_bundle\\scoring_eval_107pairs_few_shot_combined.json",
+  "zero_json": "C:\\my_thesis_project\\evaluations\\scoring\\results\\final_bundle\\scoring_eval_107pairs_zero_shot_combined.json"
+}

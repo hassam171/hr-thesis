@@ -1,0 +1,2 @@
+﻿Results before this marker are stale for structured-input rerun.
+Created: 20260421_160540

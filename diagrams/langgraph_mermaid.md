@@ -1,7 +1,5 @@
 # LangGraph Auto-Generated Diagram
 
-Paste this at https://mermaid.live
-
 ```mermaid
 ---
 config:
@@ -17,6 +15,7 @@ graph TD;
 	resume(resume)
 	bias(bias)
 	explain(explain)
+	correction(correction)
 	hr_pipeline(hr_pipeline)
 	finance(finance)
 	project(project)
@@ -34,6 +33,7 @@ graph TD;
 	parallel_extract --> scoring;
 	parallel_weight --> scoring;
 	route_intent -.-> bias;
+	route_intent -.-> correction;
 	route_intent -.-> explain;
 	route_intent -.-> finance;
 	route_intent -.-> general;
@@ -47,6 +47,7 @@ graph TD;
 	slot_check -. &nbsp;end&nbsp; .-> __end__;
 	slot_check -. &nbsp;route&nbsp; .-> route_intent;
 	bias --> __end__;
+	correction --> __end__;
 	explain --> __end__;
 	finance --> __end__;
 	general --> __end__;
@@ -58,4 +59,5 @@ graph TD;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc
+
 ```

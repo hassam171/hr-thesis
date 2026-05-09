@@ -1,0 +1,554 @@
+{
+  "metadata": {
+    "timestamp": "20260419_191646",
+    "date": "2026-04-19",
+    "n_evaluated": 5,
+    "n_skipped": 0,
+    "total_elapsed_s": 152.2,
+    "run_agent": true
+  },
+  "aggregate": {
+    "n_evaluated": 5,
+    "scalar": {
+      "per_field": {
+        "name": 1.0,
+        "email": 1.0,
+        "phone": 0.4,
+        "linkedin": 1.0,
+        "github": 1.0
+      },
+      "overall": 0.88
+    },
+    "field_em": {
+      "per_field": {
+        "name": 1.0,
+        "email": 1.0,
+        "phone": 0.4,
+        "linkedin": 1.0,
+        "github": 1.0
+      },
+      "overall": 0.88
+    },
+    "skills": {
+      "per_type": {
+        "technical": 0.1333,
+        "tools": 0.4655,
+        "soft": 0.4662,
+        "languages": 0.2
+      },
+      "overall": 0.7821
+    },
+    "entity_recall": {
+      "degrees": 1.0,
+      "jobs": 0.9,
+      "certifications": 1.0
+    },
+    "routing_score": 1.0,
+    "anomaly_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "completeness": {
+      "mae": 0.0,
+      "pearson_r": null,
+      "annotated": 0
+    },
+    "overall_score": 0.9107
+  },
+  "results": [
+    {
+      "resume_id": 58,
+      "file_name": "Kamran Aslam_Khan_638614869354464634.pdf",
+      "domain": "HR CVs",
+      "role": "Assistant Manager HR",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "tools": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "tp": 6,
+          "fp": 4,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.75,
+          "recall": 0.6667,
+          "f1": 0.7059,
+          "tp": 6,
+          "fp": 2,
+          "fn": 3
+        },
+        "languages": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.9,
+        "recall": 0.675,
+        "f1": 0.7714,
+        "tp": 27,
+        "fp": 3,
+        "fn": 13
+      },
+      "skill_f1_overall": 0.7714,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.8994
+    },
+    {
+      "resume_id": 59,
+      "file_name": "ASIMA HABIB.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692,
+        "tp": 5,
+        "fp": 0,
+        "fn": 3
+      },
+      "skill_f1_overall": 0.7692,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 70.0,
+      "completeness_ae": null,
+      "overall_score": 0.9631
+    },
+    {
+      "resume_id": 60,
+      "file_name": "AZAM HUSSAIN.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 6
+        },
+        "tools": {
+          "precision": 0.25,
+          "recall": 0.3333,
+          "f1": 0.2857,
+          "tp": 1,
+          "fp": 3,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.7143,
+          "recall": 0.5556,
+          "f1": 0.625,
+          "tp": 5,
+          "fp": 2,
+          "fn": 4
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.7778,
+        "recall": 0.56,
+        "f1": 0.6512,
+        "tp": 14,
+        "fp": 4,
+        "fn": 11
+      },
+      "skill_f1_overall": 0.6512,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "job_recall": {
+        "recall": 0.5,
+        "matched": 1,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.8002
+    },
+    {
+      "resume_id": 61,
+      "file_name": "Arslan Ali.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 0.2308,
+          "f1": 0.375,
+          "tp": 3,
+          "fp": 0,
+          "fn": 10
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.9189,
+        "tp": 17,
+        "fp": 0,
+        "fn": 3
+      },
+      "skill_f1_overall": 0.9189,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.987
+    },
+    {
+      "resume_id": 62,
+      "file_name": "Arslan Sarwar.pdf",
+      "domain": "it",
+      "role": "Junior software developer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "field_em_scores": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "field_em_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2
+      },
+      "skill_f1_overall": 0.8,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 5,
+        "total_gt": 5
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.904
+    }
+  ]
+}

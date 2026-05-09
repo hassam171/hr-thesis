@@ -17,18 +17,41 @@ def _get_agent() -> IntentAgent:
 
 
 def run(state: AgentState) -> AgentState:
-    result = _get_agent().classify(
-        message=state["raw_input"],
-        role=state["user_role"],
-    )
-    logger.debug(f"intent_node → {result.intent} ({result.confidence:.2f})")
+    import time
+
+    last_exc = None
+    for attempt in range(3):
+        try:
+            result = _get_agent().classify(
+                message=state["raw_input"],
+                role=state["user_role"],
+            )
+            logger.debug(f"intent_node → {result.intent} ({result.confidence:.2f})")
+            return {
+                **state,
+                "intent":            result.intent,
+                "intent_confidence": result.confidence,
+                "intent_label":      INTENT_LABELS.get(Intent(result.intent), result.intent),
+                "slots":             {**state.get("slots", {}), **result.slots},
+                "missing_slots":     [s for s in result.missing_slots if s not in state.get("slots", {})],
+                "follow_up":         result.follow_up,
+                "error":             None,
+            }
+        except Exception as exc:
+            last_exc = exc
+            wait = 8 * (attempt + 1)
+            logger.warning(f"intent_node attempt {attempt+1} failed ({exc}); retrying in {wait}s")
+            time.sleep(wait)
+
+    # All retries exhausted — default to GENERAL_QUERY so graph continues gracefully
+    logger.error(f"intent_node failed after 3 attempts: {last_exc}")
     return {
         **state,
-        "intent":            result.intent,
-        "intent_confidence": result.confidence,
-        "intent_label":      INTENT_LABELS.get(Intent(result.intent), result.intent),
-        "slots":             {**state.get("slots", {}), **result.slots},
-        "missing_slots":     result.missing_slots,
-        "follow_up":         result.follow_up,
-        "error":             None,
+        "intent":            "GENERAL_QUERY",
+        "intent_confidence": 0.0,
+        "intent_label":      "General Query",
+        "slots":             state.get("slots", {}),
+        "missing_slots":     [],
+        "follow_up":         None,
+        "error":             str(last_exc),
     }

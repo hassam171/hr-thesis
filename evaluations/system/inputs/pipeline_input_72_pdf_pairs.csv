@@ -1,0 +1,73 @@
+pair_id,candidate_name,resume_pdf_path,jd_role,domain,resume_source_type,batch_key,batch_item_index
+gt2_001,Ahtasham Zafar,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ahtasham Zafar.pdf,Accounting Manager,finance,text,accounting manager__finance,1
+gt2_002,Omar Ur Rasool Al Shafiq,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Omar Ur Rasool Al Shafiq.pdf,Accounting Manager,finance,text,accounting manager__finance,2
+gt2_003,Shahzad Hussain,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Shahzad Hussain.pdf,Accounting Manager,finance,text,accounting manager__finance,3
+real_071,Abeela Samreen,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Abeela Samreen.pdf,Accounting Manager,finance,pdf,accounting manager__finance,4
+real_072,Afzaal Hassan,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Afzaal Hassan.pdf,Accounting Manager,finance,pdf,accounting manager__finance,5
+real_073,Ahmed Ayaz,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ahmed Ayaz.pdf,Accounting Manager,finance,pdf,accounting manager__finance,6
+real_074,Ali Raza,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ali Raza.pdf,Accounting Manager,finance,pdf,accounting manager__finance,7
+real_075,Amna Nasar,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Amna Nasar.pdf,Accounting Manager,finance,pdf,accounting manager__finance,8
+real_076,Asif Hussain,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Asif Hussain.pdf,Accounting Manager,finance,pdf,accounting manager__finance,9
+real_077,Awais Nazir,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Awais Nazir.pdf,Accounting Manager,finance,pdf,accounting manager__finance,10
+gt2_007,Mukhtar Hussain,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\14. MUKHTAR_HUSSAIN_638695206179748192.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,1
+gt2_008,Farid Aftab,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\6. Farid_Aftab_638705009427730008.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,2
+gt2_009,Syed Sohaib Raza,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\6. Syed Sohaib _Raza_638705730757376263.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,3
+gt2_010,Arooj Kiran,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\9. Arooj_Kiran_638705512708941571.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,4
+gt2_011,Farah Shaheen,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\9. Farah_Shaheen_638704055026958689.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,5
+gt2_012,Muhammad Haris Khan,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\Muhammad Haris_Khan_638700430146045366.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,6
+gt2_013,Syed Muhammad Adnan Haider,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\Syed Muhammad Adnan_Haider_638705921268075520.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,7
+gt2_033,SAIRA KAUSAR,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\SAIRA KAUSAR.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,8
+gt2_034,Sana Ameer,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Sana Ameer.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,9
+gt2_035,Shaaban Ali,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Shaaban Ali.pdf,HR Manager - Mid Level,hr,text,hr manager - mid level__hr,10
+gt2_031,Ahtasham Zafar,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ahtasham Zafar.pdf,Junior Finance Analyst,finance,text,junior finance analyst__finance,1
+gt2_032,Omar Ur Rasool Al Shafiq,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Omar Ur Rasool Al Shafiq.pdf,Junior Finance Analyst,finance,text,junior finance analyst__finance,2
+cross_098,Muhammad Rehan Qureshi,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Finance officer\Muhammad Rehan Qureshi.pdf,Junior MERN Stack Developer,mern_stack,pdf,junior mern stack developer__mern_stack,1
+cross_099,Sabahat Zahra,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Finance officer\Sabahat Zahra.pdf,Junior MERN Stack Developer,mern_stack,pdf,junior mern stack developer__mern_stack,2
+gt2_017,Asadullah Aziz,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asadullah Aziz.pdf,Junior Python Developer,it,text,junior python developer__it,1
+gt2_018,Asif Masood,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asif Masood.pdf,Junior Python Developer,it,text,junior python developer__it,2
+gt2_019,Asim Mushtaq,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asim Mushtaq.pdf,Junior Python Developer,it,text,junior python developer__it,3
+gt2_020,Asjad Rehman,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asjad Rehman.pdf,Junior Python Developer,it,text,junior python developer__it,4
+gt2_021,Azeem Zahid,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Azeem Zahid.pdf,Junior Python Developer,it,text,junior python developer__it,5
+gt2_027,ASIMA HABIB,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\ASIMA HABIB.pdf,Junior Python Developer,it,text,junior python developer__it,6
+gt2_028,Azam Hussain,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\AZAM HUSSAIN.pdf,Junior Python Developer,it,text,junior python developer__it,7
+gt2_029,Arslan Ali,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Arslan Ali.pdf,Junior Python Developer,it,text,junior python developer__it,8
+gt2_030,Arslan Sarwar,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Arslan Sarwar.pdf,Junior Python Developer,it,text,junior python developer__it,9
+gt2_004,SAIRA KAUSAR,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\SAIRA KAUSAR.pdf,Junior Talent Acquisition Coordinator,hr,text,junior talent acquisition coordinator__hr,1
+gt2_005,Sana Ameer,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Sana Ameer.pdf,Junior Talent Acquisition Coordinator,hr,text,junior talent acquisition coordinator__hr,2
+gt2_006,Shaaban Ali,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Shaaban Ali.pdf,Junior Talent Acquisition Coordinator,hr,text,junior talent acquisition coordinator__hr,3
+gt2_036,Mukhtar Hussain,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\14. MUKHTAR_HUSSAIN_638695206179748192.pdf,Junior Talent Acquisition Coordinator,hr,text,junior talent acquisition coordinator__hr,4
+gt2_037,Farid Aftab,C:\my_thesis_project\data\datasets\resumes\HR CVs\Manager HR\6. Farid_Aftab_638705009427730008.pdf,Junior Talent Acquisition Coordinator,hr,text,junior talent acquisition coordinator__hr,5
+real_087,Awais Rafi,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Awais Rafi.pdf,Junior Talent Acquisition Coordinator,hr,pdf,junior talent acquisition coordinator__hr,6
+real_088,Junaid Sirraj,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Junaid Sirraj.pdf,Junior Talent Acquisition Coordinator,hr,pdf,junior talent acquisition coordinator__hr,7
+real_089,Khizra Aziz,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Khizra Aziz.pdf,Junior Talent Acquisition Coordinator,hr,pdf,junior talent acquisition coordinator__hr,8
+real_090,Rana Sarfraz Tufail,C:\my_thesis_project\data\datasets\resumes\HR CVs\HR Officer\Rana Sarfraz Tufail.pdf,Junior Talent Acquisition Coordinator,hr,pdf,junior talent acquisition coordinator__hr,9
+cross_100,BILAL WAJID,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Bilal_Wajid_638439575447746154.pdf,ML Engineer – Computer Vision,computer_vision,pdf,ml engineer – computer vision__computer_vision,1
+cross_101,Faizan Anjum,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Faizan_Anjum_638439755417548887.pdf,ML Engineer – Computer Vision,computer_vision,pdf,ml engineer – computer vision__computer_vision,2
+cross_102,HUMAIRA HAMEED,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Humaira_Hameed_638439691200604652.pdf,ML Engineer – Computer Vision,computer_vision,pdf,ml engineer – computer vision__computer_vision,3
+cross_091,Abeela Samreen,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Abeela Samreen.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,1
+cross_092,Afzaal Hassan,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Afzaal Hassan.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,2
+cross_093,Ahmed Ayaz,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ahmed Ayaz.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,3
+cross_094,Ali Raza,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Ali Raza.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,4
+cross_095,Amna Nasar,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Amna Nasar.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,5
+cross_096,Asif Hussain,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Asif Hussain.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,6
+cross_097,Awais Nazir,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Assistant manager finance\Awais Nazir.pdf,Mid-Level Full-Stack Engineer (MERN),mern_stack,pdf,mid-level full-stack engineer (mern)__mern_stack,7
+gt2_022,Ali Zain,C:\my_thesis_project\data\datasets\resumes\it\python it\Ali zain resume 200k plus benefits.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,1
+gt2_023,Baraka Otmane,C:\my_thesis_project\data\datasets\resumes\it\python it\Baraka-Otmane-Resume-4 (1).pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,2
+gt2_024,Mudassar Hanif,C:\my_thesis_project\data\datasets\resumes\it\python it\Mudassar Hanif-Python Developer.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,3
+gt2_025,Muhammad Faran,C:\my_thesis_project\data\datasets\resumes\it\python it\Muhammad's Resume.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,4
+gt2_026,Muzammil Ali,C:\my_thesis_project\data\datasets\resumes\it\python it\Muzammil-Python Developer.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,5
+gt2_038,Asadullah Aziz,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asadullah Aziz.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,6
+gt2_039,Asif Masood,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asif Masood.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,7
+gt2_040,Asim Mushtaq,C:\my_thesis_project\data\datasets\resumes\it\Junior software developer\Asim Mushtaq.pdf,Python Developer - Mid Level,it,text,python developer - mid level__it,8
+real_078,Muhammad Rehan Qureshi,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Finance officer\Muhammad Rehan Qureshi.pdf,Staff Accountant,finance,pdf,staff accountant__finance,1
+real_079,Sabahat Zahra,C:\my_thesis_project\data\datasets\resumes\Finance CVs\Finance officer\Sabahat Zahra.pdf,Staff Accountant,finance,pdf,staff accountant__finance,2
+gt2_014,Muhammad Anwar Rasheed,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Muhammad Anwar _Rashid _638439198739301530.pdf,Technical Recruiter,hr,text,technical recruiter__hr,1
+gt2_015,Rasikh Aziz,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Rasikh_Aziz_638431913706514967.pdf,Technical Recruiter,hr,text,technical recruiter__hr,2
+gt2_016,Shahid Iqbal,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Shahid_Iqbal_638435955741904841.pdf,Technical Recruiter,hr,text,technical recruiter__hr,3
+real_080,BILAL WAJID,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Bilal_Wajid_638439575447746154.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,4
+real_081,Faizan Anjum,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Faizan_Anjum_638439755417548887.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,5
+real_082,HUMAIRA HAMEED,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Humaira_Hameed_638439691200604652.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,6
+real_083,Humza Ahmad Abbassi,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Humza_Abbassi_638615138310747492.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,7
+real_084,JANNAT RIBBAH,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Jannat_Ribbah_638605132695238419.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,8
+real_085,Kamran Aslam Khan,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Kamran Aslam_Khan_638614869354464634.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,9
+real_086,MARRIAM KHALID,C:\my_thesis_project\data\datasets\resumes\HR CVs\Assistant Manager HR\Marriam_Khalid_638614517442714111.pdf,Technical Recruiter,hr,pdf,technical recruiter__hr,10

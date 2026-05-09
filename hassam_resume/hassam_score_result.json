@@ -1,0 +1,46 @@
+{
+  "candidate": "Hassam Kafeel",
+  "resume_pdf": "c:/my_thesis_project/hassam_resume/Hassam_Kafeel_BI_Developer_CV.pdf",
+  "jd_pdf": "c:/my_thesis_project/hassam_resume/JD - DA II.pdf",
+  "role": "Data Analyst II",
+  "weights": {
+    "basic_info": 1.0,
+    "skills": 3.5,
+    "experience": 4.0,
+    "education": 1.0,
+    "self_evaluation": 0.5
+  },
+  "scoring": {
+    "candidate_name": "HASSAM KAFEEL",
+    "jd_role": "Data Analyst II",
+    "weights": {
+      "basic_info": 1.0,
+      "skills": 3.5,
+      "experience": 4.0,
+      "education": 1.0,
+      "self_evaluation": 0.5
+    },
+    "section_scores": {
+      "basic_info": 1.0,
+      "education": 0.85,
+      "experience": 0.6,
+      "skills": 2.1,
+      "self_evaluation": 0.25
+    },
+    "overall": 4.8,
+    "fit_level": "Weak Fit",
+    "strengths": [],
+    "gaps": [],
+    "university_tier": "unknown",
+    "jd_match_source": "pre_computed",
+    "few_shot_used": true,
+    "confidence": 0.9583,
+    "confidence_level": "very_high",
+    "validation_passed": true,
+    "reasoning": "The final answer is: $\\boxed{4.8}$",
+    "latency_ms": 15281.0,
+    "db_id": 818
+  },
+  "explanation": "The score of 4.8/10 for Hassam Kafeel reflects a weak fit for the Data Analyst II role, primarily due to low experience and self-evaluation scores. No bias signals were detected, and with no batch data available, Hassam's ranking is unknown.",
+  "elapsed_s": 41.1
+}

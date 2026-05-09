@@ -1,0 +1,1546 @@
+﻿%% ============================================================
+%%  Chapter 3 â€” Methodology
+%% ============================================================
+\chapter{METHODOLOGY}
+\label{ch:methodology}
+
+This chapter describes the design, architecture, and implementation of the
+proposed modular multi-agent system for automated recruitment and HR
+operations. The chapter begins with the design philosophy that motivates
+the system's structure, proceeds to the overall graph architecture and
+state management, then details the role-based access control and dialogue
+management mechanisms, describes each specialised agent, and concludes
+with the Retrieval-Augmented Generation layer and implementation details.
+
+% -----------------------------------------------------------
+\section{System Design Philosophy}
+\label{sec:design_philosophy}
+
+\subsection{Graph-Orchestrated Multi-Agent Design}
+\label{subsec:graph_design}
+
+The core architectural decision of this system is to use a directed state
+graph implemented in LangGraph~\cite{langgraph2024}, rather than a
+sequential pipeline or a role-based agent collaboration framework. One of
+the primary architectural distinctions of the proposed system is the use
+of this graph-based orchestration approach, which differs from much of
+the prior work in the literature. Lo et al.~\cite{lo2025multiagent}
+implemented their multi-agent resume screening system using CrewAI, which
+orchestrates agents in a fixed role-based sequence. Gan
+et al.~\cite{gan2024finetuned} used a sequential pipeline where resumes
+pass through stages in a fixed order. Neither system uses a state graph,
+and neither mentions LangGraph. Zhang et al.~\cite{langgraph_crewai_2024}
+empirically compared LangGraph and CrewAI and found that LangGraph
+provides stronger information transmission between agents while CrewAI is
+more suited to rapid role-based prototyping. This finding aligns with the
+choice of LangGraph for this system, where structured inter-agent data
+passing is critical.
+
+Traditional sequential pipelines primarily execute tasks with predefined
+stages in a fixed execution order. While branching and parallel execution
+can be implemented, they are typically handled outside the pipeline
+structure itself rather than being represented directly in the workflow
+architecture. In the proposed system, the path through the graph depends
+on the user's query. A leave management query is routed directly to the
+Leave Management Agent and never touches the scoring or weight assignment
+nodes. A resume scoring request triggers a parallel fan-out where the
+Weight Assignment Agent and the Resume Extractor Agent execute
+simultaneously; this parallelism is a structural property of the graph
+itself rather than separate orchestration logic.
+
+All agents share a single typed state object (\code{AgentState}) that
+persists across the session. Each node reads what it needs from state and
+writes its output back into the same object. The schema is validated using
+Pydantic, meaning an agent cannot write a malformed output into state.
+This is more reliable and auditable than message-passing between agents
+because failures are caught at the boundary of each node rather than
+propagating downstream.
+
+The multi-agent design means each agent has exactly one responsibility:
+one system prompt, one tool set, one output schema. A single large
+language model given all nine tasks simultaneously would mix concerns and
+fail in ways that are difficult to diagnose. With specialised agents, a
+failure in one node does not affect other nodes, and each agent can be
+tested, evaluated, and improved independently. This is precisely how
+the evaluation in Chapter~4 is structured~\cite{wang2023llmagents}.
+Agents can also be called in isolation depending on the user's query; for
+example, the Scoring Agent runs standalone or as part of the full pipeline.
+The interface is the same either way.
+
+\subsection{Single Stateful Conversational Interface}
+\label{subsec:single_interface}
+
+The second design principle is that all HR functions are accessible
+through a single natural language interface backed by the LangGraph graph.
+This distinguishes the proposed system from all prior automated
+recruitment systems in the literature and makes it production-ready for a
+real HR environment.
+
+Lo et al.~\cite{lo2025multiagent} and Gan et al.~\cite{gan2024finetuned}
+are invocation systems where an external caller submits a resume and a
+job description, the pipeline executes, and a score is returned. Each
+invocation is independent and stateless. There is no session, no
+conversation history, and no memory of prior interactions. If an HR
+manager wants to score candidates and then ask why a specific candidate
+ranked low, they must make two separate calls to two separate systems
+with no shared context between them.
+
+In the proposed system, a user submits a plain text query. The Intent
+Agent classifies the query and routes it to the appropriate agent through
+a conditional edge in the graph. The system maintains conversation history
+across turns, supports multi-turn slot filling for incomplete requests,
+and enforces role-based access control within the same session. An HR
+manager and a line employee using the same interface receive different
+agent capabilities: the HR manager can approve leave requests and trigger
+batch scoring, while the employee can only submit leave requests and ask
+general policy questions, with no change to the underlying architecture.
+
+This design reflects how HR departments actually operate. Within a single
+working session, an HR manager may score a batch of candidates for a
+software role, request an explanation for why one candidate ranked
+unexpectedly low, check that candidate's leave balance against a proposed
+joining date, and then ask a general question about probationary contract
+terms. That is a realistic afternoon's work. No prior system supports
+this workflow end to end~\cite{shrm2024ai,gartner2024hr}. This design
+makes the system robust against real-world production scenarios.
+
+\subsection{Multi-Domain Scope and Extensibility}
+\label{subsec:multidomain}
+
+The third design principle is breadth of scope. Prior multi-agent
+recruitment systems address a single function, which is resume
+screening~\cite{lo2025multiagent,gan2024finetuned}. This system covers
+the full HR lifecycle from pre-hire evaluation through day-to-day
+operational HR. Gartner~\cite{gartner2024hr} reports that 43\% of HR
+leaders now prioritise employee-facing AI for operational HR services
+above recruitment automation. This signals that focusing only on
+screening does not reflect the actual priorities of the organisations
+these systems serve.
+
+Table~\ref{tab:agent_gap_map} maps each of the nine agents to the
+specific gap in prior work that motivated its design. Lo et al.'s
+four-agent pipeline covers one linear path: extract, evaluate,
+summarise, and format. Every agent in that pipeline serves the same task. The proposed
+system's nine agents cover three distinct functional domains: recruitment
+evaluation, fairness and transparency, and operational HR, each addressing
+a gap that the closest prior work leaves open.
+
+\begin{table}[ht]
+\centering
+\caption{Agent Gap Map: Proposed System Versus Prior Work}
+\label{tab:agent_gap_map}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{>{\bfseries\footnotesize}p{3.2cm}
+                              >{\footnotesize}X
+                              >{\footnotesize}X}
+\toprule
+\textbf{Agent} &
+\textbf{Gap in Prior Work} &
+\textbf{Lo et al.\ Equivalent} \\
+\midrule
+
+Intent Agent
+  & No prior system routes mixed-intent queries; each prior tool requires explicit invocation
+  & None \\
+
+Resume Extractor Agent
+  & Prior extractors are pipeline-internal; no standalone evaluation
+  & Hiring Assistant (Resume Extractor) \\
+
+Weight Assignment Agent
+  & Lo et al.\ and Gan et al.\ use hardcoded scoring weight ranges; no JD-adaptive weighting
+  & None \\
+
+Resume Scoring Agent
+  & Prior scoring is zero-shot only; no few-shot ablation reported; single-domain evaluation
+  & Hiring Manager (Resume Evaluator) \\
+
+Bias Detection Agent
+  & No prior multi-agent recruitment system includes a dedicated bias auditing component
+  & None \\
+
+Explainability Agent
+  & Lo et al.'s summariser generates free-text feedback; no rubric evaluation of explanation quality
+  & Hiring Coordinator (Resume Summariser) \\
+
+Leave Management Agent
+  & No prior recruitment system addresses operational HR
+  & None \\
+
+Finance Agent
+  & Demonstrates architectural extensibility; no prior system covers financial HR queries
+  & None \\
+
+General Query Agent
+  & Provides fallback for uncategorised HR queries; absent from all prior systems
+  & None \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This architecture is explicitly extensible. The Finance Agent and General
+Query Agent demonstrate that any new HR function can be added by
+registering a new intent in the Intent Agent and adding a single node to
+the graph. No existing agent needs to be modified. This design goal ---
+that the graph can grow without breaking. This is what allows the
+system to scale beyond the nine agents described in this thesis.
+
+% -----------------------------------------------------------
+\section{System Architecture Overview}
+\label{sec:architecture}
+
+\subsection{LangGraph Graph Structure}
+\label{subsec:langgraph}
+
+The overall architecture of the proposed system is shown in
+Figure~\ref{fig:system_overview}. A user query is received at an
+authentication layer, which assigns a role to the user, and is then
+passed to the Intent Router, which categorises the query and routes it
+to one of two functional domains. In the Recruitment Pipeline, any
+agent can be called directly or as part of the entire pipeline. The
+Explainability Agent runs automatically after each scoring decision
+and the Bias Detection Agent is automatically activated during batch
+evaluations. The user intent determines which agent the operational HR
+query is sent to: Leave Management, Finance, or General Query. When the
+router finds that required information is missing, it prompts the user
+to enter the missing information in a slot-filling loop before
+execution proceeds.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt,
+              minimum width=7.5cm, minimum height=0.8cm,
+              align=center, font=\small},
+  grp/.style={draw, dashed, rounded corners=5pt,
+              text width=4.6cm, minimum height=4.2cm,
+              align=left, inner sep=10pt, font=\small},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+%% top stack
+\node[box] (user)   at (0,  0.0) {User};
+\node[box] (auth)   at (0, -1.5) {Authentication};
+\node[box] (qhist)  at (0, -3.0) {User Query \& Conversation History};
+\node[box] (intent) at (0, -4.5) {Intent Router \& Slot Filling};
+
+%% two functional groups
+\node[grp] (rgrp) at (-4.0, -8.0)
+  {\textbf{Recruitment Pipeline}\\[5pt]
+   Resume Extractor\\[3pt]
+   Weight Assignment\\[3pt]
+   Resume Scoring\\[1pt]
+   \quad\textit{\scriptsize $\rightarrow$\,Explain (auto)}\\[3pt]
+   Bias Detection\,\textit{\scriptsize (batch)}};
+
+\node[grp] (ogrp) at (4.0, -8.0)
+  {\textbf{Operational HR}\\[5pt]
+   Leave Management\\[3pt]
+   Finance\\[3pt]
+   General Query};
+
+%% response
+\node[box] (resp) at (0, -12.0) {Structured Response};
+
+%% vertical chain
+\draw[arr] (user)  -- (auth);
+\draw[arr] (auth)  -- (qhist);
+\draw[arr] (qhist) -- (intent);
+
+%% fan-out: shared stem then split left/right
+\draw[arr] (intent.south) -- ++(0,-0.4) -| (rgrp.north);
+\draw[arr] (intent.south) -- ++(0,-0.4) -| (ogrp.north);
+
+%% converge to response
+\draw[arr] (rgrp.south) |- (resp.west);
+\draw[arr] (ogrp.south) |- (resp.east);
+
+%% slot-filling feedback loop (right side)
+\draw[darr] (intent.east) -- ++(2.0,0) -- ++(0,1.5) -- (qhist.east);
+\node[font=\scriptsize] at (5.9,-3.75) {slot filling};
+
+%% output
+\node[box] (uout) at (0,-13.5) {User};
+\draw[arr] (resp.south) -- (uout.north);
+
+\end{tikzpicture}
+\caption{High-Level Architecture of the Proposed Multi-Agent HR System}
+\label{fig:system_overview}
+\end{figure}
+
+The full LangGraph state graph as implemented in code is shown in
+Figure~\ref{fig:langgraph_graph}. All queries pass through the same
+three guard nodes before they reach the domain agents: intent
+classification, role-based access control, and slot validation. The
+scoring path is the only path that branches out in parallel, while
+all other agents run sequentially and independently.
+
+\begin{sidewaysfigure}
+\centering
+\scalebox{0.84}{%
+\begin{tikzpicture}[
+  spine/.style={draw, rounded corners=3pt, minimum width=3.8cm,
+                minimum height=0.8cm, align=center, font=\small},
+  agent/.style={draw, rounded corners=3pt, minimum width=2.1cm,
+                minimum height=0.7cm, align=center, font=\scriptsize},
+  endnode/.style={circle, draw, font=\scriptsize,
+                  inner sep=2pt, minimum size=0pt},
+  startnode/.style={circle, draw, fill=black,
+                    minimum size=0.22cm, inner sep=0pt},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+%% â”€â”€ Spine (vertical, centred) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\node[startnode]  (start)  at ( 0,  0.0) {};
+\node[spine]      (intent) at ( 0, -1.6) {Intent Classification};
+\node[spine]      (auth)   at ( 0, -3.2) {Auth \& RBAC};
+\node[spine]      (slot)   at ( 0, -4.8) {Slot Filling};
+\node[spine]      (router) at ( 0, -6.4) {Intent Router};
+
+%% â”€â”€ Conditional exit: denied / missing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\node[endnode] (endauth) at (5.5, -3.2) {end};
+\node[endnode] (endslot) at (5.5, -4.8) {end};
+
+%% â”€â”€ Agent nodes (y = -8.2, wider spacing) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\node[agent] (leave)      at (-10.5, -8.2) {Leave\\Mgmt};
+\node[agent] (resume)     at ( -8.0, -8.2) {Resume\\Extractor};
+\node[agent] (hrops)      at ( -5.5, -8.2) {HR\\Ops};
+\node[agent] (correction) at ( -3.0, -8.2) {Correction};
+\node[agent] (jdweight)   at ( -0.5, -8.2) {JD\\Weighting};
+\node[agent] (sfanout)    at (  2.0, -8.2) {Scoring\\Fan-out};
+\node[agent] (bias)       at (  5.0, -8.2) {Bias\\Agent};
+\node[agent] (finance)    at (  7.5, -8.2) {Finance};
+\node[agent] (project)    at ( 10.0, -8.2) {Project};
+\node[agent] (general)    at ( 12.5, -8.2) {General\\Query};
+
+%% â”€â”€ Terminal END nodes for simple agents â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\node[endnode] (el)  at (-10.5, -9.8) {end};
+\node[endnode] (er)  at ( -8.0, -9.8) {end};
+\node[endnode] (eh)  at ( -5.5, -9.8) {end};
+\node[endnode] (ec)  at ( -3.0, -9.8) {end};
+\node[endnode] (ejd) at ( -0.5, -9.8) {end};
+\node[endnode] (eb)  at (  5.0, -9.8) {end};
+\node[endnode] (ef)  at (  7.5, -9.8) {end};
+\node[endnode] (ep)  at ( 10.0, -9.8) {end};
+\node[endnode] (eg)  at ( 12.5, -9.8) {end};
+
+%% â”€â”€ Parallel scoring path â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\node[agent] (pextract) at ( 0.8, -11.5) {Resume\\Extract};
+\node[agent] (pweight)  at ( 3.2, -11.5) {Weight\\Assign};
+\node[agent] (scoring)  at ( 2.0, -13.5) {Scoring\\Agent};
+\node[agent] (explain)  at ( 2.0, -15.2) {Explain\\Agent};
+\node[endnode] (eex)    at ( 2.0, -16.6) {end};
+
+%% â”€â”€ Spine arrows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\draw[arr] (start)  -- (intent);
+\draw[arr] (intent) -- (auth);
+\draw[arr] (auth)   -- (slot);
+\draw[arr] (slot)   -- (router);
+
+%% â”€â”€ Conditional exits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\draw[darr] (auth.east) -- node[above, font=\scriptsize]{denied}  (endauth);
+\draw[darr] (slot.east) -- node[above, font=\scriptsize]{missing} (endslot);
+
+%% â”€â”€ Router â†’ agents â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\draw[arr] (router.south) -- ++(0,-0.4) -| (leave.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (resume.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (hrops.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (correction.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (jdweight.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (sfanout.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (bias.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (finance.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (project.north);
+\draw[arr] (router.south) -- ++(0,-0.4) -| (general.north);
+
+%% â”€â”€ Simple agents â†’ end â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\draw[arr] (leave)      -- (el);
+\draw[arr] (resume)     -- (er);
+\draw[arr] (hrops)      -- (eh);
+\draw[arr] (correction) -- (ec);
+\draw[arr] (jdweight)   -- (ejd);
+\draw[arr] (bias)       -- (eb);
+\draw[arr] (finance)    -- (ef);
+\draw[arr] (project)    -- (ep);
+\draw[arr] (general)    -- (eg);
+
+%% â”€â”€ Parallel fan-out from scoring_fanout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\draw[arr] (sfanout.south) -- ++(0,-0.3) -| (pextract.north);
+\draw[arr] (sfanout.south) -- ++(0,-0.3) -| (pweight.north);
+\draw[arr] (pextract.south) |- (scoring.west);
+\draw[arr] (pweight.south)  |- (scoring.east);
+\draw[arr] (scoring)  -- (explain);
+\draw[arr] (explain)  -- (eex);
+
+\end{tikzpicture}%
+}
+\caption{Complete LangGraph State Graph as Implemented}
+\label{fig:langgraph_graph}
+\end{sidewaysfigure}
+
+% -----------------------------------------------------------
+\subsection{Shared State Design}
+\label{subsec:shared_state}
+
+\subsubsection{Stateless Node Design and Rationale}
+\label{subsubsec:stateless}
+
+Each node in the proposed system is a stateless function that takes the
+shared \code{AgentState} object, reads the fields it needs, writes only
+its own output fields, and returns. There is no internal memory between
+calls to a node. This design was chosen for three concrete reasons.
+First, stateless nodes are independently testable. Any node can be
+exercised by constructing a mock \code{AgentState} without ever running
+the full graph. Second, all graph executions are completely replayable by
+reconstructing the initial state, making debugging and auditing easier.
+Third, adding a new agent only involves appending new fields to the state
+schema and registering a new graph node, without changing any existing node.
+
+The alternative would be to enable LangGraph's built-in checkpointing
+mechanism~\cite{langgraph2024}, which would store the entire graph state
+to an external store after each node execution, allowing for mid-run
+recovery and time-travel debugging. This capability was intentionally not
+used, since state persistence is already handled at the application layer,
+where conversational context is managed through a dedicated database. At
+the application layer, chat history, accumulated slot values, and
+correction context are preserved across turns and injected into each fresh
+graph invocation at the start of a new run. This cross-turn context is
+stored in the application database described in Section~\ref{subsec:database},
+which maintains chat history, slot values, and correction context per
+user session. Adding a second persistence layer via LangGraph
+checkpointing would therefore introduce redundancy with no additional
+benefit.
+
+Wang et al.'s taxonomy~\cite{wang2023llmagents} distinguishes between
+\textit{unified memory}, where all context lives within the active context
+window, and \textit{hybrid memory}, which combines in-context history with
+external persistent storage. The proposed system uses both: conversation
+history and slots are injected into the context window each turn (unified
+memory), while ChromaDB serves as the external knowledge store for RAG
+retrieval (hybrid memory), without requiring the graph itself to be
+stateful.
+
+\subsubsection{The AgentState TypedDict}
+
+All shared data flows through a single \code{AgentState} class that
+inherits from Python's \code{TypedDict} with \code{total=False}.
+The \code{total=False} flag makes every field optional. Each node
+reads only the fields it needs and writes only its own output fields.
+LangGraph passes this object through every node as the single source
+of truth for the current execution.
+
+Two fields use LangGraph's reducer annotations to handle parallel
+branch merges safely. The \code{messages} field uses
+\code{operator.add}, so when two parallel branches complete,
+LangGraph appends both message lists instead of overwriting one with
+the other. The \code{parallel\_meta} field uses a custom dictionary
+union reducer. When parallel branches $a$ and $b$ complete, the merged
+value is $\{**a,\;**b\}$, combining both sets of metadata into one
+dictionary. Without this reducer, both branches would try to write to
+the same key at the same time, causing a merge conflict.
+
+At the start of each graph invocation, the application layer injects
+the last ten turns of chat history, accumulated slot values, and
+correction context from the previous HR action into the initial state.
+The slot accumulation mechanism is described in
+Section~\ref{subsec:slot_filling}.
+
+\begin{table}[ht]
+\centering
+\caption{Key AgentState Fields by Functional Domain}
+\label{tab:agent_state}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\ttfamily\footnotesize}p{3.8cm}
+                              >{\footnotesize}p{2.8cm}
+                              >{\footnotesize}X}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Written by / Purpose} \\
+\midrule
+\multicolumn{3}{l}{\textit{Identity}} \\
+user\_id, user\_name, user\_role & int / str & UI layer; role governs RBAC check \\
+\midrule
+\multicolumn{3}{l}{\textit{Conversation}} \\
+messages        & list[dict] (+add) & Appended by every node; injected from DB \\
+raw\_input      & str               & UI layer; unchanged user message \\
+\midrule
+\multicolumn{3}{l}{\textit{Intent Classification}} \\
+intent          & str | None        & intent\_node; enum value \\
+intent\_confidence & float          & intent\_node; routing confidence \\
+\midrule
+\multicolumn{3}{l}{\textit{Authorisation}} \\
+allowed         & bool              & auth\_node; gates all downstream nodes \\
+\midrule
+\multicolumn{3}{l}{\textit{Slot Filling}} \\
+slots           & dict              & intent\_node; accumulated across turns \\
+missing\_slots  & list[str]         & slot\_check\_node; triggers follow-up \\
+follow\_up      & str | None        & slot\_check\_node; question for user \\
+\midrule
+\multicolumn{3}{l}{\textit{HR Pipeline Outputs}} \\
+jd\_weights     & dict | None       & parallel\_weight\_node \\
+extracted\_resumes & list | None    & parallel\_extract\_node \\
+scored\_resumes & list[dict] | None & scoring\_node \\
+bias\_report    & dict | None       & bias\_node / scoring\_node (auto) \\
+\midrule
+\multicolumn{3}{l}{\textit{Parallel Coordination}} \\
+parallel\_meta  & dict (merge)      & Both parallel branches; custom reducer \\
+\midrule
+\multicolumn{3}{l}{\textit{Correction Context}} \\
+last\_hr\_action & dict | None      & Injected from session state; carries last scoring or weight result; enables correction intents across turns \\
+\midrule
+\multicolumn{3}{l}{\textit{Output \& Routing}} \\
+response        & str | None        & All terminal nodes; Leave, Explain, General Query, and Project agents write exclusively to this field \\
+next\_node      & str | None        & Routing nodes; guides conditional edges \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------
+\subsection{Conditional Routing and Parallel Execution}
+\label{subsec:routing}
+
+\subsubsection{Conditional Routing}
+
+LangGraph's \code{add\_conditional\_edges} API attaches a routing
+function to a node's output edge. After the node runs, LangGraph calls
+the function with the current state. The function returns a string key
+that maps to the name of the next node. The system uses three such
+functions, each implementing one guard layer shown in
+Figure~\ref{fig:langgraph_graph}.
+
+The first function, \code{\_after\_auth}, checks the \code{allowed}
+field set by the authentication node. If the field is \code{False},
+routing stops at \code{END} and a denial message is returned. No
+downstream agent is reached. If it is \code{True}, execution moves to
+the slot-filling check.
+
+The second function, \code{\_after\_slot\_check}, checks the
+\code{missing\_slots} list. If required fields are absent, the node
+writes a clarifying question to \code{follow\_up} and routes to
+\code{END}, returning the question to the user. Slot values filled so
+far are saved by the application layer and re-injected on the next
+turn, so the user does not need to start over. If all required slots are
+present, execution moves to the intent router.
+
+The third function, \code{\_route\_by\_intent}, reads the
+\code{intent} field and returns one of ten destination keys, one for
+each agent node. Unrecognised or ambiguous intents are routed to the
+general query agent rather than raising an error, providing graceful
+degradation for out-of-scope queries.
+
+\subsubsection{Parallel Execution}
+
+The scoring path is the only path in the graph that runs multiple nodes
+at the same time. When the intent router returns the
+\code{scoring\_fanout} key, LangGraph fires two nodes in parallel.
+\code{parallel\_weight\_node} calls the Weight Assignment Agent to
+derive per-section weights from the job description.
+\code{parallel\_extract\_node} extracts structured text from the
+uploaded resume files. The two operations are independent. Weight
+assignment is an LLM inference call that takes roughly 3 to 8 seconds.
+Resume extraction is a CPU-bound PDF parsing task that takes roughly
+1 to 3 seconds. Running them in parallel means the weight assignment
+latency is hidden behind the extraction latency, reducing the
+wall-clock time of a full scoring request.
+
+LangGraph implements this fan-out using a Pregel-inspired superstep
+model~\cite{langgraph2024}. Both nodes receive the same input state,
+execute concurrently, and write their outputs to \code{jd\_weights}
+and \code{extracted\_resumes} respectively. The graph does not advance
+to the scoring node until both branches finish. At the join point, the
+reducer annotations described in Section~\ref{subsec:shared_state} merge
+the two partial state updates into a single consistent
+\code{AgentState} before the scoring node reads from it.
+
+% -----------------------------------------------------------
+\section{Role-Based Access Control and Multi-Turn Dialogue}
+\label{sec:rbac_dialogue}
+
+\subsection{Permission Model}
+\label{subsec:permission_model}
+
+The system supports five organisational roles: DBA, HR, Finance, IT,
+and Other. Access control is enforced at the intent level rather than
+at the agent level. Every intent is mapped to the set of roles permitted
+to invoke it in a single \code{PERMISSIONS} dictionary stored in
+\code{permissions.py}. This file is the sole source of truth for
+access control. Adding a new module only requires adding its intents to
+this dictionary. No existing agent or graph node needs to change.
+
+The authentication node reads the user role from the session and checks
+whether that role is permitted to invoke the classified intent. The
+result is written to the \code{allowed} field of \code{AgentState}.
+If access is denied, the conditional edge described in
+Section~\ref{subsec:routing} routes immediately to \code{END} before
+any agent node is reached.
+
+Table~\ref{tab:rbac} summarises the permission model at the module
+level. The DBA role has unrestricted access across all modules as the
+system administrator. HR has full access to the recruitment pipeline and
+project management. Finance is restricted to its own module and leave
+self-service. IT and Other roles are limited to leave self-service and
+general queries.
+
+\begin{table}[ht]
+\centering
+\caption{Role-Based Access Control at the Module Level}
+\label{tab:rbac}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries\footnotesize}p{1.8cm}
+                              >{\footnotesize\centering}p{2.0cm}
+                              >{\footnotesize\centering}p{2.2cm}
+                              >{\footnotesize\centering}p{1.8cm}
+                              >{\footnotesize\centering}p{1.6cm}
+                              >{\footnotesize\centering\arraybackslash}X}
+\toprule
+\textbf{Role} & \textbf{Leave} & \textbf{HR Pipeline} & \textbf{Finance} & \textbf{Project} & \textbf{General} \\
+\midrule
+DBA     & Full         & Full  & Full  & Full  & \checkmark \\
+HR      & Full         & Full  & ---   & Full  & \checkmark \\
+Finance & Self-service & ---   & Full  & ---   & \checkmark \\
+IT      & Self-service & ---   & ---   & ---   & \checkmark \\
+Other   & Self-service & ---   & ---   & ---   & \checkmark \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Self-service = submit, view own, cancel only.
+  Full = all intents in module.} \\
+\end{tabularx}
+\end{table}
+
+\subsection{Slot Filling and Dialogue Management}
+\label{subsec:slot_filling}
+
+Many intents require contextual inputs that the user may not provide in
+a single message. A scoring request requires knowing whether the job
+description is provided as text or as a file, and whether one or
+multiple resumes are to be scored. Rather than failing silently or
+applying unsafe defaults, the system tracks which required inputs are
+present and asks the user for any that are missing across multiple
+dialogue turns.
+
+Each intent is associated with a slot schema in \code{SLOT\_SCHEMAS}.
+This schema defines a required list of fields that must be filled before
+the agent executes, and an optional list of fields that improve
+execution quality but for which the agent can apply defaults. A scoring
+intent, for example, requires the job description input type and the
+resume input type to be present before the agent can determine what
+inputs to process.
+
+The slot filling loop works as follows. The intent node extracts slot
+values from the user's message and writes them to the \code{slots}
+field of \code{AgentState}. It also records any required slots that
+are still missing in \code{missing\_slots}. The slot check node
+inspects this list. If it is not empty, the node generates a natural
+language follow-up question and routes to \code{END}, returning the
+question to the user. If all required slots are present, execution
+proceeds to the intent router.
+
+Between turns, the application layer saves the accumulated slot values
+in session state and re-injects them alongside the next user message.
+The user does not need to repeat information already provided. If the
+first message includes the resume files but not the job description
+type, only the missing field is requested. Once all required slots are
+filled, the full agent pipeline runs without further prompting.
+
+The same mechanism handles intent switches between turns. If the user
+changes topic while a slot-filling sequence is in progress, the
+accumulated slots for the previous intent are cleared and a fresh slot
+context begins for the new intent. This prevents stale values from one
+intent affecting a different agent.
+
+% -----------------------------------------------------------
+\section{Agent Design}
+\label{sec:agent_design}
+
+All agents in the proposed system follow the ReAct (Reasoning and
+Acting) paradigm~\cite{yao2023react}: the LLM alternates between
+reasoning steps and tool invocations, observing each tool's output
+before deciding the next action. This interleaving allows agents to
+correct early mistakes, handle missing inputs gracefully, and
+accumulate evidence across multiple steps before committing to a
+structured output. Every agent produces a typed result object validated
+by Pydantic at the output boundary, ensuring that malformed or
+out-of-range values are caught before they propagate to downstream
+nodes or the database.
+
+Two agents, Finance and Project Management, are implemented as
+lightweight extensibility demonstrations. Each registers its intents in
+\code{permissions.py} and adds a single graph node, confirming that
+any HR function can be onboarded without modifying the existing
+recruitment or leave management components. They are not evaluated
+end-to-end and are not described further in this section.
+
+Figure~\ref{fig:recruitment_pipeline} shows the internal execution
+path of the recruitment sub-pipeline, illustrating how the five
+recruitment-focused agents connect and where automatic chaining occurs.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=5cm,
+              minimum height=0.75cm, align=center, font=\small},
+  sbox/.style={draw, rounded corners=3pt, minimum width=3.8cm,
+               minimum height=0.75cm, align=center, font=\small},
+  note/.style={font=\scriptsize, italic},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+\path (-5.5, 0.4) (5.5, -9.0);
+
+\node[box] (router) at (0, 0)    {Intent Router};
+\node[box] (fanout) at (0,-1.5)  {Scoring Fan-out};
+
+\node[sbox] (wt) at (-3.2,-3.8) {Weight Assignment};
+\node[sbox] (ex) at ( 3.2,-3.8) {Resume Extractor};
+
+\node[box]  (sc) at (0,-5.0)    {Resume Scoring Agent};
+\node[box]  (bi) at (0,-6.5)    {Bias Detection Agent};
+\node[box]  (xp) at (0,-8.0)    {Explainability Agent};
+
+\node[font=\scriptsize, right] at (1.0,-5.75) {batch only (auto)};
+\node[font=\scriptsize, right] at (1.0,-7.25) {every score (auto)};
+
+%% scoring path
+\draw[arr] (router) -- (fanout);
+\draw[arr] (fanout.south) -- ++(0,-0.3) -| (wt.north);
+\draw[arr] (fanout.south) -- ++(0,-0.3) -| (ex.north);
+\draw[arr] (wt.south)  |- (sc.west);
+\draw[arr] (ex.south)  |- (sc.east);
+\draw[arr] (sc)  -- (bi);
+\draw[arr] (bi)  -- (xp);
+\draw[arr] (xp.south) -- ++(0,-0.5) node[below, font=\small]{Response};
+
+\end{tikzpicture}
+\caption{Recruitment Pipeline Execution Path}
+\label{fig:recruitment_pipeline}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Intent Agent}
+\label{subsec:intent_agent}
+
+The Intent Agent is the entry point for every query in the system. It
+maps a plain text user message to a structured \code{IntentResult}
+object that contains the classified intent, a confidence score,
+extracted slot values, any missing required slots, and a follow-up
+question when slots are absent.
+
+Unlike the domain agents, the Intent Agent does not use an iterative
+tool-calling loop. It makes a single LLM call at temperature 0.0, which
+keeps classification deterministic and reproducible. The system prompt
+lists all valid intents, their descriptions, and the slot schema for
+each, so the model has full context to classify and extract in one pass.
+The response is then parsed into a Pydantic-validated
+\code{IntentResult}.
+
+After parsing, a schema reconciliation step runs. LLMs are not reliable
+at reporting which slots are missing from their own output. Rather than
+trusting the model's self-assessment, the reconciliation step ignores
+the LLM's \code{missing\_slots} report and recomputes it directly
+from the \code{SLOT\_SCHEMAS} registry. Any required slot not present
+in the extracted values is added to the missing list. This means the
+slot-filling loop in Section~\ref{subsec:slot_filling} is always driven
+by the authoritative schema.
+
+For unambiguous extraction requests, a fast-path heuristic skips the
+LLM entirely. If the user message contains signals like
+``section-wise'' or ``extract resume'', the agent returns
+\code{HR\_EXTRACT\_RESUME} with full confidence without making an LLM
+call. If the LLM fails repeatedly, the agent falls back to
+\code{GENERAL\_QUERY} with low confidence rather than raising an
+exception, keeping the system available.
+
+
+% -----------------------------------------------------------
+\subsection{Resume Extractor Agent}
+\label{subsec:resume_extractor}
+
+The Resume Extractor Agent takes an unstructured resume file (PDF,
+DOCX, or plain text) and converts it into a five-section JSON structure
+that all downstream agents read: \textit{basic\_info},
+\textit{education}, \textit{experience}, \textit{skills}, and
+\textit{self\_evaluation}. The agent runs at temperature 0.1 to favour
+consistency, and is capped at 12 tool iterations to keep execution time
+bounded while still allowing the LLM to re-call a tool if the
+validation step finds a problem.
+
+Extraction follows a mandatory seven-step tool sequence. Each step
+calls the LLM with a focused, section-specific prompt rather than one
+large prompt for the whole resume. This reduces hallucination risk and
+makes it practical to re-extract a single section when the validator
+flags an issue.
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+  \item \textbf{parse\_document:} reads the file from disk and returns
+        its raw text. This step is skipped when the parallel extract
+        node has already loaded the text upstream.
+  \item \textbf{extract\_basic\_info:} extracts name, email, phone,
+        location, LinkedIn, GitHub, and portfolio URLs.
+  \item \textbf{extract\_education:} extracts degrees (with thesis
+        title), certifications, courses, and publications. Certifications
+        and training records found under any heading are mapped to this
+        section.
+  \item \textbf{extract\_experience:} extracts jobs with typed
+        classifications (full-time, part-time, internship, volunteer,
+        freelance) and projects.
+  \item \textbf{extract\_skills:} extracts and normalises technical
+        skills, tools, soft skills, and spoken languages. Duplicates
+        are removed (e.g.\ Python/python3 becomes Python) and skills
+        clearly implied by experience entries are inferred and flagged.
+  \item \textbf{extract\_self\_evaluation:} finds the candidate's
+        objective or summary paragraph regardless of the heading used
+        (Objective, Profile, About Me, and similar). It records both the
+        text and the actual heading found.
+  \item \textbf{validate\_extraction:} checks all five sections for
+        missing critical fields, employment gaps over six months,
+        experience-graduation anomalies, and unnormalised skill
+        duplicates. If problems are found, the LLM may re-run the
+        relevant extraction tool before finishing.
+\end{enumerate}
+
+After the tool loop finishes, a completeness score is computed from a
+100-point rubric. Name and email together account for 30 points. Phone,
+an online presence, at least one degree, at least one job or project,
+and at least one technical skill cover the remaining 70 points.
+Self-evaluation and publications are not penalised when absent because
+many candidates do not include them. The confidence score is computed
+from four signals: tool coverage (35\%), iteration depth (25\%),
+completeness (25\%), and clean validation (15\%). It maps to four
+levels: very low, low, medium, or high.
+
+Before storing the result, the agent checks the candidates table for an
+existing record with the same email address. If one exists it is updated
+in place and a duplicate flag is added to the result so HR can review
+the change history. The final output is an \code{ExtractionResult}
+dataclass that carries the five structured sections, any flags,
+completeness and confidence scores, the path of the saved JSON file,
+and the database row identifier. Schema integrity is enforced by the
+section tools themselves, which each parse and re-serialise the LLM's
+JSON output before storing it. Malformed fields are silently discarded
+and recorded as empty sections rather than propagating a parse error.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=5.8cm,
+              minimum height=0.72cm, align=center, font=\small},
+  dia/.style={draw, diamond, aspect=3.5, minimum width=5.8cm,
+              align=center, font=\small},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+\path (-7.0, 0.4) (7.0, -13.2);
+
+\node[box]             (in)   at (0,  0.0) {File path + domain / role context};
+\node[box, fill=gray!10](p1)  at (0, -1.3) {parse\_document};
+\node[box]             (p2)   at (0, -2.5) {extract\_basic\_info};
+\node[box]             (p3)   at (0, -3.7) {extract\_education};
+\node[box]             (p4)   at (0, -4.9) {extract\_experience};
+\node[box]             (p5)   at (0, -6.1) {extract\_skills};
+\node[box]             (p6)   at (0, -7.3) {extract\_self\_evaluation};
+\node[box]             (p7)   at (0, -8.5) {validate\_extraction};
+\node[dia]             (vd)   at (0,-10.0) {Flags raised?};
+\node[box]             (cs)   at (0,-11.5) {Compute completeness + confidence};
+\node[box, fill=gray!10](out) at (0,-12.8) {ExtractionResult (JSON save + DB store)};
+
+%% note about pre-extracted path â€” moved to LEFT for centering
+\node[font=\scriptsize, align=right, text width=3cm]
+     (note) at (-4.9,-1.3) {skipped when text\\pre-loaded upstream};
+\draw[darr] (note.east) -- (p1.west);
+
+%% re-extract box â€” moved to LEFT for centering
+\node[box, fill=yellow!15, minimum width=3.5cm]
+     (reex) at (-5.2,-10.0) {Re-call relevant\\extract tool};
+\draw[arr] (vd.west) -- node[above, font=\scriptsize]{Yes} (reex.east);
+
+\draw[arr] (in) -- (p1);
+\draw[arr] (p1) -- (p2);
+\draw[arr] (p2) -- (p3);
+\draw[arr] (p3) -- (p4);
+\draw[arr] (p4) -- (p5);
+\draw[arr] (p5) -- (p6);
+\draw[arr] (p6) -- (p7);
+\draw[arr] (p7) -- (vd);
+\draw[arr] (vd) -- node[left, font=\scriptsize]{No} (cs);
+\draw[arr] (cs) -- (out);
+
+\end{tikzpicture}
+\caption{Resume Extractor Agent Execution Flow}
+\label{fig:resume_extractor}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Weight Assignment Agent}
+\label{subsec:weight_agent}
+
+The Weight Assignment Agent reads a job description and produces five
+numerical weights that tell the Resume Scoring Agent how to distribute
+marks across the five resume sections. Not all roles value the same
+things equally. A senior software engineer role should weight skills
+and experience heavily. An entry-level finance role might weight
+education more. A management role may care more about the candidate's
+self-evaluation. Using fixed weights for all roles would unfairly
+penalise candidates who are a strong fit for the specific role but
+happen to be weak in sections that do not matter for that role. The
+weights therefore change per job description.
+
+Each weight is constrained to a per-section range and the five weights
+must sum to 10.0. Table~\ref{tab:weight_ranges} shows the allowed
+ranges and the reasoning behind them.
+
+\begin{table}[H]
+\centering
+\caption{Per-Section Weight Ranges for the Weight Assignment Agent}
+\label{tab:weight_ranges}
+\small
+\begin{tabular}{l c c p{7cm}}
+\toprule
+\textbf{Section} & \textbf{Min} & \textbf{Max} & \textbf{Rationale} \\
+\midrule
+Basic Info      & 0.5 & 1.5 & Contact details are necessary for all roles but never a primary differentiator \\
+Skills          & 2.0 & 4.0 & Technical or domain skills are a primary criterion across most roles \\
+Experience      & 2.0 & 5.0 & Work history is the strongest predictor of job readiness \\
+Education       & 1.0 & 3.0 & Formal qualifications matter more for graduate or research roles \\
+Self Evaluation & 0.5 & 1.5 & A candidate's own profile summary is supplementary evidence \\
+\midrule
+\textbf{Sum} & \multicolumn{2}{c}{\textbf{10.0}} & Common scoring scale across all roles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The agent operates at temperature 0.0 so that the same job description
+always produces the same weights across evaluation runs. Reproducibility
+matters here.
+
+The knowledge base behind the agent is a ChromaDB vector store that
+holds job description and weight pairs annotated by an HR expert. For
+each annotated job description, the HR expert assigned the five weight
+values they considered appropriate for that specific role and provided
+reasoning for the choices. These annotations serve as few-shot examples
+that calibrate the LLM's output to real HR judgment rather than
+generic heuristics.
+
+The agent uses two tools. The first, \code{retrieve\_similar\_jds},
+queries the vector store for the three most semantically similar
+annotated job descriptions. Retrieval is distance-gated: any example
+whose L2 distance exceeds the configured threshold is discarded, so
+the LLM only receives relevant calibration examples. Each retrieved
+example includes the role title, seniority level, domain, the
+HR-validated weight assignment, and the expert's reasoning. If no
+examples pass the threshold, the agent falls back to the system-prompt
+rubric and company policy without any retrieved context.
+
+The second tool, \code{validate\_weights}, takes the LLM's five
+proposed weight values and checks them against a \code{WeightSchema}
+Pydantic model. If any range constraint or the sum-to-ten constraint is
+violated, the tool returns the specific error to the LLM, which corrects
+and retries. This loop runs for up to five attempts. If all attempts
+fail, a normalisation fallback clamps each value to its allowed range
+and rescales the vector to sum to 10.0. The result is flagged with
+\code{normalized=True} so downstream agents and evaluation scripts
+can tell when the fallback path was used.
+
+Confidence is computed from four signals after the loop finishes.
+Retrieval quantity carries 35\% of the score, where more relevant
+few-shots give higher confidence. Attempt count carries 25\%, where
+succeeding on the first validate call gives the maximum score. Retrieval
+distance carries 25\%, where semantically closer examples are worth
+more. Contextual cohesion carries 15\%, where few-shots from the same
+domain or seniority level as the target JD contribute more than loosely
+related examples. The composite score maps to five levels: very low,
+low, medium, high, and very high.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=6cm,
+              minimum height=0.75cm, align=center, font=\small},
+  sbox/.style={draw, rounded corners=3pt, minimum width=2.8cm,
+               minimum height=0.85cm, align=center, font=\small},
+  dia/.style={draw, diamond, aspect=2.5, minimum width=5cm,
+              align=center, font=\small},
+  dbox/.style={draw, rounded corners=3pt, fill=blue!8, draw=blue!50,
+               minimum width=2.8cm, minimum height=1.8cm,
+               align=center, font=\scriptsize},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+\path (-7.5,0.4) (7.5,-12.5);
+\node[box]               (jd)  at (-1.0,  0.0) {Job description text};
+\node[box]               (ret) at (-1.0, -1.8) {retrieve\_similar\_jds};
+\node[dbox]              (db)  at (-5.8, -1.8) {ChromaDB\\vector store};
+\node[box]               (pmt) at (-1.0, -3.6) {Assemble prompt (JD + few-shots)};
+\node[box]               (llm) at (-1.0, -5.4) {LLM call (temp = 0.0)};
+\node[box]               (val) at (-1.0, -7.2) {validate\_weights (WeightSchema)};
+\node[dia]               (ok)  at (-1.0, -9.0) {Valid?};
+\node[sbox,fill=yellow!15](fb) at (4.5, -10.2) {Normalisation\\fallback};
+\node[box]               (out) at (-1.0,-11.4) {WeightAssignResult};
+\draw[arr] (jd)  -- (ret);
+\draw[arr] (db.east) -- (ret.west);
+\draw[arr] (ret) -- (pmt);
+\draw[arr] (pmt) -- (llm);
+\draw[arr] (llm) -- (val);
+\draw[arr] (val) -- (ok);
+\draw[arr] (ok)  -- node[left,font=\scriptsize]{Yes} (out);
+\draw[arr] (ok.east) -| (fb.north);
+\draw[arr] (fb.south) |- (out.east);
+\draw[darr] (ok.west) -- ++(-1.5,0)
+  node[left,font=\scriptsize]{No (retry)}
+  -- ++(0,3.6) -- (llm.west);
+\end{tikzpicture}
+\caption{Weight Assignment Agent Execution Flow}
+\label{fig:weight_agent}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Resume Scoring Agent}
+\label{subsec:scoring_agent}
+
+The Resume Scoring Agent evaluates a candidate's extracted resume against
+a job description and produces a weighted score across five sections.
+The five sections match those used by the Weight Assignment Agent:
+\textit{basic\_info}, \textit{education}, \textit{experience},
+\textit{skills}, and \textit{self\_evaluation}. Each section score is
+a value between zero and the weight assigned to that section, so the
+five scores add up to a total on the 0--10 scale. The total maps to a
+fit label: Excellent Fit (8.5 or above), Good Fit (7.0), Moderate Fit
+(5.0), Weak Fit (3.0), and Poor Fit below that.
+
+The agent has two input modes. In the pipeline context, the candidate's
+structured sections are already in AgentState from the parallel extract
+node and are read directly. In standalone mode, the agent retrieves
+them from the database by candidate identifier or parses the resume file
+directly. The agent runs for up to 18 tool iterations.
+
+Before scoring, the agent loads all context it needs. It reads the
+candidate's five structured sections, then calls
+\code{load\_jd\_requirements} to parse the job description text and
+extract structured fields including required degree, minimum experience,
+required and preferred skills, seniority level, and domain. The section
+weights are already present in AgentState from the Weight Assignment
+Agent and are read from there. HR-validated scoring examples for similar
+candidate--role pairs are retrieved from ChromaDB to provide few-shot
+calibration. Finally, \code{lookup\_university\_tier} maps the
+candidate's institution to a quality tier: tier~1 for top institutions
+such as NUST and LUMS, tier~2 for institutions such as COMSATS and FAST,
+and tier~3 for all others.
+
+Scoring is handled by five dedicated tools, one per section:
+\code{score\_basic\_info}, \code{score\_education},
+\code{score\_experience}, \code{score\_skills}, and
+\code{score\_self\_evaluation}. Each tool receives the candidate's
+section data, the extracted JD requirements, and the allocated weight,
+and returns a justified numeric score.
+
+Skill scoring uses two complementary mechanisms. The primary path passes
+the required skills list and the candidate's skills section to the LLM
+with a structured semantic assessment prompt. The LLM classifies each
+required skill as \textit{present} (explicitly listed), \textit{implied}
+(a closely related technology that covers the requirement, such as
+Django implying Python or TensorFlow implying deep learning), or
+\textit{missing}. Implied matches receive 80\% credit. The secondary
+path applies when the JD does not provide an explicit skill list: the
+agent infers core role requirements and matches them against the
+candidate's skills using cosine similarity over dense semantic embeddings
+(ChromaDB's default sentence embedding model). A cosine score of 0.85 or
+above is classified as present; 0.60 to 0.84 as implied; below 0.60 as
+missing. This embedding-based approach avoids the over-matching that
+surface-level string comparison produces, for example preventing
+\textit{Java} from falsely matching \textit{JavaScript}.
+Experience scoring considers total years in domain, job type
+distribution, and seniority alignment. Education scoring combines degree
+level match, field relevance, and the university tier.
+
+After all sections are scored, \code{validate\_scores} checks that
+each section score is within its allowed weight range and that the total
+is consistent. If anything is out of range the LLM receives the specific
+error and re-scores that section. Once validation passes,
+\code{store\_scoring\_feedback} writes the result to ChromaDB and to
+the database. Every scored candidate becomes a potential few-shot example
+for future runs, progressively calibrating the agent toward HR-approved
+scoring patterns without retraining.
+
+Confidence is computed from four signals. Tool coverage carries 30\% and
+checks whether all five section scorers and the weight retrieval were
+called. Attempt count carries 25\% and penalises retries. Context
+richness carries 25\% and checks whether JD requirements were loaded and
+few-shot examples were retrieved. The learning signal carries 20\% and
+reflects whether at least one HR-validated example was returned.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=6.2cm,
+              minimum height=0.72cm, align=center, font=\small},
+  dia/.style={draw, diamond, aspect=3.8, minimum width=6.2cm,
+              align=center, font=\small},
+  dbox/.style={draw, rounded corners=3pt, fill=blue!8, draw=blue!50,
+               minimum width=3.2cm, minimum height=1.8cm,
+               align=center, font=\scriptsize},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+\path (-7.5,0.4) (6.5,-14.0);
+
+\node[box]              (in)  at (0,  0.0) {Structured resume sections + JD text};
+\node[box]              (l4)  at (0, -1.3) {retrieve\_scoring\_examples};
+\node[dbox]             (db)  at (-5.5,-1.3){ChromaDB\\scoring examples};
+\node[box]              (l5)  at (0, -2.6) {lookup\_university\_tier};
+
+\node[box]              (s1)  at (0, -3.9) {score\_basic\_info};
+\node[box]              (s2)  at (0, -5.1) {score\_education};
+\node[box]              (s3)  at (0, -6.3) {score\_experience};
+\node[box]              (s4)  at (0, -7.5) {score\_skills};
+\node[box]              (s5)  at (0, -8.7) {score\_self\_evaluation};
+
+\node[box]              (vl)  at (0,-10.0) {validate\_scores};
+\node[dia]              (ok)  at (0,-11.5) {Valid?};
+\node[box]              (fb)  at (0,-13.0) {store\_scoring\_feedback};
+\node[box,fill=gray!10] (out) at (0,-14.3) {ScoringResult (total + fit label)};
+
+\draw[arr] (in) -- (l4);
+\draw[arr] (l4) -- (l5);
+\draw[arr] (l5) -- (s1);
+
+\draw[darr] (db.east) -- (l4.west);
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\draw[arr] (s5) -- (vl);
+
+\draw[arr] (vl) -- (ok);
+\draw[arr] (ok) -- node[left,font=\scriptsize]{Yes} (fb);
+\draw[arr] (fb) -- (out);
+\draw[darr] (ok.east) -- ++(1.8,0)
+  node[right,font=\scriptsize]{No (re-score)} |- (s1.east);
+
+\end{tikzpicture}
+\caption{Resume Scoring Agent Execution Flow}
+\label{fig:scoring_agent}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Bias Detection Agent}
+\label{subsec:bias_agent}
+
+The Bias Detection Agent is the system's fairness auditor. It does not
+run per-candidate. It operates on the full ranked list from a batch
+scoring run and checks for patterns of systematic
+unfairness~\cite{armstrong2024silicon, intersectional2024bias}. The
+agent examines two types of bias that are well documented in the
+algorithmic hiring literature: university prestige bias and gender bias.
+It runs at temperature 0.0 and is capped at 15 tool iterations to
+ensure reproducible results.
+
+The tool sequence has seven steps. \code{analyze\_score\_distribution}
+computes mean, standard deviation, minimum, and maximum for each section
+score and for the overall total. This establishes the distributional
+baseline before any bias signal is measured.
+\code{detect\_prestige\_bias} splits the candidate pool by university
+tier and measures the mean score gap between tier-1 and lower-tier
+candidates. A gap above 0.8 points is flagged as prestige
+inflation~\cite{pessach2023fairness}. \code{infer\_gender\_from\_names}
+assigns a gender label to each candidate using the LLM's knowledge of
+Pakistani and Muslim naming conventions. This tool must run before
+\code{detect\_gender\_bias}, which then compares mean scores between
+male and female groups. A gap above 0.5 points with at least two
+candidates per group is a significant bias
+signal~\cite{armstrong2024silicon}. \code{flag\_suspicious\_rankings}
+identifies individual candidates who appear underranked relative to
+their qualifications. \code{compute\_fairness\_score} combines the
+two gap signals and the count of flagged candidates into a score from
+0 to 100. The score maps to four severity labels: Fair (85 or above),
+Minor Bias (70 to 84), Moderate Bias (50 to 69), and Severe Bias below
+50. \code{validate\_bias\_report} is the final self-correction gate.
+It checks that all required fields are populated and that every stated
+finding is supported by a measured data point before the report
+reaches HR.
+
+The output is a \code{BiasReport} dataclass with the gap values,
+the fairness score and label, any flagged candidates, and bullet-point
+findings with recommendations. The agent reports gaps as statistical
+signals and notes that correlation does not imply causation, following
+the ethical framing of Pessach and
+Shmueli~\cite{pessach2023fairness}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=6.2cm,
+              minimum height=0.72cm, align=center, font=\small},
+  dia/.style={draw, diamond, aspect=3.8, minimum width=6.2cm,
+              align=center, font=\small},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+%% phantom path forces symmetric bounding box
+\path (-4.9,0.4) (4.9,-12.5);
+
+\node[box]              (in)  at (0,  0.0) {Ranked scoring results (batch)};
+\node[box]              (t1)  at (0, -1.3) {analyze\_score\_distribution};
+\node[box]              (t2)  at (0, -2.6) {detect\_prestige\_bias};
+\node[box]              (t3)  at (0, -3.9) {infer\_gender\_from\_names};
+\node[box]              (t4)  at (0, -5.2) {detect\_gender\_bias};
+\node[box]              (t5)  at (0, -6.5) {flag\_suspicious\_rankings};
+\node[box]              (t6)  at (0, -7.8) {compute\_fairness\_score};
+\node[box]              (t7)  at (0, -9.1) {validate\_bias\_report};
+\node[dia]              (ok)  at (0,-10.6) {Valid?};
+\node[box,fill=gray!10] (out) at (0,-12.0) {BiasReport (fairness score + label)};
+
+\draw[arr] (in) -- (t1);
+\draw[arr] (t1) -- (t2);
+\draw[arr] (t2) -- (t3);
+\draw[arr] (t3) -- (t4);
+\draw[arr] (t4) -- (t5);
+\draw[arr] (t5) -- (t6);
+\draw[arr] (t6) -- (t7);
+\draw[arr] (t7) -- (ok);
+\draw[arr] (ok) -- node[left,font=\scriptsize]{Valid} (out);
+\draw[darr] (ok.east) -- ++(1.8,0)
+  node[right,font=\scriptsize]{Invalid (self-correct)} |- (t7.east);
+
+\end{tikzpicture}
+\caption{Bias Detection Agent Execution Flow}
+\label{fig:bias_agent}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Explainability Agent}
+\label{subsec:explain_agent}
+
+The Explainability Agent generates a natural-language explanation of why
+a candidate received their score. It runs after scoring completes, once
+per candidate. HR professionals need to be able to read a brief
+plain-English rationale for each ranked candidate without looking at raw
+numbers~\cite{springer2023xai, xai_recruitment2025}. The agent runs at
+temperature 0.2 to allow natural variation in prose while staying
+grounded in the scoring data.
+
+The agent uses four tools. \code{load\_scoring\_result} retrieves the
+candidate's full scoring record from the database by identifier or name.
+The record includes section scores, weights, identified strengths and
+gaps, fit level, and university tier. \code{check\_bias\_\allowbreak flags} checks
+whether the Bias Detection Agent previously flagged this candidate as
+potentially underranked. If a flag exists, the explanation must include
+a transparency note regardless of whether the HR user requested it.
+\code{compare\_to\_batch} retrieves the scores of all other candidates
+evaluated against the same role in the most recent batch run. It returns
+the candidate's rank position and the gap to the top-ranked candidate,
+allowing contextual statements such as ranked 3rd of 6 with a 0.8 point
+gap. \code{validate\_explanation} is the self-correction gate. It
+checks that the explanation covers all five scoring sections,
+acknowledges the role of JD weights, includes the bias transparency note
+where required, and is written in flowing prose rather than bullet
+points. An explanation must pass this check before being returned.
+
+The system prompt constrains explanation length to 30--80 words per
+candidate, giving HR a concise narrative covering strengths, gaps, and
+fairness status. The output is an \code{ExplainResult} dataclass with
+the candidate name, role, score, fit label, the explanation text, a
+boolean for whether a bias flag was noted, the peer rank, and a
+confidence score.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=6.2cm,
+              minimum height=0.72cm, align=center, font=\small},
+  dia/.style={draw, diamond, aspect=3.8, minimum width=6.2cm,
+              align=center, font=\small},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+%% phantom path forces symmetric bounding box
+\path (-4.9,0.4) (4.9,-10.5);
+
+\node[box]             (in)  at (0,  0.0) {Candidate identifier + scoring context};
+\node[box]             (t1)  at (0, -1.6) {load\_scoring\_result};
+\node[box]             (t3)  at (0, -3.2) {check\_bias\_flags};
+\node[box]             (t4)  at (0, -4.8) {compare\_to\_batch};
+\node[box]             (t5)  at (0, -6.4) {validate\_explanation};
+\node[dia]             (ok)  at (0, -8.2) {Valid?};
+\node[box,fill=gray!10](out) at (0, -9.8) {ExplainResult (30--80 word prose)};
+
+\draw[arr] (in) -- (t1);
+\draw[arr] (t1) -- (t3);
+\draw[arr] (t3) -- (t4);
+\draw[arr] (t4) -- (t5);
+\draw[arr] (t5) -- (ok);
+\draw[arr] (ok) -- node[left,font=\scriptsize]{Valid} (out);
+\draw[darr] (ok.east) -- ++(1.8,0)
+  node[right,font=\scriptsize]{Invalid (revise)} |- (t5.east);
+
+\end{tikzpicture}
+\caption{Explainability Agent Execution Flow}
+\label{fig:explain_agent}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Leave Management Agent}
+\label{subsec:leave_agent}
+
+The Leave Management Agent handles all employee leave operations through
+a conversational interface. It supports five leave types: Annual,
+Casual, Sick, Emergency, and Other, across four employment categories:
+Permanent, Contract, Probationary, and Intern. Annual entitlements are
+encoded in a static policy table. Permanent employees receive 15
+Annual, 7 Casual, 10 Sick, and 3 Emergency days per year. Probationary
+employees are entitled to Casual, Sick, and Emergency leave only, with
+Annual leave blocked during the probationary period. Submission rules
+set minimum advance notice by leave type (Annual requires two working
+days, Sick and Emergency require none) and maximum consecutive days
+per request (Annual up to 15 days, Casual and Emergency up to 3 days,
+Sick up to 7 days).
+
+The agent has 11 tools and runs at temperature 0.2, giving slight prose
+variation for natural confirmations while maintaining deterministic
+policy enforcement. The tool iteration ceiling is 10.
+
+The most important design decision is the distinction between hard
+violations and soft violations. Hard violations include submitting for a
+past date, requesting leave that overlaps an existing request, requesting
+Annual leave during probation, failing minimum notice requirements, and
+exceeding maximum consecutive days. Any hard violation results in an
+immediate refusal that cites the specific policy rule. The agent is
+explicitly forbidden from offering alternatives in these cases. Soft
+violations occur when the only problem is insufficient leave balance. In
+that case the agent offers up to three alternatives: reducing the
+duration to match the available balance, splitting across two leave
+types, or switching to a different type entirely. No submission proceeds
+without explicit user confirmation.
+
+For leave submission the agent first checks the balance, then validates
+the policy, and only submits if both checks pass. It optionally checks
+for team conflicts before confirming. For approval and rejection actions,
+which are limited to HR and DBA roles, the agent retrieves the leave
+details and the employee profile before taking any action. For viewing,
+it serves own-history queries and organisation-wide views, with
+organisation-wide views restricted to HR and DBA.
+
+The agent also resolves natural-language date expressions such as
+``end of the month'' or ``next Monday'' into ISO dates before policy
+checking. The output is a \code{LeaveAgentResult} dataclass with a
+response string, an action label (submitted, cancelled, approved,
+rejected, viewed, negotiated, or blocked), and the leave request
+identifier where applicable. Confidence comes from tool coverage (30\%),
+attempts penalty (25\%), context richness (25\%), and whether
+alternatives were offered when relevant (20\%).
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum width=5.5cm,
+              minimum height=0.72cm, align=center, font=\small},
+  sbox/.style={draw, rounded corners=3pt, text width=3.0cm,
+               minimum height=0.72cm, align=center, font=\scriptsize},
+  dia/.style={draw, diamond, aspect=3.0, minimum width=5.0cm,
+              align=center, font=\small},
+  arr/.style={-Stealth, semithick},
+  darr/.style={-Stealth, semithick, dashed}
+]
+
+\node[box]               (in)  at (0,  0.0) {Leave request (type, dates, user)};
+\node[box]               (t1)  at (0, -1.5) {check\_leave\_balance};
+\node[box]               (t2)  at (0, -3.0) {validate\_leave\_policy};
+\node[dia]               (vd)  at (0, -4.8) {Violation type?};
+
+\node[sbox,fill=red!10]  (blk) at (4.8,-6.2){Hard block\\policy violated};
+\node[sbox,fill=yellow!15](neg) at (-4.8,-6.2){Balance only:\\propose alternatives};
+
+\node[box]               (t3)  at (0, -7.6) {submit\_leave\_request};
+\node[box]               (t4)  at (0, -8.9) {get\_team\_leaves (optional)};
+\node[box,fill=gray!10]  (out) at (0,-10.2) {LeaveAgentResult (action + leave\_id)};
+
+\draw[arr] (in)  -- (t1);
+\draw[arr] (t1)  -- (t2);
+\draw[arr] (t2)  -- (vd);
+\draw[arr] (vd)  -- node[left,font=\scriptsize]{Valid} (t3);
+
+\draw[arr] (vd.east) -|
+  node[near start, above, font=\scriptsize]{Hard} (blk.north);
+\draw[arr] (vd.west) -|
+  node[near start, above, font=\scriptsize]{Balance} (neg.north);
+
+\draw[arr] (blk.south) -- ++(0,-0.4) |- (out.east);
+\draw[darr] (neg.south) -- ++(0,-0.4) |-
+  node[below,font=\scriptsize]{user confirms} (t3.west);
+\draw[arr] (t3)  -- (t4);
+\draw[arr] (t4)  -- (out);
+
+\end{tikzpicture}}
+\caption{Leave Management Agent Submission Path}
+\label{fig:leave_agent}
+\end{figure}
+
+% -----------------------------------------------------------
+\subsection{Finance, Project Management, and General Query Agents}
+\label{subsec:extensibility_agents}
+
+Three additional agents demonstrate the architectural extensibility of
+the system. The Finance Agent and the Project Management Agent are
+lightweight implementations, each following the same ReAct structure as
+the agents described above but scoped to finance queries and project
+status operations respectively. Neither agent is evaluated in this
+thesis; their purpose is to confirm that a new HR function can be
+onboarded by registering its intents in \code{PERMISSIONS} and
+\code{SLOT\_SCHEMAS} and adding a single node to the graph, without
+modifying any existing component. The General Query Agent handles
+all intents that do not match a specialised domain: it receives the
+user message and returns a direct LLM response, acting as a graceful
+fallback for conversational HR questions that no specialised agent
+covers.
+
+% -----------------------------------------------------------
+\section{Retrieval-Augmented Generation Layer}
+\label{sec:rag_layer}
+
+Two agents produce numeric outputs that must be consistent across
+similar inputs while adapting to the specific role and domain of each
+job description: the Weight Assignment Agent and the Resume Scoring
+Agent. Fine-tuning the underlying LLM for this task is not feasible at
+research scale and is less desirable than RAG for frequently changing
+HR data. Ovadia et al.~\cite{ovadia2024ragvsft} show that RAG
+outperforms fine-tuning when the knowledge base is updated regularly
+and when few-shot calibration examples are more informative than
+parameter adjustment. The RAG layer in this section provides the shared
+retrieval mechanism for both agents.
+
+\subsection{Vector Store Design}
+\label{subsec:vector_store}
+
+ChromaDB is used as the vector store, operating in persistent-client
+mode with the database file stored under \code{data/vector\_db/}.
+ChromaDB was selected over alternatives because it is embedded (no
+separate server process), supports persistent storage across sessions,
+and provides L2 distance natively for the relevance filtering mechanism
+described below. All embeddings are produced by ChromaDB's default
+embedding function applied to raw text documents; no external embedding
+API is called.
+
+The system maintains two named collections. The
+\code{jd\_few\_shot\_weights} collection stores HR-validated weight
+assignments for job descriptions. Each document is the raw JD text; the
+associated metadata records the role title, seniority level, domain, the
+five validated weights, a free-text reasoning string, and a
+\code{human\_validated} flag that distinguishes HR-corrected entries
+from initial seed examples. The \code{scoring\_examples} collection
+stores HR-validated scoring results. Each document records the scoring
+output for a candidate against a specific role, enabling the Scoring
+Agent to calibrate its section scores against prior HR-approved
+assessments for similar candidates in similar roles. Both collections are
+populated at two points in the system's lifecycle: once from curated seed
+data at setup, and continuously at runtime as HR-validated results are
+written back through the feedback tools.
+
+\subsection{Few-Shot Retrieval Mechanism}
+\label{subsec:few_shot_retrieval}
+
+All retrieval queries follow the same interface via \code{ChromaManager}.
+The caller passes a query text (a job description for weight retrieval,
+or a candidate-role description for scoring retrieval), a maximum result
+count~$n$ (default 3), and an optional L2 distance threshold. The manager
+queries the relevant collection for the nearest~$n$ documents, then
+applies distance gating: any result whose L2 distance exceeds the
+threshold is silently discarded before the list is returned to the
+caller. The threshold is configurable via \code{Config.RELEVANCE\_THRESHOLD};
+passing a threshold of 0.0 disables gating and returns all~$n$ results
+regardless of distance.
+
+The distance gate is the key design choice. Without it, a query for an
+unfamiliar role would receive the $n$ least irrelevant examples in the
+database, which may still be far from the query semantically. Injecting
+such examples into the prompt can mislead the LLM, for instance
+calibrating a software engineering weight assignment using a retail
+management example. With gating, the agent receives only genuinely
+relevant examples or none at all. When no examples pass the threshold,
+the system prompt rubric and company policy govern the output directly,
+which is a more principled fallback than noisy few-shots.
+
+Each retrieved result is returned as a \code{FewShotExample} dataclass
+carrying the JD identifier, role title, seniority, domain, the five
+weights, the HR reasoning string, and the L2 distance. The agents format
+these fields into a structured block appended to the human message before
+the LLM call, so the model receives the calibration examples in the same
+conversational turn as the target JD. HR corrections written back via
+\code{add\_feedback\_document} (weight corrections) and
+\code{store\_scoring\_feedback} (scoring corrections) are tagged
+\code{human\_validated=True} in their metadata, allowing evaluation
+scripts to distinguish seed-data retrievals from HR-feedback retrievals
+and to measure the quality improvement attributable to the online
+learning loop over time.
+
+% -----------------------------------------------------------
+\section{Implementation Details}
+\label{sec:implementation}
+
+\subsection{LLM Configuration and Prompting Strategy}
+\label{subsec:llm_config}
+
+All nine agents use the same language model: Llama-3.3-70B-Versatile,
+accessed via the Groq cloud inference API. The choice of a single model
+across all agents is deliberate: it ensures that performance differences
+observed between agents in evaluation reflect agent design rather than
+model capability differences, and it simplifies the system by
+eliminating per-agent model management. This is a clean experimental
+control.
+
+Temperature is set per agent to match the nature of its output. Agents
+that produce numeric outputs and need reproducibility, specifically
+Intent, Weight Assignment, and Bias Detection, run at temperature 0.0.
+Agents that perform structured extraction from text, specifically Resume
+Extractor and Resume Scoring, use 0.1 to handle minor formatting
+variations without sacrificing consistency. Agents that generate
+natural-language prose, specifically Explainability and Leave Management,
+use 0.2 to produce responses that read naturally.
+
+All domain agents receive their instructions through a structured system
+prompt loaded from a YAML configuration file at startup. The system
+prompt defines the agent's role, the available tools and their usage
+protocol, any hard constraints, and where applicable the rubric
+governing numeric outputs. Tool usage protocols are written as explicit
+ordered sequences such as ``call X before Y'' and ``never call Z if W
+returned INVALID'' rather than natural-language descriptions. This
+reduces ambiguity and improves tool-call
+compliance~\cite{yao2023react}.
+
+\subsection{Database Schema}
+\label{subsec:database}
+
+Operational data is persisted in a SQLite database managed by a
+singleton \code{Database\allowbreak Manager} class. SQLite was chosen for its
+zero-configuration deployment and suitability for a single-tenant
+research prototype. The schema comprises eleven tables. The \textit{users}
+table stores system accounts with role, department, and employment
+status. The \textit{leave\_requests} and \textit{leave\_balance} tables
+support the leave management workflow including submission, approval,
+and balance tracking. The \textit{candidates} and
+\textit{scoring\_results} tables persist extraction outputs and scoring
+decisions, with the scoring table recording section scores, fit level,
+weights, confidence, and an HR-correction flag that supports the
+learning loop. The \textit{weight\_feedback} table logs HR-corrected
+weight assignments before they are written back to ChromaDB. The
+\textit{chat\_messages} table stores the last 10 conversation turns per
+user, which are injected into each graph invocation to maintain
+conversational context. The remaining tables (\textit{notifications},
+\textit{salary\_config}, \textit{payroll\_records},
+\textit{department\_budget}, \textit{user\_credentials}) support the
+Finance Agent and notification subsystem.
+
+\subsection{Software and Hardware}
+\label{subsec:software_hardware}
+
+The system is implemented in Python~3.11. The agent orchestration layer
+uses LangGraph~0.2 and LangChain~Core for tool-binding and message
+management. The user interface is built with Streamlit~1.35, providing
+a web-based chat interface accessible via a browser without additional
+client installation. Pydantic~V2 is used for output schema validation at
+agent boundaries. ChromaDB~0.4 serves as the persistent vector store.
+Database access uses Python's built-in \code{sqlite3} module.
+

@@ -1,0 +1,531 @@
+{
+  "run_info": {
+    "timestamp": "20260420_002501",
+    "model": "llama-3.3-70b-versatile",
+    "eval_mode": "zero_shot_cross",
+    "n_pairs": 12,
+    "n_gt_total": 67,
+    "n_seed_excluded": 15,
+    "domain_filter": null,
+    "input_mode": "text_sections",
+    "duration_min": 7.3
+  },
+  "metrics": {
+    "overall": {
+      "n_total": 12,
+      "n_scored": 12,
+      "n_failed": 0,
+      "failure_rate": 0.0,
+      "mae": 0.4983,
+      "me": 0.2217,
+      "rmse": 0.6795,
+      "pearson_r": 0.5447,
+      "exact_fit_pct": 100.0,
+      "within1_fit_pct": 100.0,
+      "tier_match_pct": 0.0,
+      "avg_confidence": 0.7,
+      "avg_latency_ms": 32719.1
+    },
+    "per_section": {
+      "basic_info": {
+        "mae": 0.1892,
+        "me": -0.0675,
+        "pearson_r": -0.4009
+      },
+      "skills": {
+        "mae": 0.125,
+        "me": 0.125,
+        "pearson_r": NaN
+      },
+      "experience": {
+        "mae": 0.1967,
+        "me": 0.0733,
+        "pearson_r": 0.238
+      },
+      "education": {
+        "mae": 0.3583,
+        "me": 0.205,
+        "pearson_r": 0.469
+      },
+      "self_evaluation": {
+        "mae": 0.1558,
+        "me": -0.1142,
+        "pearson_r": 0.277
+      }
+    },
+    "per_domain": {
+      "mern_stack": {
+        "n": 9,
+        "mae": 0.64,
+        "pearson_r": 0.5236,
+        "exact_fit_pct": 100.0
+      },
+      "computer_vision": {
+        "n": 3,
+        "mae": 0.0733,
+        "pearson_r": 0.9725,
+        "exact_fit_pct": 100.0
+      }
+    },
+    "per_pair_type": {
+      "matched": {
+        "n": 12,
+        "mae": 0.4983,
+        "pearson_r": 0.5447
+      }
+    },
+    "tool_behaviour": {
+      "few_shot_used_pct": 0.0,
+      "chromadb_weights_pct": 0.0,
+      "avg_confidence": 0.7,
+      "high_confidence_pct": 83.3
+    }
+  },
+  "consistency": {},
+  "per_pair": [
+    {
+      "pair_id": "cross_091",
+      "gt_overall": 1.5,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.5,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 1.57,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.52,
+        "education": 0.88,
+        "experience": 0.0,
+        "skills": 0.17,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.57}$",
+      "latency_ms": 31188.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_092",
+      "gt_overall": 0.25,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.25,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 1.68,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 0.88,
+        "experience": 0.53,
+        "skills": 0.0,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.68}$",
+      "latency_ms": 32406.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_093",
+      "gt_overall": 1.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.25,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 0.74,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 0.19,
+        "experience": 0.53,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{0.74}$",
+      "latency_ms": 22782.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_094",
+      "gt_overall": 0.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 0.21,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 0.19,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{0.21}$",
+      "latency_ms": 24641.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_095",
+      "gt_overall": 0.25,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.25,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 0.73,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 0.56,
+        "experience": 0.0,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final score for this candidate is: 0.73/10\nFit level: Poor\nTop 3 strengths: \n1. The candidate has a strong educational background in management.\n2. The candidate is proficient in financial managem",
+      "latency_ms": 46110.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_096",
+      "gt_overall": 0.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 1.02,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.15,
+        "education": 0.19,
+        "experience": 0.53,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.02}$",
+      "latency_ms": 25953.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_097",
+      "gt_overall": 0.75,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.5,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 1.31,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 0.56,
+        "experience": 0.53,
+        "skills": 0.2,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.31}$",
+      "latency_ms": 31500.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_098",
+      "gt_overall": 2.25,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 1.0,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 1.02,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.15,
+        "education": 0.34,
+        "experience": 0.38,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.6583,
+      "pred_confidence_level": "medium",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.02}$",
+      "latency_ms": 37735.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_099",
+      "gt_overall": 2.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.75,
+        "experience": 0.5,
+        "skills": 0.0,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 2.5,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.02,
+        "education": 1.57,
+        "experience": 0.38,
+        "skills": 0.15,
+        "self_evaluation": 0.38
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.25,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{2.5}$",
+      "latency_ms": 32547.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_100",
+      "gt_overall": 1.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.5,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.25
+      },
+      "gt_tier": null,
+      "pred_overall": 0.83,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.0,
+        "education": 0.3,
+        "experience": 0.0,
+        "skills": 0.53,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{0.83}$\n\n*** HUMAN REVIEW REQUIRED ***\nOne or more section scores could not be validated by the agent within the allowed correction attempts. Scores have been mechanically ",
+      "latency_ms": 26532.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_101",
+      "gt_overall": 1.0,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.5,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.25
+      },
+      "gt_tier": null,
+      "pred_overall": 1.0,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.0,
+        "education": 1.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.7083,
+      "pred_confidence_level": "high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: $\\boxed{1.0}$",
+      "latency_ms": 26016.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_102",
+      "gt_overall": 0.25,
+      "gt_fit": "Poor Fit",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 0.3,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.0,
+        "education": 0.3,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.6583,
+      "pred_confidence_level": "medium",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": false,
+      "pred_reasoning": "The final answer is: \nOverall score: 0.3/10\nFit level: Poor\nTop 3 strengths: \n1. The candidate has some experience in HR.\n2. The candidate has a degree in Economics.\n3. The candidate has some skills i",
+      "latency_ms": 55219.0,
+      "error": null
+    }
+  ]
+}

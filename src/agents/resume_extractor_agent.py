@@ -310,21 +310,49 @@ class ResumeExtractorAgent:
             f"ResumeExtractorAgent ready — model={Config.GROQ_MODEL}"
         )
 
+    def run_from_text(
+        self,
+        text: str,
+        source_name: str,
+        user_id: int | None = None,
+        domain: str | None = None,
+        role_applied: str | None = None,
+    ) -> ExtractionResult:
+        """
+        Extract structured sections from pre-parsed resume text (no file I/O).
+        Used by semantic_extract_node when raw text is already available from
+        parallel_extract_node — avoids reading the file a second time.
+        """
+        return self.run(
+            file_path=source_name,
+            user_id=user_id,
+            domain=domain,
+            role_applied=role_applied,
+            pre_extracted_text=text,
+        )
+
     def run(
         self,
         file_path: str | Path,
         user_id: int | None = None,
         domain: str | None = None,
         role_applied: str | None = None,
+        pre_extracted_text: str | None = None,
     ) -> ExtractionResult:
-        """Extract a single resume file. Returns ExtractionResult."""
+        """
+        Extract a single resume file. Returns ExtractionResult.
+
+        Args:
+            pre_extracted_text: if provided, skip file I/O and use this text directly.
+                                 parse_document is excluded from the LLM's tool list.
+        """
         file_path = Path(file_path)
         start = time.monotonic()
 
         # ── shared context ────────────────────────────────────────────────────
         _ctx: dict[str, Any] = {
             "tools_called":  [],
-            "raw_text":      None,
+            "raw_text":      pre_extracted_text or None,
             "sections":      {},
             "validation":    {},
         }
@@ -344,11 +372,12 @@ class ResumeExtractorAgent:
                 return f"ERROR parsing file: {e}"
 
         @tool
-        def extract_basic_info(resume_text: str) -> str:
-            """Extract basic contact information: name, email, phone, location, linkedin, github, portfolio links."""
+        def extract_basic_info(resume_text: str = "") -> str:
+            """Extract basic contact information: name, email, phone, location, linkedin, github, portfolio links. Pass the parsed resume text."""
             _ctx["tools_called"].append("extract_basic_info")
+            text = (_ctx.get("raw_text") or resume_text or "")[:8000]
             llm = get_llm(temperature=0.0)
-            prompt = _BASIC_INFO_PROMPT.format(text=resume_text[:6000])
+            prompt = _BASIC_INFO_PROMPT.format(text=text)
             result = llm.invoke(prompt).content
             try:
                 data = json.loads(_extract_json(result))
@@ -359,11 +388,12 @@ class ResumeExtractorAgent:
                 return result
 
         @tool
-        def extract_education(resume_text: str) -> str:
-            """Extract education: degrees (with thesis), certifications, courses, publications."""
+        def extract_education(resume_text: str = "") -> str:
+            """Extract education: degrees (with thesis), certifications, courses, publications. Pass the parsed resume text."""
             _ctx["tools_called"].append("extract_education")
+            text = (_ctx.get("raw_text") or resume_text or "")[:8000]
             llm = get_llm(temperature=0.0)
-            prompt = _EDUCATION_PROMPT.format(text=resume_text[:6000])
+            prompt = _EDUCATION_PROMPT.format(text=text)
             result = llm.invoke(prompt).content
             try:
                 data = json.loads(_extract_json(result))
@@ -374,11 +404,12 @@ class ResumeExtractorAgent:
                 return result
 
         @tool
-        def extract_experience(resume_text: str) -> str:
-            """Extract work experience (jobs with type: full-time/part-time/internship/volunteer/freelance) and projects."""
+        def extract_experience(resume_text: str = "") -> str:
+            """Extract work experience (jobs with type: full-time/part-time/internship/volunteer/freelance) and projects. Pass the parsed resume text."""
             _ctx["tools_called"].append("extract_experience")
+            text = (_ctx.get("raw_text") or resume_text or "")[:8000]
             llm = get_llm(temperature=0.0)
-            prompt = _EXPERIENCE_PROMPT.format(text=resume_text[:6000])
+            prompt = _EXPERIENCE_PROMPT.format(text=text)
             result = llm.invoke(prompt).content
             try:
                 data = json.loads(_extract_json(result))
@@ -389,11 +420,12 @@ class ResumeExtractorAgent:
                 return result
 
         @tool
-        def extract_skills(resume_text: str) -> str:
-            """Extract and normalise skills: technical, tools, soft skills, spoken languages."""
+        def extract_skills(resume_text: str = "") -> str:
+            """Extract and normalise skills: technical, tools, soft skills, spoken languages. Pass the parsed resume text."""
             _ctx["tools_called"].append("extract_skills")
+            text = (_ctx.get("raw_text") or resume_text or "")[:8000]
             llm = get_llm(temperature=0.0)
-            prompt = _SKILLS_PROMPT.format(text=resume_text[:6000])
+            prompt = _SKILLS_PROMPT.format(text=text)
             result = llm.invoke(prompt).content
             try:
                 data = json.loads(_extract_json(result))
@@ -404,11 +436,12 @@ class ResumeExtractorAgent:
                 return result
 
         @tool
-        def extract_self_evaluation(resume_text: str) -> str:
-            """Extract the candidate's self-evaluation paragraph (Objective, Summary, Profile, About Me, etc.)."""
+        def extract_self_evaluation(resume_text: str = "") -> str:
+            """Extract the candidate's self-evaluation paragraph (Objective, Summary, Profile, About Me, etc.). Pass the parsed resume text."""
             _ctx["tools_called"].append("extract_self_evaluation")
+            text = (_ctx.get("raw_text") or resume_text or "")[:8000]
             llm = get_llm(temperature=0.0)
-            prompt = _SELF_EVAL_PROMPT.format(text=resume_text[:6000])
+            prompt = _SELF_EVAL_PROMPT.format(text=text)
             result = llm.invoke(prompt).content
             try:
                 data = json.loads(_extract_json(result))
@@ -437,12 +470,9 @@ class ResumeExtractorAgent:
                 _ctx["validation"] = {}
                 return result
 
-        # All 7 tools bound to the LLM. The LLM decides which to call and when —
-        # it is not forced through a fixed sequence by Python code. The system
-        # prompt guides it to follow the expected order, but if it sees something
-        # unusual (e.g. no self-eval heading found) it can reason and re-try.
-        tools = [
-            parse_document,
+        # When text is pre-extracted, exclude parse_document — LLM gets 6 tools.
+        # Otherwise the full 7-tool set is available including parse_document.
+        section_tools = [
             extract_basic_info,
             extract_education,
             extract_experience,
@@ -450,20 +480,34 @@ class ResumeExtractorAgent:
             extract_self_evaluation,
             validate_extraction,
         ]
+        tools = section_tools if pre_extracted_text else [parse_document] + section_tools
 
         llm_tools = get_llm(temperature=TEMPERATURE).bind_tools(tools)
         # Quick name→function lookup used when executing tool calls from the LLM.
         tool_map  = {t.name: t for t in tools}
 
         # ── initial messages ──────────────────────────────────────────────────
-        messages = [
-            SystemMessage(content=_SYSTEM_PROMPT),
-            HumanMessage(content=(
+        if pre_extracted_text:
+            human_content = (
+                f"Resume text has been pre-loaded ({len(pre_extracted_text)} chars). "
+                f"Candidate: {file_path.stem}\n"
+                f"Domain: {domain or 'unknown'}\n"
+                f"Role applied: {role_applied or 'unknown'}\n"
+                "The text is already available — call extract_basic_info, extract_education, "
+                "extract_experience, extract_skills, extract_self_evaluation, validate_extraction "
+                "in order. Do NOT call parse_document."
+            )
+        else:
+            human_content = (
                 f"Extract the resume at: {file_path}\n"
                 f"Domain: {domain or 'unknown'}\n"
                 f"Role applied: {role_applied or 'unknown'}\n"
                 "Please run through all 7 tools in order and give me a summary."
-            )),
+            )
+
+        messages = [
+            SystemMessage(content=_SYSTEM_PROMPT),
+            HumanMessage(content=human_content),
         ]
 
         # ── tool-calling loop ─────────────────────────────────────────────────
@@ -543,12 +587,19 @@ class ResumeExtractorAgent:
         #   S3 (0.25) completeness   — how populated is the final output?
         #   S4 (0.15) clean validate — no anomalies flagged by the validator
         tools_called = _ctx["tools_called"]
-        all_seven    = {
-            "parse_document", "extract_basic_info", "extract_education",
-            "extract_experience", "extract_skills", "extract_self_evaluation",
-            "validate_extraction",
-        }
-        s1 = len(set(tools_called) & all_seven) / 7          # tool coverage
+        # When text is pre-extracted, parse_document is excluded — 6 tools total.
+        if pre_extracted_text:
+            all_tools = {
+                "extract_basic_info", "extract_education", "extract_experience",
+                "extract_skills", "extract_self_evaluation", "validate_extraction",
+            }
+        else:
+            all_tools = {
+                "parse_document", "extract_basic_info", "extract_education",
+                "extract_experience", "extract_skills", "extract_self_evaluation",
+                "validate_extraction",
+            }
+        s1 = len(set(tools_called) & all_tools) / len(all_tools)  # tool coverage
         s2 = min(iterations / 7, 1.0)                         # iteration depth
         s3 = min(completeness / 100, 1.0)                     # completeness
         s4 = 1.0 if not val.get("anomalies") else 0.5         # clean validation

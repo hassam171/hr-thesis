@@ -1,0 +1,26 @@
+{
+  "updated_pairs_from_excel": 40,
+  "sheet_used": "all_40_updated_gt",
+  "gt_file": "C:\\my_thesis_project\\data\\ground_truth\\scoring\\test_gt2_40pairs.jsonl",
+  "gt_backup_file": "C:\\my_thesis_project\\data\\ground_truth\\scoring\\test_gt2_40pairs.backup_20260422_212826.jsonl",
+  "prediction_file": "C:\\my_thesis_project\\evaluations\\scoring\\results\\current_40\\scoring_eval_40pairs_few_shot_20260422_182044.json",
+  "old_overall_metrics_from_file": {
+    "mae": 2.7948,
+    "me": -2.7948,
+    "rmse": 3.0639
+  },
+  "recomputed_overall_metrics_with_updated_gt": {
+    "n_scored": 40,
+    "mae": 1.1985,
+    "me": -0.9495,
+    "rmse": 1.4608,
+    "section_mae": {
+      "basic_info": 0.2125,
+      "education": 0.3935,
+      "experience": 0.4372,
+      "skills": 0.6327,
+      "self_evaluation": 0.307
+    }
+  },
+  "missing_pairs_in_recompute": 0
+}

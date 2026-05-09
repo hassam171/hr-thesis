@@ -16,6 +16,7 @@ Thesis: Multi-Agent HR Recruitment System — Bahria University
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from src.graph.state import AgentState
@@ -62,11 +63,18 @@ def run(state: AgentState) -> dict[str, Any]:
 
     # ── resolve which candidate to explain ───────────────────────────────────
     candidate_id = slots.get("candidate_name_or_id", "").strip()
+    scoring_result = None
+
+    # Auto-explain path after scoring: if no explicit target is provided but
+    # scoring results exist in state, explain the latest/single result.
+    if not candidate_id and scored_resumes:
+        scoring_result = scored_resumes[0]
+        candidate_id = str(scoring_result.get("candidate_name", "")).strip()
 
     if not candidate_id:
-        # Try to pull from the last user message
-        last_msg = messages[-1].content if messages else ""
-        candidate_id = last_msg  # let ExplainAgent parse it
+        # Try to pull from the last chat message (user or assistant)
+        last_msg = _message_content(messages[-1]) if messages else ""
+        candidate_id = last_msg.strip()  # let ExplainAgent parse it
 
     if not candidate_id:
         response = (
@@ -81,15 +89,15 @@ def run(state: AgentState) -> dict[str, Any]:
         }
 
     # ── find the matching scoring result in session ──────────────────────────
-    scoring_result = None
     if scored_resumes:
         name_lower = str(candidate_id).lower()
-        scoring_result = next(
-            (r for r in scored_resumes
-             if name_lower in str(r.get("candidate_name", "")).lower()
-             or str(r.get("id", "")) == str(candidate_id)),
-            None,
-        )
+        if not scoring_result:
+            scoring_result = next(
+                (r for r in scored_resumes
+                 if name_lower in str(r.get("candidate_name", "")).lower()
+                 or str(r.get("id", "")) == str(candidate_id)),
+                None,
+            )
         if not scoring_result:
             # Try numeric ID
             try:
@@ -122,7 +130,14 @@ def run(state: AgentState) -> dict[str, Any]:
             bias_report          = bias_report,
             batch_results        = scored_resumes,
         )
-        response = _format_explanation(result)
+        explain_block = _format_explanation(result)
+        previous_response = _scoring_markdown_for_merge(state, messages)
+        # If scoring just ran in this same graph execution, keep the full scoring
+        # breakdown and append explainability instead of replacing it.
+        if previous_response:
+            response = f"{previous_response}\n\n---\n\n{explain_block}"
+        else:
+            response = explain_block
         return {
             "messages":    messages + [AIMessage(content=response)],
             "response":    response,
@@ -152,12 +167,56 @@ def _format_explanation(result) -> str:
 
     conf_emoji = "🟢" if result.confidence >= 0.8 else "🟡" if result.confidence >= 0.5 else "🔴"
 
+    cleaned_explanation = _clean_explanation_text(result.explanation)
+
     return (
         f"**Score Explanation — {result.candidate_name}**\n"
         f"Role: {result.jd_role}  |  Score: {result.overall_score:.1f}/10  |  "
         f"Fit: {result.fit_level}  |  Peer rank: {result.peer_rank}\n\n"
-        f"{result.explanation}"
+        f"{cleaned_explanation}"
         f"{bias_note}\n\n"
         f"{conf_emoji} Confidence: {result.confidence:.0%}  "
         f"· Latency: {result.latency_ms/1000:.1f}s"
     )
+
+
+def _message_content(msg: Any) -> str:
+    if msg is None:
+        return ""
+    if hasattr(msg, "content"):
+        return str(getattr(msg, "content", "") or "")
+    if isinstance(msg, dict):
+        return str(msg.get("content", "") or "")
+    return ""
+
+
+def _scoring_markdown_for_merge(state: dict[str, Any], messages: list[Any]) -> str:
+    """
+    Prefer state['response'] set by scoring_node; else last message that looks
+    like the scoring table (for backwards compatibility).
+    """
+    r = (state.get("response") or "").strip()
+    if r and any(
+        marker in r for marker in ("Resume Scoring", "Batch Scoring", "Section Breakdown")
+    ):
+        return r
+    for msg in reversed(messages or []):
+        c = _message_content(msg).strip()
+        if c and any(
+            marker in c for marker in ("Resume Scoring", "Batch Scoring", "Section Breakdown")
+        ):
+            return c
+    return r
+
+
+def _clean_explanation_text(text: str) -> str:
+    """Remove tool-call leakage and boilerplate from explanation text."""
+    s = (text or "").strip()
+    # Remove agent/tool chatter that sometimes leaks into final prose.
+    s = re.sub(r"I will now call\s+validate_explanation\([^)]*\)\s*\.?", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^The final answer is:\s*", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\n{2,}", "\n\n", s).strip()
+    # Remove trivial numeric-only leftovers like duplicated "4.15".
+    if re.fullmatch(r"[\d\.\s]+", s or ""):
+        return "The candidate's score reflects section-level alignment with JD priorities, with clear strengths and gaps identified by the scoring agent."
+    return s

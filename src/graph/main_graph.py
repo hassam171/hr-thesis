@@ -29,8 +29,10 @@ Flow:
     ├──► scoring_node       HR_SCORE_WITH_JD / HR_SCORE_WITHOUT_JD (auto-chains BiasAgent on batch)
     ├──► bias_node          HR_BIAS_CHECK (standalone audit)
     ├──► explain_node       HR_EXPLAIN_SCORE (score explanation + XAI)
+    ├──► correction_node    HR_CORRECT_WEIGHTS / HR_CORRECT_SCORES
     ├──► hr_pipeline_node   HR_JD_WEIGHT_ASSIGN / HR_RANK_*
     ├──► finance_node       FINANCE_* intents
+    ├──► project_node       PROJECT_* intents
     └──► general_node       GENERAL_QUERY / UNKNOWN / ADMIN_*
     │
     ▼
@@ -43,6 +45,7 @@ Thesis: Multi-Agent HR Recruitment System
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Callable
 
 from langgraph.graph import END, START, StateGraph
 
@@ -223,7 +226,9 @@ def build_graph() -> StateGraph:
     # both feed into scoring — LangGraph waits for both before running scoring
     graph.add_edge("parallel_weight",  "scoring")
     graph.add_edge("parallel_extract", "scoring")
-    graph.add_edge("scoring", END)
+    # Auto-run explainability after scoring so users always get rationale.
+    graph.add_edge("scoring", "explain")
+    graph.add_edge("explain", END)
 
     return graph
 
@@ -250,6 +255,10 @@ def run_graph(
     uploaded_files: list[dict] | None = None,
     pending_intent: str | None = None,
     last_hr_action: dict | None = None,
+    jd_weights: dict | None = None,
+    extracted_resumes: list[dict] | None = None,
+    scored_resumes: list[dict] | None = None,
+    progress_callback: Callable[[str], None] | None = None,
 ) -> str:
     """
     Process one user message through the full agent graph.
@@ -286,11 +295,96 @@ def run_graph(
         "next_node":         None,
         "uploaded_files":    uploaded_files or [],
         "last_hr_action":    last_hr_action,
+        "jd_weights":        jd_weights,
+        "extracted_resumes": extracted_resumes or [],
+        "scored_resumes":    scored_resumes or [],
     }
 
+    def _emit(node_name: str, node_update: dict | None = None) -> None:
+        if not progress_callback:
+            return
+        node_update = node_update or {}
+        labels = {
+            "intent": "Intent detected. Routing request...",
+            "auth": "Authenticating user permissions...",
+            "slot_check": "Checking required inputs (JD/resume/role)...",
+            "scoring_fanout": "Starting parallel pipeline (weights + extraction)...",
+            "parallel_weight": "WeightAssignAgent: generating JD section weights...",
+            "parallel_extract": "ResumeExtractorAgent: extracting structured resume data...",
+            "scoring": "ResumeScoringAgent: scoring candidate(s)...",
+            "explain": "ExplainAgent: generating explainability insights...",
+            "bias": "BiasAgent: running fairness checks...",
+            "leave": "LeaveAgent: processing leave workflow...",
+            "project": "ProjectAgent: processing project workflow...",
+            "finance": "FinanceAgent: processing finance workflow...",
+            "general": "GeneralAgent: preparing response...",
+            "hr_pipeline": "HR pipeline agent running...",
+            "correction": "Applying HR correction request...",
+        }
+        if node_name == "intent":
+            intent_name = node_update.get("intent")
+            if intent_name:
+                progress_callback(f"Intent detected: {intent_name}")
+                return
+        if node_name == "auth":
+            allowed = node_update.get("allowed")
+            if allowed is True:
+                progress_callback("Authentication complete: user is allowed.")
+                return
+            if allowed is False:
+                progress_callback("Authentication complete: access denied for this action.")
+                return
+        if node_name == "parallel_weight":
+            if node_update.get("jd_weights"):
+                progress_callback("Parallel weight assignment complete: JD weights received.")
+                return
+            progress_callback("Parallel weight assignment running...")
+            return
+        if node_name == "parallel_extract":
+            if node_update.get("extracted_resumes"):
+                progress_callback("Parallel resume extraction complete: structured resume data received.")
+                return
+            progress_callback("Parallel resume extraction running...")
+            return
+        if node_name == "scoring":
+            progress_callback("Now I have both, calling ResumeScoringAgent...")
+            return
+        if node_name == "explain":
+            progress_callback("Scoring complete. Calling Explainability agent...")
+            return
+        progress_callback(labels.get(node_name, f"Running node: {node_name}"))
+
+    def _extract_response(state_obj: dict) -> str | None:
+        """Return best available user-facing response from graph state."""
+        resp = state_obj.get("response")
+        if isinstance(resp, str) and resp.strip():
+            return resp
+        msgs = state_obj.get("messages") or []
+        if msgs:
+            last = msgs[-1]
+            if hasattr(last, "content"):
+                content = getattr(last, "content", None)
+                if isinstance(content, str) and content.strip():
+                    return content
+            if isinstance(last, dict):
+                content = last.get("content")
+                if isinstance(content, str) and content.strip():
+                    return content
+        return None
+
     try:
-        final_state = graph.invoke(initial_state)
-        response    = final_state.get("response") or "I could not process that request."
+        if progress_callback:
+            # Stream node-by-node updates for real-time UI status.
+            final_state = dict(initial_state)
+            for event in graph.stream(initial_state, stream_mode="updates"):
+                if isinstance(event, dict):
+                    for node_name, node_update in event.items():
+                        _emit(str(node_name), node_update if isinstance(node_update, dict) else None)
+                        if isinstance(node_update, dict):
+                            final_state.update(node_update)
+        else:
+            final_state = graph.invoke(initial_state)
+        response = _extract_response(final_state) or "I could not process that request."
 
         logger.info(
             f"Graph completed: intent={final_state.get('intent')} "

@@ -1,0 +1,544 @@
+{
+  "run_info": {
+    "timestamp": "20260423_012539",
+    "model": "llama-3.3-70b-versatile",
+    "eval_mode": "few_shot",
+    "n_pairs": 10,
+    "n_gt_total": 10,
+    "n_seed_excluded": 15,
+    "domain_filter": null,
+    "input_mode": "text_sections",
+    "input_contract": "structured_sectioned_resume_text",
+    "duration_min": 7.1
+  },
+  "metrics": {
+    "overall": {
+      "n_total": 10,
+      "n_scored": 10,
+      "n_failed": 0,
+      "failure_rate": 0.0,
+      "mae": 1.42,
+      "me": 0.862,
+      "rmse": 1.7341,
+      "pearson_r": 0.9402,
+      "exact_fit_pct": 40.0,
+      "within1_fit_pct": 80.0,
+      "tier_match_pct": 0.0,
+      "avg_confidence": 0.9583,
+      "avg_latency_ms": 38667.2
+    },
+    "per_section": {
+      "basic_info": {
+        "mae": 0.161,
+        "me": 0.015,
+        "pearson_r": 0.6687
+      },
+      "skills": {
+        "mae": 0.514,
+        "me": 0.288,
+        "pearson_r": 0.8895
+      },
+      "experience": {
+        "mae": 0.629,
+        "me": 0.531,
+        "pearson_r": 0.915
+      },
+      "education": {
+        "mae": 0.434,
+        "me": 0.188,
+        "pearson_r": 0.6788
+      },
+      "self_evaluation": {
+        "mae": 0.21,
+        "me": -0.16,
+        "pearson_r": 0.7549
+      }
+    },
+    "per_domain": {
+      "data_science": {
+        "n": 1,
+        "mae": 2.82,
+        "pearson_r": NaN,
+        "exact_fit_pct": 0.0
+      },
+      "python": {
+        "n": 3,
+        "mae": 1.6067,
+        "pearson_r": -0.9986,
+        "exact_fit_pct": 0.0
+      },
+      "mern_stack": {
+        "n": 3,
+        "mae": 1.68,
+        "pearson_r": 0.9974,
+        "exact_fit_pct": 66.7
+      },
+      "data_engineering": {
+        "n": 1,
+        "mae": 0.1,
+        "pearson_r": NaN,
+        "exact_fit_pct": 100.0
+      },
+      "hr": {
+        "n": 1,
+        "mae": 0.08,
+        "pearson_r": NaN,
+        "exact_fit_pct": 0.0
+      },
+      "computer_vision": {
+        "n": 1,
+        "mae": 1.34,
+        "pearson_r": NaN,
+        "exact_fit_pct": 100.0
+      }
+    },
+    "per_pair_type": {
+      "matched": {
+        "n": 10,
+        "mae": 1.42,
+        "pearson_r": 0.9402
+      }
+    },
+    "tool_behaviour": {
+      "few_shot_used_pct": 100.0,
+      "chromadb_weights_pct": 0.0,
+      "avg_retrieved_examples": 3.0,
+      "retrieval_hit_pct": 100.0,
+      "avg_confidence": 0.9583,
+      "high_confidence_pct": 100.0
+    }
+  },
+  "consistency": {},
+  "per_pair": [
+    {
+      "pair_id": "cal_009",
+      "gt_overall": 2.4,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Bilal Hussain",
+      "jd_role": "Data Scientist - 2 Years Experience",
+      "domain": "data_science",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.3,
+        "skills": 0.7,
+        "experience": 0.3,
+        "education": 0.8,
+        "self_evaluation": 0.3
+      },
+      "gt_tier": null,
+      "pred_overall": 5.22,
+      "pred_fit_level": "Moderate Fit",
+      "pred_section_scores": {
+        "basic_info": 0.35,
+        "education": 2.0,
+        "experience": 0.77,
+        "skills": 2.1,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_2",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is: \nOverall score: 5.22/10 \nFit level: Moderate Fit \nTop 3 strengths: \n1. The candidate has a strong educational background in Computer Science. \n2. The candidate has some relevant s",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 39453.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_015",
+      "gt_overall": 5.9,
+      "gt_fit": "Moderate Fit",
+      "candidate_name": "Khalid Mehmood",
+      "jd_role": "Python Developer - Mid Level with DevOps",
+      "domain": "python",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.3,
+        "skills": 1.8,
+        "experience": 2.1,
+        "education": 1.1,
+        "self_evaluation": 0.6
+      },
+      "gt_tier": null,
+      "pred_overall": 8.58,
+      "pred_fit_level": "Excellent Fit",
+      "pred_section_scores": {
+        "basic_info": 0.28,
+        "education": 1.05,
+        "experience": 3.5,
+        "skills": 3.5,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nOverall score: 8.58/10\nFit level: Good Fit\nTop 3 strengths: \n1. Relevant experience in Python development\n2. Strong educational background in Computer Science\n3. Presence of requ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 31875.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_018",
+      "gt_overall": 9.3,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Tariq Bashir",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "python",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.4,
+        "skills": 3.4,
+        "experience": 3.4,
+        "education": 1.4,
+        "self_evaluation": 0.7
+      },
+      "gt_tier": null,
+      "pred_overall": 8.13,
+      "pred_fit_level": "Good Fit",
+      "pred_section_scores": {
+        "basic_info": 0.28,
+        "education": 1.05,
+        "experience": 3.5,
+        "skills": 2.8,
+        "self_evaluation": 0.5
+      },
+      "pred_university_tier": "tier_1",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Tariq Bashir, has a total score of 8.13/10 for the role of Python Developer - Mid Level. \n\nThe breakdown of the scores is as follows:\n- Basic Info: 0.28/0.5\n- Educ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 48078.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_019",
+      "gt_overall": 9.7,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Zainab Hussain",
+      "jd_role": "Senior MERN Stack Developer",
+      "domain": "mern_stack",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "skills": 3.9,
+        "experience": 3.4,
+        "education": 1.4,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 9.15,
+      "pred_fit_level": "Excellent Fit",
+      "pred_section_scores": {
+        "basic_info": 0.35,
+        "education": 1.05,
+        "experience": 3.5,
+        "skills": 4.0,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 4.0,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate's overall score is 9.15/10. They have a strong fit for the Senior MERN Stack Developer role, with excellent experience and skills. However, they could improve their",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 52375.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_039",
+      "gt_overall": 1.6,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Lubna Tariq",
+      "jd_role": "MERN Stack Developer - Wrong Domain Applicant",
+      "domain": "mern_stack",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "skills": 0.2,
+        "experience": 0.3,
+        "education": 0.3,
+        "self_evaluation": 0.3
+      },
+      "gt_tier": null,
+      "pred_overall": 3.38,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 0.7,
+        "education": 1.05,
+        "experience": 1.35,
+        "skills": 0.28,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 4.0,
+        "experience": 3.0,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Lubna Tariq, has a total score of 3.38/10 for the role of MERN Stack Developer - Wrong Domain Applicant.\n\nThe breakdown of the scores is as follows:\n- Basic Info: ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 44188.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_040",
+      "gt_overall": 9.1,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Tariq Bashir",
+      "jd_role": "Python Developer - Overqualified for Mid Role",
+      "domain": "python",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.4,
+        "skills": 3.3,
+        "experience": 3.3,
+        "education": 1.4,
+        "self_evaluation": 0.7
+      },
+      "gt_tier": null,
+      "pred_overall": 8.13,
+      "pred_fit_level": "Good Fit",
+      "pred_section_scores": {
+        "basic_info": 0.28,
+        "education": 1.05,
+        "experience": 3.5,
+        "skills": 2.8,
+        "self_evaluation": 0.5
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nOverall score: 8.13/10\nFit level: Good Fit\nTop 3 strengths: \n1. Strong background in Python and Django, with significant experience and technical leadership skills.\n2. Relevant e",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 27578.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_046",
+      "gt_overall": 9.4,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Aisha Farhan",
+      "jd_role": "Data Engineer - Senior Level",
+      "domain": "data_engineering",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.4,
+        "skills": 3.3,
+        "experience": 3.8,
+        "education": 1.4,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 9.3,
+      "pred_fit_level": "Excellent Fit",
+      "pred_section_scores": {
+        "basic_info": 0.28,
+        "education": 1.27,
+        "experience": 4.0,
+        "skills": 3.5,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate, Aisha Farhan, has a total score of 9.30/10 for the role of Data Engineer - Senior Level. \n\nThe breakdown of the scores is as follows:\n- Basic Info: 0.28/0.5\n- Educ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 37125.0,
+      "error": null
+    },
+    {
+      "pair_id": "real_089",
+      "gt_overall": 4.5,
+      "gt_fit": "Moderate Fit",
+      "candidate_name": "Khizra Aziz",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Khizra Aziz.pdf",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "education": 2.5,
+        "experience": 1.0,
+        "skills": 0.5,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 4.58,
+      "pred_fit_level": "Weak Fit",
+      "pred_section_scores": {
+        "basic_info": 1.05,
+        "education": 2.55,
+        "experience": 0.51,
+        "skills": 0.47,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nOverall score: 4.58/10\nFit level: Weak Fit\nTop 3 strengths: \n1. The candidate has a degree in Human Resource Management, which is relevant to the HR domain.\n2. The candidate has ",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 38953.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_092",
+      "gt_overall": 0.25,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "Afzaal Hassan",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Afzaal Hassan.pdf",
+      "gt_scores": {
+        "basic_info": 0.0,
+        "education": 0.25,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 2.96,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.08,
+        "education": 1.06,
+        "experience": 1.57,
+        "skills": 0.0,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.75,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.25,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is: \nOverall score: 2.96/10 \nFit level: Poor Fit \nTop 3 strengths: \n1. Strong educational background in finance \n2. Proficient in financial management and team leadership \n3. Proven t",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 30828.0,
+      "error": null
+    },
+    {
+      "pair_id": "cross_102",
+      "gt_overall": 0.25,
+      "gt_fit": "Poor Fit",
+      "candidate_name": "HUMAIRA HAMEED",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "resume_source_type": "pdf",
+      "mapped_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Humaira_Hameed_638439691200604652.pdf",
+      "gt_scores": {
+        "basic_info": 0.25,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "gt_tier": null,
+      "pred_overall": 1.59,
+      "pred_fit_level": "Poor Fit",
+      "pred_section_scores": {
+        "basic_info": 0.05,
+        "education": 0.3,
+        "experience": 0.71,
+        "skills": 0.53,
+        "self_evaluation": 0.0
+      },
+      "pred_university_tier": "tier_2",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.25,
+        "education": 2.0,
+        "self_evaluation": 0.75
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nOverall score: 1.59/10\nFit level: Poor Fit\nTop 3 strengths: \n1. The candidate has a degree in Economics from Punjab University.\n2. The candidate has 6 years of experience in HR.\n",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 36219.0,
+      "error": null
+    }
+  ]
+}

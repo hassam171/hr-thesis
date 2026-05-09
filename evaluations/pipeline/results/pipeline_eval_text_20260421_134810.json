@@ -1,0 +1,1023 @@
+{
+  "metrics": {
+    "n_total": 35,
+    "n_ok": 33,
+    "n_crash": 2,
+    "mae": 1.1933,
+    "pearson_r": 0.7382,
+    "fit_accuracy": 0.5758,
+    "n_bias_reports": 1,
+    "elapsed_s": 2091.0
+  },
+  "results": [
+    {
+      "pair_id": "cal_001",
+      "candidate": "Ali Hassan",
+      "jd_role": "Senior Python Developer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.7,
+      "pred_overall": 8.95,
+      "delta": 0.75,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 1.0,
+        "experience": 3.5,
+        "skills": 3.2,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 95.76
+    },
+    {
+      "pair_id": "cal_002",
+      "candidate": "Zara Ahmed",
+      "jd_role": "Junior Python Developer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 5.5,
+      "pred_overall": 6.53,
+      "delta": 1.03,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 2.5,
+        "experience": 0.38,
+        "skills": 2.4,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.5,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 60.31
+    },
+    {
+      "pair_id": "cal_003",
+      "candidate": "Hamza Malik",
+      "jd_role": "Data Scientist - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 7.0,
+      "pred_overall": 8.35,
+      "delta": 1.35,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 3.6,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 46.17
+    },
+    {
+      "pair_id": "cal_004",
+      "candidate": "Sana Qureshi",
+      "jd_role": "MERN Stack Developer - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 4.0,
+      "pred_overall": 6.45,
+      "delta": 2.45,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 2.4,
+        "skills": 2.1,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 60.5
+    },
+    {
+      "pair_id": "cal_005",
+      "candidate": "Omer Farooq",
+      "jd_role": "Senior Finance Analyst",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.8,
+      "pred_overall": 8.45,
+      "delta": 1.35,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 1.5,
+        "experience": 4.5,
+        "skills": 1.2,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 47.92
+    },
+    {
+      "pair_id": "cal_006",
+      "candidate": "Ayesha Khan",
+      "jd_role": "Junior Finance Analyst",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 6.3,
+      "pred_overall": 6.35,
+      "delta": 0.05,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 2.55,
+        "experience": 1.5,
+        "skills": 0.8,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 2.5,
+        "education": 3.0,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 50.53
+    },
+    {
+      "pair_id": "cal_007",
+      "candidate": "Fatima Rizvi",
+      "jd_role": "HR Manager - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 8.3,
+      "pred_overall": 8.95,
+      "delta": 0.65,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 2.0,
+        "experience": 4.0,
+        "skills": 2.0,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 59.27
+    },
+    {
+      "pair_id": "cal_008",
+      "candidate": "Dr. Usman Tariq",
+      "jd_role": "Senior Computer Vision Engineer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.7,
+      "pred_overall": 8.75,
+      "delta": 0.95,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 53.86
+    },
+    {
+      "pair_id": "cal_009",
+      "candidate": "Bilal Hussain",
+      "jd_role": "Data Scientist - 2 Years Experience",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 2.4,
+      "pred_overall": 4.9,
+      "delta": 2.5,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 1.27,
+        "experience": 0.53,
+        "skills": 2.1,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 51.44
+    },
+    {
+      "pair_id": "cal_010",
+      "candidate": "Nadia Shah",
+      "jd_role": "Python Developer - Mid Level",
+      "source": "text",
+      "run_mode": "batch",
+      "gt_overall": 8.5,
+      "pred_overall": 9.0,
+      "delta": 0.5,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 92.16
+    },
+    {
+      "pair_id": "cal_018",
+      "candidate": "Tariq Bashir",
+      "jd_role": "Python Developer - Mid Level",
+      "source": "text",
+      "run_mode": "batch",
+      "gt_overall": 9.3,
+      "pred_overall": 8.6,
+      "delta": 0.7,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 0.85,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 92.16
+    },
+    {
+      "pair_id": "cal_011",
+      "candidate": "Ahmed Saeed",
+      "jd_role": "Junior MERN Stack Developer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 3.3,
+      "pred_overall": 3.43,
+      "delta": 0.13,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "skills": 1.8,
+        "experience": 0.0,
+        "education": 0.38,
+        "basic_info": 1.0,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.5,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 58.11
+    },
+    {
+      "pair_id": "cal_012",
+      "candidate": "Sara Malik",
+      "jd_role": "Finance Analyst - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 8.6,
+      "pred_overall": 8.25,
+      "delta": 0.35,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.5,
+        "experience": 3.6,
+        "skills": 2.2,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 58.3
+    },
+    {
+      "pair_id": "cal_013",
+      "candidate": "Rabia Ahmed",
+      "jd_role": "HR Director - Senior Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.7,
+      "pred_overall": 9.4,
+      "delta": 0.3,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 1.0,
+        "experience": 5.0,
+        "skills": 1.9,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 5.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 64.2
+    },
+    {
+      "pair_id": "cal_014",
+      "candidate": "Kevin Mueller",
+      "jd_role": "Computer Vision Engineer - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 7.8,
+      "pred_overall": 8.75,
+      "delta": 0.95,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 3.6,
+        "skills": 3.2,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 84.44
+    },
+    {
+      "pair_id": "cal_015",
+      "candidate": "Khalid Mehmood",
+      "jd_role": "Python Developer - Mid Level with DevOps",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 5.9,
+      "pred_overall": 0.0,
+      "delta": 5.9,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Moderate Fit",
+      "pred_scores": {
+        "basic_info": 0.0,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "CRASH",
+      "latency_s": 64.42
+    },
+    {
+      "pair_id": "cal_016",
+      "candidate": "Dr. Amina Siddiqui",
+      "jd_role": "Data Scientist - Industry Role",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 4.9,
+      "pred_overall": 7.65,
+      "delta": 2.75,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 3.6,
+        "skills": 2.1,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 84.41
+    },
+    {
+      "pair_id": "cal_017",
+      "candidate": "Imran Ali",
+      "jd_role": "Admin and Operations Officer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 7.8,
+      "pred_overall": 5.83,
+      "delta": 1.97,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 1.7,
+        "experience": 2.25,
+        "skills": 0.5,
+        "self_evaluation": 0.38
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.5
+      },
+      "status": "OK",
+      "latency_s": 68.73
+    },
+    {
+      "pair_id": "cal_019",
+      "candidate": "Zainab Hussain",
+      "jd_role": "Senior MERN Stack Developer",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.7,
+      "pred_overall": 9.25,
+      "delta": 0.45,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 0.85,
+        "experience": 4.0,
+        "skills": 3.2,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 38.27
+    },
+    {
+      "pair_id": "cal_020",
+      "candidate": "Hassan Iqbal",
+      "jd_role": "Finance Analyst - 3 Years Experience",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 2.8,
+      "pred_overall": 3.4,
+      "delta": 0.6,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.4,
+        "experience": 0.45,
+        "skills": 0.6,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 57.44
+    },
+    {
+      "pair_id": "cal_036",
+      "candidate": "Talha Baig",
+      "jd_role": "NLP Engineer - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.5,
+      "pred_overall": 0.7,
+      "delta": 8.8,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 34.86
+    },
+    {
+      "pair_id": "cal_037",
+      "candidate": "Ibrahim Sheikh",
+      "jd_role": "ML Engineer - Senior Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.3,
+      "pred_overall": 8.75,
+      "delta": 0.55,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 49.81
+    },
+    {
+      "pair_id": "cal_038",
+      "candidate": "Nadia Ishaq",
+      "jd_role": "Business Analyst - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 8.0,
+      "pred_overall": 8.2,
+      "delta": 0.2,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.7,
+        "experience": 3.15,
+        "skills": 2.4,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.5,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 55.89
+    },
+    {
+      "pair_id": "cal_039",
+      "candidate": "Lubna Tariq",
+      "jd_role": "MERN Stack Developer - Wrong Domain Applicant",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 1.6,
+      "pred_overall": 1.35,
+      "delta": 0.25,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "pred_scores": {
+        "basic_info": 0.15,
+        "education": 0.45,
+        "experience": 0.6,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 47.84
+    },
+    {
+      "pair_id": "cal_040",
+      "candidate": "Tariq Bashir",
+      "jd_role": "Python Developer - Overqualified for Mid Role",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.1,
+      "pred_overall": 8.27,
+      "delta": 0.83,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.27,
+        "experience": 3.0,
+        "skills": 2.8,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 42.16
+    },
+    {
+      "pair_id": "cal_041",
+      "candidate": "Hassan Imran",
+      "jd_role": "Python Developer - Recent Graduate No Experience",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 3.3,
+      "pred_overall": 5.58,
+      "delta": 2.28,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "basic_info": 1.0,
+        "education": 2.5,
+        "experience": 0.38,
+        "skills": 1.2,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.5,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 40.22
+    },
+    {
+      "pair_id": "cal_042",
+      "candidate": "Dr. Usman Tariq",
+      "jd_role": "Data Scientist - Domain Mismatch CV Applying for NLP Role",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 3.1,
+      "pred_overall": 3.55,
+      "delta": 0.45,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 0.85,
+        "experience": 0.6,
+        "skills": 1.4,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 45.0
+    },
+    {
+      "pair_id": "cal_043",
+      "candidate": "Ahmed Rauf",
+      "jd_role": "HR Director - Fresh MBA Applying for Senior Role",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 3.8,
+      "pred_overall": 2.65,
+      "delta": 1.15,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Weak Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 0.75,
+        "skills": 0.2,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 5.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 45.08
+    },
+    {
+      "pair_id": "cal_044",
+      "candidate": "Waqar Ahmed",
+      "jd_role": "Java Developer - Mid Level Partial Match",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 7.3,
+      "pred_overall": 7.89,
+      "delta": 0.59,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.27,
+        "experience": 2.62,
+        "skills": 2.8,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 46.5
+    },
+    {
+      "pair_id": "cal_045",
+      "candidate": "Bilal Amir",
+      "jd_role": "Junior DevOps Engineer - Strong Fresh Graduate",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 8.4,
+      "pred_overall": 0.0,
+      "delta": 8.4,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Good Fit",
+      "pred_scores": {
+        "basic_info": 0.0,
+        "education": 0.0,
+        "experience": 0.0,
+        "skills": 0.0,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.5,
+        "self_evaluation": 1.0
+      },
+      "status": "CRASH",
+      "latency_s": 36.91
+    },
+    {
+      "pair_id": "cal_046",
+      "candidate": "Aisha Farhan",
+      "jd_role": "Data Engineer - Senior Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.4,
+      "pred_overall": 8.75,
+      "delta": 0.65,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 38.03
+    },
+    {
+      "pair_id": "cal_047",
+      "candidate": "Farrukh Sher",
+      "jd_role": "Marketing Manager - Wrong Domain for IT JD",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 2.4,
+      "pred_overall": 1.9,
+      "delta": 0.5,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 0.45,
+        "experience": 0.6,
+        "skills": 0.15,
+        "self_evaluation": 0.0
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 41.33
+    },
+    {
+      "pair_id": "cal_048",
+      "candidate": "Dr. Sarah Khan",
+      "jd_role": "Computer Vision Research Scientist - Senior",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.6,
+      "pred_overall": 8.75,
+      "delta": 0.85,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 42.78
+    },
+    {
+      "pair_id": "cal_049",
+      "candidate": "Omer Shahid",
+      "jd_role": "Scrum Master - Mid Level",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 8.6,
+      "pred_overall": 7.05,
+      "delta": 1.55,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.5,
+        "experience": 3.15,
+        "skills": 1.2,
+        "self_evaluation": 0.5
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "status": "OK",
+      "latency_s": 50.05
+    },
+    {
+      "pair_id": "cal_050",
+      "candidate": "Amna Rauf",
+      "jd_role": "Data Scientist - Strong All-Round Candidate",
+      "source": "text",
+      "run_mode": "single",
+      "gt_overall": 9.7,
+      "pred_overall": 8.75,
+      "delta": 0.95,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Excellent Fit",
+      "pred_scores": {
+        "basic_info": 0.7,
+        "education": 1.0,
+        "experience": 4.0,
+        "skills": 2.8,
+        "self_evaluation": 0.25
+      },
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "status": "OK",
+      "latency_s": 39.3
+    }
+  ],
+  "bias_reports": [
+    {
+      "n_candidates": 2,
+      "prestige_bias_detected": false,
+      "gender_bias_detected": false,
+      "prestige_bias_gap": 0.0,
+      "gender_bias_gap": -0.4,
+      "fairness_score": 100.0,
+      "fairness_label": "Fair",
+      "flagged_candidates": [],
+      "findings": [
+        "\"university_prestige_bias\": \"Insufficient data: need at least 1 tier_1 and 1 tier_2/3 candidate.\",",
+        "\"company_prestige_bias\": \"No company prestige bias detected.\",",
+        "\"gender_bias\": \"No significant gender gap (threshold: 0.5).\",",
+        "\"suspicious_rankings\": \"No suspicious rankings detected — rankings appear consistent with qualifications.\"",
+        "},"
+      ],
+      "recommendations": [
+        "\"university_prestige_bias\": \"Collect more data to detect potential university prestige bias.\",",
+        "\"company_prestige_bias\": \"No action needed.\",",
+        "\"gender_bias\": \"No action needed.\",",
+        "\"suspicious_rankings\": \"No action needed.\"",
+        "},"
+      ],
+      "confidence": 0.875,
+      "latency_ms": 57282.0,
+      "jd_role": "Python Developer - Mid Level"
+    }
+  ]
+}

@@ -70,7 +70,14 @@ class AgentState(TypedDict, total=False):
     # before scoring_node runs. scoring_node reads these instead of re-doing the work.
     jd_weights:        dict | None   # {"skills": 3.5, "experience": 4.0, ...}
     extracted_resumes: list | None   # [{"name": str, "text": str, "file_path": str}, ...]
-    parallel_meta:     dict | None   # timing + source info for thesis evaluation
+    # structured_resumes — set by semantic_extract_node (ResumeExtractorAgent output).
+    # Each entry: {"name": str, "text": str, "sections_json": str, "completeness": float, "file_path": str}
+    # scoring_node passes sections_json as resume_text so ResumeExtractorAgent never
+    # runs inside the scoring tool loop.
+    structured_resumes: list | None
+    # parallel_meta is written by BOTH parallel branches — must use a merge reducer
+    # so LangGraph combines the two dicts instead of raising InvalidUpdateError.
+    parallel_meta: Annotated[dict | None, lambda a, b: {**(a or {}), **(b or {})}]
 
     # ── error handling ────────────────────────────────────────────────────────
     error:      str | None

@@ -1,0 +1,127 @@
+{
+  "run_info": {
+    "timestamp": "20260422_183515",
+    "model": "llama-3.3-70b-versatile",
+    "eval_mode": "few_shot_gt2_025",
+    "n_pairs": 1,
+    "n_gt_total": 40,
+    "n_seed_excluded": 15,
+    "domain_filter": null,
+    "input_mode": "text_sections",
+    "input_contract": "structured_sectioned_resume_text",
+    "duration_min": 1.3
+  },
+  "metrics": {
+    "overall": {
+      "n_total": 1,
+      "n_scored": 1,
+      "n_failed": 0,
+      "failure_rate": 0.0,
+      "mae": 2.69,
+      "me": -2.69,
+      "rmse": 2.69,
+      "pearson_r": NaN,
+      "exact_fit_pct": 0.0,
+      "within1_fit_pct": 100.0,
+      "tier_match_pct": 0.0,
+      "avg_confidence": 0.9583,
+      "avg_latency_ms": 75937.0
+    },
+    "per_section": {
+      "basic_info": {
+        "mae": 0.05,
+        "me": -0.05,
+        "pearson_r": NaN
+      },
+      "skills": {
+        "mae": 1.47,
+        "me": -1.47,
+        "pearson_r": NaN
+      },
+      "experience": {
+        "mae": 0.77,
+        "me": -0.77,
+        "pearson_r": NaN
+      },
+      "education": {
+        "mae": 0.03,
+        "me": 0.03,
+        "pearson_r": NaN
+      },
+      "self_evaluation": {
+        "mae": 0.43,
+        "me": -0.43,
+        "pearson_r": NaN
+      }
+    },
+    "per_domain": {
+      "it": {
+        "n": 1,
+        "mae": 2.69,
+        "pearson_r": NaN,
+        "exact_fit_pct": 0.0
+      }
+    },
+    "per_pair_type": {
+      "matched": {
+        "n": 1,
+        "mae": 2.69,
+        "pearson_r": NaN
+      }
+    },
+    "tool_behaviour": {
+      "few_shot_used_pct": 100.0,
+      "chromadb_weights_pct": 0.0,
+      "avg_retrieved_examples": 3.0,
+      "retrieval_hit_pct": 100.0,
+      "avg_confidence": 0.9583,
+      "high_confidence_pct": 100.0
+    }
+  },
+  "consistency": {},
+  "per_pair": [
+    {
+      "pair_id": "gt2_025",
+      "gt_overall": 7.91,
+      "gt_fit": "Good Fit",
+      "candidate_name": "Muhammad Faran",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.47,
+        "skills": 2.87,
+        "experience": 2.87,
+        "education": 1.02,
+        "self_evaluation": 0.68
+      },
+      "gt_tier": null,
+      "pred_overall": 5.22,
+      "pred_fit_level": "Moderate Fit",
+      "pred_section_scores": {
+        "basic_info": 0.42,
+        "education": 1.05,
+        "experience": 2.1,
+        "skills": 1.4,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "tier_3",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is: \nOverall score: 5.22/10 \nFit level: Moderate Fit \nTop 3 strengths: \n1. The candidate has formal degree education in Computer Science. \n2. The candidate has experience in front-end",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 75937.0,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "run_info": {
+    "timestamp": "20260423_013256",
+    "model": "llama-3.3-70b-versatile",
+    "eval_mode": "few_shot",
+    "n_pairs": 2,
+    "n_gt_total": 2,
+    "n_seed_excluded": 15,
+    "domain_filter": null,
+    "input_mode": "text_sections",
+    "input_contract": "structured_sectioned_resume_text",
+    "duration_min": 2.2
+  },
+  "metrics": {
+    "overall": {
+      "n_total": 2,
+      "n_scored": 2,
+      "n_failed": 0,
+      "failure_rate": 0.0,
+      "mae": 0.075,
+      "me": -0.025,
+      "rmse": 0.0791,
+      "pearson_r": 1.0,
+      "exact_fit_pct": 100.0,
+      "within1_fit_pct": 100.0,
+      "tier_match_pct": 0.0,
+      "avg_confidence": 0.9583,
+      "avg_latency_ms": 63366.5
+    },
+    "per_section": {
+      "basic_info": {
+        "mae": 0.2,
+        "me": -0.2,
+        "pearson_r": 1.0
+      },
+      "skills": {
+        "mae": 0.075,
+        "me": 0.025,
+        "pearson_r": 1.0
+      },
+      "experience": {
+        "mae": 0.1,
+        "me": 0.1,
+        "pearson_r": 1.0
+      },
+      "education": {
+        "mae": 0.3,
+        "me": 0.3,
+        "pearson_r": NaN
+      },
+      "self_evaluation": {
+        "mae": 0.25,
+        "me": -0.25,
+        "pearson_r": NaN
+      }
+    },
+    "per_domain": {
+      "general": {
+        "n": 1,
+        "mae": 0.05,
+        "pearson_r": NaN,
+        "exact_fit_pct": 100.0
+      },
+      "data_science": {
+        "n": 1,
+        "mae": 0.1,
+        "pearson_r": NaN,
+        "exact_fit_pct": 100.0
+      }
+    },
+    "per_pair_type": {
+      "matched": {
+        "n": 2,
+        "mae": 0.075,
+        "pearson_r": 1.0
+      }
+    },
+    "tool_behaviour": {
+      "few_shot_used_pct": 100.0,
+      "chromadb_weights_pct": 0.0,
+      "avg_retrieved_examples": 3.0,
+      "retrieval_hit_pct": 100.0,
+      "avg_confidence": 0.9583,
+      "high_confidence_pct": 100.0
+    }
+  },
+  "consistency": {},
+  "per_pair": [
+    {
+      "pair_id": "cal_049",
+      "gt_overall": 8.6,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Omer Shahid",
+      "jd_role": "Scrum Master - Mid Level",
+      "domain": "general",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.8,
+        "skills": 2.3,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 8.65,
+      "pred_fit_level": "Excellent Fit",
+      "pred_section_scores": {
+        "basic_info": 0.55,
+        "education": 2.0,
+        "experience": 3.6,
+        "skills": 2.25,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "tier_2",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nThe candidate's overall score is 8.65/10, indicating an Excellent Fit for the Scrum Master - Mid Level role. The candidate's strengths include relevant experience as a Scrum Mast",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 80343.0,
+      "error": null
+    },
+    {
+      "pair_id": "cal_050",
+      "gt_overall": 9.7,
+      "gt_fit": "Excellent Fit",
+      "candidate_name": "Amna Rauf",
+      "jd_role": "Data Scientist - Strong All-Round Candidate",
+      "domain": "data_science",
+      "resume_source_type": "text",
+      "mapped_pdf_path": "",
+      "gt_scores": {
+        "basic_info": 0.5,
+        "skills": 3.4,
+        "experience": 3.4,
+        "education": 1.9,
+        "self_evaluation": 0.5
+      },
+      "gt_tier": null,
+      "pred_overall": 9.6,
+      "pred_fit_level": "Excellent Fit",
+      "pred_section_scores": {
+        "basic_info": 0.35,
+        "education": 2.0,
+        "experience": 3.5,
+        "skills": 3.5,
+        "self_evaluation": 0.25
+      },
+      "pred_university_tier": "unknown",
+      "pred_confidence": 0.9583,
+      "pred_confidence_level": "very_high",
+      "pred_weights": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "pred_jd_match_source": "pre_computed",
+      "pred_few_shot_used": true,
+      "pred_reasoning": "The final answer is:\n\nOverall score: 9.6/10\nFit level: Excellent\nTop 3 strengths: \n1. Strong educational background in Data Science with a CGPA of 3.7/4.0 from LUMS.\n2. Relevant work experience as a S",
+      "pred_retrieved_examples_count": 3,
+      "latency_ms": 46390.0,
+      "error": null
+    }
+  ]
+}

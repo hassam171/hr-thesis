@@ -1,0 +1,3362 @@
+{
+  "run_info": {
+    "timestamp": "20260428_102010",
+    "mode": "full",
+    "delay_s": 4.0,
+    "input_file": "C:\\my_thesis_project\\evaluations\\system\\inputs\\pipeline_input_72_pdf_pairs.json",
+    "pair_range": {
+      "mode": "full",
+      "total_in_input": 72,
+      "start_1based": 18,
+      "end_1based_inclusive": 34,
+      "n_run": 17
+    }
+  },
+  "metrics": {
+    "n_pairs": 17,
+    "score_mae": 0.8276,
+    "fit_accuracy": 0.6471,
+    "avg_scoring_retrieved_examples_count": 3.0,
+    "avg_weight_few_shots_used": 2.882,
+    "explain_append_rate": 1.0,
+    "extraction_n_scored": 17,
+    "extraction_overall_avg": 0.9249,
+    "extraction_scalar_avg": 1.0,
+    "extraction_skill_f1_avg": 0.5597,
+    "n_negative_checks": 0,
+    "negative_checks_passed": 0
+  },
+  "negative_checks": [],
+  "pair_results": [
+    {
+      "pair_id": "gt2_033",
+      "candidate_name": "SAIRA KAUSAR",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\SAIRA KAUSAR.pdf",
+      "latency_s": 116.58,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_025"
+        ],
+        "confidence": 0.7483,
+        "latency_ms": 6157.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.25,
+        "gt_overall": 2.76,
+        "sa_overall": 2.8,
+        "abs_err_vs_gt": 1.49,
+        "abs_err_sa_vs_gt": 0.04,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.272,
+            "gt": 0.24
+          },
+          "experience": {
+            "pred": 0.505,
+            "gt": 0.05
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.2
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.35,
+          "skills": 0.032,
+          "experience": 0.455,
+          "education": 0.02,
+          "self_evaluation": 0.2
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_045",
+        "new_resume_uid": "RID_013",
+        "extraction_gt_id": 25,
+        "extraction_gt_file_name": "SAIRA KAUSAR.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 25,
+        "file_name": "SAIRA KAUSAR.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.6667,
+            "recall": 0.5,
+            "f1": 0.5714,
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.7273,
+          "recall": 0.5,
+          "f1": 0.5926,
+          "tp": 8,
+          "fp": 3,
+          "fn": 8
+        },
+        "skill_f1_overall": 0.5926,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9348
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Saira Kausar**\nRole: HR Manager - Mid Level\n\n**Overall Score: 4.2 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education        "
+    },
+    {
+      "pair_id": "gt2_034",
+      "candidate_name": "Sana Ameer",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Sana Ameer.pdf",
+      "latency_s": 166.61,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_025"
+        ],
+        "confidence": 0.7483,
+        "latency_ms": 4453.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.03,
+        "gt_overall": 1.89,
+        "sa_overall": 2.18,
+        "abs_err_vs_gt": 2.14,
+        "abs_err_sa_vs_gt": 0.29,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.1
+          },
+          "skills": {
+            "pred": 0.152,
+            "gt": 0.16
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.05
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.52
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.3
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.05,
+          "skills": 0.008,
+          "experience": 0.4,
+          "education": 0.33,
+          "self_evaluation": 0.3
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_046",
+        "new_resume_uid": "RID_014",
+        "extraction_gt_id": 26,
+        "extraction_gt_file_name": "Sana Ameer.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 26,
+        "file_name": "Sana Ameer.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333,
+            "tp": 1,
+            "fp": 1,
+            "fn": 3
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.25,
+          "recall": 0.125,
+          "f1": 0.1667,
+          "tp": 1,
+          "fp": 3,
+          "fn": 7
+        },
+        "skill_f1_overall": 0.1667,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8667
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Sana Ameer**\nRole: HR Manager - Mid Level\n\n**Overall Score: 4.0 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education          "
+    },
+    {
+      "pair_id": "gt2_035",
+      "candidate_name": "Shaaban Ali",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\Shaaban Ali.pdf",
+      "latency_s": 123.48,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_025"
+        ],
+        "confidence": 0.7483,
+        "latency_ms": 4547.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.05,
+        "gt_overall": 4.88,
+        "sa_overall": 4.63,
+        "abs_err_vs_gt": 0.83,
+        "abs_err_sa_vs_gt": 0.25,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.68
+          },
+          "skills": {
+            "pred": 0.36,
+            "gt": 0.44
+          },
+          "experience": {
+            "pred": 0.4875,
+            "gt": 0.45
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.52
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.53,
+          "skills": 0.08,
+          "experience": 0.0375,
+          "education": 0.18,
+          "self_evaluation": 0.52
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 1.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_047",
+        "new_resume_uid": "RID_015",
+        "extraction_gt_id": 27,
+        "extraction_gt_file_name": "Shaaban Ali.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 27,
+        "file_name": "Shaaban Ali.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "skill_f1_overall": 0.9,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.984
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Shaaban Ali**\nRole: HR Manager - Mid Level\n\n**Overall Score: 4.0 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education         "
+    },
+    {
+      "pair_id": "gt2_031",
+      "candidate_name": "Ahtasham Zafar",
+      "jd_role": "Junior Finance Analyst",
+      "domain": "finance",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ahtasham Zafar.pdf",
+      "latency_s": 130.11,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 2,
+        "few_shot_ids": [
+          "jd_030",
+          "jd_032"
+        ],
+        "confidence": 0.6925,
+        "latency_ms": 4360.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.65,
+        "gt_overall": 7.34,
+        "sa_overall": 6.75,
+        "abs_err_vs_gt": 0.69,
+        "abs_err_sa_vs_gt": 0.59,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Good Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.68
+          },
+          "skills": {
+            "pred": 0.16,
+            "gt": 0.82
+          },
+          "experience": {
+            "pred": 0.9,
+            "gt": 0.82
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.32,
+          "skills": 0.66,
+          "experience": 0.08,
+          "education": 0.32,
+          "self_evaluation": 0.52
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_043",
+        "new_resume_uid": "RID_002",
+        "extraction_gt_id": 2,
+        "extraction_gt_file_name": "Ahtasham Zafar.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 2,
+        "file_name": "Ahtasham Zafar.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5455,
+          "tp": 3,
+          "fp": 0,
+          "fn": 5
+        },
+        "skill_f1_overall": 0.5455,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.9273
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Ahtasham Zafar**\nRole: Junior Finance Analyst\n\n**Overall Score: 6.7 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education "
+    },
+    {
+      "pair_id": "gt2_032",
+      "candidate_name": "Omar Ur Rasool Al Shafiq",
+      "jd_role": "Junior Finance Analyst",
+      "domain": "finance",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Omar Ur Rasool Al Shafiq.pdf",
+      "latency_s": 184.89,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 2,
+        "few_shot_ids": [
+          "jd_030",
+          "jd_032"
+        ],
+        "confidence": 0.6925,
+        "latency_ms": 7531.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.65,
+        "gt_overall": 7.67,
+        "sa_overall": 7.25,
+        "abs_err_vs_gt": 1.02,
+        "abs_err_sa_vs_gt": 0.42,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Good Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.68
+          },
+          "skills": {
+            "pred": 0.32,
+            "gt": 0.952
+          },
+          "experience": {
+            "pred": 0.9,
+            "gt": 0.82
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.5,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.32,
+          "skills": 0.632,
+          "experience": 0.08,
+          "education": 0.02,
+          "self_evaluation": 0.02
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_044",
+        "new_resume_uid": "RID_005",
+        "extraction_gt_id": 5,
+        "extraction_gt_file_name": "Omar Ur Rasool Al Shafiq.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 5,
+        "file_name": "Omar Ur Rasool Al Shafiq.pdf",
+        "domain": "Finance CVs",
+        "role": "Assistant manager finance",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.3333,
+          "recall": 0.125,
+          "f1": 0.1818,
+          "tp": 1,
+          "fp": 2,
+          "fn": 7
+        },
+        "skill_f1_overall": 0.1818,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8691
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Omar Ur Rasool Al Shafiq**\nRole: Junior Finance Analyst\n\n**Overall Score: 6.7 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • "
+    },
+    {
+      "pair_id": "cross_098",
+      "candidate_name": "Muhammad Rehan Qureshi",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Finance officer\\Muhammad Rehan Qureshi.pdf",
+      "latency_s": 181.11,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_005",
+          "jd_001"
+        ],
+        "confidence": 0.8435,
+        "latency_ms": 9954.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 2.57,
+        "gt_overall": 2.25,
+        "sa_overall": 2.23,
+        "abs_err_vs_gt": 0.32,
+        "abs_err_sa_vs_gt": 0.02,
+        "pred_fit": "Poor Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.0486,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.2
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.4444
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.3333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.1833,
+          "skills": 0.0486,
+          "experience": 0.25,
+          "education": 0.0056,
+          "self_evaluation": 0.3333
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 3.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 0.75,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.25,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.25,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.25,
+          "self_evaluation": 1.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_008",
+        "new_resume_uid": "RID_007",
+        "extraction_gt_id": 19,
+        "extraction_gt_file_name": "Muhammad Rehan Qureshi.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 19,
+        "file_name": "Muhammad Rehan Qureshi.pdf",
+        "domain": "Finance CVs",
+        "role": "Finance officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714,
+            "tp": 2,
+            "fp": 0,
+            "fn": 3
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.4667,
+          "f1": 0.6364,
+          "tp": 7,
+          "fp": 0,
+          "fn": 8
+        },
+        "skill_f1_overall": 0.6364,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.9418
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Muhammad Rehan Qureshi**\nRole: Junior MERN Stack Developer\n\n**Overall Score: 2.6 / 10.0**  [██░░░░░░░░]\nFit Level: **Poor Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Ed"
+    },
+    {
+      "pair_id": "cross_099",
+      "candidate_name": "Sabahat Zahra",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Finance officer\\Sabahat Zahra.pdf",
+      "latency_s": 157.31,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_002",
+          "jd_005",
+          "jd_001"
+        ],
+        "confidence": 0.8435,
+        "latency_ms": 14172.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.42,
+        "gt_overall": 2.0,
+        "sa_overall": 1.59,
+        "abs_err_vs_gt": 1.42,
+        "abs_err_sa_vs_gt": 0.41,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Poor Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.3333
+          },
+          "skills": {
+            "pred": 0.0571,
+            "gt": 0.0
+          },
+          "experience": {
+            "pred": 0.448,
+            "gt": 0.2
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.3333
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.3333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.1833,
+          "skills": 0.0571,
+          "experience": 0.248,
+          "education": 0.5167,
+          "self_evaluation": 0.0833
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.5,
+          "experience": 2.5,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.75,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.25,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.25,
+          "skills": 0.5,
+          "experience": 0.0,
+          "education": 0.25,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_009",
+        "new_resume_uid": "RID_008",
+        "extraction_gt_id": 20,
+        "extraction_gt_file_name": "Sabahat Zahra.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 20,
+        "file_name": "Sabahat Zahra.pdf",
+        "domain": "Finance CVs",
+        "role": "Finance officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 8
+        },
+        "skill_f1_overall": 0.5,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.92
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Sabahat Zahra**\nRole: Junior MERN Stack Developer\n\n**Overall Score: 3.4 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Skills               0.20 / 3.5  (5%)\n  • Basic Info  "
+    },
+    {
+      "pair_id": "gt2_017",
+      "candidate_name": "Asadullah Aziz",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Asadullah Aziz.pdf",
+      "latency_s": 122.39,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 8203.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 5.36,
+        "gt_overall": 5.32,
+        "sa_overall": 4.98,
+        "abs_err_vs_gt": 0.04,
+        "abs_err_sa_vs_gt": 0.34,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.0,
+            "gt": 0.6
+          },
+          "experience": {
+            "pred": 0.644,
+            "gt": 0.25
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.6833
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.1
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.64,
+          "skills": 0.6,
+          "experience": 0.394,
+          "education": 0.3167,
+          "self_evaluation": 0.15
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_029",
+        "new_resume_uid": "RID_029",
+        "extraction_gt_id": 41,
+        "extraction_gt_file_name": "Asadullah Aziz.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 41,
+        "file_name": "Asadullah Aziz.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 23
+        },
+        "skill_f1_overall": 0.0,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.84
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Asadullah Aziz**\nRole: Junior Python Developer\n\n**Overall Score: 5.4 / 10.0**  [█████░░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education"
+    },
+    {
+      "pair_id": "gt2_018",
+      "candidate_name": "Asif Masood",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Asif Masood.pdf",
+      "latency_s": 106.02,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3719.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.15,
+        "gt_overall": 4.4,
+        "sa_overall": 2.6,
+        "abs_err_vs_gt": 0.25,
+        "abs_err_sa_vs_gt": 1.8,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.0
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.3333
+          },
+          "experience": {
+            "pred": 0.2,
+            "gt": 0.5
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.0,
+          "skills": 0.2833,
+          "experience": 0.3,
+          "education": 0.4333,
+          "self_evaluation": 0.1333
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_030",
+        "new_resume_uid": "RID_030",
+        "extraction_gt_id": 42,
+        "extraction_gt_file_name": "Asif Masood.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 42,
+        "file_name": "Asif Masood.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.6667,
+            "recall": 0.5,
+            "f1": 0.5714,
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tp": 2,
+          "fp": 1,
+          "fn": 3
+        },
+        "skill_f1_overall": 0.5,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 60.0,
+        "completeness_ae": null,
+        "overall_score": 0.92
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Asif Masood**\nRole: Junior Python Developer\n\n**Overall Score: 4.2 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education       "
+    },
+    {
+      "pair_id": "gt2_019",
+      "candidate_name": "Asim Mushtaq",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Asim Mushtaq.pdf",
+      "latency_s": 118.83,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3954.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.15,
+        "gt_overall": 4.37,
+        "sa_overall": 3.55,
+        "abs_err_vs_gt": 0.22,
+        "abs_err_sa_vs_gt": 0.82,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.2833
+          },
+          "experience": {
+            "pred": 0.2,
+            "gt": 0.4
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.64,
+          "skills": 0.2333,
+          "experience": 0.2,
+          "education": 0.4333,
+          "self_evaluation": 0.1333
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_031",
+        "new_resume_uid": "RID_031",
+        "extraction_gt_id": 43,
+        "extraction_gt_file_name": "Asim Mushtaq.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 43,
+        "file_name": "Asim Mushtaq.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 8
+        },
+        "skill_f1_overall": 0.5,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 70.0,
+        "completeness_ae": null,
+        "overall_score": 0.92
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Asim Mushtaq**\nRole: Junior Python Developer\n\n**Overall Score: 4.2 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education      "
+    },
+    {
+      "pair_id": "gt2_020",
+      "candidate_name": "Asjad Rehman",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Asjad Rehman.pdf",
+      "latency_s": 101.94,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3297.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.43,
+        "gt_overall": 4.97,
+        "sa_overall": 4.7,
+        "abs_err_vs_gt": 0.54,
+        "abs_err_sa_vs_gt": 0.27,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.1667
+          },
+          "experience": {
+            "pred": 0.552,
+            "gt": 0.9
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.1
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 1.49,
+          "skills": 0.1167,
+          "experience": 0.348,
+          "education": 0.4333,
+          "self_evaluation": 0.15
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_032",
+        "new_resume_uid": "RID_032",
+        "extraction_gt_id": 44,
+        "extraction_gt_file_name": "Asjad Rehman.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 44,
+        "file_name": "Asjad Rehman.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "tp": 5,
+            "fp": 0,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.7143,
+          "recall": 0.8333,
+          "f1": 0.7692,
+          "tp": 5,
+          "fp": 2,
+          "fn": 1
+        },
+        "skill_f1_overall": 0.7692,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9631
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Asjad Rehman**\nRole: Junior Python Developer\n\n**Overall Score: 4.4 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education       "
+    },
+    {
+      "pair_id": "gt2_021",
+      "candidate_name": "Azeem Zahid",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Azeem Zahid.pdf",
+      "latency_s": 114.25,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3703.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.12,
+        "gt_overall": 6.37,
+        "sa_overall": 5.53,
+        "abs_err_vs_gt": 0.25,
+        "abs_err_sa_vs_gt": 0.84,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.4,
+            "gt": 0.6
+          },
+          "experience": {
+            "pred": 0.568,
+            "gt": 0.65
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.7333
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1667
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.64,
+          "skills": 0.2,
+          "experience": 0.082,
+          "education": 0.2667,
+          "self_evaluation": 0.1667
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_033",
+        "new_resume_uid": "RID_033",
+        "extraction_gt_id": 45,
+        "extraction_gt_file_name": "Azeem Zahid.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 45,
+        "file_name": "Azeem Zahid.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.6923,
+            "recall": 1.0,
+            "f1": 0.8182,
+            "tp": 9,
+            "fp": 4,
+            "fn": 0
+          },
+          "tools": {
+            "precision": 0.3333,
+            "recall": 0.3333,
+            "f1": 0.3333,
+            "tp": 1,
+            "fp": 2,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6316,
+          "recall": 0.6667,
+          "f1": 0.6486,
+          "tp": 12,
+          "fp": 7,
+          "fn": 6
+        },
+        "skill_f1_overall": 0.6486,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9438
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Azeem Zahid**\nRole: Junior Python Developer\n\n**Overall Score: 6.1 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education   "
+    },
+    {
+      "pair_id": "gt2_027",
+      "candidate_name": "ASIMA HABIB",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\ASIMA HABIB.pdf",
+      "latency_s": 130.47,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 9281.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.4,
+        "gt_overall": 4.07,
+        "sa_overall": 3.67,
+        "abs_err_vs_gt": 0.67,
+        "abs_err_sa_vs_gt": 0.4,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.0,
+            "gt": 0.2667
+          },
+          "experience": {
+            "pred": 0.2,
+            "gt": 0.25
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.1667
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 1.49,
+          "skills": 0.2667,
+          "experience": 0.05,
+          "education": 0.4333,
+          "self_evaluation": 0.0833
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_039",
+        "new_resume_uid": "RID_047",
+        "extraction_gt_id": 59,
+        "extraction_gt_file_name": "ASIMA HABIB.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 59,
+        "file_name": "ASIMA HABIB.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "tp": 5,
+          "fp": 0,
+          "fn": 3
+        },
+        "skill_f1_overall": 0.7692,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 70.0,
+        "completeness_ae": null,
+        "overall_score": 0.9631
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — ASIMA HABIB**\nRole: Junior Python Developer\n\n**Overall Score: 3.4 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education        "
+    },
+    {
+      "pair_id": "gt2_028",
+      "candidate_name": "Azam Hussain",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\AZAM HUSSAIN.pdf",
+      "latency_s": 92.36,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3484.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.26,
+        "gt_overall": 3.84,
+        "sa_overall": 3.76,
+        "abs_err_vs_gt": 0.42,
+        "abs_err_sa_vs_gt": 0.08,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.4
+          },
+          "skills": {
+            "pred": 0.07,
+            "gt": 0.2667
+          },
+          "experience": {
+            "pred": 0.55,
+            "gt": 0.4
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.2267
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.25,
+          "skills": 0.1967,
+          "experience": 0.15,
+          "education": 0.2833,
+          "self_evaluation": 0.0233
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_040",
+        "new_resume_uid": "RID_048",
+        "extraction_gt_id": 60,
+        "extraction_gt_file_name": "AZAM HUSSAIN.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 60,
+        "file_name": "AZAM HUSSAIN.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 0.7143,
+            "recall": 0.5556,
+            "f1": 0.625,
+            "tp": 5,
+            "fp": 2,
+            "fn": 4
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.48,
+          "f1": 0.6486,
+          "tp": 12,
+          "fp": 0,
+          "fn": 13
+        },
+        "skill_f1_overall": 0.6486,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "job_recall": {
+          "recall": 0.5,
+          "matched": 1,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8638
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — AZAM HUSSAIN**\nRole: Junior Python Developer\n\n**Overall Score: 4.3 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education       "
+    },
+    {
+      "pair_id": "gt2_029",
+      "candidate_name": "Arslan Ali",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Arslan Ali.pdf",
+      "latency_s": 143.7,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 4766.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.07,
+        "gt_overall": 6.97,
+        "sa_overall": 6.1,
+        "abs_err_vs_gt": 0.9,
+        "abs_err_sa_vs_gt": 0.87,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.4,
+            "gt": 0.6
+          },
+          "experience": {
+            "pred": 0.6,
+            "gt": 0.9
+          },
+          "education": {
+            "pred": 0.848,
+            "gt": 0.8
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.1
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.64,
+          "skills": 0.2,
+          "experience": 0.3,
+          "education": 0.048,
+          "self_evaluation": 0.15
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_041",
+        "new_resume_uid": "RID_049",
+        "extraction_gt_id": 61,
+        "extraction_gt_file_name": "Arslan Ali.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 61,
+        "file_name": "Arslan Ali.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 2
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 0.2308,
+            "f1": 0.375,
+            "tp": 3,
+            "fp": 0,
+            "fn": 10
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.9189,
+          "tp": 17,
+          "fp": 0,
+          "fn": 3
+        },
+        "skill_f1_overall": 0.9189,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.987
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Arslan Ali**\nRole: Junior Python Developer\n\n**Overall Score: 6.1 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education    "
+    },
+    {
+      "pair_id": "gt2_030",
+      "candidate_name": "Arslan Sarwar",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\it\\Junior software developer\\Arslan Sarwar.pdf",
+      "latency_s": 190.88,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_008",
+          "jd_011",
+          "jd_001"
+        ],
+        "confidence": 0.7939,
+        "latency_ms": 3594.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 4.28,
+        "gt_overall": 3.92,
+        "sa_overall": 4.11,
+        "abs_err_vs_gt": 0.36,
+        "abs_err_sa_vs_gt": 0.19,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 1.64
+          },
+          "skills": {
+            "pred": 0.05,
+            "gt": 0.25
+          },
+          "experience": {
+            "pred": 0.552,
+            "gt": 0.25
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.5667
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.64,
+          "skills": 0.2,
+          "experience": 0.302,
+          "education": 0.1333,
+          "self_evaluation": 0.1
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 3.0,
+          "experience": 2.5,
+          "education": 2.5,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 3.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.0,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_042",
+        "new_resume_uid": "RID_050",
+        "extraction_gt_id": 62,
+        "extraction_gt_file_name": "Arslan Sarwar.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 62,
+        "file_name": "Arslan Sarwar.pdf",
+        "domain": "it",
+        "role": "Junior software developer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333,
+            "tp": 1,
+            "fp": 1,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 3,
+          "fp": 0,
+          "fn": 3
+        },
+        "skill_f1_overall": 0.6667,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 5,
+          "total_gt": 5
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9467
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Arslan Sarwar**\nRole: Junior Python Developer\n\n**Overall Score: 4.3 / 10.0**  [████░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education     "
+    },
+    {
+      "pair_id": "gt2_004",
+      "candidate_name": "SAIRA KAUSAR",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\HR Officer\\SAIRA KAUSAR.pdf",
+      "latency_s": 153.83,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_001"
+        ],
+        "confidence": 0.5624,
+        "latency_ms": 13594.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.93,
+        "gt_overall": 6.44,
+        "sa_overall": 5.1,
+        "abs_err_vs_gt": 2.51,
+        "abs_err_sa_vs_gt": 1.34,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.82
+          },
+          "skills": {
+            "pred": 0.248,
+            "gt": 0.75
+          },
+          "experience": {
+            "pred": 0.5867,
+            "gt": 0.55
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.82
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.1
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.67,
+          "skills": 0.502,
+          "experience": 0.0367,
+          "education": 0.12,
+          "self_evaluation": 0.1
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.0,
+          "education": 2.0,
+          "self_evaluation": 1.5
+        },
+        "gt_weights": {
+          "basic_info": 1.5,
+          "skills": 2.0,
+          "experience": 2.0,
+          "education": 3.0,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 0.5,
+          "experience": 1.0,
+          "education": 1.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_016",
+        "new_resume_uid": "RID_013",
+        "extraction_gt_id": 25,
+        "extraction_gt_file_name": "SAIRA KAUSAR.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 25,
+        "file_name": "SAIRA KAUSAR.pdf",
+        "domain": "HR CVs",
+        "role": "HR Officer",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "tools": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "tp": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          "soft": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "tp": 3,
+            "fp": 1,
+            "fn": 2
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714,
+          "tp": 8,
+          "fp": 4,
+          "fn": 8
+        },
+        "skill_f1_overall": 0.5714,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 1,
+          "total_gt": 1
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9314
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — SAIRA KAUSAR**\nRole: Junior Talent Acquisition Coordinator\n\n**Overall Score: 3.9 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Ed"
+    }
+  ]
+}

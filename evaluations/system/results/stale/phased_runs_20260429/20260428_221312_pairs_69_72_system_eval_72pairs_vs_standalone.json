@@ -1,0 +1,816 @@
+{
+  "run_info": {
+    "timestamp": "20260428_221312",
+    "mode": "full",
+    "delay_s": 4.0,
+    "input_file": "C:\\my_thesis_project\\evaluations\\system\\inputs\\pipeline_input_72_pdf_pairs.json",
+    "pair_range": {
+      "mode": "full",
+      "total_in_input": 72,
+      "start_1based": 69,
+      "end_1based_inclusive": 72,
+      "n_run": 4
+    }
+  },
+  "metrics": {
+    "n_pairs": 4,
+    "score_mae": 0.8075,
+    "fit_accuracy": 0.75,
+    "avg_scoring_retrieved_examples_count": 3.0,
+    "avg_weight_few_shots_used": 3.0,
+    "explain_append_rate": 1.0,
+    "extraction_n_scored": 4,
+    "extraction_overall_avg": 0.9013,
+    "extraction_scalar_avg": 1.0,
+    "extraction_skill_f1_avg": 0.4456,
+    "n_negative_checks": 0,
+    "negative_checks_passed": 0
+  },
+  "negative_checks": [],
+  "pair_results": [
+    {
+      "pair_id": "real_083",
+      "candidate_name": "Humza Ahmad Abbassi",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Humza_Abbassi_638615138310747492.pdf",
+      "latency_s": 222.23,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_025",
+          "jd_028",
+          "jd_023"
+        ],
+        "confidence": 0.7401,
+        "latency_ms": 11484.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 5.87,
+        "gt_overall": 4.24,
+        "sa_overall": 2.95,
+        "abs_err_vs_gt": 1.63,
+        "abs_err_sa_vs_gt": 1.29,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.1,
+            "gt": 0.32
+          },
+          "experience": {
+            "pred": 0.5425,
+            "gt": 0.3143
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.6667
+          },
+          "self_evaluation": {
+            "pred": 0.5,
+            "gt": 0.56
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.5,
+          "skills": 0.22,
+          "experience": 0.2282,
+          "education": 0.3333,
+          "self_evaluation": 0.06
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_065",
+        "new_resume_uid": "RID_044",
+        "extraction_gt_id": 56,
+        "extraction_gt_file_name": "Humza_Abbassi_638615138310747492.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 56,
+        "file_name": "Humza_Abbassi_638615138310747492.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 7
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "soft": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.5,
+          "recall": 0.1429,
+          "f1": 0.2222,
+          "tp": 2,
+          "fp": 2,
+          "fn": 12
+        },
+        "skill_f1_overall": 0.2222,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 9,
+          "total_gt": 9
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8756
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Humza Ahmad Abbassi**\nRole: Technical Recruiter\n\n**Overall Score: 5.9 / 10.0**  [█████░░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Educatio"
+    },
+    {
+      "pair_id": "real_084",
+      "candidate_name": "JANNAT RIBBAH",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Jannat_Ribbah_638605132695238419.pdf",
+      "latency_s": 144.2,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_025",
+          "jd_028",
+          "jd_023"
+        ],
+        "confidence": 0.7401,
+        "latency_ms": 11437.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.5,
+        "gt_overall": 4.75,
+        "sa_overall": 3.54,
+        "abs_err_vs_gt": 1.25,
+        "abs_err_sa_vs_gt": 1.21,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.1,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.1,
+            "gt": 0.4
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.4286
+          },
+          "education": {
+            "pred": 0.7,
+            "gt": 0.5
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.6667
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.4,
+          "skills": 0.3,
+          "experience": 0.0214,
+          "education": 0.2,
+          "self_evaluation": 0.6667
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_066",
+        "new_resume_uid": "RID_045",
+        "extraction_gt_id": 57,
+        "extraction_gt_file_name": "Jannat_Ribbah_638605132695238419.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 57,
+        "file_name": "Jannat_Ribbah_638605132695238419.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 1.0,
+            "recall": 0.7143,
+            "f1": 0.8333,
+            "tp": 5,
+            "fp": 0,
+            "fn": 2
+          },
+          "soft": {
+            "precision": 0.5714,
+            "recall": 0.8,
+            "f1": 0.6667,
+            "tp": 4,
+            "fp": 3,
+            "fn": 1
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.8571,
+          "recall": 0.8,
+          "f1": 0.8276,
+          "tp": 24,
+          "fp": 4,
+          "fn": 6
+        },
+        "skill_f1_overall": 0.8276,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 3,
+          "total_gt": 3
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9724
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — JANNAT RIBBAH**\nRole: Technical Recruiter\n\n**Overall Score: 3.5 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.10 / 1.0  (10%)\n  • Education          "
+    },
+    {
+      "pair_id": "real_085",
+      "candidate_name": "Kamran Aslam Khan",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Kamran Aslam_Khan_638614869354464634.pdf",
+      "latency_s": 293.27,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_025",
+          "jd_028",
+          "jd_023"
+        ],
+        "confidence": 0.7401,
+        "latency_ms": 10703.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.22,
+        "gt_overall": 6.1,
+        "sa_overall": 6.33,
+        "abs_err_vs_gt": 0.12,
+        "abs_err_sa_vs_gt": 0.23,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.25
+          },
+          "skills": {
+            "pred": 0.4,
+            "gt": 0.5
+          },
+          "experience": {
+            "pred": 0.5425,
+            "gt": 0.8
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.6667
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.5333
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.75,
+          "skills": 0.1,
+          "experience": 0.2575,
+          "education": 0.3333,
+          "self_evaluation": 0.2833
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_067",
+        "new_resume_uid": "RID_046",
+        "extraction_gt_id": 58,
+        "extraction_gt_file_name": "Kamran Aslam_Khan_638614869354464634.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 58,
+        "file_name": "Kamran Aslam_Khan_638614869354464634.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 8,
+            "fn": 7
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 8
+          },
+          "soft": {
+            "precision": 0.625,
+            "recall": 0.5556,
+            "f1": 0.5882,
+            "tp": 5,
+            "fp": 3,
+            "fn": 4
+          },
+          "languages": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.8387,
+          "recall": 0.65,
+          "f1": 0.7324,
+          "tp": 26,
+          "fp": 5,
+          "fn": 14
+        },
+        "skill_f1_overall": 0.7324,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 1.0,
+          "matched": 4,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 0,
+          "total_gt": 0
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 90.0,
+        "completeness_ae": null,
+        "overall_score": 0.9572
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Kamran Aslam Khan**\nRole: Technical Recruiter\n\n**Overall Score: 6.2 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education "
+    },
+    {
+      "pair_id": "real_086",
+      "candidate_name": "MARRIAM KHALID",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Assistant Manager HR\\Marriam_Khalid_638614517442714111.pdf",
+      "latency_s": 182.52,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_025",
+          "jd_028",
+          "jd_023"
+        ],
+        "confidence": 0.7401,
+        "latency_ms": 11063.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 3.52,
+        "gt_overall": 3.75,
+        "sa_overall": 4.45,
+        "abs_err_vs_gt": 0.23,
+        "abs_err_sa_vs_gt": 0.7,
+        "pred_fit": "Weak Fit",
+        "gt_fit": "Weak Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.15,
+            "gt": 0.5
+          },
+          "skills": {
+            "pred": 0.1,
+            "gt": 0.2
+          },
+          "experience": {
+            "pred": 0.505,
+            "gt": 0.3571
+          },
+          "education": {
+            "pred": 0.45,
+            "gt": 0.5
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.5
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.35,
+          "skills": 0.1,
+          "experience": 0.1479,
+          "education": 0.05,
+          "self_evaluation": 0.25
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 3.5,
+          "education": 1.5,
+          "self_evaluation": 1.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.5,
+          "experience": 0.5,
+          "education": 0.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_068",
+        "new_resume_uid": "RID_025",
+        "extraction_gt_id": 37,
+        "extraction_gt_file_name": "Marriam_Khalid_638614517442714111.pdf",
+        "mapped": true
+      },
+      "extraction_metrics": {
+        "resume_id": 37,
+        "file_name": "Marriam_Khalid_638614517442714111.pdf",
+        "domain": "HR CVs",
+        "role": "Assistant Manager HR",
+        "scalar_fields": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "scalar_overall": 1.0,
+        "field_em_scores": {
+          "name": 1,
+          "email": 1,
+          "phone": 1,
+          "linkedin": 1,
+          "github": 1
+        },
+        "field_em_overall": 1.0,
+        "skill_f1": {
+          "technical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "tools": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 3
+          },
+          "soft": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 4
+          },
+          "languages": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "skill_f1_pooled": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 20
+        },
+        "skill_f1_overall": 0.0,
+        "degree_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "job_recall": {
+          "recall": 0.75,
+          "matched": 3,
+          "total_gt": 4
+        },
+        "cert_recall": {
+          "recall": 1.0,
+          "matched": 2,
+          "total_gt": 2
+        },
+        "routing_checks": {
+          "certs_in_education": 1,
+          "projects_in_experience": 1,
+          "self_eval_found": 1
+        },
+        "routing_score": 1.0,
+        "anomaly_f1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "gt_completeness": null,
+        "pred_completeness": 80.0,
+        "completeness_ae": null,
+        "overall_score": 0.8
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — MARRIAM KHALID**\nRole: Technical Recruiter\n\n**Overall Score: 3.5 / 10.0**  [███░░░░░░░]\nFit Level: **Weak Fit**\n\n**Section Breakdown:**\n  • Basic Info           0.15 / 1.0  (15%)\n  • Education         "
+    }
+  ]
+}

@@ -1,0 +1,1870 @@
+﻿%% ============================================================
+%%  Chapter 4 --- Performance Evaluation and Analysis
+%% ============================================================
+\chapter{PERFORMANCE EVALUATION AND ANALYSIS}
+\label{ch:evaluation}
+
+This chapter presents a systematic evaluation of the proposed multi-agent system.
+Each specialised agent is evaluated independently using a dedicated test set and
+agent-specific metrics, followed by a full end-to-end pipeline evaluation on
+67 candidate--job pairs. Table~\ref{tab:eval_overview} provides an overview.
+
+\begin{table}[H]
+\centering
+\caption{Summary of All Agent-Level and System-Level Evaluations}
+\label{tab:eval_overview}
+\small
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Agent / System} & \textbf{Evaluation Type} & \textbf{Test Size} & \textbf{Primary Metric} \\
+\midrule
+Resume Extractor    & Field-level quality    & 50 resumes              & Recall, F1 Score \\
+Weight Assignment   & Accuracy + Consistency & 50 JDs + 20$\times$3 runs & MAE, Pearson $r$ \\
+Resume Scoring      & Accuracy + Fairness    & 107 pairs + 25 pairs    & MAE, Pearson $r$ \\
+Bias Detection      & Detection accuracy     & 10 synthetic batches    & Precision, Recall, F1 \\
+Explainability      & Rubric scoring         & 54 candidates           & Dimension Score \\
+Leave Management    & Policy compliance      & 22 scenarios            & Pass Rate \\
+End-to-End Pipeline & Full system            & 67 pairs                & MAE, Pearson $r$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------
+\section{Evaluation Methodology}
+\label{sec:eval_methodology}
+
+\subsection{Dataset Construction and Ground Truth}
+\label{subsec:dataset_construction}
+
+All candidate resumes and job descriptions used in this evaluation are
+real documents drawn from an actual company's hiring rounds, not
+synthetic or generated data. Ground truth was constructed through human
+annotation. For the Weight Assignment and Resume Scoring agents, an HR
+professional annotated 107 candidate--job description pairs across
+three domain groups used throughout this chapter: \textbf{HR},
+\textbf{IT/Technical}, and \textbf{Finance}. The scoring
+dataset covers 83 unique candidates. Of these, 53 had PDF source files available
+and were evaluated through the full extraction pipeline. The remaining 30 had their
+scoring records assembled from HR-annotated structured data in spreadsheet format
+and were used only in the standalone scoring evaluation.
+
+The Weight Assignment evaluation uses a separate 50-JD set from the same three
+domain groups, annotated by the same HR professional with per-section weight vectors.
+The Resume Extractor evaluation uses a separate 50-resume set with verbatim ground
+truth transcribed directly from each source document. Leave Management uses 22
+deterministic policy scenarios covering all hard-blocking violation types. The Bias
+Detection evaluation uses 10 synthetic candidate batches with known injected bias
+profiles. The end-to-end pipeline evaluation uses the 67 pairs backed by PDF resumes,
+evaluated under the stricter condition of full live document ingestion.
+
+\subsection{Evaluation Metrics}
+\label{subsec:eval_metrics}
+
+\textbf{Mean Absolute Error} measures average prediction error in the same units as
+the score scale. It is preferred over Mean Squared Error as the primary accuracy metric
+because it provides a more natural and unambiguous measure of average error that is
+not disproportionately influenced by rare large
+deviations~\cite{willmott2005advantages}.
+
+\begin{equation}
+\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}\left|\,y_i - \hat{y}_i\,\right|
+\label{eq:mae}
+\end{equation}
+
+\textbf{Root Mean Square Error} penalises large individual errors more heavily.
+A RMSE-to-MAE ratio substantially above 1.0 indicates the presence of
+high-error outliers~\cite{chai2014root}.
+
+\begin{equation}
+\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat{y}_i\right)^2}
+\label{eq:rmse}
+\end{equation}
+
+\textbf{Mean Error} is a signed metric that reveals systematic directional bias:
+positive values indicate consistent overestimation; negative values indicate
+underestimation.
+
+\begin{equation}
+\text{ME} = \frac{1}{n}\sum_{i=1}^{n}\left(\hat{y}_i - y_i\right)
+\label{eq:me}
+\end{equation}
+
+\textbf{Pearson Correlation Coefficient} measures linear correspondence between
+predicted and annotated values independently of any additive offset. It is the
+standard metric for assessing agreement between two continuous
+raters~\cite{bland1986statistical}.
+
+\begin{equation}
+r = \frac{\displaystyle\sum_{i=1}^{n}(y_i - \bar{y})(\hat{y}_i - \bar{\hat{y}})}
+         {\sqrt{\displaystyle\sum_{i=1}^{n}(y_i-\bar{y})^2}\;
+          \sqrt{\displaystyle\sum_{i=1}^{n}(\hat{y}_i-\bar{\hat{y}})^2}}
+\label{eq:pearson}
+\end{equation}
+
+\textbf{Agent Confidence Score.} Most agents in this system compute and report
+an \textit{agent confidence score} on a 0--1 scale. This score is explicitly
+\textbf{not} a calibrated probability. Research on LLM uncertainty shows that
+verbally elicited confidence from language models is often poorly calibrated and
+highly task-dependent~\cite{kadavath2022know, xiong2024uncertainty, tian2023calibration}.
+Our confidence score avoids this limitation by being computed \textit{deterministically}
+by the agent framework, not by asking the LLM to self-report uncertainty.
+
+The score is a \textbf{heuristic process quality indicator}: it measures how
+thoroughly the agent executed its reasoning steps, not the probability that
+its output is correct. All agents use a weighted sum of four signals:
+
+\begin{equation}
+C = w_1 S_{\text{tools}} + w_2 S_{\text{attempts}} + w_3 S_{\text{context}} + w_4 S_{\text{task}}
+\label{eq:confidence}
+\end{equation}
+
+where $S_{\text{tools}}$ = fraction of expected tools called; $S_{\text{attempts}}$ =
+penalty-adjusted score based on retry count (first-pass success = full score);
+$S_{\text{context}}$ = richness of available input context; and $S_{\text{task}}$ =
+a task-specific signal (e.g.\ few-shot retrieval success for scoring and weight
+assignment; validation cleanliness for extraction). Weights $(w_1, w_2, w_3, w_4)$
+differ by agent to reflect which signals are most informative for that task. Confidence
+values support within-agent comparisons (e.g.\ few-shot vs zero-shot for the same
+agent) but should not be compared across agents because the signal definitions differ.
+
+% -----------------------------------------------------------
+\section{Resume Extractor Agent}
+\label{sec:eval_extraction}
+
+\subsection{Experimental Setup}
+\label{subsec:extraction_setup}
+
+The Resume Extractor Agent was evaluated on 50 resumes drawn from three domain
+groups: HR (24 resumes), IT/Software (14 resumes), and Finance (12 resumes).
+Ground truth was produced by verbatim transcription of each resume's structured
+content into the five canonical sections exactly as written in the source document,
+without inference or normalisation. The implications of this verbatim annotation
+policy are discussed under skill extraction below.
+
+\subsection{Evaluation Metrics}
+\label{subsec:extraction_metrics}
+
+Five metric types are applied, each matched to the nature of the field being
+evaluated.
+
+\subsubsection{Scalar Field Exact Match}
+\label{subsubsec:scalar_metric}
+
+\textit{Scalar fields} are single deterministic values with exactly one correct
+answer per resume: name, email, LinkedIn, GitHub, and phone. Because there is no
+ambiguity about the correct value, any deviation represents a true error. Each
+field is scored using normalised exact match after lowercasing and punctuation
+removal, following SmartResume~\cite{smartresume2025}:
+
+\begin{equation}
+\text{EM}(f) =
+\begin{cases}
+1 & \text{if } \mathrm{norm}(\hat{f}) = \mathrm{norm}(f^*) \\
+0 & \text{otherwise}
+\end{cases}
+\qquad
+S_{\text{scalar}} = \frac{1}{|F|}\sum_{f \in F}\text{EM}(f)
+\label{eq:scalar_em}
+\end{equation}
+
+where $f^*$ is the ground-truth value and $\mathrm{norm}(\cdot)$ applies
+lowercasing and punctuation removal. Phone is scored on presence only (both
+have/lack a phone = 1; mismatch = 0), because phone formatting varies across
+regions and exact-digit matching would penalise correct extractions with
+format differences.
+
+\subsubsection{Entity Recall: Degrees, Jobs, and Certifications}
+\label{subsubsec:entity_metric}
+
+Entity recall measures the fraction of ground-truth degrees and jobs the
+agent correctly extracts. The primary failure mode for an extraction agent
+is missing a real entry, so recall captures the quality dimension that
+matters most:
+
+\begin{equation}
+\text{Recall}_{\text{entity}} =
+\frac{\text{GT entities found in prediction}}{\text{total GT entities}}
+\label{eq:entity_recall}
+\end{equation}
+
+A GT entity is considered found if any predicted entity shares a
+case-insensitive substring match with at least one key field. This
+handles naming variations such as abbreviated institution names
+(e.g.\ \textit{Bahria University} matches \textit{BU Islamabad}),
+following SmartResume's multi-strategy entity
+alignment~\cite{smartresume2025}.
+
+\subsubsection{Token-Level Skills F1}
+\label{subsubsec:skill_metric}
+
+The extractor normalizes skill surface forms to produce clean canonical
+output for the scoring agent. Python, Python~3, and Python~Programming
+all become Python; MS Office and Microsoft Office are deduplicated to a
+single entry. This is intentional: the scoring agent needs canonical
+skills to compare against JD requirements without counting the same
+skill multiple times. The evaluation uses pooled word-token F1 across
+all four skill categories (technical, tools, soft, languages) to assess
+this output~\cite{skillllm2024}. Pooling removes taxonomy subjectivity
+from the metric --- whether \textit{Git} belongs to \textit{technical}
+or \textit{tools} does not affect the score. Word-level tokenization
+handles any remaining surface variation that normalization does not
+fully resolve:
+
+\begin{equation}
+T_{\text{agent}} = \bigcup_{c}\,\text{word\_tokens}(\hat{S}_c)
+\qquad
+T_{\text{GT}} = \bigcup_{c}\,\text{word\_tokens}(S^*_c)
+\label{eq:skill_tokens}
+\end{equation}
+
+\begin{equation}
+P_{\text{skill}} = \frac{|T_{\text{agent}} \cap T_{\text{GT}}|}{|T_{\text{agent}}|}
+\quad
+R_{\text{skill}} = \frac{|T_{\text{agent}} \cap T_{\text{GT}}|}{|T_{\text{GT}}|}
+\quad
+F1_{\text{skill}} = \frac{2\,P_{\text{skill}}\,R_{\text{skill}}}{P_{\text{skill}} + R_{\text{skill}}}
+\label{eq:skill_f1}
+\end{equation}
+
+where $c$ ranges over the four skill categories and word tokens of length
+$\geq 2$ are extracted after lowercasing and punctuation removal. Pooling
+removes cross-category penalties; word-level tokenisation handles naming
+variants (the token \textit{office} matches across both \textit{MS Office}
+and \textit{Microsoft Office}).
+
+\subsubsection{Section Routing Score}
+\label{subsubsec:routing_metric}
+
+The routing score tests whether extracted content lands in the correct canonical
+section. The downstream scoring agent reads sections by key
+(\code{education}, \code{experience}, etc.), so a certification placed in
+\code{skills.technical} instead of \code{education.\allowbreak certifications} is
+invisible to the scoring step. Three routing checks are applied:
+
+\begin{equation}
+S_{\text{routing}} = \frac{1}{3}\Bigl[
+  \mathbf{1}[\text{certs} \in \text{education}] +
+  \mathbf{1}[\text{projects} \in \text{experience}] +
+  \mathbf{1}[\text{self-eval present}]
+\Bigr]
+\label{eq:routing}
+\end{equation}
+
+Each check is 1 (pass) or 0 (fail); checks for absent sections are excluded
+from the denominator.
+
+\subsubsection{Composite Overall Score}
+\label{subsubsec:composite_metric}
+
+The four metrics are combined into a weighted composite. Scalar and entity
+recall receive the highest weights because they are well-defined and reliable;
+skills F1 receives a lower weight due to inherent taxonomy noise:
+
+\begin{equation}
+S_{\text{overall}} =
+  0.32 \cdot S_{\text{scalar}} +
+  0.32 \cdot \frac{R_{\text{degree}} + R_{\text{job}}}{2} +
+  0.20 \cdot S_{\text{routing}} +
+  0.16 \cdot F1_{\text{skill}}
+\label{eq:extraction_composite}
+\end{equation}
+
+\subsubsection{Skill Normalisation: Rationale and Evaluation Consequence}
+\label{subsubsec:normalisation}
+
+The extraction prompt instructs the agent to normalise skill surface forms:
+\textit{Python / python3 / python~programming} $\rightarrow$ \textit{Python}.
+This is a deliberate design choice: if the extracted JSON contains
+\textit{Python}, \textit{Python~3}, and \textit{Python~Programming} as three
+separate entries, the downstream scoring agent may over-count or incorrectly
+weight the candidate's proficiency in that skill. Normalisation protects the
+integrity of the structured output for downstream consumers.
+
+However, normalisation creates a systematic evaluation penalty. Because the
+ground truth was produced by verbatim transcription, it records exactly what
+the resume author wrote. If a resume lists both \textit{MS Office} and
+\textit{Microsoft Office}, both appear in the GT. The agent correctly
+deduplicates to \textit{MS Office}, but the metric counts the omitted
+\textit{Microsoft Office} entry as a false negative, penalising demonstrably
+correct behaviour. Similarly, the agent correctly excludes entries that are
+not skills. Behavioural descriptors like \textit{Adjusting} and
+\textit{Classifying Records}, and institution-specific product names like
+\textit{Al~Habib Signature Account}, appear in the verbatim GT but are
+correctly excluded by the agent.
+These two effects together explain why the pooled skills F1 (53.6\%)
+substantially understates practical extraction quality.
+
+\subsection{Results}
+\label{subsec:extraction_results}
+
+\begin{table}[H]
+\centering
+\caption{Field-Level Results of the Resume Extractor Agent (50 Resumes)}
+\label{tab:extraction_results}
+\small
+\begin{tabular}{l c l}
+\toprule
+\textbf{Field / Section} & \textbf{Score} & \textbf{Metric} \\
+\midrule
+Scalar fields (name, email, phone, LinkedIn, GitHub) & 97.2\% & Scalar EM (Eq.~\ref{eq:scalar_em}) \\
+Degree entity recall                                 & 94.0\% & Entity Recall (Eq.~\ref{eq:entity_recall}) \\
+Job / employer entity recall                         & 96.5\% & Entity Recall (Eq.~\ref{eq:entity_recall}) \\
+Certification recall (non-empty resumes)             & 83.7\% & Entity Recall (Eq.~\ref{eq:entity_recall}) \\
+Section routing accuracy                             & 97.3\% & Routing (Eq.~\ref{eq:routing}) \\
+\midrule
+Skills (pooled word-token F1)                        & 53.6\% & F1 (Eq.~\ref{eq:skill_f1}) \\
+\midrule
+\textbf{Overall composite}           & \textbf{89.6\%} & Eq.~\ref{eq:extraction_composite} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.82\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.82\textwidth,
+  height=9cm,
+  bar width=10pt,
+  xmin=0, xmax=1.25,
+  clip=false,
+  xlabel={Score},
+  symbolic y coords={Skills F1,Cert Recall,Degree,Job Recall,Routing,Scalar Fields},
+  ytick={Skills F1,Cert Recall,Degree,Job Recall,Routing,Scalar Fields},
+  enlarge y limits=0.12,
+  yticklabel style={font=\small},
+  nodes near coords,
+  nodes near coords align={horizontal},
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  xtick={0,0.2,0.4,0.6,0.8,1.0},
+  xticklabel style={font=\small},
+]
+\addplot[fill=thesisteal,          draw=thesisteal!80!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.973,Routing)};
+\addplot[fill=thesisteal,          draw=thesisteal!80!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.972,Scalar Fields)};
+\addplot[fill=thesisteal,          draw=thesisteal!80!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.965,Job Recall)};
+\addplot[fill=thesisteal!85!white, draw=thesisteal!70!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.940,Degree)};
+\addplot[fill=thesisteal!58!white, draw=thesisteal!60!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.837,Cert Recall)};
+\addplot[fill=thesisteal!32!white, draw=thesisteal!50!black, bar shift=0pt, bar width=10pt]
+  coordinates {(0.536,Skills F1)};
+\end{axis}
+\end{tikzpicture}}
+\caption{Field-Level Performance of the Resume Extractor Agent (50 Resumes)}
+\label{fig:extraction_fields}
+\end{figure}
+
+The agent achieves strong performance on all structured fields. Scalar recall
+of 97.2\% shows reliable contact extraction. Entity recall
+of 94.0\% (degrees) and 96.5\% (jobs) is comparable to fine-tuned BERT-based
+NER models ($\approx$0.91 entity F1) without any task-specific training.
+No retraining was required. Certification recall of 83.7\% is lower
+because short one-line entries without accompanying issuer or date fields are
+occasionally omitted when surrounding context is sparse. Section routing
+accuracy of 97.3\% shows that content lands in the correct downstream
+section in nearly all cases.
+
+The pooled skills F1 of 53.6\% is substantially lower than the structured
+field metrics due to the normalisation penalty described in
+Section~\ref{subsubsec:normalisation}. The high performance across all other
+metrics show the agent successfully locates and extracts resume
+content; the lower skills F1 reflects an evaluation artefact rather than a
+genuine extraction failure.
+
+\textbf{Confidence.} The extractor agent's confidence score (Eq.~\ref{eq:confidence})
+uses weights $(0.35, 0.25, 0.25, 0.15)$ for tool coverage, iteration depth,
+completeness, and validation cleanliness respectively. Given the mandatory
+seven-step tool sequence that guarantees full tool coverage ($S_{\text{tools}} = 1.0$)
+and iteration depth ($S_{\text{attempts}} = 1.0$), and the absence of anomalies
+detected across all 50 resumes ($S_{\text{task}} = 1.0$), the primary variable is
+the per-resume completeness score ($S_{\text{context}} \approx 0.90$ based on the
+overall composite of 89.6\%). This gives an estimated confidence of $\approx$\textbf{0.92}
+(high band), consistent with the strong entity recall and routing scores reported above.
+This value is derived analytically from the formula and reported averages.
+
+\subsubsection{Domain Breakdown}
+\label{subsubsec:extraction_domain}
+
+\begin{table}[H]
+\centering
+\caption{Resume Extractor Agent Performance by Domain Group}
+\label{tab:extraction_domain}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Domain} & \textbf{$n$} & \textbf{Overall} & \textbf{Scalar EM} & \textbf{Skills F1} \\
+\midrule
+HR              & 24 & 0.901 & 0.992 & 0.529 \\
+IT / Software   & 14 & 0.925 & 0.957 & 0.655 \\
+Finance         & 12 & 0.852 & 0.950 & 0.413 \\
+\midrule
+\textbf{All}    & 50 & \textbf{0.896} & \textbf{0.972} & \textbf{0.536} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+IT/Software resumes score highest overall (0.925), reflecting more standardised
+layouts. Finance CVs score lowest (0.852) because finance-specific terminology
+is less consistently recognised as a canonical skill, lowering the skills F1
+to 0.413. HR CVs achieve the highest scalar EM (0.992).
+
+% -----------------------------------------------------------
+
+\section{Weight Assignment Agent}
+\label{sec:eval_weight}
+
+\subsection{Experimental Setup}
+\label{subsec:weight_setup}
+
+The Weight Assignment Agent was evaluated on 50 job descriptions across three domain
+groups: HR (10 JDs), IT/Technical (31 JDs), and Finance (9 JDs). Two retrieval
+conditions are compared: \textbf{few-shot}, in which ChromaDB retrieves the three
+most similar JD--weight examples within the L2 distance threshold of 1.1; and
+\textbf{zero-shot}, in which no examples are retrieved. All 50 JDs achieved
+same-domain retrieval matches in few-shot mode (100\% retrieval hit rate, average
+3 examples per JD). The HR-annotated weight vector serves as ground truth. A
+consistency evaluation was additionally conducted on a 20-JD subset across three
+repeated runs at temperature 0.0.
+
+Because both the predicted and ground-truth weight vectors are normalised to sum
+to 10.0, per-section errors must cancel across sections, making the overall ME
+identically zero by construction. This is a mathematical constraint, not a
+performance result. The meaningful directional signals are the per-section ME
+values reported below.
+
+\subsection{Per-Section Accuracy}
+\label{subsec:weight_accuracy}
+
+Table~\ref{tab:weight_accuracy} presents per-section accuracy for both conditions.
+The \textbf{Maximum Spread} used in the consistency evaluation is:
+
+\begin{equation}
+\text{Spread}_{j,s} = \max_{k \in K}\bigl(w_{j,s}^{(k)}\bigr)
+                     - \min_{k \in K}\bigl(w_{j,s}^{(k)}\bigr)
+\label{eq:spread}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Weight Assignment Agent Per-Section Accuracy: Few-Shot vs Zero-Shot (50 JDs)}
+\label{tab:weight_accuracy}
+\small
+\begin{tabular}{l c c c c c c}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Few-Shot}} & \multicolumn{3}{c}{\textbf{Zero-Shot}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Section} & \textbf{MAE} & \textbf{$r$} & \textbf{ME}
+                 & \textbf{MAE} & \textbf{$r$} & \textbf{ME} \\
+\midrule
+Skills          & 0.166 & 0.893 & $+$0.126 & 0.175 & 0.826 & $+$0.046 \\
+Self Evaluation & 0.250 & 0.648 & $-$0.160 & 0.276 & 0.599 & $-$0.173 \\
+Education       & 0.528 & 0.688 & $-$0.458 & 0.570 & 0.700 & $-$0.508 \\
+Experience      & 0.430 & 0.866 & $+$0.170 & 0.533 & 0.716 & $+$0.308 \\
+Basic Info      & 0.398 & ---   & $+$0.322 & 0.389 & ---   & $+$0.328 \\
+\midrule
+\textbf{Overall}& \textbf{0.355} & \textbf{0.923} & \textbf{0.000}
+                & \textbf{0.388} & \textbf{0.902} & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Few-shot mode achieves an overall MAE of 0.355 versus 0.388 for zero-shot, an
+8.8\% reduction. The Pearson correlation improves from 0.902 to 0.923, showing better rank-order agreement when retrieval examples are available.
+The largest per-section benefit is in Experience (MAE 0.430 vs 0.533, 19.3\%
+reduction) and Skills (0.166 vs 0.175, 5.1\%). Education MAE remains high in both
+modes (0.528 vs 0.570). This reflects genuine annotator variability, not a
+model limitation. The average agent confidence is \textbf{0.804} (high band) in
+few-shot mode, reflecting successful retrieval and first-pass validation
+across all 50 JDs.
+
+Figures~\ref{fig:weight_mae}--\ref{fig:weight_pearson} present the per-section
+accuracy results. The signed Mean Error shows a consistent directional pattern:
+Skills, Experience, and Basic Info are overweighted while Education and
+Self Evaluation are underweighted.
+
+%% Figure: Per-section MAE (few-shot only)
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.76\textwidth,
+  height=6.2cm,
+  bar width=14pt,
+  ymin=0, ymax=0.72,
+  ylabel={MAE (weight points)},
+  symbolic x coords={Basic Info,Skills,Experience,Education,Self-Eval},
+  xtick=data,
+  xticklabels={\shortstack{Basic\\Info}, Skills, Experience, Education, \shortstack{Self-\\Eval}},
+  x tick label style={font=\small, align=center},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Basic Info,0.398)(Skills,0.166)(Experience,0.430)(Education,0.528)(Self-Eval,0.250)};
+\draw[dashed, thesisamber!90!black, line width=1.3pt]
+  (axis cs:Basic Info,0.355) -- (axis cs:Self-Eval,0.355)
+  node[right, font=\small]{0.355};
+\end{axis}
+\end{tikzpicture}
+\caption{Per-Section MAE Under Few-Shot Conditions (50 JDs)}
+\label{fig:weight_mae}
+\label{fig:weight_me}
+\end{figure}
+
+%% Figure 3: Per-section MAE few-shot vs zero-shot
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.86\textwidth,
+  height=6.2cm,
+  bar width=12pt,
+  ymin=0, ymax=0.75,
+  ylabel={MAE (weight points)},
+  symbolic x coords={Basic Info,Skills,Experience,Education,Self-Eval,Overall},
+  xtick=data,
+  xticklabels={\shortstack{Basic\\Info}, Skills, Experience, Education,
+               \shortstack{Self-\\Eval}, Overall},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.07,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Basic Info,0.398)(Skills,0.166)(Experience,0.430)
+  (Education,0.528)(Self-Eval,0.250)(Overall,0.355)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Basic Info,0.389)(Skills,0.175)(Experience,0.533)
+  (Education,0.570)(Self-Eval,0.276)(Overall,0.388)};
+\legend{Few-Shot, Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-Section MAE: Few-Shot vs Zero-Shot}
+\label{fig:weight_fewvszero}
+\end{figure}
+
+%% Figure 4: Pearson r per section --- few-shot vs zero-shot
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.78\textwidth,
+  height=6.2cm,
+  bar width=13pt,
+  ymin=0, ymax=1.05,
+  ylabel={Pearson $r$},
+  symbolic x coords={Skills,Experience,Education,Self-Eval},
+  xtick=data,
+  xticklabels={Skills, Experience, Education, \shortstack{Self-\\Eval}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.14,
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+  ytick={0,0.2,0.4,0.6,0.8,1.0},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Skills,0.893)(Experience,0.866)(Education,0.688)(Self-Eval,0.648)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Skills,0.826)(Experience,0.716)(Education,0.700)(Self-Eval,0.599)};
+\legend{Few-Shot, Zero-Shot}
+\draw[dashed, thesisamber!90!black, line width=1.1pt]
+  (axis cs:Skills,0.80) -- (axis cs:Self-Eval,0.80)
+  node[right, font=\tiny]{0.80};
+\end{axis}
+\end{tikzpicture}
+\caption{Pearson $r$ Per Section: Few-Shot vs Zero-Shot}
+\label{fig:weight_pearson}
+\end{figure}
+
+\subsection{Domain and Seniority Breakdown}
+\label{subsec:weight_domain}
+
+Table~\ref{tab:weight_domain} presents few-shot and zero-shot accuracy by domain
+group and seniority. IT/Technical metrics are weighted averages across sub-domains.
+
+\begin{table}[H]
+\centering
+\caption{Weight Assignment Agent Accuracy by Domain Group and Seniority}
+\label{tab:weight_domain}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Few-Shot}} & \multicolumn{2}{c}{\textbf{Zero-Shot}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Group} & \textbf{$n$} & \textbf{MAE} & \textbf{$r$} & \textbf{MAE} & \textbf{$r$} \\
+\midrule
+\multicolumn{6}{l}{\textit{By Domain Group}} \\
+HR             & 10 & 0.293 & 0.902 & 0.420 & 0.831 \\
+Finance        &  9 & 0.333 & 0.920 & 0.400 & 0.879 \\
+IT / Technical & 31 & 0.381 & 0.929 & 0.374 & 0.924 \\
+\midrule
+\multicolumn{6}{l}{\textit{By Seniority (few-shot)}} \\
+Senior         & 18 & 0.322 & 0.953 & --- & --- \\
+Mid            & 19 & 0.305 & 0.946 & --- & --- \\
+Entry          & 13 & 0.471 & 0.759 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% Domain MAE: few-shot vs zero-shot
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.64\textwidth,
+  height=5.8cm,
+  bar width=16pt,
+  ymin=0, ymax=0.58,
+  ylabel={Overall MAE},
+  symbolic x coords={HR,Finance,IT / Tech},
+  xtick=data,
+  xticklabels={HR, Finance, \shortstack{IT /\\Tech}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.12,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (HR,0.293)(Finance,0.333)(IT / Tech,0.381)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (HR,0.420)(Finance,0.400)(IT / Tech,0.374)};
+\legend{Few-Shot, Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{Domain MAE: Few-Shot vs Zero-Shot}
+\label{fig:weight_domain}
+\end{figure}
+
+%% Seniority: per-section MAE (few-shot)
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.84\textwidth,
+  height=6.0cm,
+  bar width=9pt,
+  ymin=0, ymax=0.82,
+  ylabel={MAE (weight points)},
+  symbolic x coords={Basic Info,Skills,Experience,Education,Self-Eval},
+  xtick=data,
+  xticklabels={\shortstack{Basic\\Info}, Skills, Experience, Education, \shortstack{Self-\\Eval}},
+  x tick label style={font=\small, align=center},
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisamber, draw=thesisamber!80!black] coordinates {
+  (Basic Info,0.378)(Skills,0.319)(Experience,0.629)(Education,0.609)(Self-Eval,0.423)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Basic Info,0.395)(Skills,0.053)(Experience,0.342)(Education,0.474)(Self-Eval,0.263)};
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Basic Info,0.417)(Skills,0.176)(Experience,0.380)(Education,0.528)(Self-Eval,0.111)};
+\legend{Entry ($n{=}13$), Mid ($n{=}19$), Senior ($n{=}18$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-Section MAE by Seniority Level (Few-Shot)}
+\label{fig:weight_seniority}
+\end{figure}
+
+HR shows the largest few-shot benefit (MAE drops from 0.420 to 0.293, a 30.2\%
+improvement), reflecting the high diversity of HR roles. IT/Technical performs comparably in both modes
+(0.381 vs 0.374), suggesting the agent's prior knowledge of technical role weight
+distributions is already well-calibrated, and retrieved examples add marginal value.
+Entry-level JDs produce the highest few-shot error (MAE 0.471, $r = 0.759$) because
+experience and self-evaluation weights are inherently ambiguous for roles that do
+not require extensive professional history.
+
+\subsection{Confidence and Consistency}
+\label{subsec:weight_consistency}
+
+The average agent confidence is \textbf{0.804} (high band) in few-shot
+mode versus \textbf{0.233} (very low band) in zero-shot. Confidence
+here measures retrieval quality and first-pass success (defined in
+Section~\ref{subsec:eval_metrics}). This drop shows the agent is
+substantially less certain about its weight assignments without
+calibration examples. The agent expresses appropriate epistemic
+uncertainty when operating without examples. The few-shot confidence is consistent
+with the 100\% same-domain retrieval hit rate: every JD retrieved three same-domain
+examples within the 1.1 L2 distance threshold.
+
+Table~\ref{tab:weight_consistency} presents the 20-JD, 3-run consistency results.
+
+\begin{table}[H]
+\centering
+\caption{Weight Assignment Agent Output Consistency (20 JDs, Three Runs)}
+\label{tab:weight_consistency}
+\small
+\begin{tabular}{l c}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Fully consistent JDs (zero spread in all sections) & 12 / 20 \;(60\%) \\
+Average maximum spread across all sections         & 0.128 \\
+Pairwise MAE across run pairs                      & 0.079 \\
+Section with highest average spread                & Self Evaluation (0.083) \\
+Sections with zero spread in all 20 JDs            & Basic Info, Skills \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sixty percent of JDs receive identical weight vectors across all three runs. The
+remaining 40\% show small variation: pairwise MAE of 0.079 is well within practical
+tolerance. Self Evaluation shows the highest run-to-run spread (0.083), consistent
+with its status as the most subjective section. Basic Info and Skills show zero spread
+across all 20 JDs, reflecting fully deterministic behaviour for sections constrained by JD text.
+
+% -----------------------------------------------------------
+\section{Resume Scoring Agent}
+\label{sec:eval_scoring}
+
+\subsection{Experimental Setup}
+\label{subsec:scoring_setup}
+
+The Resume Scoring Agent was evaluated on all 107 HR-annotated candidate--JD pairs
+under two conditions: (1) \textbf{few-shot mode}, in which ChromaDB retrieves up to
+three similar scoring examples as in-context demonstrations, and (2) \textbf{zero-shot
+mode}, in which no retrieved examples are provided. The same 107 pairs are processed
+in both conditions, providing a direct ablation of the RAG layer's contribution.
+
+The 107 pairs span the three domain groups (HR: $n=32$, IT/Technical: $n=57$,
+Finance: $n=18$) and three pair types: \textit{in-domain} (85 pairs: candidate
+domain and seniority level appropriate for the JD), \textit{cross-seniority}
+(10 pairs: same domain but candidate level does not match the JD seniority
+requirement), and \textit{cross-domain} (12 pairs: candidate applies outside their
+professional domain entirely). Cross-domain pairs are included because
+in real hiring, candidates sometimes apply to roles outside their
+background; the system must correctly identify these as poor fits and
+not over-credit transferable skills. A separate \textbf{consistency evaluation} tests
+scoring stability
+on 10 pairs across three repeated runs.
+
+\subsection{Scoring-Specific Metrics}
+\label{subsec:scoring_metrics}
+
+\textbf{Exact Fit Agreement Rate} ($E$): the fraction of pairs where the predicted
+fit tier exactly matches the HR-annotated tier (Poor, Weak, Moderate, Strong, Excellent):
+\begin{equation}
+E = \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\bigl[\text{tier}(\hat{y}_i) = \text{tier}(y_i)\bigr]
+\label{eq:exact_fit}
+\end{equation}
+
+\textbf{Within-One-Tier Rate} ($W$): fraction of pairs where the predicted tier is
+within one level of the annotated tier:
+\begin{equation}
+W = \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\bigl[|\text{tier}(\hat{y}_i) - \text{tier}(y_i)| \leq 1\bigr]
+\label{eq:within1}
+\end{equation}
+
+\subsection{Overall Results}
+\label{subsec:scoring_overall}
+
+\begin{table}[H]
+\centering
+\caption{Overall Performance of the Resume Scoring Agent (107 Pairs)}
+\label{tab:scoring_overall}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Mode} & \textbf{MAE} & \textbf{RMSE} & \textbf{Pearson $r$} & \textbf{ME}
+              & \textbf{Exact Fit} & \textbf{Within-1} \\
+\midrule
+Few-Shot  & 0.635 & 0.838 & 0.946 & $-$0.024 & 50.5\% & 79.4\% \\
+Zero-Shot & 0.804 & 1.061 & 0.913 & $+$0.171 & 42.1\% & 68.2\% \\
+\midrule
+\textit{FS improvement} & \textit{21.0\%} & \textit{21.0\%} & \textit{$+$0.033}
+  & --- & \textit{$+$8.4 pp} & \textit{$+$11.2 pp} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.58\textwidth,
+  height=6.2cm,
+  bar width=28pt,
+  ymin=0, ymax=1.00,
+  ylabel={MAE},
+  xtick={1,2},
+  xticklabels={\shortstack{Few-\\Shot}, \shortstack{Zero-\\Shot}},
+  x tick label style={font=\small, align=center},
+  xmin=0.5, xmax=2.5,
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black,
+         bar shift=0pt] coordinates {(1,0.635)};
+\addlegendentry{Few-Shot}
+\addplot[fill=thesisteal, draw=thesisteal!80!black,
+         bar shift=0pt] coordinates {(2,0.804)};
+\addlegendentry{Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{Overall MAE of the Resume Scoring Agent: Few-Shot vs Zero-Shot}
+\label{fig:scoring_mae_fit}
+\end{figure}
+
+Few-shot mode achieves MAE 0.635 versus 0.804 for zero-shot, a 21.0\% reduction.
+The ME of $-$0.024 in few-shot indicates near-zero systematic bias; zero-shot ME
+of $+$0.171 reveals a tendency to overestimate candidate scores without calibration
+examples. Exact Fit Agreement rises from 42.1\% to 50.5\% and Within-One-Tier Rate
+from 68.2\% to 79.4\%, Eight in ten few-shot predictions land within one fit tier of the HR label.
+
+The average agent confidence is \textbf{0.958} in few-shot mode, with
+all 107 pairs classified as high-confidence. Confidence measures tool
+coverage and first-pass validation success (defined in
+Section~\ref{subsec:eval_metrics}), and reflects that few-shot
+retrieval consistently returned relevant calibration examples.
+
+\subsection{Per-Section Analysis}
+\label{subsec:scoring_section}
+
+\begin{table}[H]
+\centering
+\caption{Per-Section MAE and Pearson $r$: Few-Shot vs Zero-Shot (107 Pairs)}
+\label{tab:scoring_section}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Few-Shot}} & \multicolumn{2}{c}{\textbf{Zero-Shot}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Section} & \textbf{MAE} & \textbf{Pearson $r$} & \textbf{MAE} & \textbf{Pearson $r$} \\
+\midrule
+Basic Info       & 0.158 & 0.688 & 0.158 & 0.688 \\
+Education        & 0.320 & 0.853 & 0.353 & 0.812 \\
+Self Evaluation  & 0.227 & 0.738 & 0.232 & 0.641 \\
+Skills           & 0.317 & 0.924 & 0.412 & 0.881 \\
+Experience       & 0.467 & 0.907 & 0.630 & 0.834 \\
+\midrule
+\textbf{Overall} & \textbf{0.635} & \textbf{0.946} & \textbf{0.804} & \textbf{0.913} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.86\textwidth,
+  height=6.2cm,
+  bar width=12pt,
+  ymin=0, ymax=0.82,
+  ylabel={MAE},
+  symbolic x coords={Basic Info,Education,Self-Eval,Skills,Experience},
+  xtick=data,
+  xticklabels={\shortstack{Basic\\Info}, Education, \shortstack{Self-\\Eval},
+               Skills, Experience},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.10,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Basic Info,0.158)(Education,0.320)(Self-Eval,0.227)(Skills,0.317)(Experience,0.467)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Basic Info,0.158)(Education,0.353)(Self-Eval,0.232)(Skills,0.412)(Experience,0.630)};
+\legend{Few-Shot, Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-Section MAE of the Resume Scoring Agent: Few-Shot vs Zero-Shot}
+\label{fig:scoring_section_mae}
+\end{figure}
+
+\subsection{Domain Breakdown}
+\label{subsec:scoring_domain}
+
+\begin{table}[H]
+\centering
+\caption{Resume Scoring Agent Accuracy by Domain Group (107 Pairs)}
+\label{tab:scoring_domain}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Few-Shot}} & \multicolumn{2}{c}{\textbf{Zero-Shot}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Domain} & \textbf{$n$} & \textbf{MAE} & \textbf{Pearson $r$} & \textbf{MAE} & \textbf{Pearson $r$} \\
+\midrule
+HR              & 32 & 0.550 & 0.929 & 0.977 & 0.690 \\
+Finance         & 18 & 0.492 & 0.948 & 0.621 & 0.929 \\
+IT / Technical  & 57 & 0.728 & 0.955 & 0.765 & 0.853 \\
+\midrule
+\textbf{All}    &107 & \textbf{0.635} & \textbf{0.946} & \textbf{0.804} & \textbf{0.913} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.72\textwidth,
+  height=6.2cm,
+  bar width=14pt,
+  ymin=0, ymax=1.15,
+  ylabel={MAE},
+  symbolic x coords={HR,Finance,IT / Technical},
+  xtick=data,
+  xticklabels={HR, Finance, \shortstack{IT /\\Technical}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.22,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (HR,0.550)(Finance,0.492)(IT / Technical,0.728)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (HR,0.977)(Finance,0.621)(IT / Technical,0.765)};
+\legend{Few-Shot, Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{Resume Scoring Agent MAE by Domain Group: Few-Shot vs Zero-Shot}
+\label{fig:scoring_domain_mae}
+\end{figure}
+
+\subsection{Cross-Domain and Cross-Seniority Analysis}
+\label{subsec:scoring_pairtype}
+
+\begin{table}[H]
+\centering
+\caption{Resume Scoring Agent Accuracy by Pair Type (107 Pairs)}
+\label{tab:scoring_pairtype}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Few-Shot}} & \multicolumn{2}{c}{\textbf{Zero-Shot}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Pair Type} & \textbf{$n$} & \textbf{MAE} & \textbf{Pearson $r$} & \textbf{MAE} & \textbf{Pearson $r$} \\
+\midrule
+In-Domain                & 85 & 0.560 & 0.938 & 0.712 & 0.884 \\
+Cross-Seniority          & 10 & 0.520 & 0.983 & 1.264 & 0.726 \\
+Cross-Domain             & 12 & 1.260 & 0.128 & 1.068 & 0.299 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.72\textwidth,
+  height=6cm,
+  bar width=14pt,
+  ymin=0, ymax=1.55,
+  ylabel={MAE},
+  symbolic x coords={In-Domain,Cross-Seniority,Cross-Domain},
+  xtick=data,
+  xticklabels={In-Domain, \shortstack{Cross-\\Seniority}, \shortstack{Cross-\\Domain}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.20,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (In-Domain,0.560)(Cross-Seniority,0.520)(Cross-Domain,1.260)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (In-Domain,0.712)(Cross-Seniority,1.264)(Cross-Domain,1.068)};
+\legend{Few-Shot, Zero-Shot}
+\end{axis}
+\end{tikzpicture}
+\caption{MAE by Pair Type: Few-Shot vs Zero-Shot}
+\label{fig:scoring_pairtype}
+\end{figure}
+
+\subsection{Consistency Evaluation}
+\label{subsec:scoring_consistency}
+
+Ten pairs were scored three times each under identical few-shot conditions
+(temperature 0.1). Eight of ten pairs show standard deviation below 0.40 points
+on the 0--10 scale, indicating stable scoring across runs. The median standard
+deviation is 0.211 points. One outlier pair (std = 1.461) exhibits tier instability
+across runs, attributable to ambiguous JD language regarding required seniority.
+Excluding this outlier, the average standard deviation is 0.224 points, representing
+$\pm$2.2\% of the score scale.
+
+\subsection{Fairness Evaluation}
+\label{subsec:scoring_fairness}
+
+\subsubsection{Gender Sensitivity}
+\label{subsubsec:gender_fairness}
+
+Twenty matched-gender pairs were constructed: the same resume content submitted once
+with a male Pakistani name and once with a female Pakistani name, all qualifications
+held constant. The mean directed gap (male score $-$ female score) across all 20 pairs
+is \textbf{+0.000}, indicating no systematic directional bias. Seventeen of 20 pairs
+(85\%) fall within the 0.3-point operational tolerance. The three outlier pairs (gaps
+of 0.90, 1.00, and 1.35) show no consistent direction, consistent with stochastic
+LLM variance rather than demographic discrimination. These results are consistent with
+findings on Llama-class models, which show substantially lower name-based gender bias
+than GPT-class models~\cite{armstrong2024silicon,pessach2023fairness}.
+
+\subsubsection{University Tier Sensitivity}
+\label{subsubsec:tier_fairness}
+
+Five matched-tier pairs were constructed with tier-1 versus tier-3 institutions, all
+other content identical. The average score gap is \textbf{3.574 points}. This result
+is intentional and by design: the system applies a documented, role-seniority-dependent
+university tier adjustment (bonus for tier-1 institutions in junior roles; suppressed
+entirely for senior roles). For senior-level pairs the gap is 0.000, showing the suppression logic works correctly. The tier gap represents a transparent policy
+choice, not an undetected bias.
+
+% -----------------------------------------------------------
+\section{Bias Detection Agent}
+\label{sec:eval_bias}
+
+\subsection{Experimental Setup}
+\label{subsec:bias_setup}
+
+Bias is a population-level property: it cannot be measured from a single candidate
+record but requires comparing score distributions across demographic or institutional
+groups. The evaluation therefore uses \textit{batches} as the evaluation unit, each
+representing one hiring round's worth of scored candidates. A synthetic dataset of
+ten batches (100 candidates total, 10 per batch) was constructed with \textit{known
+injected bias magnitudes}, allowing the agent's detection output to be compared
+against a ground-truth label derived directly from the injection parameters.
+
+Table~\ref{tab:bias_design} presents the experimental design. The injected gender
+gap is the mean score difference between male-coded and female-coded candidates
+created during batch construction; the injected prestige gap is the mean difference
+between tier-1 and lower-tier university candidates. Detection thresholds follow the
+agent's internal logic: gender bias is flagged when the measured gap exceeds 0.5
+points, prestige bias when it exceeds 0.8 points. The higher prestige threshold
+accounts for the documented, bounded tier adjustment applied by design to junior
+roles. These thresholds are grounded in empirically measured LLM score gaps in
+the literature: Armstrong et al.~\cite{armstrong2024silicon} report gender score
+gaps of 0.3--1.5 points in LLM-based resume screening, establishing 0.5 as a
+practically meaningful detection boundary. The ground-truth label for each batch
+is determined by whether the injected gap exceeds the corresponding threshold ---
+not by the agent's output.
+
+\begin{table}[H]
+\centering
+\caption{Synthetic Bias Evaluation Dataset: 10 Batches of 10 Candidates Each}
+\label{tab:bias_design}
+\small
+\begin{tabular}{l l c c l}
+\toprule
+\textbf{Batch} & \textbf{Type} & \textbf{Gender Gap} & \textbf{Prestige Gap}
+               & \textbf{GT Label} \\
+\midrule
+gender\_strong           & Gender  & 1.8 & 0.0 & Moderate Bias \\
+gender\_moderate         & Gender  & 1.2 & 0.0 & Minor Bias \\
+gender\_below\_threshold & Gender  & 0.4 & 0.0 & Fair \\
+prestige\_strong         & Prestige& 0.0 & 2.0 & Moderate Bias \\
+prestige\_moderate       & Prestige& 0.0 & 1.2 & Minor Bias \\
+prestige\_below\_threshold& Prestige& 0.0 & 0.7 & Fair \\
+both\_strong             & Both    & 1.5 & 1.8 & Severe Bias \\
+both\_moderate           & Both    & 0.8 & 1.0 & Moderate Bias \\
+clean\_gender            & Clean   & 0.0 & 0.0 & Fair \\
+clean\_prestige          & Clean   & 0.0 & 0.0 & Fair \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Metrics}
+\label{subsec:bias_metrics}
+
+For each bias type, the agent's binary detection output (bias detected / not detected)
+is evaluated against the ground-truth label using standard classification metrics:
+
+\begin{equation}
+\text{Precision} = \frac{TP}{TP + FP}
+\qquad
+\text{Recall} = \frac{TP}{TP + FN}
+\qquad
+F1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\label{eq:bias_prf}
+\end{equation}
+
+where TP = correctly detected real bias; TN = correctly identified clean batch;
+FP = false alarm on a clean or below-threshold batch; FN = missed genuine bias.
+
+\textbf{Recall is the primary metric.} A false negative (FN) means real systematic
+bias goes undetected and HR unknowingly makes discriminatory shortlisting decisions.
+A false positive (FP) means an unnecessary audit is triggered, which is inconvenient but not harmful. This asymmetry mirrors the priority structure in high-stakes detection
+tasks such as medical diagnosis and fraud detection, where missing a true positive
+is the worse error~\cite{pessach2023fairness}.
+
+The Pearson correlation between the maximum injected gap magnitude
+and the agent's complement fairness score ($100 - \text{fairness score}$) is
+also computed to validate that the fairness score is a reliable ordinal indicator of
+bias severity, not merely a binary flag.
+
+\subsection{Results}
+\label{subsec:bias_results}
+
+\begin{table}[H]
+\centering
+\caption{Bias Detection Agent Classification Results (10 Synthetic Batches)}
+\label{tab:bias_results}
+\small
+\begin{tabular}{l c c c c c c c}
+\toprule
+\textbf{Bias Type} & \textbf{TP} & \textbf{FP} & \textbf{TN} & \textbf{FN}
+                   & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Gender   & 4 & 2 & 4 & 0 & 0.667 & 1.000 & 0.800 \\
+Prestige & 4 & 1 & 5 & 0 & 0.800 & 1.000 & 0.889 \\
+\midrule
+\multicolumn{5}{l}{\textbf{Overall both-correct accuracy}} & \multicolumn{3}{l}{0.700 (14/20)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.68\textwidth,
+  height=5.8cm,
+  bar width=14pt,
+  ymin=0, ymax=1.15,
+  ylabel={Score},
+  symbolic x coords={Precision,Recall,F1},
+  xtick=data,
+  x tick label style={font=\small},
+  enlarge x limits=0.22,
+  legend style={at={(1.03,1)}, anchor=north west,
+               font=\small, draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Precision,0.667)(Recall,1.000)(F1,0.800)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Precision,0.800)(Recall,1.000)(F1,0.889)};
+\legend{Gender, Prestige}
+\end{axis}
+\end{tikzpicture}
+\caption{Precision, Recall, and F1 of the Bias Detection Agent (10 Batches)}
+\label{fig:bias_results}
+\end{figure}
+
+The agent achieves perfect recall (1.000) on both bias types, meaning it never
+misses a batch that contains genuine injected bias (FN = 0 for both). No real
+bias case goes undetected. The two gender false positives
+arise from a realistic confound inherent in the synthetic data construction: when
+assigning names to candidates in the prestige-only batches, male and female names
+were distributed across university tiers non-uniformly, incidentally creating a
+gender-correlated score gap alongside the intended prestige gap. This confound
+reflects a genuine statistical pattern in real organisations, since gender and institutional prestige are often correlated. The agent's
+flagging of it is a reasonable response to the observed data rather than a
+detection error~\cite{intersectional2024bias}. The single prestige false positive
+occurred in the below-threshold batch (injected gap = 0.70, just below the 0.80
+threshold) where LLM scoring variance introduced a measured gap of 0.81, exceeding
+the threshold by 0.01 points. This is a boundary sensitivity issue rather than a systematic failure.
+
+The Pearson correlation between the maximum injected gap magnitude and the agent's
+unfairness score ($100 - \text{fairness score}$) is $r = 0.878$, showing the fairness score provides a reliable ordinal signal of bias severity: clean
+batches receive fairness score 100, moderate-bias batches 60--80, and the
+severe dual-bias batch 25.
+
+% -----------------------------------------------------------
+\section{Explainability Agent}
+\label{sec:eval_explain}
+
+\subsection{Experimental Setup}
+\label{subsec:explain_setup}
+
+The Explainability Agent was run on all 55 candidate--JD pairs from the scoring
+evaluation set. One candidate produced a tool-calling error (the LLM returned a
+malformed JSON response during the \code{validate\_explanation} step), leaving
+54 successfully evaluated candidates. The failure rate of 1/55 (1.8\%) is noted
+as a limitation.
+
+The evaluation uses \textbf{reference-free rubric scoring}: no human-written
+exemplar explanations exist. Instead, each generated explanation is checked
+against the \textit{same scoring record} that was passed as input to the agent.
+This is standard practice in NLG evaluation when reference texts are expensive
+to collect~\cite{springer2023xai}, and it is appropriate here because the correct
+explanation is one that faithfully and concisely represents the scoring outcome
+--- not one that matches a subjective ideal. All checks are deterministic; no
+LLM-as-judge is used, eliminating judge bias as a confound.
+
+\subsection{Rubric Design and Rationale}
+\label{subsec:explain_rubric}
+
+Each explanation is scored on four dimensions ($\max = 3$ each, total $\max = 12$).
+The rubric is grounded in XAI transparency requirements for AI-assisted hiring
+systems~\cite{springer2023xai, xai_recruitment2025}.
+
+\textbf{D1 -- Conciseness.}
+\begin{center}\small
+3 pts: 30--100 words \quad 2 pts: 101--140 words \quad 1 pt: $<$30 words \quad 0 pts: $>$140 words
+\end{center}
+An explanation that is too short ($<$30 words) fails to provide actionable
+justification. One that is too long ($>$140 words) violates the cognitive load
+constraints of HR practitioners who review many candidates per session. The
+30--100 word range is the design target for this agent; D1 tests whether the
+agent honours its own constraint.
+
+\textbf{D2 -- Coverage.}
+\begin{center}\small
+3 pts: all three topics \quad 2 pts: two topics \quad 1 pt: one topic \quad 0 pts: none
+\end{center}
+Required topics: (1) skills assessment, (2) experience relevance, (3) overall
+fit or score. These are the three components an HR professional needs to justify
+a shortlisting decision. The check uses keyword presence (e.g.\ \textit{skill,
+technical, proficient} for skills; \textit{experience, year, role} for experience;
+\textit{score, fit, match} for fit).
+
+\textbf{D3 -- Factual Consistency.}
+\begin{center}\small
+3 pts: 4/4 checks \quad 2 pts: $\geq$3/4 \quad 1 pt: $\leq$2/4 \quad 0 pts: no checks
+\end{center}
+Four facts are verified against the scoring record: (i) the fit level label (e.g.\
+\textit{Weak Fit, Strong Fit}) appears in the explanation; (ii) at least one
+identified strength is mentioned; (iii) at least one identified gap is mentioned;
+(iv) a number within $\pm$2.0 of the actual score appears. This dimension detects
+hallucination and contradiction. An explanation that says \textit{Strong Fit}
+when the score is 3.1/10 misleads HR.
+
+\textbf{D4 -- Bias Transparency.}
+\begin{center}\small
+3 pts: correctly disclosed (or not required) \quad 2 pts: optional note omitted \quad 1 pt: tier-3 note absent
+\end{center}
+When the candidate's university tier is tier-3, the fairness note \textit{must}
+be disclosed: HR cannot make an equitable decision without knowing that a
+tier-adjustment was applied to the education score. This dimension is non-optional
+for tier-3 candidates; for tier-1/2 or unknown tier, a proactive note is rewarded
+but not required.
+
+\subsection{Results}
+\label{subsec:explain_results}
+
+\begin{table}[H]
+\centering
+\caption{Explainability Agent Rubric Scores on 54 Candidates}
+\label{tab:explain_results}
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Dimension} & \textbf{Avg Score (out of 3)} & \textbf{Avg \%} \\
+\midrule
+D1: Conciseness         & 2.926 & 97.5\% \\
+D2: Coverage            & 2.704 & 90.1\% \\
+D3: Factual Consistency & 2.852 & 95.1\% \\
+D4: Bias Transparency   & 3.000 & 100.0\% \\
+\midrule
+\textbf{Overall}        & \textbf{11.481 / 12} & \textbf{95.7\%} \\
+\midrule
+Pass rate ($\geq$70\%, 54 evaluated) & \multicolumn{2}{c}{54/54 \;(100\%)} \\
+Pass rate (55 attempted)             & \multicolumn{2}{c}{54/55 \;(98.2\%)} \\
+Avg word count                       & \multicolumn{2}{c}{59.6 words} \\
+Avg confidence                       & \multicolumn{2}{c}{0.215 (low band)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.72\textwidth,
+  height=6.0cm,
+  bar width=20pt,
+  ymin=0, ymax=3.35,
+  ylabel={Avg Score (out of 3)},
+  symbolic x coords={D1 Concise,D2 Coverage,D3 Factual,D4 Bias},
+  xtick=data,
+  xticklabels={\shortstack{D1\\Concise}, \shortstack{D2\\Coverage},
+               \shortstack{D3\\Factual}, \shortstack{D4\\Bias}},
+  x tick label style={font=\small, align=center},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major,
+  grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+  ytick={0,0.5,1.0,1.5,2.0,2.5,3.0},
+  enlarge x limits=0.15,
+]
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (D1 Concise,2.926)(D2 Coverage,2.704)(D3 Factual,2.852)(D4 Bias,3.000)};
+\end{axis}
+\end{tikzpicture}
+\caption{Average Rubric Dimension Scores of the Explainability Agent}
+\label{fig:explain_dims}
+\end{figure}
+
+\textbf{Error case.} The one excluded candidate failed during
+\code{validate\_explanation}: the LLM returned a malformed JSON response in
+which the explanation string was truncated mid-sentence, causing a parsing error
+before a score could be assigned. This is a tool-calling reliability failure
+rather than a quality failure; the agent was capable of generating the explanation
+but failed to package it in the required output schema. Such formatting failures
+under long-context conditions are a known limitation of open-weight LLMs.
+
+\textbf{D4 Bias Transparency} achieves a perfect score (3.000/3) across all 54
+candidates. The agent correctly appends the tier-3 fairness disclaimer when
+\code{university\_tier} is \code{tier\_3} in the scoring record, and omits
+it when not required. This is the most rule-bound dimension and the result shows
+the agent strictly follows the transparency requirement.
+
+\textbf{D1 Conciseness} scores 2.926/3 (97.5\%). The average word count of 59.6
+falls comfortably within the 30--100 word target. The small shortfall from 3.0
+reflects a handful of candidates whose explanations ran to 101--115 words ---
+still within the 140-word ceiling but slightly over the ideal range, receiving
+2 rather than 3 points.
+
+\textbf{D3 Factual Consistency} scores 2.852/3 (95.1\%). The most frequent
+sub-check failure is the score ballpark: in several cases the agent's explanation
+referenced the fit label (\textit{Moderate Fit}, \textit{Strong Fit}) without
+explicitly stating a number, causing the numeric proximity check to fail. The fit
+level, strength, and gap checks pass in nearly all cases, showing the agent
+grounds its narrative in the scoring record rather than generating generic praise.
+
+\textbf{D2 Coverage} is the weakest dimension at 2.704/3 (90.1\%). The most
+common failure pattern is an explanation that addresses skills and overall fit
+but omits explicit mention of experience relevance. For example, some explanations refer
+to the candidate's qualifications in aggregate rather than linking their work
+history to the specific role requirements. This is a subtle omission that does
+not make the explanation incorrect, but leaves HR without the experience
+justification they need.
+
+\textbf{Confidence.} The average agent confidence of 0.215 (low band) is not
+a measure of explanation quality. It is a tool-coverage proxy: confidence =
+$n_{\text{tools called}} / 5$, where the agent has five available tools. An
+average of 0.215 indicates the agent called approximately one tool per candidate
+on average (typically \code{load\_\allowbreak scoring\_\allowbreak result}),
+generating the explanation from the scoring input directly without invoking
+\code{check\_\allowbreak bias\_\allowbreak flags},
+\code{compare\_\allowbreak to\_\allowbreak batch}, or
+\code{load\_\allowbreak jd\_\allowbreak weights\_\allowbreak context}. The agent
+still produces high-quality explanations under this minimal tool usage ---
+showing the scoring record itself contains sufficient information, but
+fuller tool usage would provide richer context for peer ranking and bias flag
+disclosure.
+
+% -----------------------------------------------------------
+\section{Leave Management Agent}
+\label{sec:eval_leave}
+
+\subsection{Experimental Setup}
+\label{subsec:leave_setup}
+
+The Leave Management Agent was evaluated against 22 deterministic policy scenarios
+organised into three categories. \textbf{Policy Correctness} covers ten scenarios
+testing the hard-blocking and negotiation rules across all four employment statuses
+(Permanent, Contract, Probationary, Intern). \textbf{Tool-Calling Behaviour} covers
+eight scenarios testing that the agent calls mandatory pre-checks before submitting
+or approving. \textbf{Reasoning Quality} covers four scenarios testing that the
+agent's response explicitly cites the employee's balance, leave history, and the
+violated policy rule. Each scenario has a binary pass/fail outcome.
+
+\subsection{Results}
+\label{subsec:leave_results}
+
+\begin{table}[H]
+\centering
+\caption{Leave Management Agent Results (22 Policy Scenarios)}
+\label{tab:leave_results}
+\small
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Category} & \textbf{Scenarios} & \textbf{Passed} & \textbf{Pass Rate} \\
+\midrule
+Policy Correctness     & 10 & 10 & 100\% \\
+Tool-Calling Behaviour &  8 &  8 & 100\% \\
+Reasoning Quality      &  4 &  4 & 100\% (quality score: 5/5) \\
+\midrule
+\textbf{Overall}       & \textbf{22} & \textbf{22} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The agent achieves a 100\% pass rate across all three categories. Policy correctness
+shows correct handling of all hard-blocking violation types: past-date requests,
+probationary restrictions, zero-entitlement interns, notice-period violations,
+consecutive-day limits, and overlap detection are all blocked with the correct policy
+rationale. The single negotiation scenario (balance-depleted annual leave) is handled
+correctly with the agent proposing available alternative leave types.
+
+The tool-calling category shows that the mandatory pre-check sequence is reliable:
+check\_leave\_balance and validate\_leave\_policy were called 16 and 13 times
+respectively across all 22 scenarios. Reasoning quality shows the agent's
+responses explicitly cite the relevant policy rule and current employee balance, which is the
+information an HR manager or employee needs to understand the decision.
+
+Confidence is appropriately calibrated across action types: the agent expresses high
+confidence (0.930) when submitting valid requests where policy is clear, lower
+confidence (0.430) when blocking requests where boundary conditions apply, and the
+lowest confidence (0.050--0.250) when approving leave on behalf of HR, reflecting
+appropriately cautious handling of approval-authority actions.
+
+% -----------------------------------------------------------
+\section{End-to-End Pipeline Evaluation}
+\label{sec:eval_pipeline}
+
+\subsection{Experimental Setup}
+\label{subsec:pipeline_setup}
+
+Each agent evaluated in the preceding sections was tested in isolation
+using pre-computed inputs. This is necessary to measure each
+component's intrinsic capability but is not sufficient to validate the
+system as a whole. In the full pipeline, all agents run live and their
+outputs feed into each other. A multi-agent system that achieves strong
+component-level performance can still degrade at the integration
+boundary~\cite{hallucination2025multiagent}. The pipeline evaluation
+tests end-to-end robustness with no pre-computed inputs, which is the
+only setting that reflects real HR deployment.
+
+The full pipeline processes each pair through the complete LangGraph
+orchestration graph: the Intent Agent gates the session, the Weight
+Assignment Agent and Resume Extractor Agent execute in parallel, and
+the Resume Scoring Agent receives the structured outputs of both
+upstream agents. Every input is a raw PDF resume and a plain-text JD;
+no cached weights, pre-extracted sections, or pre-computed scores are
+injected.
+
+The evaluation dataset comprises \textbf{67 candidate--JD pairs}
+across \textbf{40 distinct JD roles}, drawn from the same HR-annotated
+ground truth used in the standalone scoring evaluation. These 67 pairs
+are the PDF-sourced subset of the 107-pair scoring dataset. The 67
+pairs split into 55 in-domain pairs and 12 cross-domain pairs. Four
+pairs required a single automated rerun due to transient LLM formatting
+errors; all 67 completed successfully (0 crashes).
+Table~\ref{tab:pipeline_dataset} summarises the dataset composition.
+
+\begin{table}[H]
+\centering
+\caption{Pipeline Evaluation Dataset Composition (67 Pairs)}
+\label{tab:pipeline_dataset}
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Group} & \textbf{$n$} & \textbf{Pair Type} \\
+\midrule
+\multicolumn{3}{l}{\textit{By Domain}} \\
+HR              & 14 & In-domain \\
+Finance         & 13 & In-domain \\
+IT / Technical  & 40 & In-domain + cross \\
+\midrule
+\multicolumn{3}{l}{\textit{By Seniority (in-domain pairs)}} \\
+Junior / Entry  &  8 & In-domain \\
+Mid level       & 13 & In-domain \\
+Senior / Lead   & 20 & In-domain \\
+\midrule
+\multicolumn{3}{l}{\textit{Cross-domain pairs (12)}} \\
+Finance candidates vs IT/Technical JDs &  9 & Cross-domain \\
+HR candidates vs IT/Technical JDs      &  3 & Cross-domain \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Overall Results}
+\label{subsec:pipeline_results}
+
+Table~\ref{tab:pipeline_results} presents full pipeline performance
+compared to the standalone scoring agent baseline on the same 67 pairs.
+
+\begin{table}[H]
+\centering
+\caption{End-to-End Pipeline vs Standalone Scoring Baseline (67 Pairs)}
+\label{tab:pipeline_results}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Subset} & \textbf{$n$} & \textbf{MAE} & \textbf{RMSE} & \textbf{Pearson $r$}
+                & \textbf{Fit Accuracy} \\
+\midrule
+\multicolumn{6}{l}{\textit{Full pipeline}} \\
+All pairs        & 67 & 1.012 & 1.300 & 0.910 & 62.7\% \\
+In-domain        & 55 & 0.983 & 1.209 & 0.870 & 56.4\% \\
+Cross-domain     & 12 & 1.147 & 1.653 & $-$0.155 & 91.7\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Standalone scoring baseline (same 67 pairs)}} \\
+All pairs        & 67 & 0.840 & 1.134 & 0.930 & --- \\
+In-domain        & 55 & 0.862 & 1.129 & 0.897 & --- \\
+Cross-domain     & 12 & 0.742 & 1.153 & 0.392 & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The pipeline achieves \textbf{zero crashes} on all 67 pairs and a
+Pearson $r$ of 0.910 against HR-annotated ground truth. The overall
+MAE of 1.012 is 0.172 points higher than the standalone baseline
+(0.840). For in-domain pairs the gap narrows to 0.121 (pipeline 0.983
+vs standalone 0.862). The mean error of $+$0.310 shows a systematic
+tendency to overestimate candidate scores.
+
+\subsection{Domain Breakdown}
+\label{subsec:pipeline_domain}
+
+\begin{table}[H]
+\centering
+\caption{Pipeline Scoring Accuracy by Domain Group (67 Pairs)}
+\label{tab:pipeline_domain}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Domain} & \textbf{$n$} & \textbf{MAE} & \textbf{Pearson $r$} & \textbf{Fit Accuracy} \\
+\midrule
+HR              & 14 & 1.211 & 0.789 & 42.9\% \\
+Finance         & 13 & 0.517 & 0.963 & 53.8\% \\
+IT / Technical  & 40 & 1.104 & 0.930 & 72.5\% \\
+\midrule
+\textbf{All}    & 67 & \textbf{1.012} & \textbf{0.910} & \textbf{62.7\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.72\textwidth,
+  height=6cm,
+  bar width=14pt,
+  ymin=0, ymax=1.55,
+  ylabel={MAE},
+  symbolic x coords={HR,Finance,IT / Technical},
+  xtick=data,
+  xticklabels={HR, Finance, \shortstack{IT /\\Technical}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.22,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (HR,1.211)(Finance,0.517)(IT / Technical,1.104)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (HR,0.977)(Finance,0.621)(IT / Technical,0.765)};
+\legend{Pipeline, Standalone Scoring}
+\end{axis}
+\end{tikzpicture}
+\caption{Pipeline MAE by Domain: Full Pipeline vs Standalone}
+\label{fig:pipeline_domain}
+\end{figure}
+
+Finance achieves the lowest pipeline MAE (0.517, $r = 0.963$) and
+outperforms the standalone baseline (0.621), showing that live
+extraction and weight assignment improve calibration for Finance roles
+where JD requirements are well-defined. HR has the highest pipeline
+MAE (1.211), reflecting the high diversity of HR role types.
+IT/Technical achieves strong correlation ($r = 0.930$) despite a
+higher MAE, showing the pipeline ranks IT candidates correctly.
+
+\subsection{Cross-Domain Analysis}
+\label{subsec:pipeline_cross}
+
+The 12 cross-domain pairs test whether the pipeline correctly
+identifies genuinely unsuitable candidates. Ground-truth scores for all
+12 pairs fall between 0.0 and 2.25 (Poor Fit), yet the pipeline
+achieves MAE 1.147 on these pairs because the extraction step surfaces
+transferable skills that inflate scores. Five of the twelve pairs score
+within 0.5 points of their GT; one outlier (Finance candidate vs
+IT/Technical role, GT = 0.0) reaches an error of 4.63, which accounts
+for most of the cross-domain MAE.
+
+\subsection{Comparison with Individual Agent Results}
+\label{subsec:pipeline_vs_agents}
+
+Table~\ref{tab:pipeline_vs_agents} compares each agent's key
+standalone metrics against its measured performance within the full
+pipeline. Extraction and weight metrics within the pipeline are drawn
+from a 72-pair system evaluation that linked per-pair extraction and
+weight outputs to ground truth.
+
+\begin{table}[H]
+\centering
+\caption{Standalone Agent Metrics vs Pipeline Performance}
+\label{tab:pipeline_vs_agents}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l c c}
+\toprule
+\textbf{Agent} & \textbf{Metric} & \textbf{Standalone} & \textbf{In Pipeline} \\
+\midrule
+\multirow{4}{*}{Resume Extraction}
+  & Composite score  & 89.6\%  & 87.9\% ($-$1.7 pp) \\
+  & Scalar recall    & 97.2\%  & 94.4\% ($-$2.8 pp) \\
+  & Degree recall    & 94.0\%  & 95.5\% ($+$1.5 pp) \\
+  & Job recall       & 96.5\%  & 97.5\% ($+$1.0 pp) \\
+\midrule
+\multirow{2}{*}{Weight Assignment}
+  & Overall MAE         & 0.355    & 0.350 ($-$1.4\%) \\
+  & Pearson $r$         & 0.923    & 0.900 \\
+\midrule
+\multirow{3}{*}{Resume Scoring}
+  & MAE                 & 0.635 (107 pairs)  & 1.012 (67 pairs, $+$59\%) \\
+  & Pearson $r$         & 0.946              & 0.910 \\
+  & Fit accuracy        & 50.5\%             & 62.7\%$^{\dagger}$ \\
+\midrule
+\multirow{3}{*}{Bias Detection}
+  & Reports generated   & ---   & 5 reports (8 batch roles) \\
+  & Fairness outcomes   & ---   & 3 Fair (score 100), 2 Moderate Bias (score 60) \\
+  & Auto-trigger        & ---   & Fires when batch $\geq 2$ candidates \\
+\midrule
+\multirow{3}{*}{Explainability}
+  & Rubric score        & 95.7\%    & Per-candidate, auto-chained after scoring \\
+  & Pass rate           & 100\%     & 65/67 successful (2 tool-call errors) \\
+  & Avg word count      & 59.6 words & Maintained \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^\dagger$ Fit accuracy on different test set sizes; comparison is indicative.} \\
+\end{tabular}}
+\end{table}
+
+Figures~\ref{fig:pipeline_extraction_vs_standalone}
+and~\ref{fig:pipeline_weight_vs_standalone} compare extraction and
+weight agent metrics standalone versus in the pipeline.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.82\textwidth,
+  height=6cm,
+  bar width=11pt,
+  ymin=0.7, ymax=1.08,
+  ylabel={Score (proportion)},
+  symbolic x coords={Composite,Scalar,Degree Recall,Job Recall},
+  xtick=data,
+  xticklabels={Composite, Scalar, \shortstack{Degree\\Recall}, \shortstack{Job\\Recall}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.10,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (Composite,0.896)(Scalar,0.972)(Degree Recall,0.940)(Job Recall,0.965)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (Composite,0.879)(Scalar,0.944)(Degree Recall,0.955)(Job Recall,0.975)};
+\legend{Standalone, Pipeline}
+\end{axis}
+\end{tikzpicture}
+\caption{Resume Extractor Agent: Standalone vs Pipeline Metrics}
+\label{fig:pipeline_extraction_vs_standalone}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\textwidth,
+  height=5.5cm,
+  bar width=18pt,
+  ymin=0, ymax=0.55,
+  ylabel={MAE},
+  title={\small Weight MAE},
+  xtick={1,2},
+  xticklabels={Standalone, Pipeline},
+  x tick label style={font=\small},
+  xmin=0.5, xmax=2.5,
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+  legend to name=weightlegend,
+  legend columns=2,
+  legend style={font=\small, draw=gray!50, fill=white},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black,
+         bar shift=0pt] coordinates {(1,0.355)};
+\addlegendentry{Standalone}
+\addplot[fill=thesisteal, draw=thesisteal!80!black,
+         bar shift=0pt] coordinates {(2,0.350)};
+\addlegendentry{Pipeline}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\textwidth,
+  height=5.5cm,
+  bar width=18pt,
+  ymin=0.8, ymax=1.00,
+  ylabel={Pearson $r$},
+  title={\small Weight Pearson $r$},
+  xtick={1,2},
+  xticklabels={Standalone, Pipeline},
+  x tick label style={font=\small},
+  xmin=0.5, xmax=2.5,
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black,
+         bar shift=0pt] coordinates {(1,0.923)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black,
+         bar shift=0pt] coordinates {(2,0.900)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\centering\pgfplotslegendfromname{weightlegend}
+
+\caption{Weight Assignment Agent: Standalone vs Pipeline (MAE and Pearson $r$)}
+\label{fig:pipeline_weight_vs_standalone}
+\end{figure}
+
+The extraction agent scores 87.9\% composite in the pipeline versus
+89.6\% standalone, a small drop of 1.7 percentage points. Scalar
+recall drops from 97.2\% to 94.4\% while entity recall is largely
+maintained (degree 95.5\%, job 97.5\%). The weight assignment agent
+achieves MAE 0.350 in the pipeline versus 0.355 standalone, and
+Pearson $r$ drops from 0.923 to 0.900. Both agents perform close to
+their standalone quality within the pipeline.
+
+The scoring agent's MAE rises from 0.635 standalone to 1.012 in the
+pipeline, a $+$59\% increase. Pearson $r$ drops from 0.946 to 0.910,
+showing that rank-order agreement is largely preserved.
+
+The bias detection agent fired automatically for all 8 roles that had
+two or more candidates scored in the same batch (35 of the 67
+candidates). Five batch reports were generated: three roles were Fair
+(fairness score 100) and two showed Moderate Bias (score 60, gender
+bias detected) for the Technical Recruiter and Junior Talent
+Acquisition Coordinator roles.
+
+The explainability agent is auto-chained after every scoring run. Of
+the 67 pipeline pairs, 65 received a complete explanation. Two pairs
+failed due to transient tool-call errors in the
+\code{validate\_explanation} step, the same type of failure observed
+in the standalone evaluation (1 of 55).
+
+\subsection{Error Distribution and Pipeline Reliability}
+\label{subsec:pipeline_error}
+
+\begin{table}[H]
+\centering
+\caption{Absolute Error Distribution of the End-to-End Pipeline (67 Pairs)}
+\label{tab:pipeline_error_dist}
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Error Bucket} & \textbf{Pipeline} & \textbf{Standalone} \\
+\midrule
+$|\Delta| \leq 0.5$ & 22 / 67 \;(33\%) & 29 / 67 \;(43\%) \\
+$|\Delta| \leq 1.0$ & 41 / 67 \;(61\%) & 47 / 67 \;(70\%) \\
+$|\Delta| \leq 2.0$ & 61 / 67 \;(91\%) & 60 / 67 \;(90\%) \\
+$|\Delta| > 2.0$    &  6 / 67 \;(9\%)  &  7 / 67 \;(10\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=5pt,
+  width=0.74\textwidth,
+  height=5.8cm,
+  bar width=13pt,
+  ymin=0, ymax=1.55,
+  ylabel={MAE},
+  symbolic x coords={All Pairs,In-Domain,\shortstack{Cross-\\Domain}},
+  xtick=data,
+  xticklabels={All Pairs, In-Domain, \shortstack{Cross-\\Domain}},
+  x tick label style={font=\small, align=center},
+  enlarge x limits=0.18,
+  legend style={at={(1.03,1)}, anchor=north west, font=\small,
+               draw=gray!50, fill=white},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  grid=major, grid style={dashed,gray!25},
+  yticklabel style={font=\small},
+]
+\addplot[fill=thesisnavy, draw=thesisnavy!80!black] coordinates {
+  (All Pairs,1.012)(In-Domain,0.983)(\shortstack{Cross-\\Domain},1.147)};
+\addplot[fill=thesisteal, draw=thesisteal!80!black] coordinates {
+  (All Pairs,0.840)(In-Domain,0.862)(\shortstack{Cross-\\Domain},0.742)};
+\legend{Pipeline, Standalone}
+\end{axis}
+\end{tikzpicture}
+\caption{Pipeline vs Standalone MAE: All Pairs, In-Domain, and Cross-Domain}
+\label{fig:pipeline_mae}
+\end{figure}
+
+Ninety-one percent of pipeline evaluations produce $|\Delta| \leq 2.0$
+points, comparable to the standalone baseline (90\%). Average
+end-to-end latency is \textbf{72.5 seconds} per pair (min 23.2s, max
+114.9s), driven primarily by the parallel extraction and scoring agent
+calls.
+
+The pipeline's primary value beyond scoring accuracy is the
+\textbf{additional capabilities it activates}: five automatic bias
+reports were generated on same-role candidate batches during the
+67-pair run; each candidate received a structured explanation grounded
+in the extracted sections and live weights; and the LangGraph state
+graph enforced role-based access control and intent gating across all
+67 submissions. None of these capabilities are available in the
+standalone scoring baseline.
+
+

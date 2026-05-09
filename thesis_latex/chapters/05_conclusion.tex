@@ -1,0 +1,188 @@
+%% ============================================================
+%%  Chapter 5 — Conclusion and Future Work
+%% ============================================================
+\chapter{CONCLUSION AND FUTURE WORK}
+\label{ch:conclusion}
+
+% -----------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Recruitment and HR operations are among the most labour-intensive processes in any
+organisation. Existing AI-driven tools address only isolated parts of the hiring
+pipeline and largely neglect fairness, explainability, and operational continuity.
+These are serious gaps. This thesis presented a modular, graph-orchestrated multi-agent
+system built on LangGraph that automates end-to-end recruitment and HR operations
+through a single conversational interface. Each agent was independently designed,
+evaluated, and validated.
+
+\subsection{System Contributions}
+
+The system has nine agents: Intent, Resume Extractor, Weight Assignment, Resume
+Scoring, Bias Detection, Explainability, Leave Management, Finance, and General
+Query. They are coordinated through a deterministic LangGraph state graph with
+role-based access control and multi-turn slot-filling. This design is different
+from prior multi-agent recruitment systems~\cite{lo2025multiagent, gan2024finetuned},
+which are stateless invocation pipelines that receive a resume and return a score.
+This system routes mixed-intent queries across all HR functions in a single session
+without requiring the user to call separate tools.
+
+The most closely related prior work, Lo et al.~\cite{lo2025multiagent}, covers four
+agents operating on HR-domain resumes only. This work extends it in five ways.
+First, nine agents span recruitment evaluation, fairness auditing, and operational
+HR. Second, dynamic JD-adaptive weight assignment replaces hardcoded scoring ranges.
+Third, a dedicated Bias Detection Agent audits scored candidate pools, something no
+prior multi-agent recruitment system includes. Fourth, the Explainability Agent's
+output is evaluated against a four-dimension rubric rather than left unassessed.
+Fifth, operational HR coverage (leave management, finance queries) is included,
+which no prior recruitment system addresses. Any new HR function can be added by
+registering a new intent and appending a single graph node, without touching
+existing agents.
+
+\subsection{Evaluation Contributions}
+
+Prior multi-agent recruitment systems report only pipeline-level metrics on a
+single domain~\cite{lo2025multiagent}. This work is the first to conduct per-agent
+independent evaluation of a multi-agent HR system, with dedicated test sets for
+each agent, a controlled few-shot vs zero-shot ablation, cross-domain and
+cross-seniority breakdowns, a deterministic explainability rubric, and a synthetic
+bias-injection protocol with known ground-truth labels. This approach is more
+rigorous because it isolates each component. If the pipeline underperforms, a
+single pipeline metric cannot identify which agent is responsible. Per-agent
+evaluation provides the diagnostic specificity needed to improve the system in a
+targeted way --- much like unit tests alongside integration tests. The analogy is
+deliberate.
+
+\subsection{Empirical Results}
+
+All seven evaluated agents achieve strong and measurable performance.
+
+\textbf{Weight Assignment} achieves overall MAE 0.355 and Pearson $r = 0.923$
+across 50 job descriptions under few-shot retrieval. The few-shot condition
+improves over zero-shot by 8.8\%, with the HR domain showing the largest benefit
+at 30.2\% MAE reduction, showing that RAG-retrieved examples provide substantial
+value for diverse role categories.
+
+\textbf{Resume Extractor} achieves an overall composite score of 89.6\% across
+50 resumes, with entity recall of 94.0\% (degrees) and 96.5\% (jobs), comparable
+to fine-tuned BERT-based NER models without task-specific training. The lower
+skills F1 (53.6\%) reflects a ground-truth annotation artefact, not a genuine
+extraction failure.
+
+\textbf{Resume Scoring} achieves MAE 0.635 and Pearson $r = 0.946$ under few-shot
+retrieval across 107 HR-annotated pairs, a 26.6\% improvement over zero-shot (MAE
+0.804). The HR domain shows the most pronounced few-shot benefit at 43.7\% MAE
+reduction. A fairness evaluation on 25 controlled matched pairs finds no systematic
+gender bias (mean directed gap = 0.000) and documents the university tier
+adjustment as a transparent, bounded policy choice.
+
+\textbf{Leave Management} achieves a 100\% pass rate across all 22 deterministic
+policy scenarios covering policy correctness, tool-calling behaviour, and reasoning
+quality, showing that scaffolded tool-calling with mandatory pre-checks produces
+reliable policy enforcement without fine-tuning.
+
+\textbf{Explainability} scores an average of 11.48/12 (95.7\%) on a four-dimension
+rubric across 54 candidates with a 100\% pass rate. D4 Bias Transparency achieves
+a perfect score. The evaluation uses no LLM-as-judge, making results fully
+reproducible.
+
+\textbf{Bias Detection} achieves perfect recall (1.000) on both gender and
+university prestige bias types across 10 synthetic batches. The Pearson correlation
+between injected gap magnitude and the unfairness score is $r = 0.878$, showing
+the score reliably tracks bias severity.
+
+\textbf{End-to-End Pipeline} processes 67 PDF-sourced candidate--JD pairs through
+live extraction, weight assignment, and scoring with zero crashes. Pearson
+$r = 0.910$ against HR-annotated ground truth shows strong rank-order agreement
+despite the added variability from upstream agents. Ninety-one percent of pipeline
+evaluations produce absolute scoring errors below 2.0 points.
+
+\subsection{Broader Significance}
+
+The Bias Detection and Explainability agents are not add-ons. They address
+documented shortcomings of LLM-based hiring tools. Prior work has shown that
+GPT-class models exhibit systematic racial and gender biases in resume
+scoring~\cite{armstrong2024silicon, intersectional2024bias}, and that opaque AI
+decisions undermine HR accountability and candidate trust~\cite{xai_recruitment2025}.
+These are not theoretical concerns --- they appear in deployed systems today.
+Integrating bias auditing and structured explanations as first-class agents within
+the same orchestration graph puts transparency requirements at the centre of the
+system rather than treating them as afterthoughts~\cite{pessach2023fairness,
+springer2023xai}.
+
+The 107 HR-annotated candidate--JD pairs, the 22-scenario leave management test
+suite, and the 10-batch synthetic bias dataset together form a replicable evaluation
+resource for future agentic HR system research.
+
+% -----------------------------------------------------------
+\section{Future Work}
+\label{sec:future_work}
+
+\subsection{Live Production Deployment}
+
+The most important next step is evaluation in a real HR deployment. University
+campus internship recruitment is an ideal starting point. The scale is bounded
+(typically 50--200 applicants per hiring drive), the JD types align closely with
+the system's evaluated domains, and the lower stakes of intern hiring compared to
+full-time employment make it suitable for a first production pilot. Such a
+deployment would test dimensions that offline evaluation cannot: HR practitioner
+acceptance of AI-generated explanations and bias reports, multi-turn dialogue in a
+real hiring session, intent routing and RBAC under real user behaviour, and
+robustness to resume formats and JD styles outside the training distribution. The
+university setting also provides a natural annotator pool for expanding the
+ground-truth dataset.
+
+\subsection{Scoring Agent: Cross-Domain Pre-Filter}
+
+The few-shot vs zero-shot analysis in Chapter~4 shows that zero-shot scoring
+outperforms few-shot for cross-domain candidates ($r$ 0.299 vs 0.128), while
+few-shot substantially outperforms zero-shot for in-domain candidates. This
+motivates a two-stage strategy: route cross-domain candidates through zero-shot
+scoring as a domain-mismatch filter, then apply few-shot scoring only to candidates
+whose domain matches the JD. The Intent Agent already performs domain detection for
+routing, making this extension straightforward.
+
+\subsection{Weight Assignment: Ensemble Stability}
+
+The consistency evaluation shows that 40\% of job descriptions receive slightly
+different weight vectors across repeated runs (pairwise MAE 0.079). For production,
+averaging three independent runs before delivering final weights would eliminate
+this variability at the cost of three times the latency. An alternative is an
+uncertainty-aware approach that widens the weight confidence intervals for
+ambiguous roles and flags them for manual HR review.
+
+\subsection{Bias Detection: Intersectionality and Expanded Testing}
+
+The current evaluation tests gender and university prestige bias independently.
+Real discrimination is often intersectional: a female candidate from a tier-3
+institution may face compounding disadvantages that neither the gender tool nor the
+prestige tool detects alone~\cite{intersectional2024bias}. A future evaluation
+should vary both gender and institution simultaneously. The current 10-batch
+synthetic test dataset is also below the N~$\geq$~30 threshold recommended for
+reliable permutation tests at $\alpha = 0.05$; expanding to 30 or more batches
+would give statistically robust precision and recall estimates.
+
+\subsection{Confidence Score Calibration}
+
+The heuristic four-signal confidence scores used across agents are not calibrated
+probabilities. A natural improvement is to replace them with properly calibrated
+uncertainty estimates using techniques such as temperature scaling or conformal
+prediction~\cite{tian2023calibration}, enabling the system to provide reliable
+quantitative guarantees about output quality rather than ordinal bands.
+
+\subsection{Multi-Tenant Deployment}
+
+The current system serves a single HR department. A multi-tenant extension would
+allow each department or organisation to maintain its own ChromaDB scoring and
+weight collections, enabling role-adaptive calibration per company culture without
+modifying the graph structure. This would be particularly useful for organisations
+with substantially different hiring criteria across business units.
+
+\subsection{Dataset Expansion}
+
+The 107-pair scoring dataset is sufficient for the evaluations reported in this
+thesis, but some sub-group analyses rest on small samples. Expanding to 500 or
+more HR-annotated pairs across a wider range of roles, seniority levels, and
+candidate backgrounds would enable more statistically robust breakdowns and
+support finer error analysis. Collecting this data through a live deployment would
+simultaneously serve the dataset expansion and production evaluation goals.

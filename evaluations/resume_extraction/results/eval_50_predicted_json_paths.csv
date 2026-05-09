@@ -1,0 +1,51 @@
+resume_id,file_name,resolved_source_pdf_path,predicted_json_path
+1,Abeela Samreen.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Abeela Samreen.pdf,NOT_FOUND
+2,Ahtasham Zafar.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Ahtasham Zafar.pdf,NOT_FOUND
+3,Asif Hussain.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Asif Hussain.pdf,NOT_FOUND
+4,Awais Nazir.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Awais Nazir.pdf,NOT_FOUND
+5,Omar Ur Rasool Al Shafiq.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Omar Ur Rasool Al Shafiq.pdf,NOT_FOUND
+6,Shahzad Hussain.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Shahzad Hussain.pdf,NOT_FOUND
+19,Muhammad Rehan Qureshi.pdf,data\datasets\resumes\Finance CVs\Finance officer\Muhammad Rehan Qureshi.pdf,NOT_FOUND
+20,Sabahat Zahra.pdf,data\datasets\resumes\Finance CVs\Finance officer\Sabahat Zahra.pdf,NOT_FOUND
+21,Awais Rafi.pdf,data\datasets\resumes\HR CVs\HR Officer\Awais Rafi.pdf,NOT_FOUND
+22,Junaid Sirraj.pdf,data\datasets\resumes\HR CVs\HR Officer\Junaid Sirraj.pdf,NOT_FOUND
+23,Khizra Aziz.pdf,data\datasets\resumes\HR CVs\HR Officer\Khizra Aziz.pdf,NOT_FOUND
+24,Rana Sarfraz Tufail.pdf,data\datasets\resumes\HR CVs\HR Officer\Rana Sarfraz Tufail.pdf,NOT_FOUND
+25,SAIRA KAUSAR.pdf,data\datasets\resumes\HR CVs\HR Officer\SAIRA KAUSAR.pdf,NOT_FOUND
+26,Sana Ameer.pdf,data\datasets\resumes\HR CVs\HR Officer\Sana Ameer.pdf,NOT_FOUND
+27,Shaaban Ali.pdf,data\datasets\resumes\HR CVs\HR Officer\Shaaban Ali.pdf,NOT_FOUND
+28,14. MUKHTAR_HUSSAIN_638695206179748192.pdf,data\datasets\resumes\HR CVs\Manager HR\14. MUKHTAR_HUSSAIN_638695206179748192.pdf,NOT_FOUND
+29,6. Farid_Aftab_638705009427730008.pdf,data\datasets\resumes\HR CVs\Manager HR\6. Farid_Aftab_638705009427730008.pdf,NOT_FOUND
+30,6. Syed Sohaib _Raza_638705730757376263.pdf,data\datasets\resumes\HR CVs\Manager HR\6. Syed Sohaib _Raza_638705730757376263.pdf,NOT_FOUND
+31,9. Arooj_Kiran_638705512708941571.pdf,data\datasets\resumes\HR CVs\Manager HR\9. Arooj_Kiran_638705512708941571.pdf,NOT_FOUND
+32,9. Farah_Shaheen_638704055026958689.pdf,data\datasets\resumes\HR CVs\Manager HR\9. Farah_Shaheen_638704055026958689.pdf,NOT_FOUND
+33,Muhammad Haris_Khan_638700430146045366.pdf,data\datasets\resumes\HR CVs\Manager HR\Muhammad Haris_Khan_638700430146045366.pdf,NOT_FOUND
+34,Syed Muhammad Adnan_Haider_638705921268075520.pdf,data\datasets\resumes\HR CVs\Manager HR\Syed Muhammad Adnan_Haider_638705921268075520.pdf,NOT_FOUND
+35,Bilal_Wajid_638439575447746154.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Bilal_Wajid_638439575447746154.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Bilal_Wajid_638439575447746154.json
+36,Humaira_Hameed_638439691200604652.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Humaira_Hameed_638439691200604652.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Humaira_Hameed_638439691200604652.json
+37,Marriam_Khalid_638614517442714111.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Marriam_Khalid_638614517442714111.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Marriam_Khalid_638614517442714111.json
+38,Muhammad Anwar _Rashid _638439198739301530.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Muhammad Anwar _Rashid _638439198739301530.pdf,NOT_FOUND
+39,Rasikh_Aziz_638431913706514967.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Rasikh_Aziz_638431913706514967.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Rasikh_Aziz_638431913706514967.json
+40,Shahid_Iqbal_638435955741904841.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Shahid_Iqbal_638435955741904841.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Shahid_Iqbal_638435955741904841.json
+41,Asadullah Aziz.pdf,data\datasets\resumes\it\Junior software developer\Asadullah Aziz.pdf,NOT_FOUND
+42,Asif Masood.pdf,data\datasets\resumes\it\Junior software developer\Asif Masood.pdf,NOT_FOUND
+43,Asim Mushtaq.pdf,data\datasets\resumes\it\Junior software developer\Asim Mushtaq.pdf,NOT_FOUND
+44,Asjad Rehman.pdf,data\datasets\resumes\it\Junior software developer\Asjad Rehman.pdf,NOT_FOUND
+45,Azeem Zahid.pdf,data\datasets\resumes\it\Junior software developer\Azeem Zahid.pdf,NOT_FOUND
+46,Ali zain resume 200k plus benefits.pdf,data\datasets\resumes\it\python it\Ali zain resume 200k plus benefits.pdf,NOT_FOUND
+47,Astek-Otmane-Frontend Developer.pdf,data\datasets\resumes\it\python it\Astek-Otmane-Frontend Developer.pdf,data\extracted_resumes\it\python it\Astek-Otmane-Frontend_Developer.json
+48,Mudassar Hanif-Python Developer.pdf,data\datasets\resumes\it\python it\Mudassar Hanif-Python Developer.pdf,NOT_FOUND
+49,Muhammad's Resume.pdf,data\datasets\resumes\it\python it\Muhammad's Resume.pdf,NOT_FOUND
+50,Muzammil-Python Developer.pdf,data\datasets\resumes\it\python it\Muzammil-Python Developer.pdf,NOT_FOUND
+51,Afzaal Hassan.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Afzaal Hassan.pdf,NOT_FOUND
+52,Ahmed Ayaz.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Ahmed Ayaz.pdf,NOT_FOUND
+53,Ali Raza.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Ali Raza.pdf,NOT_FOUND
+54,Amna Nasar.pdf,data\datasets\resumes\Finance CVs\Assistant manager finance\Amna Nasar.pdf,NOT_FOUND
+55,Faizan_Anjum_638439755417548887.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Faizan_Anjum_638439755417548887.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Faizan_Anjum_638439755417548887.json
+56,Humza_Abbassi_638615138310747492.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Humza_Abbassi_638615138310747492.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Humza_Abbassi_638615138310747492.json
+57,Jannat_Ribbah_638605132695238419.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Jannat_Ribbah_638605132695238419.pdf,data\extracted_resumes\HR CVs\Assistant Manager HR\Jannat_Ribbah_638605132695238419.json
+58,Kamran Aslam_Khan_638614869354464634.pdf,data\datasets\resumes\HR CVs\Assistant Manager HR\Kamran Aslam_Khan_638614869354464634.pdf,NOT_FOUND
+59,ASIMA HABIB.pdf,data\datasets\resumes\it\Junior software developer\ASIMA HABIB.pdf,NOT_FOUND
+60,AZAM HUSSAIN.pdf,data\datasets\resumes\it\Junior software developer\AZAM HUSSAIN.pdf,NOT_FOUND
+61,Arslan Ali.pdf,data\datasets\resumes\it\Junior software developer\Arslan Ali.pdf,NOT_FOUND
+62,Arslan Sarwar.pdf,data\datasets\resumes\it\Junior software developer\Arslan Sarwar.pdf,NOT_FOUND

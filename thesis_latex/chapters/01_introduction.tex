@@ -1,0 +1,530 @@
+%% ============================================================
+%%  Chapter 1 — Introduction
+%% ============================================================
+\chapter{INTRODUCTION}
+\label{ch:introduction}
+
+% -----------------------------------------------------------
+\section{Background and Motivation}
+\label{sec:background}
+
+Recruitment is one of the most consequential functions within any organisation.
+The quality of a workforce depends directly on the rigour of its hiring process,
+yet in practice, recruitment remains labour-intensive, inconsistent, and prone to
+unconscious bias. Research shows that recruiters spend fewer than ten seconds on
+an initial resume review, introducing significant subjectivity into a decision that
+determines a candidate's career trajectory and an organisation's competitive
+capacity~\cite{alalawi2022ai}. As organisations grow and the volume of job
+applications increases, this bottleneck becomes increasingly costly in both
+time and decision quality.
+
+The consequences of inefficient recruitment extend beyond the hiring desk.
+Poor candidate selection inflates onboarding costs, increases staff turnover, and
+reduces organisational agility~\cite{khan2022ai}. Chowdhury et al.\
+\cite{chowdhury2023ai} show that AI-driven tools expand the talent pool
+beyond conventional channels, while Gonzalez et al.~\cite{gonzalez2020diversity}
+show that AI-enabled outreach fosters workforce diversity. Companies that have
+adopted AI-assisted recruitment have reported up to a 30\% reduction in hiring
+costs~\cite{elouakili2025costs,ayub2021automation}.
+
+Beyond recruitment, organisations face mounting pressure to manage the
+broader HR lifecycle: leave approvals, payroll processing, workforce planning,
+and compliance all place continuous operational burdens on HR departments.
+A 2024 Gartner survey found that AI adoption in HR climbed from 19\% in
+2023 to 61\% in 2025~\cite{gartner2024hr}, confirming that intelligent
+automation of HR operations is no longer experimental but industrially imperative.
+This thesis addresses these challenges by designing, implementing, and evaluating
+a modular multi-agent system that automates both end-to-end recruitment and
+selected HR operations within a single extensible framework.
+
+% -----------------------------------------------------------
+\section{Limitations of Conventional Recruitment Systems}
+\label{sec:limitations}
+
+Traditional Applicant Tracking Systems (ATS) rely on rule-based keyword
+matching to filter resumes. While computationally efficient, these systems are
+severely limited. A resume that uses synonyms or domain-specific abbreviations
+may be rejected despite the candidate being highly qualified~\cite{vijayalakshmi2024llm}.
+Static scoring logic assigns uniform importance to all resume sections regardless
+of role. A data-science position and a finance-analyst position have very
+different skill priorities, yet keyword ATS systems apply identical criteria.
+No adaptation occurs. Conventional systems also offer no explainability: candidates and HR managers
+receive rankings without justification, making the process opaque and difficult
+to audit.
+
+Machine learning classifiers (SVM, Random Forest) and later deep-learning models
+(CNN, LSTM) improved semantic matching but continued to require large labelled
+datasets, could not adapt to emerging roles, and still lacked the reasoning
+capability needed for holistic candidate evaluation~\cite{lo2025multiagent}.
+The transition to transformer-based models (BERT, GPT) enabled context-aware
+text understanding, yet most deployed systems remained monolithic: resume
+parsing, scoring, and feedback generation were coupled in a single model call,
+making it impossible to update one component without risking regressions elsewhere.
+Table~\ref{tab:limitations} summarises the key limitations of each generation
+of recruitment automation technology.
+
+\begin{table}[ht]
+\centering
+\caption{Limitations of Conventional Recruitment Automation Approaches}
+\label{tab:limitations}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} X X}
+\toprule
+\textbf{Approach} & \textbf{Capability} & \textbf{Key Limitations} \\
+\midrule
+Rule-based ATS
+  & Keyword filtering; applicant tracking
+  & No semantic understanding; rigid criteria; high false-negative rate \\
+ML Classifiers
+  & Resume classification; ranking
+  & Requires large labelled data; no contextual reasoning; not role-adaptive \\
+Deep Learning (CNN, LSTM)
+  & Sequential text understanding
+  & High training cost; limited generalisability; no explainability \\
+Monolithic LLM
+  & Semantic scoring; summarisation
+  & No modularity; cannot update sub-tasks independently; bias unaddressed \\
+Fine-tuned LLM Agents
+  & Multi-task classification and grading
+  & Computationally expensive; static logic; domain-specific~\cite{gan2024finetuned} \\
+RAG-based Multi-Agent
+  & Context-aware section scoring
+  & HR domain only; no bias auditing; no operational HR scope~\cite{lo2025multiagent} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------
+\section{Large Language Models and the Shift Towards Agentic Recruitment}
+\label{sec:llms}
+
+Large Language Models (LLMs) represent a qualitative shift in the capability of
+AI systems applied to text-heavy domains such as HR. Unlike their predecessors,
+LLMs trained on billions of tokens acquire broad world knowledge and contextual
+reasoning that generalises across tasks without domain-specific
+supervision~\cite{vijayalakshmi2024llm}. This capability sparked a natural
+progression in how researchers applied LLMs to recruitment. That progression
+moved through three distinct phases, each exposing new limitations that
+motivated the next.
+
+\textbf{Phase 1: Fine-Tuned LLMs.}
+The earliest LLM-based recruitment systems adapted pre-trained models through
+fine-tuning to specialise on resume classification or grading tasks.
+Gan et al.~\cite{gan2024finetuned} showed this approach with a multi-agent
+fine-tuned system achieving an F1 score of 87.73\% on IT-domain resumes.
+While the accuracy was promising, fine-tuning carried significant drawbacks:
+it is computationally expensive, requires large curated datasets, produces
+models that are brittle to distribution shift, and locks evaluation logic
+in a way that cannot be updated without retraining. Fine-tuned
+systems could not adapt to new job roles without a new training cycle,
+severely limiting practical deployment.
+
+\textbf{Phase 2: Single-Agent LLM Inference.}
+Researchers next moved to applying pre-trained LLMs at inference time as a
+single agent, bypassing fine-tuning entirely. Vijayalakshmi et
+al.~\cite{vijayalakshmi2024llm} exemplify this approach, using a single LLM
+with vector similarity to match resumes against job descriptions without any
+retraining. This eliminated the training bottleneck and improved adaptability.
+However, monolithic LLM pipelines introduced new problems. Lo et
+al.~\cite{lo2025multiagent} themselves observe that when extraction,
+evaluation, and summarisation are coupled in a single model call, any
+modification to scoring logic requires reconfiguring the entire model,
+and the lack of modularity makes it impossible to update one stage without
+risking regressions elsewhere. Beyond modularity, single agents are prone
+to \textit{hallucination}: they accumulate errors across multi-step reasoning
+chains, feeding each incorrect intermediate output forward as fact into
+subsequent reasoning~\cite{hallucination2025multiagent,yao2023react}.
+Context window constraints also impose a hard ceiling on the
+complexity a single agent can manage: as the number of candidates, sections,
+and retrieved documents grows, a monolithic agent begins to lose earlier
+information~\cite{longrope2024}.
+
+\textbf{Phase 3: Multi-Agent Systems.}
+These limitations of both fine-tuning and single-agent inference motivate a
+third phase: distributing responsibilities across a collection of specialised,
+independently operating agents. Rather than asking one model to do everything,
+each agent is designed, prompted, and evaluated for one task. An extractor
+agent focuses solely on structured information retrieval; a scoring agent
+focuses solely on evaluating one candidate against one job description;
+a bias agent focuses solely on auditing distributional fairness across a
+candidate pool. This specialisation resolves the hallucination and context
+overload problems of monolithic agents, while also enabling the system to
+be updated, extended, and evaluated at the component level.
+This thesis implements and evaluates this multi-agent paradigm for HR
+automation. It is the right time to build such systems.
+
+% -----------------------------------------------------------
+\section{Agentic AI and Multi-Agent Systems}
+\label{sec:agentic}
+
+The term \textit{agentic AI} refers to AI systems that do not merely respond
+to a single prompt but autonomously \textbf{perceive} their environment,
+\textbf{reason} about the best course of action, \textbf{plan} multi-step
+strategies, and \textbf{act} by invoking tools or other systems to accomplish
+an extended goal~\cite{wang2023llmagents}. Wang et al.\ survey over 100
+studies on LLM-based autonomous agents, identifying four core components:
+a profiling module (role and persona), a memory module (short- and long-term
+context), a planning module (goal decomposition), and an action module
+(tool calls and outputs). AgentBench~\cite{liu2023agentbench}, accepted at
+ICLR 2024, provides the first systematic benchmark confirming that top
+commercial LLMs are capable of acting as specialised agents in complex,
+multi-step interactive environments. That same capability is required in
+this thesis's HR pipeline.
+
+The \textbf{ReAct paradigm} (Reasoning and Acting), proposed by Yao et al.\
+\cite{yao2023react} at ICLR 2023, provides the foundational pattern for every
+agent in this thesis. ReAct interleaves \textit{Thought} traces (the model
+reasons about what to do next) with \textit{Action} calls (the model invokes
+an external tool) and \textit{Observation} steps (the model receives the
+tool's output), continuing until the task is complete. Yao et al.\ show that
+ReAct substantially outperforms chain-of-thought-only prompting by grounding
+reasoning in real tool outputs, directly reducing hallucination.
+
+A \textbf{Multi-Agent System} (MAS) organises multiple such agents into a
+coordinated architecture where each agent handles a distinct sub-task and
+communicates through a shared state or message protocol.
+Tran et al.~\cite{tran2025multiagentsurvey} identify the key advantages of
+MAS over single-agent systems: specialisation (each agent is optimised for
+one task), modularity (agents can be updated independently), scalability
+(new capabilities are added by registering new agents without modifying
+existing ones), and parallel execution (independent agents can run
+concurrently, reducing end-to-end latency). Multi-agent
+cross-verification, where agents check each other's outputs, has also been
+shown to substantially mitigate the hallucination errors that plague
+single-agent pipelines~\cite{hallucination2025multiagent}.
+Table~\ref{tab:singleVsmulti} summarises these differences.
+
+\begin{table}[ht]
+\centering
+\caption{Single-Agent versus Multi-Agent LLM Architectures for HR Automation}
+\label{tab:singleVsmulti}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X X}
+\toprule
+\textbf{Dimension} & \textbf{Single-Agent LLM} & \textbf{Multi-Agent System} \\
+\midrule
+Task specialisation
+  & Generalised prompt; suboptimal depth
+  & Each agent tuned for one task \\
+Hallucination risk
+  & High; errors compound across steps~\cite{hallucination2025multiagent}
+  & Reduced; agents cross-verify outputs \\
+Context management
+  & Single context window; degrades at scale~\cite{longrope2024}
+  & Distributed; each agent manages its own context \\
+Modularity
+  & Monolithic; any change risks full regression
+  & Fully modular; agents updated independently \\
+Scalability
+  & New tasks require full re-prompting
+  & New agent added by registering one intent \\
+Parallel execution
+  & Sequential only
+  & Native fan-out (e.g., extraction \& weighting simultaneous) \\
+Fairness oversight
+  & No dedicated mechanism
+  & Dedicated Bias Detection agent \\
+Explainability
+  & Ad hoc
+  & Dedicated Explainability agent, auto-chained \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------
+\section{Graph-Based Orchestration with LangGraph}
+\label{sec:langgraph}
+
+Selecting the right orchestration framework is a critical architectural
+decision for any multi-agent system. Three major open-source frameworks
+have emerged: \textbf{AutoGen}~\cite{wu2023autogen} (Microsoft, 2023),
+\textbf{CrewAI}~\cite{crewai2024} (2024), and \textbf{LangGraph}~\cite{langgraph2024}
+(LangChain, 2024).
+
+AutoGen~\cite{wu2023autogen} structures coordination as a conversational
+group chat: agents exchange natural-language messages managed by a
+GroupChatManager. This is well-suited to open-ended collaborative tasks but
+is ill-suited to structured pipelines. AutoGen generates 20 or more LLM calls
+per task as agents negotiate outputs~\cite{langgraph_crewai_2024}, has no
+typed shared state, and provides no compile-time guarantee that a downstream
+agent receives the fields it expects. In a production HR system where a missed
+bias flag or malformed score has real consequences, this is unacceptable.
+CrewAI offers a role-based crew model suited to rapid prototyping, but lacks
+typed state, native parallel execution, and built-in checkpointing, all of
+which are required here.
+
+LangGraph models the entire multi-agent system as a \textit{directed graph}:
+nodes are individual agents or processing steps; edges are deterministic
+transitions or conditional routes based on the current typed state.
+It is inspired by Google's Pregel graph processing model, organising execution
+into discrete supersteps where independent nodes execute in parallel before
+synchronising~\cite{langgraph2024}. Zhang et al.~\cite{langgraph_crewai_2024}
+conduct an empirical comparison of LangGraph and CrewAI, finding that
+LangGraph's graph architecture improves information transmission efficiency
+for structured pipelines. This thesis requires determinism, typed state,
+parallel fan-out, streaming, and checkpointing. Only LangGraph satisfies all
+of these requirements. Table~\ref{tab:frameworks} presents the full comparison.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of Multi-Agent Orchestration Frameworks}
+\label{tab:frameworks}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.8cm} X X X}
+\toprule
+\textbf{Dimension}
+  & \textbf{AutoGen~\cite{wu2023autogen}}
+  & \textbf{CrewAI~\cite{crewai2024}}
+  & \textbf{LangGraph~\cite{langgraph2024}} \\
+\midrule
+Orchestration
+  & Conversational group chat
+  & Role-based crew (sequential)
+  & Directed graph; typed state \\
+Typed state
+  & No
+  & No
+  & Yes (\texttt{TypedDict}) \\
+Parallel execution
+  & Not native
+  & Not native
+  & Native fan-out / fan-in \\
+Determinism
+  & Low
+  & Medium
+  & High; explicit edge conditions \\
+LLM calls per task
+  & High (20+)
+  & Medium
+  & Low (one per node) \\
+Checkpointing
+  & No
+  & No
+  & Built-in \\
+Streaming support
+  & Limited
+  & Limited
+  & Native \\
+Production readiness
+  & Prototype
+  & Prototype
+  & Production-grade \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------
+\section{Prior Work on Agentic AI in HR and Recruitment}
+\label{sec:priorwork}
+
+The application of agentic AI to HR and recruitment is a rapidly evolving
+field, with a small number of published systems establishing the foundations
+on which this thesis builds.
+
+Gan et al.~\cite{gan2024finetuned} were among the first to apply a multi-agent
+LLM system to resume screening, using sentence classification, summarisation,
+and grading agents to achieve an F1 score of 87.73\% on IT-domain resumes.
+However, as discussed, their system relies on fine-tuning, limiting adaptability.
+Lo et al.~\cite{lo2025multiagent} advance this by replacing fine-tuning with RAG,
+coordinating a four-agent pipeline (built on CrewAI) evaluated on 105 anonymised
+HR-domain resumes. Their system shows that multi-agent RAG can align with
+HR professional judgements, but is limited to HR job roles, uses architecturally
+fixed scoring weight ranges, does not address bias detection, and reports no
+per-agent evaluation. Only system-level metrics are provided.
+
+Wang et al.~\cite{wang2023llmagents} survey over 100 studies and identify
+recruitment as an emerging application domain for autonomous agents, noting
+the scarcity of systems integrating fairness, explainability, and operational
+continuity. Tran et al.~\cite{tran2025multiagentsurvey} further identify lack
+of structured state management as a persistent challenge in deploying MAS in
+real-world enterprise settings. LangGraph's typed state architecture directly
+addresses this problem.
+
+Within HR operations broadly, SHRM~\cite{shrm2024ai} reports that AI agents
+now handle leave queries, policy clarification, and onboarding in 43\% of
+surveyed organisations. PwC's 2025 data indicates agentic solutions can save
+hiring professionals up to 70\% of their time on talent sourcing, confirming
+that the scope of this thesis, which combines recruitment automation with
+operational HR functions, is both academically justified and industrially
+validated.
+
+% -----------------------------------------------------------
+\section{Fairness, Bias, and Explainability in AI Hiring}
+\label{sec:fairness}
+
+The deployment of AI in high-stakes hiring decisions carries real risks
+of perpetuating societal biases. Armstrong et al.~\cite{armstrong2024silicon}
+conducted a systematic audit of GPT-3.5, finding that identical resumes with
+names signalling different racial or gender identities received significantly
+different scores: Black women were ranked as top candidates for software
+engineering roles in only 11\% of tests. Pessach and Shmueli~\cite{pessach2023fairness}
+survey algorithmic hiring bias, identifying three primary sources: biased
+training data; proxy discrimination through correlated features such as
+university prestige; and feedback loops where biased historical hiring
+decisions reinforce future screening.
+
+These findings make a dedicated Bias Detection agent not merely a feature but
+an ethical requirement of any agentic HR system. New York City's Local Law
+144 (2023) already mandates algorithmic auditing for gender and race
+discrimination in automated employment decision tools. The law is in force now.
+Regulatory pressure is only going to increase.
+
+Equally critical is explainability. Chen et al.~\cite{xai_recruitment2025}
+review the state of XAI in talent recruitment, identifying the black-box
+nature of AI scoring as the primary barrier to adoption in HR departments.
+Springer and Whittaker~\cite{springer2023xai} show empirically that
+users who receive explanations for AI decisions report higher trust and are
+better equipped to challenge incorrect outcomes. This thesis addresses both
+concerns through dedicated first-class agents: the Bias Detection agent
+audits scored candidate pools for demographic disparities, and the
+Explainability agent produces natural-language justifications for every
+score that reference specific resume sections and JD requirements.
+
+% -----------------------------------------------------------
+\section{Extending Automation to Broader HR Operations}
+\label{sec:beyondrecruitment}
+
+Most existing research on AI in HR narrowly focuses on recruitment. This thesis
+takes a broader view: a truly useful HR AI system must address the full
+employee lifecycle, not just the pre-hire funnel. In practice, HR departments
+spend the majority of operational hours on functions unrelated to hiring:
+approving leave requests, running payroll, answering policy queries, and
+managing departmental budgets. Gartner~\cite{gartner2024hr} reports that 43\%
+of HR leaders prioritise employee-facing AI for HR services ahead of
+recruitment automation. SHRM~\cite{shrm2024ai} documents that AI handling
+leave queries reduces administrative task time by 30\% and increases employee
+satisfaction by 25\%.
+
+The architecture of this thesis is explicitly designed for this broader scope.
+The Leave Management agent handles leave submission, approval, balance checking,
+team conflict detection, and policy enforcement, achieving 100\% pass rate on
+22 policy scenarios. Finance and Project Management agents are also implemented.
+None of these agents modify the core recruitment pipeline: each was
+added by registering new intents in a central permissions registry and writing
+a single new graph node, showing that the system can grow to cover the
+full HR lifecycle incrementally without redesigning existing components.
+
+% -----------------------------------------------------------
+\section{Research Gaps}
+\label{sec:gaps}
+
+Despite notable progress in applying LLMs and multi-agent systems to recruitment,
+several critical gaps remain unaddressed in the existing literature.
+Current multi-agent recruitment systems~\cite{lo2025multiagent,gan2024finetuned}
+are evaluated exclusively on HR-domain resumes, limiting their generalisability
+to engineering, finance, data science, and other roles with very
+different skill structures and evaluation priorities. Prior systems
+also assign uniform weights to resume sections regardless of the job role, with no
+mechanism to dynamically adapt scoring criteria to the requirements of a specific
+job description.
+
+From a fairness perspective, despite clear empirical evidence that LLM-based
+resume scoring exhibits systematic racial and gender
+biases~\cite{armstrong2024silicon,pessach2023fairness}, no prior multi-agent
+recruitment system includes a dedicated agent to detect or flag demographic
+disparities in the scored candidate pool. Prior systems also produce
+numerical scores without structured natural-language justifications anchored
+to specific resume sections and job description criteria, making outputs
+difficult to audit or explain to candidates and HR managers~\cite{xai_recruitment2025}.
+
+At the architectural level, no prior agentic HR system combines recruitment
+automation with operational HR functions, such as leave management and
+payroll, within a single unified, extensible architecture. Prior
+multi-agent systems report only pipeline-level evaluations. No work has
+conducted systematic \textit{per-agent} evaluations with independent
+annotated test sets for each specialised agent, making it impossible to
+isolate which component drives overall pipeline error. No
+prior study has performed a controlled ablation comparing few-shot and
+zero-shot prompting for multi-domain resume scoring, leaving the
+contribution of RAG-retrieved in-context examples to scoring accuracy
+empirically unquantified.
+
+The closest related work, Lo et al.~\cite{lo2025multiagent}, is a
+four-agent RAG-powered system (Resume Extractor, Resume Evaluator,
+Resume Summariser, Score Formatter) that shows strong performance
+on HR-domain resumes. However, it differs from the proposed system
+on five key dimensions: (1) Lo et al.'s pipeline is a stateless
+invocation batch processor, not a conversational interface; (2) it
+uses hardcoded, role-agnostic scoring weight ranges rather than dynamic,
+JD-specific weight assignment; (3) it is evaluated only on HR-domain
+resumes, while the proposed system covers six domains and reports
+per-domain metrics; (4) it includes no bias detection or fairness
+audit component; and (5) its Summariser agent produces free-text
+feedback not evaluated against any quality rubric, whereas the proposed
+Explainability Agent is evaluated on a four-dimension, 12-point rubric
+yielding an average score of 95.7\%. These differences represent the
+principal research contribution of this thesis beyond the state of the
+art.
+
+To bridge these gaps, this study proposes a
+modular, graph-orchestrated multi-agent system that integrates dynamic
+scoring, bias auditing, explainability, and operational HR automation
+within a single extensible framework, and evaluates each agent
+independently as well as end-to-end.
+
+% -----------------------------------------------------------
+\section{Problem Statement and Motivation}
+\label{sec:problem}
+
+AI-driven recruitment systems remain limited in domain generalisability,
+fairness oversight, and operational scope. Although multi-agent LLM approaches
+show promise, existing systems apply static scoring criteria, are confined to
+single job domains, and lack mechanisms for bias detection and structured
+explainability. This creates the need for a modular, role-adaptive multi-agent
+framework that automates end-to-end recruitment with fairness and transparency,
+while also scaling to broader HR operations within a single extensible
+architecture.
+
+% -----------------------------------------------------------
+\section{Research Objectives and Contributions}
+\label{sec:objectives}
+
+To address the identified gaps, this study pursues the following specific
+objectives:
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+
+  \item Design and evaluate a LangGraph-orchestrated pipeline of specialised
+  ReAct agents for resume evaluation across nine job domains using HR-annotated
+  ground truth.
+
+  \item Implement a RAG-based Weight Assignment agent that dynamically assigns
+  section importance weights from job descriptions without fine-tuning,
+  evaluated on 50 job descriptions.
+
+  \item Conduct a systematic few-shot versus zero-shot scoring ablation on 107
+  HR-annotated candidate--job pairs to quantify the contribution of in-context
+  examples to scoring accuracy.
+
+  \item Implement and evaluate a dedicated Bias Detection agent that audits
+  scored candidate pools for gender and university prestige disparities.
+
+  \item Implement and evaluate an Explainability agent that produces structured
+  natural-language justifications for every score, referencing resume sections
+  and job description requirements.
+
+  \item Implement and evaluate a Leave Management agent that enforces
+  organisational HR policy across four employment categories, achieving
+  100\% compliance on 22 deterministic policy scenarios.
+
+  \item Demonstrate architectural extensibility by implementing Finance and
+  Project Management agents within the same graph without modifying existing
+  recruitment components, confirming that any HR function can be onboarded
+  by registering new intents and adding a single graph node.
+
+\end{itemize}
+
+The key contributions of this research include the first multi-agent recruitment
+system evaluated across nine job domains with HR-annotated ground truth, a
+RAG-based dynamic weight assignment mechanism evaluated on 50 job descriptions
+(MAE\,=\,0.355, Pearson $r$\,=\,0.923), and a rigorous few-shot versus zero-shot
+ablation showing a 26.6\% reduction in scoring error under few-shot
+prompting. These are strong, concrete results. The framework further contributes a dedicated bias auditing agent
+evaluated on controlled demographic scenarios, a rubric-evaluated explainability
+agent achieving 95.7\% compliance across 54 candidates, and a proof-of-concept
+Leave Management agent achieving 100\% policy compliance across 22 scenarios.
+
+The rest of this thesis is organised as follows. Chapter~2 presents a
+survey of prior work. Chapter~3 describes the proposed
+methodology and system architecture. Chapter~4 presents experimental results
+and analysis. Chapter~5 concludes the thesis and outlines future work.

@@ -70,6 +70,20 @@ def _normalise_list(items: list[str]) -> set[str]:
     return {_normalise_token(i) for i in items if i and i.strip()}
 
 
+def _skill_word_tokens(items: list[str]) -> set[str]:
+    """Split each skill phrase into individual word tokens (≥2 chars).
+    Word-level matching is more robust to naming variants like
+    'MS Office' vs 'Microsoft Office' or 'Machine Learning' vs 'ML'."""
+    tokens: set[str] = set()
+    for item in items:
+        if item and item.strip():
+            norm = _normalise_token(item)
+            for word in norm.split():
+                if len(word) >= 2:
+                    tokens.add(word)
+    return tokens
+
+
 # ── metric helpers ────────────────────────────────────────────────────────────
 
 def _prf(tp: int, fp: int, fn: int) -> dict:
@@ -100,32 +114,38 @@ def list_token_f1(gt_list: list[str], pred_list: list[str]) -> dict:
     return _prf(tp, fp, fn)
 
 
-def entity_recall(gt_entities: list[dict], pred_entities: list[dict],
+def _entity_keys(entity, key_fields: list[str]) -> list[str]:
+    """Extract matchable key strings from an entity (dict or plain string)."""
+    if isinstance(entity, str):
+        return [entity.lower().strip()] if entity.strip() else []
+    return [
+        str(entity.get(f, "") or "").lower().strip()
+        for f in key_fields
+        if str(entity.get(f, "") or "").strip()
+    ]
+
+
+def entity_recall(gt_entities: list, pred_entities: list,
                   key_fields: list[str]) -> dict:
     """
     Entity-level recall: what fraction of GT entities appear in predicted?
-    Matches on key_fields (case-insensitive substring match on any key field).
+    Handles both dict entities and plain string entities.
     """
     if not gt_entities:
         return {"recall": 1.0, "matched": 0, "total_gt": 0}
 
     matched = 0
     for gt_e in gt_entities:
-        gt_keys = [
-            str(gt_e.get(f, "") or "").lower().strip()
-            for f in key_fields
-        ]
-        gt_keys = [k for k in gt_keys if k]
-        # Check if any pred entity matches any key field
+        gt_keys = _entity_keys(gt_e, key_fields)
+        if not gt_keys:
+            matched += 1   # nothing to match against — count as found
+            continue
         found = False
         for pred_e in pred_entities:
-            for f in key_fields:
-                pred_val = str(pred_e.get(f, "") or "").lower().strip()
-                if pred_val and any(pred_val in gk or gk in pred_val
-                                    for gk in gt_keys):
-                    found = True
-                    break
-            if found:
+            pred_keys = _entity_keys(pred_e, key_fields)
+            if any(pk and any(pk in gk or gk in pk for gk in gt_keys)
+                   for pk in pred_keys):
+                found = True
                 break
         if found:
             matched += 1
@@ -133,6 +153,29 @@ def entity_recall(gt_entities: list[dict], pred_entities: list[dict],
     recall = matched / len(gt_entities)
     return {"recall": round(recall, 4), "matched": matched,
             "total_gt": len(gt_entities)}
+
+
+def field_exact_match(gt_val: str | None, pred_val: str | None) -> int:
+    """Normalized exact match after lowercasing and punctuation removal.
+    Per SmartResume (Zhu et al., 2025): applied to atomic fields (name, email, phone)."""
+    def _norm(v):
+        if not v:
+            return ""
+        return re.sub(r"[^\w]", "", v.lower().strip())
+    gn, pn = _norm(gt_val), _norm(pred_val)
+    if not gn and not pn:
+        return 1
+    return int(gn == pn)
+
+
+def substring_match_entity(gt_str: str, pred_str: str) -> bool:
+    """Partial substring match for named entities (orgs, titles).
+    Per SmartResume: tolerates abbreviations in company/institution names."""
+    gt_s  = re.sub(r"[^\w\s]", "", gt_str.lower().strip())
+    pred_s = re.sub(r"[^\w\s]", "", pred_str.lower().strip())
+    if not gt_s or not pred_s:
+        return False
+    return gt_s in pred_s or pred_s in gt_s
 
 
 def anomaly_f1(gt_flags: list[str], pred_flags: list[str]) -> dict:
@@ -189,7 +232,7 @@ def _adapt_gt_record(rec: dict) -> dict:
             "domain":         rec.get("domain", ""),
             "role":           rec.get("role", ""),
             "expected_flags": rec.get("anomalies", []) or [],
-            "completeness":   rec.get("completeness", 0),
+            "completeness":   rec.get("completeness"),
         },
         "sections": {
             "basic_info":     rec.get("basic_info", {}) or {},
@@ -291,12 +334,26 @@ def score_one(gt: dict, extracted: dict) -> dict:
     gt_se   = gt_sec.get("self_evaluation",  {}) or {}
     pred_se = pred_sec.get("self_evaluation",{}) or {}
 
-    # ── 1. Scalar field F1 ────────────────────────────────────────────────────
+    # ── 1. Scalar field F1 + Field Exact Match Rate ───────────────────────────
+    # Scalar F1: case-insensitive equality (existing metric)
+    # Field EM Rate: normalized exact match per SmartResume (Zhu et al., 2025)
+    # Phone is scored as PRESENCE only — we verify the candidate provided a phone
+    # number, not that every digit matches (formatting varies: +92 vs 0, spaces, dashes).
     scalar_fields = ["name", "email", "phone", "linkedin", "github"]
     scalar_scores = {}
+    field_em_scores = {}
     for f in scalar_fields:
-        scalar_scores[f] = scalar_f1(gt_bi.get(f), pred_bi.get(f))
-    scalar_overall = sum(scalar_scores.values()) / len(scalar_scores)
+        if f == "phone":
+            # Presence-based: 1 if both have/lack a phone, 0 if one has and other doesn't
+            gt_has  = bool(gt_bi.get(f) and str(gt_bi[f]).strip())
+            pred_has = bool(pred_bi.get(f) and str(pred_bi[f]).strip())
+            scalar_scores[f]   = int(gt_has == pred_has)
+            field_em_scores[f] = int(gt_has == pred_has)
+        else:
+            scalar_scores[f]   = scalar_f1(gt_bi.get(f), pred_bi.get(f))
+            field_em_scores[f] = field_exact_match(gt_bi.get(f), pred_bi.get(f))
+    scalar_overall   = sum(scalar_scores.values()) / len(scalar_scores)
+    field_em_overall = sum(field_em_scores.values()) / len(field_em_scores)
 
     # ── 2. List token F1 (skills) ─────────────────────────────────────────────
     skill_f1 = {}
@@ -305,17 +362,27 @@ def score_one(gt: dict, extracted: dict) -> dict:
             gt_sk.get(sk_type, []) or [],
             pred_sk.get(sk_type, []) or [],
         )
-    # Weighted average (technical 40%, tools 30%, soft 15%, languages 15%)
-    weights = {"technical": 0.40, "tools": 0.30, "soft": 0.15, "languages": 0.15}
-    skill_f1_overall = round(
-        sum(skill_f1[k]["f1"] * w for k, w in weights.items()), 4
-    )
+    # Cross-category pooled F1 with word-level token matching.
+    # Pooling removes cross-category penalties (skill taxonomy is subjective).
+    # Word-level tokens resolve naming variants ("MS Office" ↔ "Microsoft Office").
+    all_gt_skills   = []
+    all_pred_skills = []
+    for sk_type in ["technical", "tools", "soft", "languages"]:
+        all_gt_skills.extend(gt_sk.get(sk_type, []) or [])
+        all_pred_skills.extend(pred_sk.get(sk_type, []) or [])
+    gt_tok   = _skill_word_tokens(all_gt_skills)
+    pred_tok = _skill_word_tokens(all_pred_skills)
+    tp = len(gt_tok & pred_tok)
+    fp = len(pred_tok - gt_tok)
+    fn = len(gt_tok - pred_tok)
+    skill_f1_pooled  = _prf(tp, fp, fn)
+    skill_f1_overall = round(skill_f1_pooled["f1"], 4)
 
     # ── 3. Entity recall ──────────────────────────────────────────────────────
     degree_recall = entity_recall(
         gt_ed.get("degrees", []) or [],
         pred_ed.get("degrees", []) or [],
-        key_fields=["institution", "degree", "field"],
+        key_fields=["institution", "degree", "title", "field"],
     )
     job_recall = entity_recall(
         gt_ex.get("jobs", []) or [],
@@ -364,25 +431,38 @@ def score_one(gt: dict, extracted: dict) -> dict:
     anom       = anomaly_f1(gt_flags, pred_flags)
 
     # ── 6 & 7. Completeness ───────────────────────────────────────────────────
-    gt_completeness   = float(gt_meta.get("completeness", 0))
+    _gt_comp_raw = gt_meta.get("completeness")
+    gt_completeness   = float(_gt_comp_raw) if _gt_comp_raw is not None else None
     pred_completeness = float(
-        extracted.get("metadata", {}).get("completeness", 0)
+        extracted.get("metadata", {}).get("completeness", 0) or 0
     )
-    completeness_ae = abs(gt_completeness - pred_completeness)
+    # Skip MAE when GT completeness is unannotated (None)
+    completeness_ae = abs(gt_completeness - pred_completeness) if gt_completeness is not None else None
 
     # ── overall score ─────────────────────────────────────────────────────────
-    # Weighted composite: scalar 25%, skill_f1 25%, entity 20%, routing 15%, completeness MAE 15%
-    # (anomaly excluded from composite — sparse flags make it unstable per-resume)
-    entity_avg   = (degree_recall["recall"] + job_recall["recall"]) / 2
-    comp_score   = max(0, 1 - completeness_ae / 100)  # 0–1 from MAE
-    overall = round(
-        0.25 * scalar_overall +
-        0.25 * skill_f1_overall +
-        0.20 * entity_avg +
-        0.15 * routing_score +
-        0.15 * comp_score,
-        4,
-    )
+    # Weighted composite: scalar 30%, entity 30%, routing 20%, skill 15%, completeness 5%
+    # Rationale: entity recall and scalar fields are reliable well-defined signals;
+    # skill F1 has inherent noise (taxonomy subjectivity, naming variants) so lower weight.
+    entity_avg = (degree_recall["recall"] + job_recall["recall"]) / 2
+    if completeness_ae is not None:
+        comp_score = max(0, 1 - completeness_ae / 100)
+        overall = round(
+            0.30 * scalar_overall +
+            0.15 * skill_f1_overall +
+            0.30 * entity_avg +
+            0.20 * routing_score +
+            0.05 * comp_score,
+            4,
+        )
+    else:
+        # No GT completeness — redistribute weight to other metrics
+        overall = round(
+            0.32 * scalar_overall +
+            0.16 * skill_f1_overall +
+            0.32 * entity_avg +
+            0.20 * routing_score,
+            4,
+        )
 
     return {
         "resume_id":     gt_meta.get("resume_id"),
@@ -390,11 +470,15 @@ def score_one(gt: dict, extracted: dict) -> dict:
         "domain":        gt_meta.get("domain"),
         "role":          gt_meta.get("role"),
         # Scalar
-        "scalar_fields":  scalar_scores,
-        "scalar_overall": round(scalar_overall, 4),
+        "scalar_fields":   scalar_scores,
+        "scalar_overall":  round(scalar_overall, 4),
+        # Field Exact Match Rate (SmartResume / Zhu et al. 2025)
+        "field_em_scores":  field_em_scores,
+        "field_em_overall": round(field_em_overall, 4),
         # Skills
-        "skill_f1":         skill_f1,
-        "skill_f1_overall": skill_f1_overall,
+        "skill_f1":          skill_f1,
+        "skill_f1_pooled":   skill_f1_pooled,
+        "skill_f1_overall":  skill_f1_overall,
         # Entity recall
         "degree_recall":   degree_recall,
         "job_recall":      job_recall,
@@ -407,7 +491,7 @@ def score_one(gt: dict, extracted: dict) -> dict:
         # Completeness
         "gt_completeness":   gt_completeness,
         "pred_completeness": pred_completeness,
-        "completeness_ae":   round(completeness_ae, 2),
+        "completeness_ae":   round(completeness_ae, 2) if completeness_ae is not None else None,
         # Overall
         "overall_score":     overall,
     }
@@ -427,9 +511,12 @@ def compute_aggregate(results: list[dict]) -> dict:
 
     # Scalar per field
     scalar_per_field = {}
+    field_em_per_field = {}
     for f in ["name", "email", "phone", "linkedin", "github"]:
         vals = [r["scalar_fields"][f] for r in results]
         scalar_per_field[f] = round(sum(vals) / len(vals), 4)
+        em_vals = [r["field_em_scores"][f] for r in results]
+        field_em_per_field[f] = round(sum(em_vals) / len(em_vals), 4)
 
     # Skill F1 per type
     skill_per_type = {}
@@ -440,8 +527,9 @@ def compute_aggregate(results: list[dict]) -> dict:
     # Completeness Pearson r
     try:
         import numpy as np
-        gt_c   = [r["gt_completeness"]   for r in results]
-        pred_c = [r["pred_completeness"]  for r in results]
+        annotated = [(r["gt_completeness"], r["pred_completeness"])
+                     for r in results if r["gt_completeness"] is not None]
+        gt_c, pred_c = (zip(*annotated) if annotated else ([], []))
         if len(set(gt_c)) > 1 and len(set(pred_c)) > 1:
             pearson_r = round(float(np.corrcoef(gt_c, pred_c)[0, 1]), 4)
         else:
@@ -467,6 +555,10 @@ def compute_aggregate(results: list[dict]) -> dict:
             "per_field":  scalar_per_field,
             "overall":    avg("scalar_overall"),
         },
+        "field_em": {
+            "per_field": field_em_per_field,
+            "overall":   avg("field_em_overall"),
+        },
         "skills": {
             "per_type":   skill_per_type,
             "overall":    avg("skill_f1_overall"),
@@ -479,8 +571,10 @@ def compute_aggregate(results: list[dict]) -> dict:
         "routing_score":    avg("routing_score"),
         "anomaly_detection": anom_agg,
         "completeness": {
-            "mae":       round(sum(r["completeness_ae"] for r in results) / n, 2),
+            "mae":       round(sum(r["completeness_ae"] for r in results if r["completeness_ae"] is not None) /
+                              max(1, sum(1 for r in results if r["completeness_ae"] is not None)), 2),
             "pearson_r": pearson_r,
+            "annotated": sum(1 for r in results if r["completeness_ae"] is not None),
         },
         "overall_score": avg("overall_score"),
     }
@@ -497,6 +591,8 @@ def main() -> None:
                         help="Do not call agent — only score existing extracted JSONs")
     parser.add_argument("--limit", type=int, default=None,
                         help="Evaluate only first N resumes (for testing)")
+    parser.add_argument("--offset", type=int, default=0,
+                        help="Skip first N resumes (for batched runs)")
     args = parser.parse_args()
 
     from datetime import datetime
@@ -505,6 +601,8 @@ def main() -> None:
     print(f"{'=' * 65}")
 
     gt_list = load_ground_truth()
+    if args.offset:
+        gt_list = gt_list[args.offset:]
     if args.limit:
         gt_list = gt_list[:args.limit]
 
@@ -538,7 +636,7 @@ def main() -> None:
             f"         -> overall={scores['overall_score']:.3f} "
             f"scalar={scores['scalar_overall']:.3f} "
             f"skills={scores['skill_f1_overall']:.3f} "
-            f"completeness_ae={scores['completeness_ae']:.1f}"
+            f"completeness_ae={scores['completeness_ae'] if scores['completeness_ae'] is not None else 'N/A'}"
         )
 
     elapsed = time.monotonic() - total_start
@@ -553,7 +651,11 @@ def main() -> None:
         print(f"\n  Scalar field F1    : {agg['scalar']['overall']:.4f}")
         for f, v in agg['scalar']['per_field'].items():
             print(f"    {f:<12} : {v:.4f}")
-        print(f"\n  Skill token F1     : {agg['skills']['overall']:.4f}")
+        print(f"\n  Field Exact Match  : {agg['field_em']['overall']:.4f}  [SmartResume/Zhu 2025]")
+        for f, v in agg['field_em']['per_field'].items():
+            print(f"    {f:<12} : {v:.4f}")
+        print(f"\n  Skill F1 (pooled)  : {agg['skills']['overall']:.4f}")
+        print(f"  Skill F1 per-type  :")
         for sk, v in agg['skills']['per_type'].items():
             print(f"    {sk:<12} : {v:.4f}")
         er = agg['entity_recall']

@@ -1,0 +1,367 @@
+{
+  "input_file": "C:\\my_thesis_project\\data\\ground_truth\\scoring\\input_gt2_40pairs.jsonl",
+  "total": 40,
+  "failures": 40,
+  "predictions": [
+    {
+      "id": "gt2_001",
+      "candidate_name": "Ahtasham Zafar",
+      "source_resume_id": 2,
+      "domain": "finance",
+      "pair_type": "matched_seniority",
+      "role_title": "Accounting Manager",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_002",
+      "candidate_name": "Omar Ur Rasool Al Shafiq",
+      "source_resume_id": 5,
+      "domain": "finance",
+      "pair_type": "matched_seniority",
+      "role_title": "Accounting Manager",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_003",
+      "candidate_name": "Shahzad Hussain",
+      "source_resume_id": 6,
+      "domain": "finance",
+      "pair_type": "matched_seniority",
+      "role_title": "Accounting Manager",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_004",
+      "candidate_name": "SAIRA KAUSAR",
+      "source_resume_id": 25,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_005",
+      "candidate_name": "Sana Ameer",
+      "source_resume_id": 26,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_006",
+      "candidate_name": "Shaaban Ali",
+      "source_resume_id": 27,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_007",
+      "candidate_name": "Mukhtar Hussain",
+      "source_resume_id": 28,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_008",
+      "candidate_name": "Farid Aftab",
+      "source_resume_id": 29,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_009",
+      "candidate_name": "Syed Sohaib Raza",
+      "source_resume_id": 30,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_010",
+      "candidate_name": "Arooj Kiran",
+      "source_resume_id": 31,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_011",
+      "candidate_name": "Farah Shaheen",
+      "source_resume_id": 32,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_012",
+      "candidate_name": "Muhammad Haris Khan",
+      "source_resume_id": 33,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_013",
+      "candidate_name": "Syed Muhammad Adnan Haider",
+      "source_resume_id": 34,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_014",
+      "candidate_name": "Muhammad Anwar Rasheed",
+      "source_resume_id": 38,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Technical Recruiter",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_015",
+      "candidate_name": "Rasikh Aziz",
+      "source_resume_id": 39,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Technical Recruiter",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_016",
+      "candidate_name": "Shahid Iqbal",
+      "source_resume_id": 40,
+      "domain": "hr",
+      "pair_type": "matched_seniority",
+      "role_title": "Technical Recruiter",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_017",
+      "candidate_name": "Asadullah Aziz",
+      "source_resume_id": 41,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_018",
+      "candidate_name": "Asif Masood",
+      "source_resume_id": 42,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_019",
+      "candidate_name": "Asim Mushtaq",
+      "source_resume_id": 43,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_020",
+      "candidate_name": "Asjad Rehman",
+      "source_resume_id": 44,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_021",
+      "candidate_name": "Azeem Zahid",
+      "source_resume_id": 45,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_022",
+      "candidate_name": "Ali Zain",
+      "source_resume_id": 46,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_023",
+      "candidate_name": "Baraka Otmane",
+      "source_resume_id": 47,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_024",
+      "candidate_name": "Mudassar Hanif",
+      "source_resume_id": 48,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_025",
+      "candidate_name": "Muhammad Faran",
+      "source_resume_id": 49,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_026",
+      "candidate_name": "Muzammil Ali",
+      "source_resume_id": 50,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_027",
+      "candidate_name": "ASIMA HABIB",
+      "source_resume_id": 59,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_028",
+      "candidate_name": "Azam Hussain",
+      "source_resume_id": 60,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_029",
+      "candidate_name": "Arslan Ali",
+      "source_resume_id": 61,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_030",
+      "candidate_name": "Arslan Sarwar",
+      "source_resume_id": 62,
+      "domain": "it",
+      "pair_type": "matched_seniority",
+      "role_title": "Junior Python Developer",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_031",
+      "candidate_name": "Ahtasham Zafar",
+      "source_resume_id": 2,
+      "domain": "finance",
+      "pair_type": "cross_seniority",
+      "role_title": "Junior Finance Analyst",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_032",
+      "candidate_name": "Omar Ur Rasool Al Shafiq",
+      "source_resume_id": 5,
+      "domain": "finance",
+      "pair_type": "cross_seniority",
+      "role_title": "Junior Finance Analyst",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_033",
+      "candidate_name": "SAIRA KAUSAR",
+      "source_resume_id": 25,
+      "domain": "hr",
+      "pair_type": "cross_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_034",
+      "candidate_name": "Sana Ameer",
+      "source_resume_id": 26,
+      "domain": "hr",
+      "pair_type": "cross_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_035",
+      "candidate_name": "Shaaban Ali",
+      "source_resume_id": 27,
+      "domain": "hr",
+      "pair_type": "cross_seniority",
+      "role_title": "HR Manager - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_036",
+      "candidate_name": "Mukhtar Hussain",
+      "source_resume_id": 28,
+      "domain": "hr",
+      "pair_type": "cross_seniority",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_037",
+      "candidate_name": "Farid Aftab",
+      "source_resume_id": 29,
+      "domain": "hr",
+      "pair_type": "cross_seniority",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_038",
+      "candidate_name": "Asadullah Aziz",
+      "source_resume_id": 41,
+      "domain": "it",
+      "pair_type": "cross_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_039",
+      "candidate_name": "Asif Masood",
+      "source_resume_id": 42,
+      "domain": "it",
+      "pair_type": "cross_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    },
+    {
+      "id": "gt2_040",
+      "candidate_name": "Asim Mushtaq",
+      "source_resume_id": 43,
+      "domain": "it",
+      "pair_type": "cross_seniority",
+      "role_title": "Python Developer - Mid Level",
+      "error": "ResumeScoringAgent.run() got an unexpected keyword argument 'provided_weights'"
+    }
+  ]
+}

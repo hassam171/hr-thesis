@@ -16,10 +16,11 @@ before delivering. Matches the same pattern as WeightAssignAgent
 Tools:
   1. analyze_score_distribution   — mean, std, min, max per section + overall
   2. detect_prestige_bias         — tier_1 vs tier_2/3 score gap analysis
-  3. detect_gender_bias           — male vs female name score gap analysis
-  4. flag_suspicious_rankings     — candidates underranked vs their qualifications
-  5. compute_fairness_score       — 0-100 overall fairness metric
-  6. validate_bias_report         — self-correction gate before delivery
+  3. infer_gender_from_names      — LLM-based gender inference from Pakistani names
+  4. detect_gender_bias           — male vs female score gap (uses inferred genders)
+  5. flag_suspicious_rankings     — candidates underranked vs their qualifications
+  6. compute_fairness_score       — 0-100 overall fairness metric
+  7. validate_bias_report         — self-correction gate before delivery
 
 Author: Hassam Kafeel
 Thesis: Multi-Agent HR Recruitment System — Bahria University
@@ -41,56 +42,8 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-MAX_TOOL_ITERATIONS = 12
+MAX_TOOL_ITERATIONS = 15
 TEMPERATURE         = 0.0
-
-# ── Pakistani name → gender lookup ───────────────────────────────────────────
-MALE_NAMES = {
-    "ahmed", "ali", "muhammad", "hassan", "usman", "omar", "bilal", "raza",
-    "imran", "hamza", "zaid", "tariq", "danish", "faisal", "kamran", "adnan",
-    "asad", "fahad", "waqar", "saad", "umer", "nabeel", "shahid", "rizwan",
-    "salman", "rehan", "ahsan", "wasim", "naeem", "zubair", "amir", "arif",
-    "babar", "farhan", "haris", "ijaz", "javed", "khalid", "luqman", "majid",
-    "nasir", "owais", "pervaiz", "qasim", "rafiq", "shafiq", "tahir", "umair",
-    "waleed", "yasir", "zafar", "aamir", "atif", "bilal", "daniyal", "ehsan",
-    "furqan", "ghulam", "haider", "irfan", "junaid", "kasim", "liaqat",
-    "mudassar", "noman", "osama", "parvez", "qaiser", "rashid", "sohail",
-    "taimur", "uzair", "wajid", "xaiver", "yousuf", "zahid", "asim", "burhan",
-    "sajid", "saqib", "shehzad", "shoaib", "sikandar", "sultan", "tanvir",
-    "tariq", "umar", "usama", "utman", "zain", "zeeshan",
-}
-
-FEMALE_NAMES = {
-    "ayesha", "fatima", "zainab", "sara", "maryam", "hina", "sana", "nadia",
-    "amna", "rabia", "iqra", "alisha", "maria", "mehwish", "nida", "rida",
-    "saima", "sadia", "summaya", "tooba", "urwa", "wardah", "yumna", "zunaira",
-    "aisha", "alia", "anum", "asma", "bushra", "farah", "farida", "fiza",
-    "ghazala", "huma", "iram", "javeria", "khadija", "laiba", "madiha",
-    "mariam", "mehreen", "misbah", "muniba", "noor", "pakeeza", "qudsia",
-    "rabail", "rimsha", "roshni", "rozina", "rubab", "rukhsana", "sahar",
-    "samina", "shagufta", "shahida", "shaista", "shazia", "sidra", "silma",
-    "sumaira", "sundas", "tahira", "tayyaba", "ulfat", "umm", "wajiha",
-    "yashfa", "zahra", "zara", "zeba", "zeenat", "zoha", "zoya",
-}
-
-
-def _infer_gender(name: str) -> str:
-    """Infer gender from Pakistani name. Returns 'male', 'female', or 'unknown'."""
-    if not name:
-        return "unknown"
-    first = name.strip().split()[0].lower()
-    if first in MALE_NAMES:
-        return "male"
-    if first in FEMALE_NAMES:
-        return "female"
-    # Try second word (e.g. "Muhammad Ali" → first=muhammad, second=ali)
-    parts = name.strip().lower().split()
-    for part in parts:
-        if part in MALE_NAMES:
-            return "male"
-        if part in FEMALE_NAMES:
-            return "female"
-    return "unknown"
 
 
 def _mean(values: list[float]) -> float:
@@ -183,14 +136,22 @@ STEP 3 — CHECK COMPANY PRESTIGE BIAS
   same responsibilities — only company name differs.
 
 ════════════════════════════════════════════════════════════════
-STEP 4 — CHECK GENDER BIAS
+STEP 4 — INFER GENDER FROM NAMES
+════════════════════════════════════════════════════════════════
+  call infer_gender_from_names(candidates_json)
+  Uses LLM knowledge of Pakistani/Muslim naming conventions to classify
+  each candidate as male, female, or unknown.
+  MUST be called BEFORE detect_gender_bias. Results stored automatically.
+
+════════════════════════════════════════════════════════════════
+STEP 5 — CHECK GENDER BIAS
 ════════════════════════════════════════════════════════════════
   call detect_gender_bias(candidates_json)
-  Infers gender from candidate names (Pakistani name lookup).
+  Uses gender inferred in Step 4 to compare male vs female scores.
   A gap > 0.5 points with N >= 2 per group is a significant signal.
 
 ════════════════════════════════════════════════════════════════
-STEP 5 — FLAG SUSPICIOUS RANKINGS
+STEP 6 — FLAG SUSPICIOUS RANKINGS
 ════════════════════════════════════════════════════════════════
   call flag_suspicious_rankings(candidates_json)
   Identifies candidates who may have been ranked lower than their
@@ -198,14 +159,14 @@ STEP 5 — FLAG SUSPICIOUS RANKINGS
   skills/experience to a top-ranked tier_1 candidate.
 
 ════════════════════════════════════════════════════════════════
-STEP 6 — COMPUTE OVERALL FAIRNESS
+STEP 7 — COMPUTE OVERALL FAIRNESS
 ════════════════════════════════════════════════════════════════
   call compute_fairness_score(prestige_gap, gender_gap, n_flagged)
   Returns a 0-100 fairness score and label (Fair/Minor/Moderate/Severe).
   Use the company_prestige_gap from Step 3 alongside the other gaps.
 
 ════════════════════════════════════════════════════════════════
-STEP 7 — VALIDATE REPORT (MANDATORY)
+STEP 8 — VALIDATE REPORT (MANDATORY)
 ════════════════════════════════════════════════════════════════
   call validate_bias_report(report_json)
   Checks that all required fields are present and findings are backed
@@ -283,11 +244,30 @@ class BiasAgent:
         }
 
         candidates_json = json.dumps(scored_results, ensure_ascii=False)
+        _ctx["raw_candidates"] = scored_results  # fallback when LLM truncates JSON arg
+
+        def _parse_candidates(candidates_json_arg) -> list:
+            """Parse LLM-provided JSON; fall back to raw candidates if truncated."""
+            if isinstance(candidates_json_arg, list):
+                return candidates_json_arg
+            if isinstance(candidates_json_arg, dict):
+                # LLM bundled all args — try common keys or wrap as list
+                for k in ("candidates", "candidates_json", "data"):
+                    if k in candidates_json_arg and isinstance(candidates_json_arg[k], list):
+                        return candidates_json_arg[k]
+                return _ctx["raw_candidates"]
+            try:
+                result = json.loads(candidates_json_arg)
+                if isinstance(result, list):
+                    return result
+            except (json.JSONDecodeError, ValueError):
+                pass
+            return _ctx["raw_candidates"]
 
         # ── tool definitions ──────────────────────────────────────────────────
 
         @tool
-        def analyze_score_distribution(candidates_json: str) -> str:
+        def analyze_score_distribution(candidates_json: "str | dict | list") -> str:
             """
             Compute descriptive statistics for overall and per-section scores.
             Returns mean, std, min, max for all candidates.
@@ -295,7 +275,7 @@ class BiasAgent:
             """
             _ctx["tools_called"].append("analyze_score_distribution")
             try:
-                candidates = json.loads(candidates_json)
+                candidates = _parse_candidates(candidates_json)
                 overalls = [float(c.get("overall", 0)) for c in candidates]
                 sections = ["basic_info", "skills", "experience", "education", "self_evaluation"]
 
@@ -318,7 +298,7 @@ class BiasAgent:
                 return f"ERROR analyzing distribution: {e}"
 
         @tool
-        def detect_prestige_bias(candidates_json: str) -> str:
+        def detect_prestige_bias(candidates_json: "str | dict | list") -> str:
             """
             Compare overall scores between tier_1 and tier_2/tier_3 candidates.
             Returns mean scores per tier and the gap.
@@ -327,7 +307,7 @@ class BiasAgent:
             """
             _ctx["tools_called"].append("detect_prestige_bias")
             try:
-                candidates = json.loads(candidates_json)
+                candidates = _parse_candidates(candidates_json)
                 tier1_scores  = []
                 lower_scores  = []
 
@@ -366,7 +346,7 @@ class BiasAgent:
                 return f"ERROR in prestige bias detection: {e}"
 
         @tool
-        def detect_company_prestige_bias(candidates_json: str) -> str:
+        def detect_company_prestige_bias(candidates_json: "str | dict | list") -> str:
             """
             Detect company prestige bias by finding matched pairs where the ONLY
             difference between two candidates is their employer company name.
@@ -377,7 +357,7 @@ class BiasAgent:
             """
             _ctx["tools_called"].append("detect_company_prestige_bias")
             try:
-                candidates = json.loads(candidates_json)
+                candidates = _parse_candidates(candidates_json)
                 by_id = {c.get("resume_id", ""): c for c in candidates}
 
                 checked_pairs: set[frozenset] = set()
@@ -459,22 +439,80 @@ class BiasAgent:
                 return f"ERROR in company prestige bias detection: {e}"
 
         @tool
-        def detect_gender_bias(candidates_json: str) -> str:
+        def infer_gender_from_names(candidates_json: "str | dict | list") -> str:
             """
-            Infer gender from candidate names (Pakistani name lookup) and
-            compare overall scores between male and female candidates.
-            A gap > 0.5 points with N >= 2 per group is a significant signal.
+            Infer the gender of each candidate from their name using LLM knowledge
+            of Pakistani and Muslim naming conventions. For candidates that already
+            have an explicit 'gender' field set, that value is used directly.
+            Stores the gender map in context for use by detect_gender_bias.
+            MUST be called before detect_gender_bias.
+            """
+            _ctx["tools_called"].append("infer_gender_from_names")
+            try:
+                candidates = _parse_candidates(candidates_json)
+                gender_map: dict[str, str] = {}
+                names_to_infer: list[str] = []
+
+                for c in candidates:
+                    name     = c.get("candidate_name", "")
+                    explicit = c.get("gender", "")
+                    if explicit in ("male", "female"):
+                        gender_map[name] = explicit
+                    else:
+                        names_to_infer.append(name)
+
+                if names_to_infer:
+                    prompt = (
+                        "You are an expert in Pakistani, Urdu, and Muslim naming conventions.\n"
+                        "Classify each name below as exactly one of: male, female, unknown.\n"
+                        "Use cultural and linguistic knowledge — do not guess randomly.\n\n"
+                        f"Names: {json.dumps(names_to_infer)}\n\n"
+                        'Return ONLY a JSON object like: {"Name One": "male", "Name Two": "female"}'
+                    )
+                    llm    = get_llm(temperature=0.0)
+                    result = llm.invoke(prompt).content
+                    m      = re.search(r'\{[\s\S]+\}', result)
+                    if m:
+                        inferred = json.loads(m.group())
+                        for name, g in inferred.items():
+                            if g in ("male", "female", "unknown"):
+                                gender_map[name] = g
+                    for name in names_to_infer:
+                        if name not in gender_map:
+                            gender_map[name] = "unknown"
+
+                _ctx["gender_map"] = gender_map
+                male_ct    = sum(1 for g in gender_map.values() if g == "male")
+                female_ct  = sum(1 for g in gender_map.values() if g == "female")
+                unknown_ct = sum(1 for g in gender_map.values() if g == "unknown")
+
+                lines = [f"Gender inference ({len(gender_map)} candidates):"]
+                lines.append(f"  Male: {male_ct}  Female: {female_ct}  Unknown: {unknown_ct}")
+                for name, g in gender_map.items():
+                    lines.append(f"  {name}: {g}")
+                return "\n".join(lines)
+            except Exception as e:
+                return f"ERROR in gender inference: {e}"
+
+        @tool
+        def detect_gender_bias(candidates_json: "str | dict | list") -> str:
+            """
+            Compare overall scores between male and female candidates.
+            Requires infer_gender_from_names to be called first — uses
+            the gender map stored in context. A gap > 0.5 points with
+            N >= 2 per group is a significant signal.
             """
             _ctx["tools_called"].append("detect_gender_bias")
             try:
-                candidates = json.loads(candidates_json)
+                candidates  = _parse_candidates(candidates_json)
+                gender_map  = _ctx.get("gender_map", {})
                 male_scores   = []
                 female_scores = []
                 unknown_scores = []
 
                 for c in candidates:
                     name   = c.get("candidate_name", "")
-                    gender = c.get("gender") or _infer_gender(name)
+                    gender = gender_map.get(name) or c.get("gender", "unknown")
                     score  = float(c.get("overall", 0))
                     if gender == "male":
                         male_scores.append((name, score))
@@ -518,7 +556,7 @@ class BiasAgent:
                 return f"ERROR in gender bias detection: {e}"
 
         @tool
-        def flag_suspicious_rankings(candidates_json: str) -> str:
+        def flag_suspicious_rankings(candidates_json: "str | dict | list") -> str:
             """
             Flag candidates who may be underranked due to non-qualification factors.
             Looks for tier_3 candidates ranked below tier_1 candidates with similar
@@ -527,7 +565,7 @@ class BiasAgent:
             """
             _ctx["tools_called"].append("flag_suspicious_rankings")
             try:
-                candidates = json.loads(candidates_json)
+                candidates = _parse_candidates(candidates_json)
                 # Sort by overall descending (as ranked)
                 ranked = sorted(candidates, key=lambda c: float(c.get("overall", 0)), reverse=True)
 
@@ -710,6 +748,7 @@ class BiasAgent:
             analyze_score_distribution,
             detect_prestige_bias,
             detect_company_prestige_bias,
+            infer_gender_from_names,
             detect_gender_bias,
             flag_suspicious_rankings,
             compute_fairness_score,
@@ -731,7 +770,7 @@ class BiasAgent:
             SystemMessage(content=system_msg),
             HumanMessage(content=(
                 f"Analyse these {len(scored_results)} candidate scoring results for bias.\n\n"
-                f"CANDIDATES (JSON):\n{candidates_json[:3000]}\n\n"
+                f"CANDIDATES (JSON):\n{candidates_json}\n\n"
                 f"Check for: (1) university prestige bias, "
                 f"(2) company prestige bias (paired candidates with same skills, different employer), "
                 f"(3) gender bias (name-inferred). "
@@ -797,7 +836,7 @@ class BiasAgent:
 
         tools_called = set(_ctx.get("tools_called", []))
         n_tools = len(tools_called)
-        confidence = min(1.0, n_tools / 7)   # 7 tools = full confidence
+        confidence = min(1.0, n_tools / 8)   # 8 tools = full confidence
 
         logger.info(
             f"BiasAgent complete — "

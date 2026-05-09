@@ -156,13 +156,20 @@ def main() -> None:
                 s: round(std_per[s] / mean_per[s], 4) if mean_per[s] > 0 else 0.0
                 for s in SECTIONS
             }
+            # Pairwise MAE between runs — reproducibility without using GT
+            mae_per = {}
+            for s in SECTIONS:
+                vals  = [r[s] for r in runs]
+                pairs = [(vals[i], vals[j]) for i in range(len(vals)) for j in range(i+1, len(vals))]
+                mae_per[s] = round(float(np.mean([abs(a-b) for a,b in pairs])), 4) if pairs else 0.0
+
             max_spread    = round(max(std_per.values()), 4)
             is_consistent = max_spread < CONSISTENCY_THRESHOLD
 
             marker = "OK" if is_consistent else "VARIABLE"
             worst  = max(std_per, key=std_per.get)
             print(
-                f"  [{marker}]  max_std={max_spread:.4f}  "
+                f"  [{marker}]  max_std={max_spread:.4f}  max_mae={max(mae_per.values()):.4f}  "
                 f"worst_section={worst}({std_per[worst]:.4f})"
             )
 
@@ -175,6 +182,7 @@ def main() -> None:
                 "runs":             runs,
                 "mean_per_section": mean_per,
                 "std_per_section":  std_per,
+                "mae_per_section":  mae_per,   # pairwise MAE between runs (no GT)
                 "cv_per_section":   cv_per,
                 "max_spread":       max_spread,
                 "is_consistent":    is_consistent,
@@ -202,14 +210,41 @@ def main() -> None:
             s: round(float(np.max([r["std_per_section"][s] for r in ok_results])), 4)
             for s in SECTIONS
         }
+        per_section_avg_mae = {
+            s: round(float(np.mean([r["mae_per_section"][s] for r in ok_results])), 4)
+            for s in SECTIONS
+        }
+
+        # ── overall avg pairwise MAE across all sections ─────────────────────
+        all_pairwise_vals = [v for s in SECTIONS for r in ok_results for v in [r["mae_per_section"][s]]]
+        overall_pairwise_mae = round(float(np.mean(all_pairwise_vals)), 4)
+
+        variable_ct = len(ok_results) - consistent_ct
+        interp = (
+            "Fully deterministic" if consistent_pct == 100
+            else f"{variable_ct} JD(s) show minor variation (max std >= {CONSISTENCY_THRESHOLD})"
+        )
 
         print(f"\n  Completed {len(ok_results)}/{len(records)} in {elapsed:.1f}s")
-        print(f"\n  Consistent JDs : {consistent_ct}/{len(ok_results)} ({consistent_pct}%)")
-        print(f"  Avg max_spread : {avg_max_spread:.4f}")
-        print(f"\n  {'Section':<18}  {'Avg Std':>8}  {'Max Std':>8}")
-        print("  " + "-" * 38)
+        print("\n" + "  " + "=" * 61)
+        print("       OUTPUT REPRODUCIBILITY SUMMARY")
+        print("  " + "=" * 61)
+        print(f"  Reproducibility Rate  : {consistent_pct:5.1f}%  ({consistent_ct}/{len(ok_results)} JDs stable)")
+        print(f"  Avg Max-Section Std   : {avg_max_spread:.4f}  (threshold < {CONSISTENCY_THRESHOLD})")
+        print(f"  Overall Pairwise MAE  : {overall_pairwise_mae:.4f}  (avg |run_i - run_j| across sections)")
+        print(f"  Runs per JD           : {args.runs}  (temperature = 0.0)")
+        print(f"  Interpretation        : {interp}")
+        print("  " + "-" * 61)
+        print(f"  {'Section':<18}  {'Avg Std':>8}  {'Max Std':>8}  {'Pairwise MAE':>14}  {'CV %':>6}")
+        print("  " + "-" * 61)
         for s, l in zip(SECTIONS, LABELS):
-            print(f"  {l:<18}  {per_section_avg_std[s]:>8.4f}  {per_section_max_std[s]:>8.4f}")
+            mean_w = round(float(np.mean([r["mean_per_section"][s] for r in ok_results])), 4)
+            cv_pct = round(100.0 * per_section_avg_std[s] / mean_w, 1) if mean_w > 0 else 0.0
+            print(
+                f"  {l:<18}  {per_section_avg_std[s]:>8.4f}  {per_section_max_std[s]:>8.4f}"
+                f"  {per_section_avg_mae[s]:>14.4f}  {cv_pct:>5.1f}%"
+            )
+        print("  " + "=" * 61)
     else:
         consistent_ct   = 0
         consistent_pct  = 0.0
@@ -238,11 +273,13 @@ def main() -> None:
             "total_elapsed_s": round(elapsed, 1),
         },
         "aggregate": {
-            "consistent_count":     consistent_ct,
-            "consistent_pct":       consistent_pct,
-            "avg_max_spread":       avg_max_spread,
-            "per_section_avg_std":  per_section_avg_std,
-            "per_section_max_std":  per_section_max_std,
+            "consistent_count":              consistent_ct,
+            "consistent_pct":                consistent_pct,
+            "avg_max_spread":                avg_max_spread,
+            "overall_pairwise_mae":          overall_pairwise_mae,
+            "per_section_avg_std":           per_section_avg_std,
+            "per_section_max_std":           per_section_max_std,
+            "per_section_avg_pairwise_mae":  per_section_avg_mae,
         },
         "results": results,
     }

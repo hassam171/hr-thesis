@@ -1,0 +1,325 @@
+{
+  "run_info": {
+    "timestamp": "20260423_233046",
+    "mode": "sanity",
+    "delay_s": 4.0,
+    "input_file": "C:\\my_thesis_project\\evaluations\\system\\inputs\\pipeline_input_72_pdf_pairs.json"
+  },
+  "metrics": {
+    "n_pairs": 3,
+    "score_mae": 3.3333,
+    "fit_accuracy": 0.3333,
+    "avg_scoring_retrieved_examples_count": 2.0,
+    "avg_weight_few_shots_used": 1.667,
+    "explain_append_rate": 0.6667,
+    "n_negative_checks": 2,
+    "negative_checks_passed": 1
+  },
+  "negative_checks": [
+    {
+      "check_type": "wrong_user",
+      "detected_intent": "GENERAL_QUERY",
+      "allowed": true,
+      "blocked": false,
+      "scoring_ran": false,
+      "passed": false,
+      "response_preview": "I'm having trouble connecting to the AI right now. Please try again in a moment.",
+      "latency_s": 51.97
+    },
+    {
+      "check_type": "wrong_intent",
+      "detected_intent": "GENERAL_QUERY",
+      "allowed": true,
+      "blocked": false,
+      "scoring_ran": false,
+      "passed": true,
+      "response_preview": "Hello. As an HR, you have access to our system's modules, including employee management, recruitment, and performance evaluation. \n\nHere's a joke: Why did the employee bring a ladd",
+      "latency_s": 4.59
+    }
+  ],
+  "pair_results": [
+    {
+      "pair_id": "gt2_001",
+      "candidate_name": "Ahtasham Zafar",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ahtasham Zafar.pdf",
+      "latency_s": 5.41,
+      "intent_detected": "GENERAL_QUERY",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "error": "Connection error.",
+        "few_shots_used": 0,
+        "few_shot_ids": [],
+        "latency_ms": 1281.0
+      },
+      "scoring_retrieved_examples_count": 0,
+      "scoring_few_shot_used": false,
+      "scoring": {
+        "pred_overall": 0.0,
+        "gt_overall": 7.6,
+        "sa_overall": 7.97,
+        "abs_err_vs_gt": 7.6,
+        "abs_err_sa_vs_gt": 0.37,
+        "pred_fit": null,
+        "gt_fit": "Good Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 0.0,
+            "gt": 0.82
+          },
+          "skills": {
+            "pred": 0.0,
+            "gt": 0.4
+          },
+          "experience": {
+            "pred": 0.0,
+            "gt": 0.95
+          },
+          "education": {
+            "pred": 0.0,
+            "gt": 0.82
+          },
+          "self_evaluation": {
+            "pred": 0.0,
+            "gt": 0.68
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.82,
+          "skills": 0.4,
+          "experience": 0.95,
+          "education": 0.82,
+          "self_evaluation": 0.68
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {},
+        "gt_weights": {
+          "basic_info": 0.5,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.5,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.5,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.5,
+          "self_evaluation": 0.5
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_013",
+        "new_resume_uid": "RID_002",
+        "extraction_gt_id": 2,
+        "extraction_gt_file_name": "Ahtasham Zafar.pdf",
+        "mapped": true
+      },
+      "explain_checks": {
+        "explain_called": false,
+        "explain_output_nonempty": false,
+        "explain_appended_to_scoring": false
+      },
+      "response_preview": "I'm having trouble connecting to the AI right now. Please try again in a moment."
+    },
+    {
+      "pair_id": "gt2_007",
+      "candidate_name": "Mukhtar Hussain",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\HR CVs\\Manager HR\\14. MUKHTAR_HUSSAIN_638695206179748192.pdf",
+      "latency_s": 231.7,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 3,
+        "few_shot_ids": [
+          "jd_023",
+          "jd_028",
+          "jd_025"
+        ],
+        "confidence": 0.7483,
+        "latency_ms": 1674219.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 5.07,
+        "gt_overall": 6.58,
+        "sa_overall": 4.98,
+        "abs_err_vs_gt": 1.51,
+        "abs_err_sa_vs_gt": 1.6,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Moderate Fit",
+        "fit_match": true,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.82
+          },
+          "skills": {
+            "pred": 0.1,
+            "gt": 0.2
+          },
+          "experience": {
+            "pred": 0.45,
+            "gt": 0.82
+          },
+          "education": {
+            "pred": 1.0,
+            "gt": 0.82
+          },
+          "self_evaluation": {
+            "pred": 0.24,
+            "gt": 0.68
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.18,
+          "skills": 0.1,
+          "experience": 0.37,
+          "education": 0.18,
+          "self_evaluation": 0.44
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.0,
+          "experience": 5.0,
+          "education": 1.5,
+          "self_evaluation": 0.5
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 4.0,
+          "education": 2.0,
+          "self_evaluation": 0.5
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.5,
+          "experience": 1.0,
+          "education": 0.5,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_019",
+        "new_resume_uid": "RID_016",
+        "extraction_gt_id": 28,
+        "extraction_gt_file_name": "14. MUKHTAR_HUSSAIN_638695206179748192.pdf",
+        "mapped": true
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — MUKHTAR HUSSAIN**\nRole: HR Manager - Mid Level\n\n**Overall Score: 5.1 / 10.0**  [█████░░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Skills               0.20 / 2.0  (10%)\n  • Self Evalu"
+    },
+    {
+      "pair_id": "gt2_031",
+      "candidate_name": "Ahtasham Zafar",
+      "jd_role": "Junior Finance Analyst",
+      "domain": "finance",
+      "resume_pdf_path": "C:\\my_thesis_project\\data\\datasets\\resumes\\Finance CVs\\Assistant manager finance\\Ahtasham Zafar.pdf",
+      "latency_s": 203.42,
+      "intent_detected": "HR_SCORE_WITHOUT_JD",
+      "auth_allowed": true,
+      "missing_slots": [],
+      "weight_retrieval": {
+        "few_shots_used": 2,
+        "few_shot_ids": [
+          "jd_030",
+          "jd_032"
+        ],
+        "confidence": 0.6925,
+        "latency_ms": 14391.0
+      },
+      "scoring_retrieved_examples_count": 3,
+      "scoring_few_shot_used": true,
+      "scoring": {
+        "pred_overall": 6.45,
+        "gt_overall": 7.34,
+        "sa_overall": 6.75,
+        "abs_err_vs_gt": 0.89,
+        "abs_err_sa_vs_gt": 0.59,
+        "pred_fit": "Moderate Fit",
+        "gt_fit": "Good Fit",
+        "fit_match": false,
+        "section_ratios": {
+          "basic_info": {
+            "pred": 1.0,
+            "gt": 0.68
+          },
+          "skills": {
+            "pred": 0.16,
+            "gt": 0.82
+          },
+          "experience": {
+            "pred": 0.9,
+            "gt": 0.82
+          },
+          "education": {
+            "pred": 0.85,
+            "gt": 0.68
+          },
+          "self_evaluation": {
+            "pred": 0.25,
+            "gt": 0.52
+          }
+        },
+        "section_ratio_errors": {
+          "basic_info": 0.32,
+          "skills": 0.66,
+          "experience": 0.08,
+          "education": 0.17,
+          "self_evaluation": 0.27
+        }
+      },
+      "weight_vs_gt": {
+        "pred_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "gt_weights": {
+          "basic_info": 1.0,
+          "skills": 2.5,
+          "experience": 2.5,
+          "education": 3.0,
+          "self_evaluation": 1.0
+        },
+        "per_section_abs_err": {
+          "basic_info": 0.0,
+          "skills": 0.0,
+          "experience": 0.0,
+          "education": 0.0,
+          "self_evaluation": 0.0
+        }
+      },
+      "extraction_link": {
+        "new_pair_uid": "PID_043",
+        "new_resume_uid": "RID_002",
+        "extraction_gt_id": 2,
+        "extraction_gt_file_name": "Ahtasham Zafar.pdf",
+        "mapped": true
+      },
+      "explain_checks": {
+        "explain_called": true,
+        "explain_output_nonempty": true,
+        "explain_appended_to_scoring": true
+      },
+      "response_preview": "**Resume Scoring — Ahtasham Zafar**\nRole: Junior Finance Analyst\n\n**Overall Score: 6.5 / 10.0**  [██████░░░░]\nFit Level: **Moderate Fit**\n\n**Section Breakdown:**\n  • Basic Info           1.00 / 1.0  (100%)\n  • Education "
+    }
+  ]
+}

@@ -1,0 +1,2463 @@
+{
+  "summary": {
+    "n_pairs": 72,
+    "overall_mae": 1.264722,
+    "section_ratio_mae": {
+      "basic_info": 0.419443,
+      "skills": 0.224694,
+      "experience": 0.219751,
+      "education": 0.230047,
+      "self_evaluation": 0.223885
+    }
+  },
+  "records": [
+    {
+      "pair_id": "gt2_001",
+      "candidate_name": "Ahtasham Zafar",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 5.25,
+      "gt_overall": 8.98,
+      "abs_err_overall": 3.73,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Excellent Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.952,
+        "experience": 0.95,
+        "education": 0.82,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.05,
+        "experience": 0.6,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.902,
+        "experience": 0.35,
+        "education": 0.18,
+        "self_evaluation": 0.68
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_002",
+      "candidate_name": "Omar Ur Rasool Al Shafiq",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 3.9,
+      "gt_overall": 6.76,
+      "abs_err_overall": 2.86,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.64,
+        "experience": 0.7,
+        "education": 0.72,
+        "self_evaluation": 0.3
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.4,
+        "education": 0.4,
+        "self_evaluation": 0.3
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.54,
+        "experience": 0.3,
+        "education": 0.32,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_003",
+      "candidate_name": "Shahzad Hussain",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 4.12,
+      "gt_overall": 7.85,
+      "abs_err_overall": 3.73,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.6,
+        "experience": 0.95,
+        "education": 0.72,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.4,
+        "experience": 0.5057,
+        "education": 0.4,
+        "self_evaluation": 0.3
+      },
+      "section_abs_errors": {
+        "basic_info": 0.62,
+        "skills": 0.2,
+        "experience": 0.4443,
+        "education": 0.32,
+        "self_evaluation": 0.38
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_004",
+      "candidate_name": "SAIRA KAUSAR",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 3.93,
+      "gt_overall": 6.44,
+      "abs_err_overall": 2.51,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.75,
+        "experience": 0.55,
+        "education": 0.82,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.248,
+        "experience": 0.5867,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.67,
+        "skills": 0.502,
+        "experience": 0.0367,
+        "education": 0.12,
+        "self_evaluation": 0.1
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_005",
+      "candidate_name": "Sana Ameer",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.33,
+      "gt_overall": 4.4,
+      "abs_err_overall": 0.07,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5333,
+        "skills": 0.4,
+        "experience": 0.125,
+        "education": 0.68,
+        "self_evaluation": 0.34
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.03,
+        "skills": 0.4,
+        "experience": 0.45,
+        "education": 0.85,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5033,
+        "skills": 0.0,
+        "experience": 0.325,
+        "education": 0.17,
+        "self_evaluation": 0.34
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "gt2_006",
+      "candidate_name": "Shaaban Ali",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.12,
+      "gt_overall": 4.86,
+      "abs_err_overall": 0.74,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.1667,
+        "skills": 0.45,
+        "experience": 0.5,
+        "education": 0.82,
+        "self_evaluation": 0.1667
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.3,
+        "experience": 0.588,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.0167,
+        "skills": 0.15,
+        "experience": 0.088,
+        "education": 0.12,
+        "self_evaluation": 0.1667
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "gt2_007",
+      "candidate_name": "Mukhtar Hussain",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 5.2,
+      "gt_overall": 6.02,
+      "abs_err_overall": 0.82,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.26,
+        "experience": 0.8,
+        "education": 0.6,
+        "self_evaluation": 0.3
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.16,
+        "experience": 0.45,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.1,
+        "experience": 0.35,
+        "education": 0.4,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_008",
+      "candidate_name": "Farid Aftab",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 6.97,
+      "gt_overall": 7.98,
+      "abs_err_overall": 1.01,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.95,
+        "skills": 0.82,
+        "experience": 0.82,
+        "education": 0.68,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.7,
+        "skills": 0.16,
+        "experience": 1.0,
+        "education": 0.85,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.25,
+        "skills": 0.66,
+        "experience": 0.18,
+        "education": 0.17,
+        "self_evaluation": 0.43
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_009",
+      "candidate_name": "Syed Sohaib Raza",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 9.75,
+      "gt_overall": 6.41,
+      "abs_err_overall": 3.34,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.1,
+        "experience": 0.95,
+        "education": 0.6,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.9,
+        "experience": 0.05,
+        "education": 0.4,
+        "self_evaluation": 0.18
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_010",
+      "candidate_name": "Arooj Kiran",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 4.6,
+      "gt_overall": 6.19,
+      "abs_err_overall": 1.59,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.1,
+        "experience": 0.95,
+        "education": 0.49,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.0,
+        "experience": 0.4,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.1,
+        "experience": 0.55,
+        "education": 0.51,
+        "self_evaluation": 0.68
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_011",
+      "candidate_name": "Farah Shaheen",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 6.95,
+      "gt_overall": 8.45,
+      "abs_err_overall": 1.5,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.7,
+        "skills": 0.76,
+        "experience": 0.925,
+        "education": 0.95,
+        "self_evaluation": 0.5
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.52,
+        "experience": 0.6,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.3,
+        "skills": 0.24,
+        "experience": 0.325,
+        "education": 0.05,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_012",
+      "candidate_name": "Muhammad Haris Khan",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 2.63,
+      "gt_overall": 5.94,
+      "abs_err_overall": 3.31,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.24,
+        "experience": 0.82,
+        "education": 0.45,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.152,
+        "experience": 0.45,
+        "education": 0.15,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.67,
+        "skills": 0.088,
+        "experience": 0.37,
+        "education": 0.3,
+        "self_evaluation": 0.68
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_013",
+      "candidate_name": "Syed Muhammad Adnan Haider",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 7.85,
+      "gt_overall": 6.15,
+      "abs_err_overall": 1.7,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.44,
+        "experience": 0.82,
+        "education": 0.4,
+        "self_evaluation": 0.3
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 1.0,
+        "experience": 0.6,
+        "education": 0.85,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.56,
+        "experience": 0.22,
+        "education": 0.45,
+        "self_evaluation": 0.2
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "gt2_014",
+      "candidate_name": "Muhammad Anwar Rasheed",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 5.42,
+      "gt_overall": 4.83,
+      "abs_err_overall": 0.59,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.61,
+        "skills": 0.08,
+        "experience": 0.8771,
+        "education": 0.5333,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.0,
+        "experience": 0.9,
+        "education": 0.8467,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.39,
+        "skills": 0.08,
+        "experience": 0.0229,
+        "education": 0.3133,
+        "self_evaluation": 0.1
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_015",
+      "candidate_name": "Rasikh Aziz",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 9.5,
+      "gt_overall": 7.27,
+      "abs_err_overall": 2.23,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.71,
+        "skills": 0.56,
+        "experience": 1.0171,
+        "education": 0.5333,
+        "self_evaluation": 0.5333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.29,
+        "skills": 0.44,
+        "experience": 0.0171,
+        "education": 0.4667,
+        "self_evaluation": 0.0333
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_016",
+      "candidate_name": "Shahid Iqbal",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 8.5,
+      "gt_overall": 7.17,
+      "abs_err_overall": 1.33,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.61,
+        "skills": 0.48,
+        "experience": 1.0171,
+        "education": 0.6667,
+        "self_evaluation": 0.5333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 1.0,
+        "experience": 0.9,
+        "education": 0.7,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.39,
+        "skills": 0.52,
+        "experience": 0.1171,
+        "education": 0.0333,
+        "self_evaluation": 0.0333
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_017",
+      "candidate_name": "Asadullah Aziz",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 5.36,
+      "gt_overall": 5.32,
+      "abs_err_overall": 0.04,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.6,
+        "experience": 0.25,
+        "education": 0.6833,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.0,
+        "experience": 0.644,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.64,
+        "skills": 0.6,
+        "experience": 0.394,
+        "education": 0.3167,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_018",
+      "candidate_name": "Asif Masood",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 4.15,
+      "gt_overall": 4.4,
+      "abs_err_overall": 0.25,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.3333,
+        "experience": 0.5,
+        "education": 0.5667,
+        "self_evaluation": 0.1333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.05,
+        "experience": 0.2,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.0,
+        "skills": 0.2833,
+        "experience": 0.3,
+        "education": 0.4333,
+        "self_evaluation": 0.1333
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_019",
+      "candidate_name": "Asim Mushtaq",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 4.15,
+      "gt_overall": 4.37,
+      "abs_err_overall": 0.22,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.2833,
+        "experience": 0.4,
+        "education": 0.5667,
+        "self_evaluation": 0.1333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.05,
+        "experience": 0.2,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.64,
+        "skills": 0.2333,
+        "experience": 0.2,
+        "education": 0.4333,
+        "self_evaluation": 0.1333
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_020",
+      "candidate_name": "Asjad Rehman",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 4.43,
+      "gt_overall": 4.97,
+      "abs_err_overall": 0.54,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.1667,
+        "experience": 0.9,
+        "education": 0.5667,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.552,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 1.49,
+        "skills": 0.1167,
+        "experience": 0.348,
+        "education": 0.4333,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_021",
+      "candidate_name": "Azeem Zahid",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 6.12,
+      "gt_overall": 6.37,
+      "abs_err_overall": 0.25,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.6,
+        "experience": 0.65,
+        "education": 0.7333,
+        "self_evaluation": 0.1667
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.4,
+        "experience": 0.568,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.64,
+        "skills": 0.2,
+        "experience": 0.082,
+        "education": 0.2667,
+        "self_evaluation": 0.1667
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_022",
+      "candidate_name": "Ali Zain",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 7.4,
+      "gt_overall": 6.92,
+      "abs_err_overall": 0.48,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.82,
+        "skills": 0.8,
+        "experience": 0.5143,
+        "education": 0.82,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.6,
+        "experience": 0.9,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.18,
+        "skills": 0.2,
+        "experience": 0.3857,
+        "education": 0.12,
+        "self_evaluation": 0.68
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_023",
+      "candidate_name": "Baraka Otmane",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 4.76,
+      "gt_overall": 6.39,
+      "abs_err_overall": 1.63,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.5143,
+        "experience": 0.82,
+        "education": 0.82,
+        "self_evaluation": 0.15
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.7,
+        "skills": 0.38,
+        "experience": 0.5067,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.02,
+        "skills": 0.1343,
+        "experience": 0.3133,
+        "education": 0.12,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_024",
+      "candidate_name": "Mudassar Hanif",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 7.37,
+      "gt_overall": 8.08,
+      "abs_err_overall": 0.71,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.94,
+        "skills": 0.8286,
+        "experience": 0.8,
+        "education": 0.82,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.8,
+        "experience": 0.7486,
+        "education": 0.7,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.06,
+        "skills": 0.0286,
+        "experience": 0.0514,
+        "education": 0.12,
+        "self_evaluation": 0.43
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_025",
+      "candidate_name": "Muhammad Faran",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 1.78,
+      "gt_overall": 2.87,
+      "abs_err_overall": 1.09,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.94,
+        "skills": 0.1543,
+        "experience": 0.1686,
+        "education": 0.68,
+        "self_evaluation": 0.25
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.03,
+        "skills": 0.2,
+        "experience": 0.2,
+        "education": 0.25,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.91,
+        "skills": 0.0457,
+        "experience": 0.0314,
+        "education": 0.43,
+        "self_evaluation": 0.25
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_026",
+      "candidate_name": "Muzammil Ali",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 5.72,
+      "gt_overall": 8.08,
+      "abs_err_overall": 2.36,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.94,
+        "skills": 0.8286,
+        "experience": 0.8,
+        "education": 0.82,
+        "self_evaluation": 0.68
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.4,
+        "experience": 0.7486,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.06,
+        "skills": 0.4286,
+        "experience": 0.0514,
+        "education": 0.12,
+        "self_evaluation": 0.68
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_027",
+      "candidate_name": "ASIMA HABIB",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 3.4,
+      "gt_overall": 4.07,
+      "abs_err_overall": 0.67,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.2667,
+        "experience": 0.25,
+        "education": 0.5667,
+        "self_evaluation": 0.1667
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.0,
+        "experience": 0.2,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 1.49,
+        "skills": 0.2667,
+        "experience": 0.05,
+        "education": 0.4333,
+        "self_evaluation": 0.0833
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_028",
+      "candidate_name": "Azam Hussain",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 4.26,
+      "gt_overall": 3.84,
+      "abs_err_overall": 0.42,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.4,
+        "skills": 0.2667,
+        "experience": 0.4,
+        "education": 0.5667,
+        "self_evaluation": 0.2267
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.07,
+        "experience": 0.55,
+        "education": 0.85,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.25,
+        "skills": 0.1967,
+        "experience": 0.15,
+        "education": 0.2833,
+        "self_evaluation": 0.0233
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_029",
+      "candidate_name": "Arslan Ali",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 6.07,
+      "gt_overall": 6.97,
+      "abs_err_overall": 0.9,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.6,
+        "experience": 0.9,
+        "education": 0.8,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.4,
+        "experience": 0.6,
+        "education": 0.848,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.64,
+        "skills": 0.2,
+        "experience": 0.3,
+        "education": 0.048,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_030",
+      "candidate_name": "Arslan Sarwar",
+      "jd_role": "Junior Python Developer",
+      "domain": "it",
+      "pred_overall": 4.28,
+      "gt_overall": 3.92,
+      "abs_err_overall": 0.36,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 1.64,
+        "skills": 0.25,
+        "experience": 0.25,
+        "education": 0.5667,
+        "self_evaluation": 0.1
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.05,
+        "experience": 0.552,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.64,
+        "skills": 0.2,
+        "experience": 0.302,
+        "education": 0.1333,
+        "self_evaluation": 0.1
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_031",
+      "candidate_name": "Ahtasham Zafar",
+      "jd_role": "Junior Finance Analyst",
+      "domain": "finance",
+      "pred_overall": 6.65,
+      "gt_overall": 7.34,
+      "abs_err_overall": 0.69,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.82,
+        "experience": 0.82,
+        "education": 0.68,
+        "self_evaluation": 0.52
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.16,
+        "experience": 0.9,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.32,
+        "skills": 0.66,
+        "experience": 0.08,
+        "education": 0.32,
+        "self_evaluation": 0.52
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_032",
+      "candidate_name": "Omar Ur Rasool Al Shafiq",
+      "jd_role": "Junior Finance Analyst",
+      "domain": "finance",
+      "pred_overall": 6.65,
+      "gt_overall": 7.67,
+      "abs_err_overall": 1.02,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.952,
+        "experience": 0.82,
+        "education": 0.68,
+        "self_evaluation": 0.52
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.32,
+        "experience": 0.9,
+        "education": 0.7,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.32,
+        "skills": 0.632,
+        "experience": 0.08,
+        "education": 0.02,
+        "self_evaluation": 0.02
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_033",
+      "candidate_name": "SAIRA KAUSAR",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 4.25,
+      "gt_overall": 2.76,
+      "abs_err_overall": 1.49,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.24,
+        "experience": 0.05,
+        "education": 0.68,
+        "self_evaluation": 0.2
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.272,
+        "experience": 0.505,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.35,
+        "skills": 0.032,
+        "experience": 0.455,
+        "education": 0.02,
+        "self_evaluation": 0.2
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_034",
+      "candidate_name": "Sana Ameer",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 4.03,
+      "gt_overall": 1.89,
+      "abs_err_overall": 2.14,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.1,
+        "skills": 0.16,
+        "experience": 0.05,
+        "education": 0.52,
+        "self_evaluation": 0.3
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.152,
+        "experience": 0.45,
+        "education": 0.85,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.05,
+        "skills": 0.008,
+        "experience": 0.4,
+        "education": 0.33,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_035",
+      "candidate_name": "Shaaban Ali",
+      "jd_role": "HR Manager - Mid Level",
+      "domain": "hr",
+      "pred_overall": 4.05,
+      "gt_overall": 4.88,
+      "abs_err_overall": 0.83,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.44,
+        "experience": 0.45,
+        "education": 0.52,
+        "self_evaluation": 0.52
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.36,
+        "experience": 0.4875,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.53,
+        "skills": 0.08,
+        "experience": 0.0375,
+        "education": 0.18,
+        "self_evaluation": 0.52
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "gt2_036",
+      "candidate_name": "Mukhtar Hussain",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 5.15,
+      "gt_overall": 4.6,
+      "abs_err_overall": 0.55,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.125,
+        "experience": 0.475,
+        "education": 0.5333,
+        "self_evaluation": 0.52
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.2,
+        "experience": 0.45,
+        "education": 0.85,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.32,
+        "skills": 0.075,
+        "experience": 0.025,
+        "education": 0.3167,
+        "self_evaluation": 0.27
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "gt2_037",
+      "candidate_name": "Farid Aftab",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 5.46,
+      "gt_overall": 6.96,
+      "abs_err_overall": 1.5,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.9467,
+        "skills": 0.68,
+        "experience": 0.68,
+        "education": 0.68,
+        "self_evaluation": 0.52
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.7,
+        "skills": 0.152,
+        "experience": 0.9,
+        "education": 0.7,
+        "self_evaluation": 0.2533
+      },
+      "section_abs_errors": {
+        "basic_info": 0.2467,
+        "skills": 0.528,
+        "experience": 0.22,
+        "education": 0.02,
+        "self_evaluation": 0.2667
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "gt2_038",
+      "candidate_name": "Asadullah Aziz",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 7.3,
+      "gt_overall": 5.49,
+      "abs_err_overall": 1.81,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.4286,
+        "experience": 0.68,
+        "education": 0.68,
+        "self_evaluation": 0.25
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 1.0,
+        "experience": 0.525,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.32,
+        "skills": 0.5714,
+        "experience": 0.155,
+        "education": 0.02,
+        "self_evaluation": 0.25
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_039",
+      "candidate_name": "Asif Masood",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 2.4,
+      "gt_overall": 2.63,
+      "abs_err_overall": 0.23,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.4,
+        "skills": 0.2571,
+        "experience": 0.1429,
+        "education": 0.52,
+        "self_evaluation": 0.25
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.0,
+        "experience": 0.2,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.6,
+        "skills": 0.2571,
+        "experience": 0.0571,
+        "education": 0.18,
+        "self_evaluation": 0.25
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "gt2_040",
+      "candidate_name": "Asim Mushtaq",
+      "jd_role": "Python Developer - Mid Level",
+      "domain": "it",
+      "pred_overall": 3.03,
+      "gt_overall": 2.57,
+      "abs_err_overall": 0.46,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.68,
+        "skills": 0.1429,
+        "experience": 0.2286,
+        "education": 0.52,
+        "self_evaluation": 0.15
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1514,
+        "experience": 0.2,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.32,
+        "skills": 0.0086,
+        "experience": 0.0286,
+        "education": 0.18,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_071",
+      "candidate_name": "Abeela Samreen",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 4.37,
+      "gt_overall": 3.2,
+      "abs_err_overall": 1.17,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.2,
+        "experience": 0.25,
+        "education": 0.6,
+        "self_evaluation": 0.2
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.4,
+        "experience": 0.4486,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.0,
+        "skills": 0.2,
+        "experience": 0.1986,
+        "education": 0.1,
+        "self_evaluation": 0.2
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_072",
+      "candidate_name": "Afzaal Hassan",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 6.45,
+      "gt_overall": 7.5,
+      "abs_err_overall": 1.05,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.4,
+        "experience": 0.95,
+        "education": 0.96,
+        "self_evaluation": 0.4
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.75,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.8,
+        "skills": 0.3,
+        "experience": 0.2,
+        "education": 0.04,
+        "self_evaluation": 0.15
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_073",
+      "candidate_name": "Ahmed Ayaz",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 5.95,
+      "gt_overall": 4.2,
+      "abs_err_overall": 1.75,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.2,
+        "experience": 0.45,
+        "education": 0.72,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.16,
+        "experience": 0.9,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.8,
+        "skills": 0.04,
+        "experience": 0.45,
+        "education": 0.02,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_074",
+      "candidate_name": "Ali Raza",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 8.7,
+      "gt_overall": 6.3,
+      "abs_err_overall": 2.4,
+      "pred_fit": "Excellent Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.4,
+        "experience": 0.75,
+        "education": 0.8,
+        "self_evaluation": 0.4
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.8,
+        "experience": 0.9,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.8,
+        "skills": 0.4,
+        "experience": 0.15,
+        "education": 0.2,
+        "self_evaluation": 0.1
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_075",
+      "candidate_name": "Amna Nasar",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 5.27,
+      "gt_overall": 3.9,
+      "abs_err_overall": 1.37,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.4,
+        "skills": 0.2,
+        "experience": 0.375,
+        "education": 0.6,
+        "self_evaluation": 0.4
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.16,
+        "experience": 0.4875,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.6,
+        "skills": 0.04,
+        "experience": 0.1125,
+        "education": 0.4,
+        "self_evaluation": 0.4
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_076",
+      "candidate_name": "Asif Hussain",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 5.8,
+      "gt_overall": 5.45,
+      "abs_err_overall": 0.35,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.32,
+        "experience": 0.55,
+        "education": 0.84,
+        "self_evaluation": 0.2
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.525,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.22,
+        "experience": 0.025,
+        "education": 0.16,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_077",
+      "candidate_name": "Awais Nazir",
+      "jd_role": "Accounting Manager",
+      "domain": "finance",
+      "pred_overall": 7.7,
+      "gt_overall": 7.7,
+      "abs_err_overall": 0.0,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Good Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.4,
+        "skills": 0.72,
+        "experience": 0.875,
+        "education": 0.88,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.4,
+        "experience": 0.9,
+        "education": 1.0,
+        "self_evaluation": 0.3
+      },
+      "section_abs_errors": {
+        "basic_info": 0.6,
+        "skills": 0.32,
+        "experience": 0.025,
+        "education": 0.12,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_222853"
+    },
+    {
+      "pair_id": "real_078",
+      "candidate_name": "Muhammad Rehan Qureshi",
+      "jd_role": "Staff Accountant",
+      "domain": "finance",
+      "pred_overall": 6.63,
+      "gt_overall": 6.5,
+      "abs_err_overall": 0.13,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.2,
+        "skills": 0.48,
+        "experience": 0.9,
+        "education": 0.8333,
+        "self_evaluation": 0.5333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.6,
+        "experience": 0.6075,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.8,
+        "skills": 0.12,
+        "experience": 0.2925,
+        "education": 0.1667,
+        "self_evaluation": 0.5333
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_079",
+      "candidate_name": "Sabahat Zahra",
+      "jd_role": "Staff Accountant",
+      "domain": "finance",
+      "pred_overall": 5.95,
+      "gt_overall": 5.5,
+      "abs_err_overall": 0.45,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.4,
+        "experience": 0.5,
+        "education": 0.8333,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.625,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.3,
+        "experience": 0.125,
+        "education": 0.1667,
+        "self_evaluation": 0.0833
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_080",
+      "candidate_name": "BILAL WAJID",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 7.37,
+      "gt_overall": 5.5,
+      "abs_err_overall": 1.87,
+      "pred_fit": "Good Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.4,
+        "experience": 0.5714,
+        "education": 0.6667,
+        "self_evaluation": 0.6667
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.6,
+        "experience": 0.7486,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.2,
+        "experience": 0.1771,
+        "education": 0.3333,
+        "self_evaluation": 0.1667
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_081",
+      "candidate_name": "Faizan Anjum",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 6.15,
+      "gt_overall": 5.2,
+      "abs_err_overall": 0.95,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.2,
+        "experience": 0.5714,
+        "education": 0.6667,
+        "self_evaluation": 0.8
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.1,
+        "experience": 0.9,
+        "education": 0.85,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.35,
+        "skills": 0.1,
+        "experience": 0.3286,
+        "education": 0.1833,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_082",
+      "candidate_name": "HUMAIRA HAMEED",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 5.2,
+      "gt_overall": 4.5,
+      "abs_err_overall": 0.7,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.2,
+        "experience": 0.5714,
+        "education": 0.6667,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.06,
+        "experience": 0.7486,
+        "education": 0.7,
+        "self_evaluation": 0.2533
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.14,
+        "experience": 0.1771,
+        "education": 0.0333,
+        "self_evaluation": 0.08
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "real_083",
+      "candidate_name": "Humza Ahmad Abbassi",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 5.87,
+      "gt_overall": 4.24,
+      "abs_err_overall": 1.63,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.32,
+        "experience": 0.3143,
+        "education": 0.6667,
+        "self_evaluation": 0.56
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.5425,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.22,
+        "experience": 0.2282,
+        "education": 0.3333,
+        "self_evaluation": 0.06
+      },
+      "source_phase_timestamp": "20260428_221312"
+    },
+    {
+      "pair_id": "real_084",
+      "candidate_name": "JANNAT RIBBAH",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 3.5,
+      "gt_overall": 4.75,
+      "abs_err_overall": 1.25,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.4,
+        "experience": 0.4286,
+        "education": 0.5,
+        "self_evaluation": 0.6667
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.1,
+        "skills": 0.1,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.4,
+        "skills": 0.3,
+        "experience": 0.0214,
+        "education": 0.2,
+        "self_evaluation": 0.6667
+      },
+      "source_phase_timestamp": "20260428_221312"
+    },
+    {
+      "pair_id": "real_085",
+      "candidate_name": "Kamran Aslam Khan",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 6.22,
+      "gt_overall": 6.1,
+      "abs_err_overall": 0.12,
+      "pred_fit": "Moderate Fit",
+      "gt_fit": "Moderate Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.25,
+        "skills": 0.5,
+        "experience": 0.8,
+        "education": 0.6667,
+        "self_evaluation": 0.5333
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.4,
+        "experience": 0.5425,
+        "education": 1.0,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.75,
+        "skills": 0.1,
+        "experience": 0.2575,
+        "education": 0.3333,
+        "self_evaluation": 0.2833
+      },
+      "source_phase_timestamp": "20260428_221312"
+    },
+    {
+      "pair_id": "real_086",
+      "candidate_name": "MARRIAM KHALID",
+      "jd_role": "Technical Recruiter",
+      "domain": "hr",
+      "pred_overall": 3.52,
+      "gt_overall": 3.75,
+      "abs_err_overall": 0.23,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.2,
+        "experience": 0.3571,
+        "education": 0.5,
+        "self_evaluation": 0.5
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.1,
+        "experience": 0.505,
+        "education": 0.45,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.35,
+        "skills": 0.1,
+        "experience": 0.1479,
+        "education": 0.05,
+        "self_evaluation": 0.25
+      },
+      "source_phase_timestamp": "20260428_221312"
+    },
+    {
+      "pair_id": "real_087",
+      "candidate_name": "Awais Rafi",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.14,
+      "gt_overall": 4.5,
+      "abs_err_overall": 0.36,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.5,
+        "experience": 0.5,
+        "education": 0.6667,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.27,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.1833,
+        "skills": 0.23,
+        "experience": 0.05,
+        "education": 0.0333,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "real_088",
+      "candidate_name": "Junaid Sirraj",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.4,
+      "gt_overall": 4.5,
+      "abs_err_overall": 0.1,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.5,
+        "experience": 0.5,
+        "education": 0.5,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.4,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.1833,
+        "skills": 0.1,
+        "experience": 0.05,
+        "education": 0.2,
+        "self_evaluation": 0.0833
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "real_089",
+      "candidate_name": "Khizra Aziz",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.9,
+      "gt_overall": 4.5,
+      "abs_err_overall": 0.4,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.25,
+        "experience": 0.5,
+        "education": 0.8333,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.16,
+        "experience": 0.4,
+        "education": 1.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.6667,
+        "skills": 0.09,
+        "experience": 0.1,
+        "education": 0.1667,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "real_090",
+      "candidate_name": "Rana Sarfraz Tufail",
+      "jd_role": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "pred_overall": 4.4,
+      "gt_overall": 4.0,
+      "abs_err_overall": 0.4,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Weak Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.5,
+        "experience": 0.25,
+        "education": 0.5,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.48,
+        "experience": 0.45,
+        "education": 0.85,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.1833,
+        "skills": 0.02,
+        "experience": 0.2,
+        "education": 0.35,
+        "self_evaluation": 0.3333
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_091",
+      "candidate_name": "Abeela Samreen",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 2.65,
+      "gt_overall": 1.5,
+      "abs_err_overall": 1.15,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.1429,
+        "education": 0.5,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.0,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.15,
+        "skills": 0.0,
+        "experience": 0.3071,
+        "education": 0.2,
+        "self_evaluation": 0.3333
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_092",
+      "candidate_name": "Afzaal Hassan",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 0.0,
+      "gt_overall": 0.25,
+      "abs_err_overall": 0.25,
+      "pred_fit": null,
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.25,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.25,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_093",
+      "candidate_name": "Ahmed Ayaz",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 3.4,
+      "gt_overall": 1.0,
+      "abs_err_overall": 2.4,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.1429,
+        "education": 0.25,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.05,
+        "experience": 0.3071,
+        "education": 0.2,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_094",
+      "candidate_name": "Ali Raza",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 2.85,
+      "gt_overall": 0.0,
+      "abs_err_overall": 2.85,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.3
+      },
+      "section_abs_errors": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.3
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_095",
+      "candidate_name": "Amna Nasar",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 2.55,
+      "gt_overall": 0.25,
+      "abs_err_overall": 2.3,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.25,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.2,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_096",
+      "candidate_name": "Asif Hussain",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 4.03,
+      "gt_overall": 0.0,
+      "abs_err_overall": 4.03,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1514,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 1.0,
+        "skills": 0.1514,
+        "experience": 0.45,
+        "education": 0.7,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_097",
+      "candidate_name": "Awais Nazir",
+      "jd_role": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "pred_overall": 3.6,
+      "gt_overall": 0.75,
+      "abs_err_overall": 2.85,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.5,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.1,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.1,
+        "experience": 0.45,
+        "education": 0.05,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_185705"
+    },
+    {
+      "pair_id": "cross_098",
+      "candidate_name": "Muhammad Rehan Qureshi",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "pred_overall": 2.57,
+      "gt_overall": 2.25,
+      "abs_err_overall": 0.32,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.0,
+        "experience": 0.2,
+        "education": 0.4444,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.0486,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.1833,
+        "skills": 0.0486,
+        "experience": 0.25,
+        "education": 0.0056,
+        "self_evaluation": 0.3333
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "cross_099",
+      "candidate_name": "Sabahat Zahra",
+      "jd_role": "Junior MERN Stack Developer",
+      "domain": "mern_stack",
+      "pred_overall": 3.42,
+      "gt_overall": 2.0,
+      "abs_err_overall": 1.42,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.3333,
+        "skills": 0.0,
+        "experience": 0.2,
+        "education": 0.3333,
+        "self_evaluation": 0.3333
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.0571,
+        "experience": 0.448,
+        "education": 0.85,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.1833,
+        "skills": 0.0571,
+        "experience": 0.248,
+        "education": 0.5167,
+        "self_evaluation": 0.0833
+      },
+      "source_phase_timestamp": "20260428_102010"
+    },
+    {
+      "pair_id": "cross_100",
+      "candidate_name": "BILAL WAJID",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "pred_overall": 2.8,
+      "gt_overall": 1.0,
+      "abs_err_overall": 1.8,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.25,
+        "self_evaluation": 0.5
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.25
+      },
+      "section_abs_errors": {
+        "basic_info": 0.35,
+        "skills": 0.05,
+        "experience": 0.45,
+        "education": 0.2,
+        "self_evaluation": 0.25
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_101",
+      "candidate_name": "Faizan Anjum",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "pred_overall": 3.46,
+      "gt_overall": 2.15,
+      "abs_err_overall": 1.31,
+      "pred_fit": "Weak Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": false,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.9,
+        "self_evaluation": 0.2
+      },
+      "section_pred_ratios": {
+        "basic_info": 1.0,
+        "skills": 0.07,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.5,
+        "skills": 0.07,
+        "experience": 0.45,
+        "education": 0.45,
+        "self_evaluation": 0.2
+      },
+      "source_phase_timestamp": "20260428_175736"
+    },
+    {
+      "pair_id": "cross_102",
+      "candidate_name": "HUMAIRA HAMEED",
+      "jd_role": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "pred_overall": 2.25,
+      "gt_overall": 0.25,
+      "abs_err_overall": 2.0,
+      "pred_fit": "Poor Fit",
+      "gt_fit": "Poor Fit",
+      "fit_match": true,
+      "section_gt_ratios": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "section_pred_ratios": {
+        "basic_info": 0.15,
+        "skills": 0.0429,
+        "experience": 0.45,
+        "education": 0.15,
+        "self_evaluation": 0.0
+      },
+      "section_abs_errors": {
+        "basic_info": 0.35,
+        "skills": 0.0429,
+        "experience": 0.45,
+        "education": 0.15,
+        "self_evaluation": 0.0
+      },
+      "source_phase_timestamp": "20260428_175736"
+    }
+  ]
+}

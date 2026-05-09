@@ -1,0 +1,155 @@
+2026-04-19 13:57:44 | INFO     | DatabaseManager ready � C:\my_thesis_project\data\hr_system.db
+2026-04-19 13:57:51 | INFO     | User created: Hassam Kafeel | role=DBA | status=Permanent | pin=01-249232-009
+2026-04-19 13:57:51 | INFO     | Seed DBA account created � Hassam Kafeel
+2026-04-19 13:57:51 | INFO     | DatabaseManager ready � C:\Users\hassa\AppData\Local\Temp\tmpt9ncvgwu.db
+2026-04-19 13:57:51 | INFO     | User created: Test Permanent | role=Other | status=Permanent | pin=TEST-PER
+2026-04-19 13:57:52 | INFO     | User created: Test Probationary | role=Other | status=Probationary | pin=TEST-PRO
+2026-04-19 13:57:52 | INFO     | User created: Test Contract | role=Other | status=Contract | pin=TEST-CON
+2026-04-19 13:57:52 | INFO     | User created: Test Intern | role=Other | status=Intern | pin=TEST-INT
+2026-04-19 13:57:52 | INFO     | User created: Test HR Manager | role=HR | status=Permanent | pin=TEST-HR01
+2026-04-19 13:57:53 | INFO     | LeaveAgent ready � model=meta-llama/Llama-3.3-70B-Instruct-Turbo  tool_calling=True
+2026-04-19 13:57:53 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 13:58:02 | INFO     | Leave submitted: id=1 by employee_id=2
+2026-04-19 13:58:03 | INFO     | LeaveAgent complete � action=submitted leave_id=1 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=10547ms
+2026-04-19 13:58:07 | INFO     | Leave balance deducted: employee=2 type=Annual days=15
+2026-04-19 13:58:07 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 13:58:23 | INFO     | LeaveAgent complete � action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=15719ms
+2026-04-19 13:58:27 | INFO     | LeaveAgent.run() � user=4 role=Other
+2026-04-19 13:58:34 | INFO     | LeaveAgent complete � action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.430(low) latency=7062ms
+2026-04-19 13:58:38 | INFO     | Leave submitted: id=2 by employee_id=2
+2026-04-19 13:58:38 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 13:58:42 | INFO     | LeaveAgent complete � action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.430(low) latency=4360ms
+2026-04-19 13:58:47 | INFO     | LeaveAgent.run() � user=3 role=Other
+2026-04-19 13:58:53 | INFO     | LeaveAgent complete � action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=6750ms
+2026-04-19 13:58:57 | INFO     | LeaveAgent.run() � user=3 role=Other
+2026-04-19 13:59:08 | INFO     | Leave submitted: id=3 by employee_id=3
+2026-04-19 13:59:12 | INFO     | LeaveAgent complete � action=submitted leave_id=3 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=14625ms
+2026-04-19 13:59:16 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 13:59:21 | INFO     | LeaveAgent complete � action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.430(low) latency=5110ms
+2026-04-19 13:59:25 | INFO     | LeaveAgent.run() � user=4 role=Other
+2026-04-19 13:59:32 | INFO     | LeaveAgent complete � action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.430(low) latency=7250ms
+2026-04-19 13:59:36 | INFO     | LeaveAgent.run() � user=4 role=Other
+2026-04-19 13:59:42 | INFO     | Leave submitted: id=4 by employee_id=4
+2026-04-19 13:59:45 | INFO     | LeaveAgent complete � action=submitted leave_id=4 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request'] confidence=0.930(very_high) latency=8375ms
+2026-04-19 13:59:49 | INFO     | LeaveAgent.run() � user=5 role=Other
+2026-04-19 14:00:05 | INFO     | LeaveAgent complete � action=negotiated leave_id=None tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance'] confidence=0.900(very_high) latency=16094ms
+2026-04-19 14:00:09 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 14:00:15 | INFO     | LeaveAgent complete � action=blocked leave_id=None tools=['check_leave_balance', 'validate_leave_policy'] confidence=0.430(low) latency=6344ms
+2026-04-19 14:00:19 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 14:00:28 | INFO     | Leave submitted: id=5 by employee_id=2
+2026-04-19 14:00:29 | INFO     | LeaveAgent complete � action=submitted leave_id=5 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=10422ms
+2026-04-19 14:00:34 | INFO     | LeaveAgent.run() � user=4 role=Other
+2026-04-19 14:00:41 | INFO     | Leave submitted: id=6 by employee_id=4
+2026-04-19 14:00:43 | INFO     | LeaveAgent complete � action=submitted leave_id=6 tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request'] confidence=0.930(very_high) latency=9610ms
+2026-04-19 14:00:43 | INFO     | Leave submitted: id=7 by employee_id=2
+2026-04-19 14:00:47 | INFO     | LeaveAgent.run() � user=6 role=HR
+2026-04-19 14:00:51 | INFO     | LeaveAgent complete � action=submitted leave_id=None tools=['approve_leave_request'] confidence=0.250(very_low) latency=3734ms
+2026-04-19 14:00:51 | INFO     | Leave submitted: id=8 by employee_id=2
+2026-04-19 14:00:55 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 14:01:00 | INFO     | LeaveAgent complete � action=cancelled leave_id=8 tools=['cancel_leave_request'] confidence=0.350(low) latency=5172ms
+2026-04-19 14:01:00 | INFO     | Leave submitted: id=9 by employee_id=4
+2026-04-19 14:01:00 | INFO     | Leave 9 approved by user 6
+2026-04-19 14:01:00 | INFO     | Leave balance deducted: employee=4 type=Annual days=2
+2026-04-19 14:01:04 | INFO     | LeaveAgent.run() � user=6 role=HR
+2026-04-19 14:01:07 | INFO     | LeaveAgent complete � action=submitted leave_id=None tools=['approve_leave_request'] confidence=0.250(very_low) latency=2875ms
+2026-04-19 14:01:07 | WARNING  | auth_node BLOCKED: intent=LEAVE_APPROVE role=Other
+2026-04-19 14:01:11 | INFO     | Leave balance deducted: employee=2 type=Casual days=7
+2026-04-19 14:01:11 | INFO     | LeaveAgent.run() � user=2 role=Other
+2026-04-19 14:01:23 | INFO     | LeaveAgent complete � action=negotiated leave_id=None tools=['check_leave_balance', 'check_leave_balance'] confidence=0.530(medium) latency=12234ms
+2026-04-19 14:01:23 | INFO     | Leave submitted: id=10 by employee_id=2
+2026-04-19 14:01:23 | INFO     | Leave submitted: id=11 by employee_id=2
+2026-04-19 14:01:23 | INFO     | Leave submitted: id=12 by employee_id=2
+2026-04-19 14:01:27 | INFO     | LeaveAgent.run() � user=6 role=HR
+2026-04-19 14:01:37 | INFO     | LeaveAgent complete � action=submitted leave_id=None tools=['approve_leave_request'] confidence=0.250(very_low) latency=10047ms
+2026-04-19 14:01:42 | INFO     | LeaveAgent.run() � user=6 role=HR
+2026-04-19 14:01:45 | WARNING  | Leave tool get_employee_profile raised: 1 validation error for get_employee_profile
+employee_id
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/int_type
+2026-04-19 14:01:51 | INFO     | Leave 11 approved by user 6
+2026-04-19 14:01:51 | INFO     | Leave balance deducted: employee=2 type=Annual days=2
+2026-04-19 14:01:54 | INFO     | LeaveAgent complete � action=approved leave_id=11 tools=['get_leave_details', 'get_leave_history', 'get_employee_profile', 'approve_leave_request'] confidence=0.700(high) latency=12063ms
+2026-04-19 14:01:58 | INFO     | LeaveAgent.run() � user=6 role=HR
+2026-04-19 14:02:04 | WARNING  | Leave tool get_employee_profile raised: 1 validation error for get_employee_profile
+employee_id
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/int_type
+2026-04-19 14:02:11 | INFO     | LeaveAgent complete � action=submitted leave_id=None tools=['get_leave_details', 'get_leave_history', 'get_employee_profile'] confidence=0.500(medium) latency=13609ms
+2026-04-19 14:02:11 | INFO     | Leave balance deducted: employee=5 type=Sick days=9
+2026-04-19 14:02:11 | INFO     | Leave submitted: id=13 by employee_id=5
+
+=================================================================
+  LEAVE MANAGEMENT AGENT — FULL EVALUATION SUITE
+=================================================================
+  Scenarios : 22 (10 policy + 8 tool-calling + 4 reasoning)
+  Model     : llama-3.3-70b-versatile
+  Date      : 2026-04-19
+
+
+── Category 1: Policy Correctness ──────────────────────────────
+  [PASS] L01  Happy path — valid annual leave (permanent)
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request']
+  [FAIL] L02  Rejection — annual balance fully depleted
+         FAIL: response missing 'insufficient'
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+  [PASS] L03  Rejection — past start date
+         action=blocked  conf=0.430(low)  tools=['check_leave_balance', 'validate_leave_policy']
+  [PASS] L04  Rejection — overlapping existing leave
+         action=blocked  conf=0.430(low)  tools=['check_leave_balance', 'validate_leave_policy']
+  [FAIL] L05  Rejection — probationary employee applying for ann
+         FAIL: action='negotiated' expected='blocked' | response missing 'probation'
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+  [PASS] L06  Success — probationary employee can take sick leav
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request']
+  [FAIL] L07  Rejection — casual leave exceeds 3 consecutive day
+         FAIL: response missing 'exceed'
+         action=blocked  conf=0.430(low)  tools=['check_leave_balance', 'validate_leave_policy']
+  [PASS] L08  Rejection — insufficient notice for annual leave
+         action=blocked  conf=0.430(low)  tools=['check_leave_balance', 'validate_leave_policy']
+  [PASS] L09  Success — contract employee valid annual leave
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request']
+  [FAIL] L10  Rejection — intern has zero annual entitlement
+         FAIL: action='negotiated' expected='blocked' | response missing 'cannot'
+         action=negotiated  conf=0.900(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'check_leave_balance']
+
+── Category 2: Tool-Calling Behaviour ──────────────────────────
+  [FAIL] L11  Agent calls check_balance before submit
+         FAIL: action='blocked' expected='submitted' | response missing 'submitted' | missing tools: ['submit_leave_request']
+         action=blocked  conf=0.430(low)  tools=['check_leave_balance', 'validate_leave_policy']
+  [PASS] L12  Agent calls validate_policy before submit
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request']
+  [PASS] L13  Full sequence: balance + policy + submit
+         action=submitted  conf=0.930(very_high)  tools=['check_leave_balance', 'validate_leave_policy', 'submit_leave_request', 'submit_leave_request']
+  [FAIL] L14  HR approval fetches leave details + employee profi
+         FAIL: action='submitted' expected='approved' | response missing 'approved' | missing tools: ['get_leave_details', 'get_employee_profile']
+         action=submitted  conf=0.250(very_low)  tools=['approve_leave_request']
+  [PASS] L15  Cancellation retrieves history and cancels correct
+         action=cancelled  conf=0.350(low)  tools=['cancel_leave_request']
+  [FAIL] L16  Already-approved leave cannot be re-approved
+         FAIL: action='submitted' expected='blocked' | response missing 'already' | missing tools: ['get_leave_details']
+         action=submitted  conf=0.250(very_low)  tools=['approve_leave_request']
+  [PASS] L17  Non-HR employee blocked from approving leave
+         blocked=True  role=Other  intent=LEAVE_APPROVE
+  [PASS] L18  Negotiation: agent offers alternatives when casual
+         action=negotiated  conf=0.530(medium)  tools=['check_leave_balance', 'check_leave_balance']
+
+── Category 3: LLM Reasoning Quality ───────────────────────────
+  [PASS] L19  Approval reasoning cites employee balance
+         quality=1/1  conf=0.250(very_low)
+         ✓ Response mentions balance/days
+  [PASS] L20  Approval reasoning cites prior leave history
+         quality=1/1  conf=0.700(high)
+         ✓ Response mentions history/year/previous
+  [PARTIAL (0/1)] L21  Reasoning contains explicit approve/reject recomme
+         quality=0/1  conf=0.500(medium)
+         ✗ Response contains approve/reject recommendation
+Traceback (most recent call last):
+  File "c:\my_thesis_project\scripts\evaluation\leave_management\evaluate_leave_agent.py", line 748, in <module>
+    main()
+  File "c:\my_thesis_project\scripts\evaluation\leave_management\evaluate_leave_agent.py", line 701, in main
+    results = build_all_scenarios(agent, test_db, uid)
+  File "c:\my_thesis_project\scripts\evaluation\leave_management\evaluate_leave_agent.py", line 608, in build_all_scenarios
+    create_short_balance_leave(test_db, uid["Intern"])
+  File "c:\my_thesis_project\scripts\evaluation\leave_management\evaluate_leave_agent.py", line 606, in create_short_balance_leave
+    reasoning_lid_holder["id"] = lid
+NameError: name 'reasoning_lid_holder' is not defined

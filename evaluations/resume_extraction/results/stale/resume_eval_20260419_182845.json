@@ -1,0 +1,1404 @@
+{
+  "metadata": {
+    "timestamp": "20260419_182845",
+    "date": "2026-04-19",
+    "n_evaluated": 15,
+    "n_skipped": 0,
+    "total_elapsed_s": 56.1,
+    "run_agent": true
+  },
+  "aggregate": {
+    "n_evaluated": 15,
+    "scalar": {
+      "per_field": {
+        "name": 0.9333,
+        "email": 0.9333,
+        "phone": 0.4,
+        "linkedin": 1.0,
+        "github": 1.0
+      },
+      "overall": 0.8533
+    },
+    "skills": {
+      "per_type": {
+        "technical": 0.0524,
+        "tools": 0.2809,
+        "soft": 0.464,
+        "languages": 0.0
+      },
+      "overall": 0.4488
+    },
+    "entity_recall": {
+      "degrees": 0.9333,
+      "jobs": 0.9333,
+      "certifications": 0.9583
+    },
+    "routing_score": 0.9778,
+    "anomaly_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 9
+    },
+    "completeness": {
+      "mae": 0.0,
+      "pearson_r": null,
+      "annotated": 0
+    },
+    "overall_score": 0.7781
+  },
+  "results": [
+    {
+      "resume_id": 1,
+      "file_name": "Abeela Samreen.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.3333,
+        "recall": 0.3333,
+        "f1": 0.3333,
+        "tp": 1,
+        "fp": 2,
+        "fn": 2
+      },
+      "skill_f1_overall": 0.3333,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.7487
+    },
+    {
+      "resume_id": 2,
+      "file_name": "Ahtasham Zafar.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 0,
+        "email": 0,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.4,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.0,
+      "degree_recall": {
+        "recall": 0.0,
+        "matched": 0,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 0.0,
+        "matched": 0,
+        "total_gt": 1
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 0
+      },
+      "routing_score": 0.6667,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 0.0,
+      "completeness_ae": null,
+      "overall_score": 0.2427
+    },
+    {
+      "resume_id": 3,
+      "file_name": "Asif Hussain.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 5
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 0.2857,
+          "f1": 0.4444,
+          "tp": 2,
+          "fp": 0,
+          "fn": 5
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.5,
+        "recall": 0.1429,
+        "f1": 0.2222,
+        "tp": 2,
+        "fp": 2,
+        "fn": 12
+      },
+      "skill_f1_overall": 0.2222,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.7164
+    },
+    {
+      "resume_id": 4,
+      "file_name": "Awais Nazir.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 1.0,
+          "recall": 0.1667,
+          "f1": 0.2857,
+          "tp": 1,
+          "fp": 0,
+          "fn": 5
+        },
+        "tools": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.2857,
+        "recall": 0.25,
+        "f1": 0.2667,
+        "tp": 2,
+        "fp": 5,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.2667,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.7293
+    },
+    {
+      "resume_id": 5,
+      "file_name": "Omar Ur Rasool Al Shafiq.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.3333,
+        "recall": 0.1667,
+        "f1": 0.2222,
+        "tp": 1,
+        "fp": 2,
+        "fn": 5
+      },
+      "skill_f1_overall": 0.2222,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.7164
+    },
+    {
+      "resume_id": 6,
+      "file_name": "Shahzad Hussain.pdf",
+      "domain": "Finance CVs",
+      "role": "Assistant manager finance",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        },
+        "tools": {
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "tp": 1,
+          "fp": 3,
+          "fn": 3
+        },
+        "soft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.25,
+        "recall": 0.1111,
+        "f1": 0.1538,
+        "tp": 1,
+        "fp": 3,
+        "fn": 8
+      },
+      "skill_f1_overall": 0.1538,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.6966
+    },
+    {
+      "resume_id": 19,
+      "file_name": "Muhammad Rehan Qureshi.pdf",
+      "domain": "Finance CVs",
+      "role": "Finance officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.4545,
+        "f1": 0.625,
+        "tp": 5,
+        "fp": 0,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.625,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.8333
+    },
+    {
+      "resume_id": 20,
+      "file_name": "Sabahat Zahra.pdf",
+      "domain": "Finance CVs",
+      "role": "Finance officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.4444,
+        "f1": 0.6154,
+        "tp": 4,
+        "fp": 0,
+        "fn": 5
+      },
+      "skill_f1_overall": 0.6154,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.8305
+    },
+    {
+      "resume_id": 21,
+      "file_name": "Awais Rafi.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 0,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 0.8,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "tp": 6,
+        "fp": 0,
+        "fn": 2
+      },
+      "skill_f1_overall": 0.8571,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.9006
+    },
+    {
+      "resume_id": 22,
+      "file_name": "Junaid Sirraj.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 3
+        },
+        "tools": {
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "tp": 1,
+          "fp": 2,
+          "fn": 3
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.7,
+        "recall": 0.6364,
+        "f1": 0.6667,
+        "tp": 7,
+        "fp": 3,
+        "fn": 4
+      },
+      "skill_f1_overall": 0.6667,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 4,
+        "total_gt": 4
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9033
+    },
+    {
+      "resume_id": 23,
+      "file_name": "Khizra Aziz.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "tp": 1,
+          "fp": 2,
+          "fn": 2
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.3333,
+        "recall": 0.1429,
+        "f1": 0.2,
+        "tp": 1,
+        "fp": 2,
+        "fn": 6
+      },
+      "skill_f1_overall": 0.2,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.768
+    },
+    {
+      "resume_id": 24,
+      "file_name": "Rana Sarfraz Tufail.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1": 0.5714,
+          "tp": 2,
+          "fp": 2,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.6364,
+        "recall": 0.875,
+        "f1": 0.7368,
+        "tp": 7,
+        "fp": 4,
+        "fn": 1
+      },
+      "skill_f1_overall": 0.7368,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 5,
+        "total_gt": 5
+      },
+      "cert_recall": {
+        "recall": 0.75,
+        "matched": 3,
+        "total_gt": 4
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.9237
+    },
+    {
+      "resume_id": 25,
+      "file_name": "SAIRA KAUSAR.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1
+        },
+        "soft": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "tp": 6,
+        "fp": 2,
+        "fn": 4
+      },
+      "skill_f1_overall": 0.6667,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 3,
+        "total_gt": 3
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9033
+    },
+    {
+      "resume_id": 26,
+      "file_name": "Sana Ameer.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "tp": 1,
+          "fp": 1,
+          "fn": 3
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333,
+        "tp": 1,
+        "fp": 1,
+        "fn": 3
+      },
+      "skill_f1_overall": 0.3333,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 80.0,
+      "completeness_ae": null,
+      "overall_score": 0.8067
+    },
+    {
+      "resume_id": 27,
+      "file_name": "Shaaban Ali.pdf",
+      "domain": "HR CVs",
+      "role": "HR Officer",
+      "scalar_fields": {
+        "name": 1,
+        "email": 1,
+        "phone": 1,
+        "linkedin": 1,
+        "github": 1
+      },
+      "scalar_overall": 1.0,
+      "skill_f1": {
+        "technical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "tools": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "soft": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0
+        },
+        "languages": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "skill_f1_pooled": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "tp": 5,
+        "fp": 1,
+        "fn": 1
+      },
+      "skill_f1_overall": 0.8333,
+      "degree_recall": {
+        "recall": 1.0,
+        "matched": 1,
+        "total_gt": 1
+      },
+      "job_recall": {
+        "recall": 1.0,
+        "matched": 2,
+        "total_gt": 2
+      },
+      "cert_recall": {
+        "recall": 1.0,
+        "matched": 0,
+        "total_gt": 0
+      },
+      "routing_checks": {
+        "certs_in_education": 1,
+        "projects_in_experience": 1,
+        "self_eval_found": 1
+      },
+      "routing_score": 1.0,
+      "anomaly_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "gt_completeness": null,
+      "pred_completeness": 90.0,
+      "completeness_ae": null,
+      "overall_score": 0.9517
+    }
+  ]
+}

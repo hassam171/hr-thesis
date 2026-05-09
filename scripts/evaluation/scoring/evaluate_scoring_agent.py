@@ -65,6 +65,7 @@ Thesis: Multi-Agent HR Recruitment System — Bahria University
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 import time
@@ -90,6 +91,7 @@ INPUT_FILE       = GT_DIR / "input.jsonl"    # JD text + resume text (50 pairs)
 SCORING_GT       = GT_DIR / "test.jsonl"     # GT scores (35 held-out pairs)
 FEW_SHOT_FILE    = GT_DIR / "few_shots.jsonl"  # 15 ChromaDB seed pairs (excluded)
 EVAL_OUT_DIR     = Config.SCORING_EVAL_DIR
+PDF_MAP_CSV      = GT_DIR / "pdf_candidate_mapping_template.csv"
 
 SECTIONS       = ["basic_info", "skills", "experience", "education", "self_evaluation"]
 GROQ_DELAY     = Config.GROQ_REQUEST_DELAY
@@ -105,10 +107,10 @@ FIT_LEVELS_ORDERED = [
 
 # ── data loading ───────────────────────────────────────────────────────────────
 
-def load_manifest() -> dict[str, dict]:
+def load_manifest(input_file: Path = INPUT_FILE) -> dict[str, dict]:
     """Returns {id: input_record} from input.jsonl (jd_text + resume_text)."""
     records = {}
-    with open(INPUT_FILE, encoding="utf-8") as f:
+    with open(input_file, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -118,10 +120,10 @@ def load_manifest() -> dict[str, dict]:
     return records
 
 
-def load_ground_truth() -> dict[str, dict]:
+def load_ground_truth(gt_file: Path = SCORING_GT) -> dict[str, dict]:
     """Returns {id: gt_record} from test.jsonl (35 held-out GT scores)."""
     records = {}
-    with open(SCORING_GT, encoding="utf-8") as f:
+    with open(gt_file, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -204,6 +206,40 @@ def _resume_to_text(resume: dict) -> str:
     return "\n".join(parts)
 
 
+def _ensure_structured_resume_text(text: str) -> str:
+    """
+    Ensure resume text is sectioned for consistent standalone evaluation input.
+    If text already contains section headers, keep as-is.
+    """
+    if not text:
+        return ""
+    low = text.lower()
+    has_headers = ("education" in low and "experience" in low and "skills" in low)
+    if has_headers:
+        return text
+    # Fallback wrapper for unstructured text
+    return (
+        "BASIC INFO\nUnknown\n\n"
+        "EDUCATION\nUnknown\n\n"
+        "EXPERIENCE\nUnknown\n\n"
+        f"SKILLS\nUnknown\n\nSELF EVALUATION\n{text}"
+    )
+
+
+def load_manual_pdf_map() -> dict[str, str]:
+    """Load pair_id -> manual PDF path mapping if present."""
+    mapping: dict[str, str] = {}
+    if not PDF_MAP_CSV.exists():
+        return mapping
+    with open(PDF_MAP_CSV, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            pair_id = (row.get("pair_id") or "").strip()
+            path = (row.get("manual_pdf_path") or "").strip().strip('"')
+            if pair_id:
+                mapping[pair_id] = path
+    return mapping
+
+
 # ── metric helpers ─────────────────────────────────────────────────────────────
 
 def fit_band_index(fit_level: str) -> int:
@@ -269,35 +305,29 @@ def run_pair(
     manifest record comes from input.jsonl: {id, domain, role_title, weights, jd_text, resume_text}
     """
     resume_text = manifest.get("resume_text", "")
+    resume_text = _ensure_structured_resume_text(resume_text)
+    # Guardrail: prevent summary-only/too-short resume payloads from being scored.
+    # If this triggers, the input manifest is likely malformed for that pair.
+    if len(resume_text.strip()) < 500:
+        logger.warning(
+            f"Resume text short for {pair_id} ({len(resume_text.strip())} chars); "
+            "continuing with available text."
+        )
     jd_text     = manifest.get("jd_text", "")
     jd_role     = manifest.get("role_title", "")
     pre_weights = manifest.get("weights") or None
 
     try:
-        # Write resume_text to a temp file — agent expects file_path
-        import tempfile, os
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".txt", delete=False, encoding="utf-8"
-        ) as tmp:
-            tmp.write(resume_text)
-            tmp_path = tmp.name
-
-        try:
-            result = agent.run(
-                message=f"Score this candidate for the role: {jd_role}",
-                user_id=1,
-                user_role="HR",
-                resume_file_path=tmp_path,
-                jd_text=jd_text,
-                role_title=jd_role,
-                pre_computed_weights=pre_weights,
-                zero_shot=zero_shot,
-            )
-        finally:
-            try:
-                os.unlink(tmp_path)
-            except Exception:
-                pass
+        result = agent.run(
+            message=f"Score this candidate for the role: {jd_role}",
+            user_id=1,
+            user_role="HR",
+            resume_text=resume_text,
+            jd_text=jd_text,
+            role_title=jd_role,
+            pre_computed_weights=pre_weights,
+            zero_shot=zero_shot,
+        )
 
         return {
             "pair_id":              pair_id,
@@ -311,6 +341,7 @@ def run_pair(
             "pred_jd_match_source": result.jd_match_source,
             "pred_few_shot_used":   result.few_shot_used,
             "pred_reasoning":       result.reasoning[:200],
+            "pred_retrieved_examples_count": int(getattr(result, "retrieved_examples_count", 0)),
             "latency_ms":           result.latency_ms,
             "error":                None,
         }
@@ -329,6 +360,7 @@ def run_pair(
             "pred_jd_match_source": None,
             "pred_few_shot_used":   False,
             "pred_reasoning":       "",
+            "pred_retrieved_examples_count": 0,
             "latency_ms":           0,
             "error":                str(exc),
         }
@@ -382,7 +414,7 @@ def compute_metrics(results: list[dict], gt: dict[str, dict]) -> dict:
         sec_gts    = []
         for r in paired:
             gt_rec = gt[r["pair_id"]]
-            gt_scores = gt_rec.get("scores", {})
+            gt_scores = gt_rec.get("section_scores", gt_rec.get("scores", {}))
             pred_scores = r.get("pred_section_scores", {})
             if section in gt_scores and section in pred_scores:
                 diff = pred_scores[section] - gt_scores[section]
@@ -436,11 +468,15 @@ def compute_metrics(results: list[dict], gt: dict[str, dict]) -> dict:
     # ── tool behaviour ────────────────────────────────────────────────────────
     few_shot_count = sum(1 for r in paired if r.get("pred_few_shot_used"))
     chroma_count   = sum(1 for r in paired if r.get("pred_jd_match_source") == "chromadb")
+    avg_retrieved  = round(float(np.mean([r.get("pred_retrieved_examples_count", 0) for r in paired])), 3) if paired else 0.0
+    any_retrieved  = sum(1 for r in paired if r.get("pred_retrieved_examples_count", 0) > 0)
     avg_conf       = round(float(np.mean([r["pred_confidence"] for r in paired])), 4) if paired else 0
 
     tool_behaviour = {
         "few_shot_used_pct":       round(few_shot_count / n * 100, 1) if n else 0,
         "chromadb_weights_pct":    round(chroma_count / n * 100, 1) if n else 0,
+        "avg_retrieved_examples":  avg_retrieved,
+        "retrieval_hit_pct":       round(any_retrieved / n * 100, 1) if n else 0,
         "avg_confidence":          avg_conf,
         "high_confidence_pct":     round(
             sum(1 for r in paired if r["pred_confidence_level"] in ("high", "very_high")) / n * 100, 1
@@ -497,6 +533,8 @@ def print_metrics(metrics: dict, model: str) -> None:
     tb = metrics["tool_behaviour"]
     print(f"  Few-shot used   : {tb['few_shot_used_pct']:.1f}%")
     print(f"  ChromaDB weights: {tb['chromadb_weights_pct']:.1f}%")
+    print(f"  Retrieval hit    : {tb['retrieval_hit_pct']:.1f}%")
+    print(f"  Avg examples ret.: {tb['avg_retrieved_examples']:.3f}")
     print(f"  Avg confidence  : {tb['avg_confidence']:.4f}")
     print(f"  High confidence : {tb['high_confidence_pct']:.1f}%")
     print()
@@ -509,26 +547,51 @@ def main() -> None:
     parser.add_argument("--zero-shot", action="store_true",
                         help="Ablation: disable retrieve_scoring_examples (no few-shot calibration)")
     parser.add_argument("--limit", type=int, default=None,
-                        help="Evaluate only first N held-out pairs (default: all ~51)")
+                        help="Evaluate only first N held-out pairs (default: all)")
     parser.add_argument("--domain", type=str, default=None,
-                        choices=["finance", "hr", "python"],
+                        choices=["finance", "hr", "python", "mern_stack", "computer_vision"],
                         help="Evaluate only this domain subset")
+    parser.add_argument("--ids-prefix", type=str, default=None,
+                        help="Filter pairs by ID prefix, e.g. 'real_' or 'cross_' or 'cal_'")
+    parser.add_argument("--consistency", type=int, default=0, metavar="N",
+                        help="Consistency mode: run each pair N times, report score std dev")
     parser.add_argument("--use-files", action="store_true",
                         help="Use actual resume file parsing (slower). Default: text-only mode")
     parser.add_argument("--delay", type=float, default=GROQ_DELAY,
                         help=f"Delay in seconds between agent calls (default: {GROQ_DELAY})")
+    parser.add_argument("--input-file", type=str, default=str(INPUT_FILE),
+                        help="Path to model input JSONL (id, jd_text, resume_text, weights)")
+    parser.add_argument("--gt-file", type=str, default=str(SCORING_GT),
+                        help="Path to ground-truth JSONL (id, section_scores, overall, fit_level)")
     args = parser.parse_args()
 
-    manifest   = load_manifest()   # {id: input_record} — 50 pairs with JD+resume text
-    gt         = load_ground_truth()   # {id: gt_record} — 35 held-out test pairs
+    input_file = Path(args.input_file)
+    gt_file = Path(args.gt_file)
+    if not input_file.exists():
+        raise FileNotFoundError(f"Input file not found: {input_file}")
+    if not gt_file.exists():
+        raise FileNotFoundError(f"GT file not found: {gt_file}")
+
+    manifest   = load_manifest(input_file)   # {id: input_record}
+    manual_pdf_map = load_manual_pdf_map()
+    gt         = load_ground_truth(gt_file)  # {id: gt_record}
     seed_ids   = load_seed_pair_ids()  # 15 ChromaDB seed IDs (cal_021-035)
 
     mode_label = "zero_shot" if args.zero_shot else "few_shot"
+    if args.consistency > 1:
+        mode_label += f"_consistency{args.consistency}"
+    if args.ids_prefix:
+        mode_label += f"_{args.ids_prefix.rstrip('_')}"
     print(f"\n  Evaluation mode : {mode_label.upper()}")
+    print(f"  Input file      : {input_file}")
+    print(f"  GT file         : {gt_file}")
     print(f"  Seed pairs      : {len(seed_ids)} (ChromaDB seeds — excluded from eval)")
 
     # Build eval set: GT test pairs that also have input text
     pairs = [pid for pid in gt if pid in manifest and pid not in seed_ids]
+    if args.ids_prefix:
+        pairs = [p for p in pairs if p.startswith(args.ids_prefix)]
+        print(f"  IDs prefix      : '{args.ids_prefix}' -> {len(pairs)} pairs")
     if args.domain:
         pairs = [p for p in pairs if manifest[p].get("domain", "").lower() == args.domain.lower()]
         print(f"  Domain filter   : '{args.domain}' -> {len(pairs)} pairs")
@@ -579,6 +642,34 @@ def main() -> None:
         if i < total:
             time.sleep(args.delay)
 
+    # ── consistency mode: re-run each pair N-1 more times ─────────────────────
+    consistency_summary = {}
+    if args.consistency > 1:
+        print(f"\n  === CONSISTENCY PASS ({args.consistency} runs per pair) ===")
+        for pair_id in pairs:
+            manifest_rec = manifest[pair_id]
+            run_overalls = []
+            for run_i in range(args.consistency):
+                r = run_pair(agent, pair_id, manifest_rec,
+                             use_files=args.use_files, zero_shot=args.zero_shot)
+                if r["error"] is None and r["pred_overall"] is not None:
+                    run_overalls.append(r["pred_overall"])
+                if run_i < args.consistency - 1:
+                    time.sleep(args.delay)
+            if run_overalls:
+                std = round(float(np.std(run_overalls)), 4)
+                rng = round(max(run_overalls) - min(run_overalls), 2)
+                consistency_summary[pair_id] = {
+                    "runs": run_overalls, "std": std, "range": rng,
+                    "mean": round(float(np.mean(run_overalls)), 4),
+                }
+                print(f"  {pair_id}: runs={run_overalls}  std={std:.4f}  range={rng:.2f}")
+
+        if consistency_summary:
+            stds = [v["std"] for v in consistency_summary.values()]
+            print(f"\n  Avg std across {len(stds)} pairs: {np.mean(stds):.4f}")
+            print(f"  Max std                       : {max(stds):.4f}")
+
     # ── compute metrics ────────────────────────────────────────────────────────
     metrics = compute_metrics(results, gt)
 
@@ -605,14 +696,21 @@ def main() -> None:
             "n_seed_excluded": len(seed_ids),
             "domain_filter":  args.domain,
             "input_mode":     "file_parsing" if args.use_files else "text_sections",
+                "input_contract": "structured_sectioned_resume_text",
             "duration_min":   round((datetime.now() - start_time).total_seconds() / 60, 1),
         },
         "metrics":  metrics,
+        "consistency": consistency_summary if args.consistency > 1 else {},
         "per_pair": [
             {
                 "pair_id":    r["pair_id"],
                 "gt_overall": gt.get(r["pair_id"], {}).get("overall"),
                 "gt_fit":     gt.get(r["pair_id"], {}).get("fit_level"),
+                "candidate_name": gt.get(r["pair_id"], {}).get("candidate_name"),
+                "jd_role": gt.get(r["pair_id"], {}).get("jd_role"),
+                "domain": manifest.get(r["pair_id"], {}).get("domain"),
+                "resume_source_type": "pdf" if manual_pdf_map.get(r["pair_id"]) else "text",
+                "mapped_pdf_path": manual_pdf_map.get(r["pair_id"], ""),
                 "gt_scores":  gt.get(r["pair_id"], {}).get("section_scores", {}),
                 "gt_tier":    gt.get(r["pair_id"], {}).get("university_tier"),
                 **{k: v for k, v in r.items() if not k.startswith("_")},

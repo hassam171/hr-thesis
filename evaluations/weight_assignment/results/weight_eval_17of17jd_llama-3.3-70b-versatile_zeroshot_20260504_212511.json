@@ -1,0 +1,958 @@
+{
+  "metadata": {
+    "timestamp": "20260504_212511",
+    "model": "llama-3.3-70b-versatile",
+    "threshold": 1.1,
+    "test_set_size": 17,
+    "successful": 17,
+    "failed": 0,
+    "avg_confidence": 0.2382,
+    "normalized_count": 0,
+    "total_elapsed_s": 205.6
+  },
+  "metrics": {
+    "basic_info": {
+      "mae": 0.4118,
+      "me": 0.3529,
+      "pearson_r": NaN
+    },
+    "skills": {
+      "mae": 0.0882,
+      "me": 0.0294,
+      "pearson_r": 0.9204
+    },
+    "experience": {
+      "mae": 0.5294,
+      "me": 0.2353,
+      "pearson_r": 0.4883
+    },
+    "education": {
+      "mae": 0.5,
+      "me": -0.4412,
+      "pearson_r": 0.5684
+    },
+    "self_evaluation": {
+      "mae": 0.2353,
+      "me": -0.1765,
+      "pearson_r": 0.6137
+    },
+    "overall": {
+      "mae": 0.3529,
+      "me": 0.0,
+      "pearson_r": 0.922
+    }
+  },
+  "domain_metrics": {
+    "computer_vision": {
+      "n": 5,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.5,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.2,
+          "me": 0.0,
+          "pearson_r": 0.6124
+        },
+        "experience": {
+          "mae": 0.4,
+          "me": 0.4,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 0.9,
+          "me": -0.9,
+          "pearson_r": 0.0
+        },
+        "self_evaluation": {
+          "mae": 0.2,
+          "me": 0.0,
+          "pearson_r": -0.25
+        },
+        "overall": {
+          "mae": 0.44,
+          "me": 0.0,
+          "pearson_r": 0.9092
+        }
+      }
+    },
+    "hr": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.25,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.125,
+          "me": 0.125,
+          "pearson_r": 0.5774
+        },
+        "experience": {
+          "mae": 0.875,
+          "me": 0.375,
+          "pearson_r": -0.3086
+        },
+        "education": {
+          "mae": 0.375,
+          "me": -0.125,
+          "pearson_r": 0.5774
+        },
+        "self_evaluation": {
+          "mae": 0.375,
+          "me": -0.375,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.4,
+          "me": 0.0,
+          "pearson_r": 0.8328
+        }
+      }
+    },
+    "mern_stack": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.375,
+          "me": 0.375,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "experience": {
+          "mae": 0.5,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 0.125,
+          "me": -0.125,
+          "pearson_r": NaN
+        },
+        "self_evaluation": {
+          "mae": 0.25,
+          "me": -0.25,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.25,
+          "me": 0.0,
+          "pearson_r": 0.9654
+        }
+      }
+    },
+    "python": {
+      "n": 4,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.5,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0,
+          "me": 0.0,
+          "pearson_r": 1.0
+        },
+        "experience": {
+          "mae": 0.375,
+          "me": 0.125,
+          "pearson_r": 0.9147
+        },
+        "education": {
+          "mae": 0.5,
+          "me": -0.5,
+          "pearson_r": 0.9623
+        },
+        "self_evaluation": {
+          "mae": 0.125,
+          "me": -0.125,
+          "pearson_r": 0.8528
+        },
+        "overall": {
+          "mae": 0.3,
+          "me": 0.0,
+          "pearson_r": 0.9479
+        }
+      }
+    }
+  },
+  "seniority_metrics": {
+    "entry": {
+      "n": 2,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.5,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0,
+          "me": 0.0,
+          "pearson_r": NaN
+        },
+        "experience": {
+          "mae": 1.25,
+          "me": 1.25,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 1.0,
+          "me": -1.0,
+          "pearson_r": NaN
+        },
+        "self_evaluation": {
+          "mae": 0.25,
+          "me": -0.25,
+          "pearson_r": NaN
+        },
+        "overall": {
+          "mae": 0.6,
+          "me": 0.0,
+          "pearson_r": 0.5251
+        }
+      }
+    },
+    "mid": {
+      "n": 8,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.375,
+          "me": 0.375,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.0,
+          "me": 0.0,
+          "pearson_r": 1.0
+        },
+        "experience": {
+          "mae": 0.5,
+          "me": 0.375,
+          "pearson_r": -0.5774
+        },
+        "education": {
+          "mae": 0.5,
+          "me": -0.375,
+          "pearson_r": -0.1124
+        },
+        "self_evaluation": {
+          "mae": 0.375,
+          "me": -0.375,
+          "pearson_r": 0.5375
+        },
+        "overall": {
+          "mae": 0.35,
+          "me": 0.0,
+          "pearson_r": 0.9349
+        }
+      }
+    },
+    "senior": {
+      "n": 7,
+      "metrics": {
+        "basic_info": {
+          "mae": 0.4286,
+          "me": 0.4286,
+          "pearson_r": NaN
+        },
+        "skills": {
+          "mae": 0.2143,
+          "me": 0.0714,
+          "pearson_r": 0.7894
+        },
+        "experience": {
+          "mae": 0.3571,
+          "me": -0.2143,
+          "pearson_r": NaN
+        },
+        "education": {
+          "mae": 0.3571,
+          "me": -0.3571,
+          "pearson_r": 0.2958
+        },
+        "self_evaluation": {
+          "mae": 0.0714,
+          "me": 0.0714,
+          "pearson_r": 0.6455
+        },
+        "overall": {
+          "mae": 0.2857,
+          "me": 0.0,
+          "pearson_r": 0.9592
+        }
+      }
+    }
+  },
+  "fewshot_quality": {
+    "full_match": {
+      "n": 0,
+      "description": "All retrieved few-shots are from the same domain as the test JD",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    },
+    "partial_match": {
+      "n": 0,
+      "description": "At least one retrieved few-shot is from a different domain (cross-domain)",
+      "overall_mae": null,
+      "per_section_mae": {
+        "basic_info": null,
+        "skills": null,
+        "experience": null,
+        "education": null,
+        "self_evaluation": null
+      }
+    }
+  },
+  "confidence_mae_table": {
+    "very_low": {
+      "n": 17,
+      "avg_mae": 0.3529,
+      "avg_confidence": 0.2382
+    }
+  },
+  "run_log": [
+    {
+      "jd_id": "jd_003",
+      "role_title": "Mid-Level Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": 0.0,
+        "self_evaluation": -1.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 7375.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_004",
+      "role_title": "Full-Stack JavaScript Developer",
+      "domain": "mern_stack",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6016.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_006",
+      "role_title": "Senior Full-Stack Engineer (MERN)",
+      "domain": "mern_stack",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 7891.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_007",
+      "role_title": "Principal MERN Stack Engineer",
+      "domain": "mern_stack",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6516.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_009",
+      "role_title": "Entry-Level Python Developer",
+      "domain": "python",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.0,
+        "experience": 2.5,
+        "education": 2.0,
+        "self_evaluation": 1.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 7109.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_010",
+      "role_title": "Python Backend Engineer",
+      "domain": "python",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -0.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 7750.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_012",
+      "role_title": "Python Engineer",
+      "domain": "python",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 7563.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_014",
+      "role_title": "Staff Python Developer",
+      "domain": "python",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.5,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6266.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_016",
+      "role_title": "ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.5,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": -1.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6922.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_018",
+      "role_title": "Computer Vision Engineer – Medical Imaging",
+      "domain": "computer_vision",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 3.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 4407.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_019",
+      "role_title": "Senior ML Engineer – Computer Vision",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": -0.5,
+        "experience": 0.0,
+        "education": -0.5,
+        "self_evaluation": 0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 20219.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_020",
+      "role_title": "Principal Computer Vision Scientist",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.0,
+        "experience": 3.5,
+        "education": 2.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.5,
+        "experience": 0.5,
+        "education": -1.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 11265.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_022",
+      "role_title": "Lead AI/ML Engineer – Generative Vision",
+      "domain": "computer_vision",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.0,
+        "self_evaluation": 0.5
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 3.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 0.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": 0.0,
+        "education": -0.5,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 9984.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_024",
+      "role_title": "Junior Talent Acquisition Coordinator",
+      "domain": "hr",
+      "seniority": "entry",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.0,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.5,
+        "skills": 2.0,
+        "experience": 2.0,
+        "education": 3.0,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": -0.5,
+        "skills": 0.0,
+        "experience": 2.0,
+        "education": -1.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 6,
+      "confidence": 0.05,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 14985.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_026",
+      "role_title": "Technical Recruiter",
+      "domain": "hr",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.5,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.0,
+        "experience": 0.5,
+        "education": 0.0,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6531.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_027",
+      "role_title": "HR Generalist",
+      "domain": "hr",
+      "seniority": "mid",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 3.5,
+        "education": 2.0,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 0.5,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.5
+      },
+      "section_errors": {
+        "basic_info": 0.5,
+        "skills": 0.0,
+        "experience": -0.5,
+        "education": 0.5,
+        "self_evaluation": -0.5
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 4469.0,
+      "status": "ok"
+    },
+    {
+      "jd_id": "jd_029",
+      "role_title": "Head of Talent Acquisition",
+      "domain": "hr",
+      "seniority": "senior",
+      "predicted": {
+        "basic_info": 1.0,
+        "skills": 2.5,
+        "experience": 4.0,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "ground_truth": {
+        "basic_info": 1.0,
+        "skills": 2.0,
+        "experience": 4.5,
+        "education": 1.5,
+        "self_evaluation": 1.0
+      },
+      "section_errors": {
+        "basic_info": 0.0,
+        "skills": 0.5,
+        "experience": -0.5,
+        "education": 0.0,
+        "self_evaluation": 0.0
+      },
+      "few_shots_used": 0,
+      "few_shot_ids": [],
+      "few_shot_same_domain_count": 0,
+      "few_shot_match_pct": 0.0,
+      "attempts": 1,
+      "confidence": 0.25,
+      "confidence_level": "very_low",
+      "normalized": false,
+      "latency_ms": 6156.0,
+      "status": "ok"
+    }
+  ]
+}

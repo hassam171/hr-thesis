@@ -245,7 +245,14 @@ def show() -> None:
         from src.graph.main_graph import run_graph
 
         with st.chat_message("assistant"):
-            with st.spinner("Thinking..."):
+            workflow_steps: list[str] = []
+            with st.status("Starting workflow...", expanded=True) as status:
+                status.write("Calling IntentAgent...")
+
+                def _progress(msg: str) -> None:
+                    workflow_steps.append(msg)
+                    status.write(msg)
+
                 response, final_state = run_graph(
                     message=prompt,
                     user_id=user["id"],
@@ -256,7 +263,11 @@ def show() -> None:
                     uploaded_files=files,
                     pending_intent=st.session_state.get("pending_intent"),
                     last_hr_action=st.session_state.get("last_hr_action"),
+                    progress_callback=_progress,
                 )
+                status.write("I have everything now, preparing final answer...")
+                workflow_steps.append("I have everything now, preparing final answer...")
+                status.update(label="Workflow complete", state="complete")
 
         # ── update last_hr_action for correction intents ──────────────────────
         _update_last_hr_action(final_state)
@@ -275,6 +286,13 @@ def show() -> None:
         else:
             st.session_state.pending_slots  = {}
             st.session_state.pending_intent = None
+
+        if workflow_steps:
+            trace_lines = "\n".join(f"- {step}" for step in workflow_steps)
+            response = (
+                f"{response}\n\n---\n"
+                f"**Workflow Trace**\n{trace_lines}"
+            )
 
         st.session_state.chat_history.append({"role": "assistant", "content": response})
         db.save_chat_message(user["id"], "assistant", response)

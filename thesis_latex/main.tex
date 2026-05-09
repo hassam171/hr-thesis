@@ -1,0 +1,308 @@
+%% ============================================================
+%%  Bahria University MS Thesis — Main Document
+%%  Title : Modular Multi-Agent System for End-to-End Automated
+%%          Recruitment and HR Operations
+%%  Author: Hassam Kafeel  (01-249232-009)
+%%  Supervisor: Dr. Sumaira Kausar
+%%  Dept  : Computer Science, Bahria University Islamabad
+%% ============================================================
+\documentclass[12pt, a4paper, oneside]{report}
+
+%% ── Encoding & fonts ───────────────────────────────────────
+%% Default Computer Modern fonts (matches proposal exactly)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%% ── Page geometry ──────────────────────────────────────────
+\usepackage[
+  top=1in, bottom=1in,
+  left=1.5in, right=1in
+]{geometry}
+
+%% ── Line spacing ───────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+%% ── Headers / footers ──────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+
+%% ── Chapter title formatting ───────────────────────────────
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{12pt}{\large}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+%% ── TOC depth ──────────────────────────────────────────────
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+%% ── Tables ─────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{rotating}
+
+%% ── Figures ────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{float}
+\graphicspath{{figures/}}
+
+%% ── Colours & hyperlinks ───────────────────────────────────
+\usepackage[dvipsnames]{xcolor}
+\definecolor{thesisnavy}{RGB}{31,61,110}
+\definecolor{thesisteal}{RGB}{42,157,143}
+\definecolor{thesisamber}{RGB}{210,155,45}
+\definecolor{thesiscoral}{RGB}{210,85,65}
+\definecolor{thesisgreen}{RGB}{50,140,80}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+]{hyperref}
+
+%% ── TikZ diagrams ──────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, shapes.geometric, shapes.misc}
+
+%% ── pgfplots ───────────────────────────────────────────────
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+
+%% ── Maths ──────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+%% ── Code listings ──────────────────────────────────────────
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily, breaklines=true}
+
+%% ── Bibliography ───────────────────────────────────────────
+\usepackage[numbers, sort&compress]{natbib}
+\bibliographystyle{IEEEtran}
+
+%% ── Miscellaneous ──────────────────────────────────────────
+\usepackage{acronym}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+
+%% breakable inline code — use \code{} instead of \texttt{} for identifiers
+\newcommand{\code}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+%% ============================================================
+\begin{document}
+
+%% ── Roman numeral front matter ─────────────────────────────
+\pagenumbering{roman}
+
+%% ---------- Title page ------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\Large\bfseries Modular Multi-Agent System for End-to-End\\[6pt]
+   Automated Recruitment and HR Operations\par}
+  \vspace{1.5cm}
+  {\large\bfseries Hassam Kafeel\par}
+  {\large Enrollment No: 01-249232-009\par}
+  \vspace{1cm}
+  {\large Supervisor: Dr.\ Sumaira Kausar\par}
+  \vspace{2cm}
+  {\large A thesis submitted in fulfilment of the requirements for the\\
+   award of degree of Masters of Science (Data Science)\par}
+  \vspace{1cm}
+  {\large Department of Computer Science\\
+   BAHRIA UNIVERSITY ISLAMABAD\par}
+  \vspace{1cm}
+  {\large \the\year\par}
+\end{titlepage}
+
+%% ---------- Approval page ----------------------------------
+\chapter*{Approval of Examination}
+\addcontentsline{toc}{chapter}{Approval of Examination}
+\thispagestyle{plain}
+\begin{tabbing}
+  \hspace{4cm}\= \kill
+  Scholar Name:\> Hassam Kafeel \\[6pt]
+  Enrollment:\>   01-249232-009 \\[6pt]
+  Program:\>      MS Data Science \\[6pt]
+  Thesis Title:\> Modular Multi-Agent System for End-to-End Automated\\
+              \>  Recruitment and HR Operations
+\end{tabbing}
+
+\vspace{1cm}
+It is to certify that the above scholar's thesis has been completed to my satisfaction
+and, to my belief, its standard is appropriate for submission for examination.
+I have also conducted a plagiarism test of this thesis using HEC prescribed software
+and found the similarity index within the permissible limit set by the HEC for the MS
+degree thesis.
+
+\vspace{2cm}
+\noindent
+Principal Supervisor Name: Dr.\ Sumaira Kausar\\[10pt]
+Principal Supervisor Signature: \underline{\hspace{5cm}}\\[10pt]
+Date: \underline{\hspace{3cm}}
+
+%% ---------- Author's Declaration -------------------------
+\chapter*{Author's Declaration}
+\addcontentsline{toc}{chapter}{Author's Declaration}
+\thispagestyle{plain}
+
+I, Hassam Kafeel, hereby state that my MS thesis titled \textit{``Modular Multi-Agent System
+for End-to-End Automated Recruitment and HR Operations''} is my own work and has not
+been submitted previously by me for taking any degree from Bahria University or anywhere
+else in the country/world. At any time if my statement is found to be incorrect even
+after my graduation, the University has the right to withdraw/cancel my MS degree.
+
+\vspace{2cm}
+\noindent
+Name of Scholar: Hassam Kafeel\\[10pt]
+Date: \underline{\hspace{3cm}}
+
+%% ---------- Plagiarism Undertaking -----------------------
+\chapter*{Plagiarism Undertaking}
+\addcontentsline{toc}{chapter}{Plagiarism Undertaking}
+\thispagestyle{plain}
+
+I solemnly declare that the research work presented in the thesis titled
+\textit{``Modular Multi-Agent System for End-to-End Automated Recruitment and
+HR Operations''} is solely my research work with no significant contribution from
+any other person. Small contributions/help wherever taken have been duly acknowledged
+and the complete thesis has been written by me. I understand the zero tolerance
+policy of the HEC and Bahria University towards plagiarism. Therefore, I, as an
+author of the above titled thesis, declare that no portion of my thesis has been
+plagiarized and any material used as reference is properly cited.
+
+\vspace{2cm}
+\noindent
+Name of Scholar: Hassam Kafeel\\[10pt]
+Date: \underline{\hspace{3cm}}
+
+%% ---------- Dedication -----------------------------------
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+\thispagestyle{plain}
+\vspace*{3cm}
+\begin{center}
+{\large\itshape
+This thesis is dedicated to my parents, whose unwavering support and sacrifices
+have been the foundation of every achievement in my life.\\[12pt]
+With deepest gratitude, I also dedicate this work to my supervisor,
+Dr.\ Sumaira Kausar, whose guidance and belief in this research
+have been a constant source of motivation.
+}
+\end{center}
+
+%% ---------- Acknowledgements -----------------------------
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\thispagestyle{plain}
+
+In preparing this thesis, I came into contact with many researchers, practitioners,
+and academics whose insights shaped my understanding of agentic AI systems. I wish
+to express my sincere appreciation to my supervisor, Dr.\ Sumaira Kausar, for her
+guidance, patience, and constructive feedback throughout this research.
+
+I am also grateful to the faculty of the Department of Computer Science at Bahria
+University Islamabad for their continued academic support. My colleagues and fellow
+MS students deserve recognition for the many discussions that enriched this work.
+
+Finally, I thank my family for their patience and encouragement throughout this
+journey.
+
+%% ---------- Abstract -------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{plain}
+
+Recruitment and broader HR operations remain among the most labour-intensive
+processes within organisations, yet existing AI-driven tools address only isolated
+fragments of the hiring pipeline and largely neglect fairness, explainability, and
+operational continuity. This thesis presents a modular, graph-orchestrated
+multi-agent system built on LangGraph that automates end-to-end recruitment
+and HR operations. The system comprises nine specialised agents — Intent,
+Resume Extractor, Weight Assignment, Resume Scoring, Bias Detection,
+Explainability, Leave Management, Finance, and General Query — coordinated
+through a deterministic state graph with role-based access control and
+multi-turn slot-filling dialogue.
+
+Every agent follows the ReAct (Reasoning and Acting) paradigm, interleaving
+chain-of-thought reasoning with tool calls to reach structured decisions.
+A Retrieval-Augmented Generation (RAG) layer backed by ChromaDB provides
+dynamic few-shot examples to the Weight Assignment and Scoring agents,
+enabling role-adaptive evaluation without fine-tuning.
+
+Comprehensive agent-level evaluations demonstrate strong performance: the
+Resume Scoring agent achieves a Mean Absolute Error of 0.635 and Pearson
+correlation of 0.946 against HR-annotated ground truth across 107 candidate–job
+pairs under few-shot prompting, outperforming zero-shot by 26.6\%. The Weight
+Assignment agent achieves MAE of 0.355 and Pearson $r$ of 0.923 across 50
+job descriptions. The Leave Management agent achieves a 100\% pass rate on 22
+deterministic policy scenarios, and the Explainability agent scores 95.7\% on a
+four-dimension rubric across 54 candidates. A full end-to-end pipeline evaluation
+on 67 pairs produces zero system crashes with a Pearson $r$ of 0.910.
+
+The architecture is explicitly extensible: the Leave Management, Finance, and
+Project agents demonstrate that any HR function can be onboarded by registering
+new intents and adding a single graph node. This thesis contributes a replicable
+framework, a curated multi-domain evaluation dataset of 107 HR-annotated pairs,
+and a principled methodology for agentic HR system design.
+
+%% ---------- TOC / Lists ----------------------------------
+\tableofcontents
+\listoftables
+\listoffigures
+
+%% ---------- Acronyms -------------------------------------
+\chapter*{Acronyms and Abbreviations}
+\addcontentsline{toc}{chapter}{Acronyms and Abbreviations}
+\begin{acronym}[MMMMMM]
+  \acro{AI}  {Artificial Intelligence}
+  \acro{LLM} {Large Language Model}
+  \acro{MAS} {Multi-Agent System}
+  \acro{RAG} {Retrieval-Augmented Generation}
+  \acro{NLP} {Natural Language Processing}
+  \acro{HR}  {Human Resources}
+  \acro{HRM} {Human Resource Management}
+  \acro{JD}  {Job Description}
+  \acro{ATS} {Applicant Tracking System}
+  \acro{XAI} {Explainable Artificial Intelligence}
+  \acro{ReAct}{Reasoning and Acting}
+  \acro{RBAC}{Role-Based Access Control}
+  \acro{MAE} {Mean Absolute Error}
+  \acro{RMSE}{Root Mean Square Error}
+  \acro{CV}  {Curriculum Vitae}
+  \acro{PDF} {Portable Document Format}
+  \acro{API} {Application Programming Interface}
+  \acro{DAG} {Directed Acyclic Graph}
+  \acro{SDK} {Software Development Kit}
+  \acro{NER} {Named Entity Recognition}
+\end{acronym}
+
+%% ── Main body (Arabic numerals) ────────────────────────────
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{chapters/01_introduction}
+\include{chapters/02_literature_review}
+\include{chapters/03_methodology}
+\include{chapters/04_results}
+\include{chapters/05_conclusion}
+
+%% ── Bibliography ───────────────────────────────────────────
+\singlespacing
+\bibliography{references}
+
+\end{document}

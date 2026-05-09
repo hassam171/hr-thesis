@@ -452,7 +452,7 @@ class ExplainAgent:
             return "\n".join(lines)
 
         @tool
-        def validate_explanation(explanation_json: str) -> str:
+        def validate_explanation(explanation_json: Any) -> str:
             """
             Validate the explanation before delivering it to HR.
             Checks that the explanation:
@@ -466,9 +466,12 @@ class ExplainAgent:
             """
             _ctx["tools_called"].append("validate_explanation")
             try:
-                data = json.loads(explanation_json)
+                if isinstance(explanation_json, dict):
+                    data = explanation_json
+                else:
+                    data = json.loads(explanation_json)
                 explanation = data.get("explanation", "")
-            except (json.JSONDecodeError, AttributeError):
+            except (json.JSONDecodeError, AttributeError, TypeError):
                 explanation = str(explanation_json)
 
             errors = []
